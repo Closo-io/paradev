@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { defineOperation } from "../../operation";
+import { sessionHierarchyInput } from "./hierarchy";
 import {
 	callSessions,
 	desktopTabNote,
@@ -32,6 +33,7 @@ export const sessionsImport = defineOperation({
 			.describe(
 				"The agent CLI's own session id (e.g. the id `claude --resume` takes), not a Paradev id.",
 			),
+		hierarchy: z.object(sessionHierarchyInput).optional(),
 	}),
 	async run(input, ctx) {
 		const host = await ctx.workspaceHost(input.workspaceId, input.hostId);
@@ -40,6 +42,7 @@ export const sessionsImport = defineOperation({
 				workspaceId: input.workspaceId,
 				agent: input.agent,
 				resumeSessionId: input.nativeSessionId,
+				hierarchy: input.hierarchy,
 			}),
 		);
 		const openedInDesktop = await openSessionTab(

@@ -89,6 +89,7 @@ import {
 	type PullRequestEntry,
 	PullRequestRow,
 } from "./components/PullRequestRow";
+import { SessionHistoryMenu } from "./components/SessionHistoryMenu";
 import { ShipActionsMenu, type ShipView } from "./components/ShipActionsMenu";
 import { StackLayerRows } from "./components/StackLayerRows";
 import {
@@ -812,6 +813,14 @@ export function WorkspaceActivityMenu({
 								))}
 							</MenuGroup>
 						)}
+						<SessionHistoryMenu
+							workspaceId={workspaceId}
+							onOpen={(session) =>
+								onFocusAgentTerminal(
+									session.launchTerminalId ?? session.sessionId,
+								)
+							}
+						/>
 						{processes.length + agentWork.shells.length > 0 && (
 							<MenuGroup
 								title={<Trans>Background processes</Trans>}

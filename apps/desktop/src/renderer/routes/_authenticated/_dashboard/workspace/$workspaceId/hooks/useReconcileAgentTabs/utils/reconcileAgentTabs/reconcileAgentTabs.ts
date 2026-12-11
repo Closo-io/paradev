@@ -3,16 +3,10 @@ import {
 	createWorkspaceStore,
 	type WorkspaceState,
 } from "@superset/panes";
-import type {
-	ChatPaneData,
-	PaneViewerData,
-	TerminalPaneData,
-} from "../../../../types";
+import type { PaneViewerData, TerminalPaneData } from "../../../../types";
 import {
 	agentPaneClaims,
-	claimKeys,
 	isAgentPane,
-	isClaimed,
 	paneClaimKeys,
 } from "../../../../utils/agentPaneClaims";
 import {
@@ -60,13 +54,12 @@ interface PaneRef {
 
 interface NewTab {
 	at: number;
-	chat: boolean;
 	pane: CreatePaneInput<PaneViewerData>;
 }
 
 /**
- * The one writer of agent tabs. Every open agent conversation gets one pane
- * across the pane areas unless this desktop hid it; a chat closed by a person
+ * Keeps open agent tabs consistent without spawning tabs for background chats:
+ * tabs open only when the user asks for a session. A chat explicitly stopped
  * elsewhere loses its pane; duplicates collapse to the oldest tab. Idempotent.
  */
 export function reconcileAgentTabs(
@@ -86,7 +79,7 @@ export function reconcileAgentTabs(
 		return { main: input.main, linked: [...input.linked], changed: false };
 	}
 	return {
-		main: withNewTabs(keptMain, newTabs, input.openedEmpty),
+		main: withNewTabs(keptMain, newTabs),
 		linked: keptLinked,
 		changed: true,
 	};
@@ -108,11 +101,6 @@ function panesToRemove(
 	const openOnTerminal = new Set(
 		conversations.flatMap((conversation) =>
 			conversation.open ? terminalsOf(conversation) : [],
-		),
-	);
-	const chatWantedOn = new Set(
-		conversations.flatMap((conversation) =>
-			wantsChatPane(input, conversation) ? terminalsOf(conversation) : [],
 		),
 	);
 	const panes = panesOldestTabFirst(areas).filter(({ pane }) =>
@@ -144,11 +132,7 @@ function panesToRemove(
 		if (pane.kind !== "terminal") continue;
 		const { terminalId } = paneClaimKeys(pane);
 		if (!terminalId) continue;
-		if (
-			shownTerminals.has(terminalId) ||
-			shownChatTerminals.has(terminalId) ||
-			chatWantedOn.has(terminalId)
-		) {
+		if (shownTerminals.has(terminalId) || shownChatTerminals.has(terminalId)) {
 			removals.push({ area, tabId: tab.id, paneId: pane.id });
 			continue;
 		}
@@ -207,67 +191,17 @@ function terminalsOf(conversation: ChatConversation): string[] {
 	].filter((id): id is string => !!id);
 }
 
-function hiddenHere(
-	input: ReconcileAgentTabsInput,
-	conversation: ChatConversation,
-): boolean {
-	return (
-		input.hiding.isChatTerminalHidden(conversation.key) ||
-		conversation.sessionIds.some(input.hiding.isChatClosedHere)
-	);
-}
-
-function wantsChatPane(
-	input: ReconcileAgentTabsInput,
-	conversation: ChatConversation,
-): boolean {
-	return (
-		conversation.open &&
-		!!input.presetFor(conversation.current.harness) &&
-		!hiddenHere(input, conversation)
-	);
-}
-
 function tabsToAdd(
 	input: ReconcileAgentTabsInput,
 	areas: readonly Layout[],
 ): NewTab[] {
 	const claims = agentPaneClaims(areas);
-	const newTabs: NewTab[] = [];
-	const conversations = chatConversations(input.chats ?? []).sort(
-		(a, b) => a.updatedAt - b.updatedAt,
-	);
-	for (const conversation of conversations) {
-		const { current } = conversation;
-		if (!conversation.open) continue;
-		const presetId = input.presetFor(current.harness);
-		if (!presetId) continue;
-		const keys = {
-			terminalIds: terminalsOf(conversation),
-			sessionIds: conversation.sessionIds,
-		};
-		const shown = isClaimed(claims, keys);
-		claimKeys(claims, keys);
-		if (shown || hiddenHere(input, conversation)) continue;
-		newTabs.push({
-			at: conversation.updatedAt,
-			chat: true,
-			pane: {
-				kind: "chat-v3",
-				data: {
-					terminalId: conversation.key,
-					sessionId: current.sessionId,
-					agent: {
-						id: presetId,
-						...(current.harnessSessionId
-							? { sessionId: current.harnessSessionId }
-							: {}),
-					},
-					...(current.title ? { chatTitle: current.title } : {}),
-				} satisfies ChatPaneData,
-			},
-		});
+	for (const conversation of chatConversations(input.chats ?? [])) {
+		for (const terminalId of terminalsOf(conversation)) {
+			claims.terminalIds.add(terminalId);
+		}
 	}
+	const newTabs: NewTab[] = [];
 	for (const terminal of input.terminals ?? []) {
 		const { terminalId } = terminal;
 		if (claims.terminalIds.has(terminalId)) continue;
@@ -275,7 +209,6 @@ function tabsToAdd(
 		claims.terminalIds.add(terminalId);
 		newTabs.push({
 			at: terminal.createdAt ?? 0,
-			chat: false,
 			pane: {
 				kind: "terminal",
 				data: { terminalId } satisfies TerminalPaneData,
@@ -294,30 +227,18 @@ function withoutPanes(layout: Layout, refs: readonly PaneRef[]): Layout {
 	return snapshot(store.getState());
 }
 
-function withNewTabs(
-	layout: Layout,
-	newTabs: readonly NewTab[],
-	openedEmpty: boolean,
-): Layout {
+function withNewTabs(layout: Layout, newTabs: readonly NewTab[]): Layout {
 	if (newTabs.length === 0) return layout;
-	const selectChat =
-		openedEmpty &&
-		layout.tabs.every((tab) =>
-			Object.values(tab.panes).every((pane) => pane.kind === "terminal"),
-		);
 	const store = createWorkspaceStore<PaneViewerData>({ initialState: layout });
 	const addedTabIds: string[] = [];
-	let newestChatTabId: string | null = null;
 	for (const newTab of newTabs) {
 		store.getState().addTab({ panes: [newTab.pane], focus: false });
 		const tabId = store.getState().activeTabId;
 		if (!tabId) continue;
 		addedTabIds.push(tabId);
-		if (newTab.chat) newestChatTabId = tabId;
 	}
 	const selected = tabToSelect({
 		layout,
-		newestChatTabId: selectChat ? newestChatTabId : null,
 		oldestAddedTabId: addedTabIds[0] ?? null,
 	});
 	if (selected) store.getState().setActiveTab(selected);
@@ -326,17 +247,15 @@ function withNewTabs(
 
 function tabToSelect({
 	layout,
-	newestChatTabId,
 	oldestAddedTabId,
 }: {
 	layout: Layout;
-	newestChatTabId: string | null;
 	oldestAddedTabId: string | null;
 }): string | null {
 	const usersTab = layout.tabs.some((tab) => tab.id === layout.activeTabId)
 		? layout.activeTabId
 		: null;
-	return newestChatTabId ?? usersTab ?? oldestAddedTabId;
+	return usersTab ?? oldestAddedTabId;
 }
 
 function snapshot(state: Layout): Layout {

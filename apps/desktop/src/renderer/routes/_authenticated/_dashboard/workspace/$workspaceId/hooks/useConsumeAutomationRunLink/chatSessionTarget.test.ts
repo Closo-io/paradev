@@ -17,6 +17,17 @@ const session: NonNullable<SessionResult["session"]> = {
 	updatedAt: 1,
 	closedAt: null,
 	closedByUser: false,
+	parentSessionId: null,
+	relationType: "root",
+	sessionKind: "dialog",
+	source: "paradev",
+	sourceSessionId: null,
+	sourceAgentId: null,
+	importBatchId: null,
+	sourcePath: null,
+	contentHash: null,
+	projectId: null,
+	repositoryPaths: [],
 };
 const result: SessionResult = { session, cursor: null, live: true };
 const liveSession: Awaited<ReturnType<ChatTransport["listSessions"]>>[number] =

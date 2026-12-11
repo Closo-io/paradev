@@ -1900,9 +1900,6 @@ msgstr "频道至少需要一名管理员"
 msgid "A channel with this name already exists"
 msgstr "已存在同名频道"
 
-msgid "A chat can't switch to another provider partway through. Start a fresh {label} chat, or fork this conversation into one. This {currentLabel} chat stays open."
-msgstr "聊天进行中无法切换到其他提供方。请开始一个新的 {label} 聊天，或将此对话分叉到新聊天中。此 {currentLabel} 聊天会保持打开。"
-
 msgid "A chat interface for Claude Code, Codex, OpenCode, and Pi. Picks up your Claude Code sessions."
 msgstr "适用于 Claude Code、Codex、OpenCode 和 Pi 的聊天界面。可接续你的 Claude Code 会话。"
 
@@ -1951,6 +1948,9 @@ msgstr "我有个忍不住的习惯：半夜醒来有了想法，就打开应用
 
 msgid "A host must have at least one owner."
 msgstr "主机必须至少有一位所有者。"
+
+msgid "A lead coordinates one project: it sees its sessions and repositories, plans long-running work and reviews progress."
+msgstr "技术负责人协调一个项目：查看其会话和仓库，规划长期任务并检查进度。"
 
 msgid "A living reference of every component exported from"
 msgstr "一份持续更新的参考，收录了从"
@@ -2553,6 +2553,9 @@ msgstr "智能体运行失败"
 
 msgid "Agent self-verification"
 msgstr "智能体自我验证"
+
+msgid "Agent session"
+msgstr "智能体会话"
 
 msgid "Agent session started"
 msgstr "智能体会话已开始"
@@ -3259,6 +3262,9 @@ msgstr "归档 {environmentName}？"
 msgid "Archive automation"
 msgstr "归档自动化"
 
+msgid "Archive chat"
+msgstr "归档聊天"
+
 msgid "Archive environment"
 msgstr "归档环境"
 
@@ -3437,6 +3443,9 @@ msgstr "宽高比"
 
 msgid "Assign"
 msgstr "分配"
+
+msgid "Assign a lead to coordinate this project's sessions, plan work and report progress here."
+msgstr "分配技术负责人来协调此项目的会话、规划工作并在此显示进度报告。"
 
 msgid "Assign to…"
 msgstr "分配给…"
@@ -4914,6 +4923,9 @@ msgstr "如果没有自动跳转，请点击这里"
 msgid "Click the “↑ update” pill to see the pre-update confirm"
 msgstr "点击“↑ update”按钮查看更新前的确认提示"
 
+msgid "Click the icon to customize the project's icon and color"
+msgstr "点击图标以自定义项目的图标和颜色"
+
 msgid "Click to copy"
 msgstr "点击复制"
 
@@ -5309,6 +5321,9 @@ msgstr "收起项目"
 
 msgid "Collapse thread"
 msgstr "折叠讨论"
+
+msgid "Collapse transition details"
+msgstr "收起切换详情"
 
 msgid "Collapse workspace"
 msgstr "收起工作区"
@@ -5723,6 +5738,9 @@ msgstr "已连接账号"
 msgid "Connected as"
 msgstr "已连接为"
 
+msgid "Connected repositories"
+msgstr "已连接的仓库"
+
 msgid "Connected to"
 msgstr "已连接到"
 
@@ -5850,6 +5868,9 @@ msgstr "上下文窗口"
 msgid "Context window: {percent} used"
 msgstr "上下文窗口：已使用 {percent}"
 
+msgid "Continuation"
+msgstr "继续"
+
 msgid "Continue"
 msgstr "继续"
 
@@ -5859,6 +5880,9 @@ msgstr "继续"
 
 msgid "Continue in browser"
 msgstr "在浏览器中继续"
+
+msgid "Continue in Kimi"
+msgstr "在 Kimi 中继续"
 
 msgid "Continue in your browser"
 msgstr "请在浏览器中继续"
@@ -5894,6 +5918,14 @@ msgstr "使用Google继续"
 
 msgid "Continued"
 msgstr "已继续"
+
+#. placeholder {0}: handoff.fromLabel
+msgid "Continued from {0} — full transcript handed over"
+msgstr "从 {0} 继续 — 已移交完整对话记录"
+
+#. placeholder {0}: handoff.toLabel
+msgid "Continued in {0}"
+msgstr "在 {0} 中继续"
 
 msgid "Continuing an agent session requires a pinned workspace"
 msgstr "继续智能体会话需要固定的工作区"
@@ -6966,6 +6998,9 @@ msgstr "创建分组<0>“{name}”</0>"
 msgid "Create issue"
 msgstr "创建议题"
 
+msgid "Create lead"
+msgstr "创建技术负责人"
+
 msgid "Create Linear issue"
 msgstr "创建Linear议题"
 
@@ -7119,6 +7154,10 @@ msgid "Created project"
 msgstr "已创建项目"
 
 msgctxt "Paradev tool"
+msgid "Created session project"
+msgstr "已创建会话项目"
+
+msgctxt "Paradev tool"
 msgid "Created task"
 msgstr "已创建任务"
 
@@ -7153,6 +7192,9 @@ msgctxt "Paradev tool"
 msgid "Creating environment"
 msgstr "正在创建环境"
 
+msgid "Creating lead…"
+msgstr "正在创建技术负责人…"
+
 msgid "Creating PR..."
 msgstr "正在创建PR…"
 
@@ -7165,6 +7207,10 @@ msgstr "正在创建沙箱"
 
 msgid "Creating session"
 msgstr "正在创建会话"
+
+msgctxt "Paradev tool"
+msgid "Creating session project"
+msgstr "正在创建会话项目"
 
 msgid "Creating session: {name}"
 msgstr "正在创建会话：{name}"
@@ -8683,6 +8729,9 @@ msgstr "事件日志"
 msgid "Event triggered"
 msgstr "事件触发"
 
+msgid "events"
+msgstr "个事件"
+
 msgid "Every {day}"
 msgstr "每{day}"
 
@@ -8853,6 +8902,9 @@ msgstr "将右侧面板扩展至整个窗口，或恢复原状"
 msgid "Expand thread"
 msgstr "展开讨论"
 
+msgid "Expand transition details"
+msgstr "展开切换详情"
+
 msgid "Expand voice"
 msgstr "展开语音"
 
@@ -9017,6 +9069,10 @@ msgstr "连接Notion失败。请重试。"
 msgid "Failed to connect to Slack. Please try again."
 msgstr "连接Slack失败。请重试。"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to continue in Kimi: {0}"
+msgstr "无法在 Kimi 中继续：{0}"
+
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
@@ -9052,6 +9108,10 @@ msgstr "创建自动化失败"
 
 msgid "Failed to create item"
 msgstr "创建项失败"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to create lead: {0}"
+msgstr "创建技术负责人失败：{0}"
 
 msgid "Failed to create Linear issue"
 msgstr "无法创建Linear议题"
@@ -9163,6 +9223,10 @@ msgstr "退出登录失败。请重试。"
 msgid "Failed to move automation"
 msgstr "无法移动自动化"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open chat: {0}"
+msgstr "无法打开聊天：{0}"
+
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
 msgstr "打开文件失败：{0}"
@@ -9177,6 +9241,10 @@ msgstr "在外部编辑器中打开失败"
 msgid "Failed to open in Finder: {0}"
 msgstr "在Finder中打开失败：{0}"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open lead: {0}"
+msgstr "打开技术负责人失败：{0}"
+
 #. placeholder {0}: error.message
 msgid "Failed to open new window: {0}"
 msgstr "打开新窗口失败：{0}"
@@ -9187,6 +9255,10 @@ msgstr "打开新窗口失败：{message}"
 #. placeholder {0}: error.message
 msgid "Failed to open: {0}"
 msgstr "打开失败：{0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to organize session: {0}"
+msgstr "整理会话失败：{0}"
 
 msgid "Failed to post reply"
 msgstr "回复发送失败"
@@ -9224,6 +9296,10 @@ msgstr "重命名主机失败"
 
 msgid "Failed to rename session"
 msgstr "重命名会话失败"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to rename session: {0}"
+msgstr "重命名会话失败：{0}"
 
 msgid "Failed to rename workspace"
 msgstr "重命名工作区失败"
@@ -9264,6 +9340,10 @@ msgstr "恢复默认值失败"
 #. placeholder {0}: candidate.agentLabel
 msgid "Failed to resume {0}"
 msgstr "恢复{0}失败"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to resume chat: {0}"
+msgstr "恢复聊天失败：{0}"
 
 msgid "Failed to reveal in Finder"
 msgstr "在Finder中显示失败"
@@ -9329,6 +9409,10 @@ msgstr "注册失败。请重试。"
 msgid "Failed to start the selected automations"
 msgstr "无法启动所选的自动化"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to stop chat: {0}"
+msgstr "停止聊天失败：{0}"
+
 msgid "Failed to stop workspace run command"
 msgstr "停止工作区运行命令失败"
 
@@ -9347,6 +9431,10 @@ msgstr "更新头像失败"
 msgid "Failed to update branch prefix"
 msgstr "更新分支前缀失败"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to update chat archive: {0}"
+msgstr "无法更新聊天归档：{0}"
+
 msgid "Failed to update environment variable"
 msgstr "无法更新环境变量"
 
@@ -9356,11 +9444,19 @@ msgstr "更新钩子失败"
 msgid "Failed to update language"
 msgstr "更新语言失败"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to update lead: {0}"
+msgstr "更新技术负责人失败：{0}"
+
 msgid "Failed to update logo"
 msgstr "更新logo失败"
 
 msgid "Failed to update name"
 msgstr "更新姓名失败"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to update project: {0}"
+msgstr "更新项目失败：{0}"
 
 msgid "Failed to update role"
 msgstr "更新角色失败"
@@ -9397,6 +9493,10 @@ msgstr "更新工作区失败"
 
 msgid "Failed to upload avatar"
 msgstr "上传头像失败"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to upload icon: {0}"
+msgstr "上传图标失败：{0}"
 
 msgid "Failed to upload logo"
 msgstr "上传标志失败"
@@ -9866,11 +9966,11 @@ msgstr "外键"
 msgid "Forget {domain}"
 msgstr "忘记{domain}"
 
+msgid "Fork"
+msgstr "分叉"
+
 msgid "Fork args"
 msgstr "分叉参数"
-
-msgid "Fork conversation"
-msgstr "分叉对话"
 
 msgid "Fork into Chat"
 msgstr "分叉到聊天"
@@ -10353,6 +10453,9 @@ msgstr "一半的合并变更是零修改的智能体代码"
 
 msgid "Hand the browser to your agent."
 msgstr "把浏览器交给你的智能体。"
+
+msgid "Handed-over context"
+msgstr "已交接的上下文"
 
 msgid "Handing to agent…"
 msgstr "正在交给智能体…"
@@ -10902,6 +11005,10 @@ msgid "Imported {joinedMessages}"
 msgstr "已导入{joinedMessages}"
 
 msgctxt "Paradev tool"
+msgid "Imported chat archive"
+msgstr "已导入聊天归档"
+
+msgctxt "Paradev tool"
 msgid "Imported chat session"
 msgstr "已导入聊天会话"
 
@@ -10910,6 +11017,10 @@ msgstr "从 Linear 导入"
 
 msgid "Imported to tasks"
 msgstr "已导入到任务"
+
+msgctxt "Paradev tool"
+msgid "Importing chat archive"
+msgstr "正在导入聊天归档"
 
 msgctxt "Paradev tool"
 msgid "Importing chat session"
@@ -11016,6 +11127,9 @@ msgstr "套餐包含"
 
 msgid "Includes the Paradev-specific box variant"
 msgstr "包含Paradev特有的box变体"
+
+msgid "Including nested sub-sessions:"
+msgstr "包括嵌套子会话："
 
 msgid "including thread replies"
 msgstr "包括话题回复"
@@ -11642,6 +11756,9 @@ msgstr "清掉一些TODO"
 msgid "Knowledge"
 msgstr "知识"
 
+msgid "Knows the project's sessions, repositories and goals"
+msgstr "了解项目的会话、仓库和目标"
+
 msgid "Label"
 msgstr "名称"
 
@@ -12108,6 +12225,10 @@ msgid "Listed pull requests"
 msgstr "已列出拉取请求"
 
 msgctxt "Paradev tool"
+msgid "Listed session projects"
+msgstr "已列出会话项目"
+
+msgctxt "Paradev tool"
 msgid "Listed task statuses"
 msgstr "已列出任务状态"
 
@@ -12211,6 +12332,10 @@ msgctxt "Paradev tool"
 msgid "Listing pull requests"
 msgstr "正在列出拉取请求"
 
+msgctxt "Paradev tool"
+msgid "Listing session projects"
+msgstr "正在列出会话项目"
+
 msgid "Listing sessions"
 msgstr "正在列出会话"
 
@@ -12286,6 +12411,9 @@ msgstr "加载中"
 msgid "Loading and in-flight activity indicators"
 msgstr "加载状态与进行中活动的指示器"
 
+msgid "Loading automations…"
+msgstr "正在加载自动化…"
+
 msgid "Loading changes..."
 msgstr "正在加载更改..."
 
@@ -12318,6 +12446,9 @@ msgstr "正在加载 GitHub 详情"
 
 msgid "Loading groups…"
 msgstr "正在加载分组…"
+
+msgid "Loading history…"
+msgstr "正在加载历史记录…"
 
 msgid "Loading issue…"
 msgstr "正在加载议题…"
@@ -12352,6 +12483,9 @@ msgstr "正在加载拉取请求…"
 msgid "Loading pull requests…"
 msgstr "正在加载拉取请求…"
 
+msgid "Loading recent messages…"
+msgstr "正在加载最近的消息…"
+
 msgid "Loading repositories"
 msgstr "正在加载仓库"
 
@@ -12360,6 +12494,9 @@ msgstr "正在加载仓库..."
 
 msgid "Loading review..."
 msgstr "正在加载评审..."
+
+msgid "Loading run…"
+msgstr "正在加载运行…"
 
 msgid "Loading terminal scripts..."
 msgstr "正在加载终端脚本..."
@@ -12600,6 +12737,9 @@ msgstr "Orca 中的托管智能体账号。请重新登录每个智能体"
 
 msgid "Manual"
 msgstr "手动"
+
+msgid "Manual or event trigger"
+msgstr "手动或事件触发"
 
 msgid "Manual order"
 msgstr "手动排序"
@@ -13120,6 +13260,9 @@ msgstr "移动到分组"
 msgid "Move to group…"
 msgstr "移动到分组…"
 
+msgid "Move to project"
+msgstr "移动到项目"
+
 msgid "Move to Right Side"
 msgstr "移到右侧"
 
@@ -13144,8 +13287,16 @@ msgstr "已将“{name}”移动到 {group}"
 msgid "Moved {name} to {destination}"
 msgstr "已将 {name} 移至{destination}"
 
+msgctxt "Paradev tool"
+msgid "Moved chat session"
+msgstr "已移动聊天会话"
+
 msgid "Moving {name} to {destination}"
 msgstr "正在将 {name} 移至{destination}"
+
+msgctxt "Paradev tool"
+msgid "Moving chat session"
+msgstr "正在移动聊天会话"
 
 msgid "Moving its terminals…"
 msgstr "正在移动其终端…"
@@ -13291,6 +13442,9 @@ msgstr "需要你"
 
 msgid "Nerd Fonts"
 msgstr "Nerd Fonts"
+
+msgid "Nest under session"
+msgstr "嵌套到会话下"
 
 msgid "Network"
 msgstr "网络"
@@ -13615,6 +13769,9 @@ msgstr "没有附件"
 msgid "No authors found."
 msgstr "未找到作者。"
 
+msgid "No automations linked to this project's repositories or sessions yet."
+msgstr "尚未有自动化关联到此项目的仓库或会话。"
+
 msgid "No automations match"
 msgstr "没有匹配的自动化"
 
@@ -13754,6 +13911,9 @@ msgstr "没有环境关联到此项目。"
 
 msgid "No environments yet."
 msgstr "还没有环境。创建一个，以便基于它启动云端工作区。"
+
+msgid "No events recorded for this run."
+msgstr "此运行没有记录任何事件。"
 
 msgid "No events yet"
 msgstr "暂无事件"
@@ -13920,6 +14080,9 @@ msgstr "没有已合并的拉取请求。"
 msgid "No messages yet"
 msgstr "还没有消息"
 
+msgid "No messages yet. Open the lead and give it a goal."
+msgstr "暂无消息。打开技术负责人并为其设定目标。"
+
 msgid "No mobile simulator available here. This needs either an EAS simulator on a cloud sandbox or a local iOS/Android toolchain."
 msgstr "此处没有可用的移动模拟器。需要云沙箱上的 EAS 模拟器，或本地 iOS/Android 工具链。"
 
@@ -14014,6 +14177,9 @@ msgstr "无项目"
 msgid "No project available"
 msgstr "没有可用的项目"
 
+msgid "No project lead yet"
+msgstr "该项目还没有技术负责人"
+
 msgid "No project selected"
 msgstr "未选择项目"
 
@@ -14065,11 +14231,20 @@ msgstr "未找到拉取请求。"
 msgid "No release notes at {url}"
 msgstr "{url} 上没有版本说明"
 
+msgid "No repositories connected"
+msgstr "未连接仓库"
+
+msgid "No repositories connected."
+msgstr "未连接仓库。"
+
 msgid "No repositories found."
 msgstr "未找到仓库。"
 
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "未找到仓库。请确认你的GitHub App有权访问仓库。"
+
+msgid "No repositories in project"
+msgstr "项目中没有仓库"
 
 msgid "No repositories yet."
 msgstr "暂无仓库。"
@@ -14109,6 +14284,15 @@ msgstr "暂无截图"
 
 msgid "No sessions"
 msgstr "没有会话"
+
+msgid "No sessions are waiting for your answer right now."
+msgstr "当前没有会话等待您的回复。"
+
+msgid "No sessions in this project yet"
+msgstr "此项目中还没有会话"
+
+msgid "No sessions in this project yet."
+msgstr "此项目中还没有会话。"
 
 msgid "No sessions running"
 msgstr "没有运行中的会话"
@@ -14214,6 +14398,9 @@ msgstr "还没有版本"
 
 msgid "No versions yet."
 msgstr "还没有任何版本。"
+
+msgid "No workspace projects yet. Create a folder project to assign a lead."
+msgstr "还没有项目。创建文件夹项目以分配技术负责人。"
 
 msgid "No workspace run command configured"
 msgstr "未配置工作区运行命令"
@@ -14865,9 +15052,6 @@ msgstr "打开你正在使用的文件夹。之后还可以添加更多项目。
 msgid "Open a multiline prompt composer for the active terminal"
 msgstr "为当前终端打开多行提示词编辑器"
 
-msgid "Open a new {label} chat?"
-msgstr "打开新的 {label} 聊天？"
-
 msgid "Open a pull request that adds it to the Paradev repository. We review it and add it to the marketplace."
 msgstr "提交一个拉取请求，将它添加到 Paradev 仓库。我们会审核并将其添加到市场。"
 
@@ -14913,6 +15097,9 @@ msgstr "打开更改"
 msgid "Open Changes"
 msgstr "打开更改"
 
+msgid "Open chat"
+msgstr "打开聊天"
+
 msgid "Open Chat"
 msgstr "打开聊天"
 
@@ -14930,6 +15117,9 @@ msgstr "打开命令面板"
 
 msgid "Open comment on GitHub"
 msgstr "在GitHub上打开评论"
+
+msgid "Open dashboard"
+msgstr "打开仪表板"
 
 msgid "Open DevTools"
 msgstr "打开DevTools"
@@ -15098,6 +15288,9 @@ msgstr "在GitHub中打开议题"
 msgid "Open issue in Linear"
 msgstr "在Linear中打开议题"
 
+msgid "Open lead"
+msgstr "打开技术负责人"
+
 msgid "Open leaderboard"
 msgstr "打开排行榜"
 
@@ -15122,6 +15315,9 @@ msgstr "打开菜单"
 
 msgid "Open navigation"
 msgstr "打开导航"
+
+msgid "Open now"
+msgstr "当前已打开"
 
 msgid "Open on GitHub"
 msgstr "在GitHub上打开"
@@ -15446,6 +15642,14 @@ msgstr "组织：<0>{0}</0>"
 
 msgid "Organize your work into teams. Tasks and integrations can sync per-team."
 msgstr "把工作组织到团队中。任务和集成可以按团队同步。"
+
+msgctxt "Paradev tool"
+msgid "Organized chat session"
+msgstr "已整理聊天会话"
+
+msgctxt "Paradev tool"
+msgid "Organizing chat session"
+msgstr "正在整理聊天会话"
 
 msgid "Originals"
 msgstr "原创组件"
@@ -16219,6 +16423,9 @@ msgstr "正在规划tooltip重构"
 msgid "Plans"
 msgstr "方案"
 
+msgid "Plans across sessions, tracks tasks and reviews progress"
+msgstr "跨会话规划，跟踪任务与进度"
+
 msgid "Plant Floor"
 msgstr "车间"
 
@@ -16636,6 +16843,9 @@ msgstr "项目：{0}"
 msgid "Project is already at that location"
 msgstr "项目已位于该位置"
 
+msgid "Project lead"
+msgstr "项目技术负责人"
+
 msgid "Project lifecycle scripts"
 msgstr "项目生命周期脚本"
 
@@ -16666,6 +16876,9 @@ msgstr "项目已就绪，可从侧边栏打开。"
 #. placeholder {0}: result.repoPath
 msgid "Project relocated to {0}"
 msgstr "项目已迁移到{0}"
+
+msgid "Project repositories"
+msgstr "项目仓库"
 
 #. placeholder {0}: result.repoPath
 msgid "Project set up at {0}"
@@ -16698,6 +16911,9 @@ msgstr "项目所在主机不可达，暂时无法重命名"
 
 msgid "Projects"
 msgstr "项目"
+
+msgid "Promote to root"
+msgstr "提升到顶层"
 
 msgid "Prompt"
 msgstr "提示词"
@@ -16737,6 +16953,12 @@ msgstr "属性"
 
 msgid "Provide either id or slug"
 msgstr "请提供id或slug"
+
+msgid "Provider changed: {fromLabel} → {toLabel}"
+msgstr "提供商已更改：{fromLabel} → {toLabel}"
+
+msgid "Provider changed: Claude Code → Kimi Code"
+msgstr "提供商已更改：Claude Code → Kimi Code"
 
 msgctxt "cloud workspace status"
 msgid "Provisioning"
@@ -17307,6 +17529,9 @@ msgstr "最近的账单"
 
 msgid "Recent prompts"
 msgstr "最近的提示词"
+
+msgid "Recent sessions"
+msgstr "最近会话"
 
 msgid "Recently deleted"
 msgstr "最近删除"
@@ -18128,6 +18353,9 @@ msgstr "恢复默认值"
 msgid "Restore defaults"
 msgstr "恢复默认值"
 
+msgid "Restore from archive"
+msgstr "从归档中恢复"
+
 msgid "Restore plan"
 msgstr "恢复方案"
 
@@ -18241,6 +18469,9 @@ msgstr "重置后继续"
 msgid "Resume automation"
 msgstr "恢复自动化"
 
+msgid "Resume chat"
+msgstr "恢复聊天"
+
 msgctxt "Paradev tool"
 msgid "Resumed automation"
 msgstr "已恢复自动化"
@@ -18266,6 +18497,9 @@ msgstr "正在恢复聊天会话"
 
 msgid "Resuming in {resumeSeconds}s"
 msgstr "{resumeSeconds} 秒后继续"
+
+msgid "Resuming the agent…"
+msgstr "正在恢复智能体…"
 
 msgid "Retry"
 msgstr "重试"
@@ -19527,6 +19761,9 @@ msgstr "会话已结束"
 msgid "Session ended. Press Enter to start a new shell."
 msgstr "会话已结束。按 Enter 启动新的 Shell。"
 
+msgid "Session history"
+msgstr "会话历史"
+
 msgctxt "cloud workspace boot"
 msgid "Session limit"
 msgstr "会话时长上限"
@@ -19543,6 +19780,9 @@ msgstr "会话笔记与上下文。"
 msgid "Session renamed to {trimmed}"
 msgstr "会话已重命名为 {trimmed}"
 
+msgid "Session resumed ({fromLabel} → {toLabel})"
+msgstr "会话已恢复（{fromLabel} → {toLabel}）"
+
 msgid "Session snapshots & revert"
 msgstr "会话快照与回退"
 
@@ -19555,6 +19795,9 @@ msgstr "会话"
 #. placeholder {0}: detail.sessions.length
 msgid "Sessions · top {0} by cost"
 msgstr "会话 · 按费用排名前{0}"
+
+msgid "Sessions waiting for input"
+msgstr "等待回复的会话"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -19802,6 +20045,9 @@ msgstr "显示"
 #. placeholder {0}: formatNumber(moreCount)
 msgid "Show {0} more"
 msgstr "再显示 {0} 个"
+
+msgid "Show 10 more · {remaining} left"
+msgstr "再显示 10 个 · 剩余 {remaining} 个"
 
 msgid "Show a confirmation dialog when quitting the app"
 msgstr "退出应用时显示确认对话框"
@@ -20893,6 +21139,9 @@ msgstr "停止 {label}"
 msgid "Stop {name}"
 msgstr "停止 {name}"
 
+msgid "Stop chat"
+msgstr "停止聊天"
+
 msgid "Stop dictation"
 msgstr "停止语音输入"
 
@@ -20971,6 +21220,9 @@ msgstr "结构化进度：思维链、任务、计划"
 
 msgid "Subagent"
 msgstr "子智能体"
+
+msgid "Subagent runs"
+msgstr "子代理运行"
 
 msgid "Subagents"
 msgstr "子智能体"
@@ -21439,6 +21691,15 @@ msgstr "清理脚本被信号{signal}终止"
 msgid "Teardown timed out after {seconds}s"
 msgstr "清理脚本在{seconds}秒后超时"
 
+msgid "Tech Lead report"
+msgstr "技术负责人报告"
+
+msgid "Tech Leads"
+msgstr "技术负责人"
+
+msgid "Technical agent and workflow runs inside this chat. Read-only; open one in a tab to inspect or continue it."
+msgstr "此聊天中的技术性代理和工作流运行。只读；可在标签页中打开以查看或继续。"
+
 msgid "Technical interview"
 msgstr "技术面试"
 
@@ -21692,6 +21953,9 @@ msgstr "聊天会在那时收到提醒"
 msgid "The chat stays as it is. Files edited since this turn, by anyone, are left alone and listed."
 msgstr "聊天保持不变。自本轮以来被任何人编辑过的文件将保持不动并列出。"
 
+msgid "The chat will resume when you send your first message."
+msgstr "发送第一条消息后，聊天将恢复。"
+
 msgid "the cloud"
 msgstr "云端"
 
@@ -21929,6 +22193,10 @@ msgstr "此名称显示在侧边栏中。"
 
 msgid "The network connection changed"
 msgstr "网络连接已变更"
+
+#. placeholder {0}: pendingProviderSwitch.toLabel
+msgid "The next message will continue this chat in {0}."
+msgstr "下一条消息将在 {0} 中继续此聊天。"
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "开源工作区，容纳Claude Code、Codex和任何智能体。本地或云端皆可运行。"
@@ -22233,6 +22501,9 @@ msgstr "此操作无法撤销。"
 msgid "This channel is archived"
 msgstr "此频道已归档"
 
+msgid "This chat continued in a terminal. History is read-only here."
+msgstr "此聊天在终端中继续。此处历史记录为只读。"
+
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "无法将此聊天移到这里。它仍在原来的工作区中。"
 
@@ -22256,6 +22527,9 @@ msgstr "由于对话已在终端中继续，此聊天已停止。"
 
 msgid "This chat was stopped."
 msgstr "此聊天已停止。"
+
+msgid "This chat was stopped. You can read the full history."
+msgstr "此聊天已停止。您可以阅读完整历史记录。"
 
 msgid "This chat's rules"
 msgstr "这个聊天的规则"
@@ -22915,6 +23189,9 @@ msgstr "总费用"
 msgid "Total due"
 msgstr "应付总额"
 
+msgid "Total sessions"
+msgstr "会话总数"
+
 msgid "Total spend"
 msgstr "总花费"
 
@@ -23304,6 +23581,12 @@ msgstr "无限"
 msgid "Unlimited members"
 msgstr "成员数量不限"
 
+msgid "Unlink"
+msgstr "取消关联"
+
+msgid "Unlink lead"
+msgstr "取消关联负责人"
+
 msgid "Unlink project"
 msgstr "取消关联项目"
 
@@ -23375,6 +23658,9 @@ msgstr "未命名页面"
 
 msgid "Untitled script"
 msgstr "未命名脚本"
+
+msgid "Untitled session"
+msgstr "未命名会话"
 
 msgid "Untitled workspace"
 msgstr "未命名工作区"
@@ -23518,6 +23804,10 @@ msgid "Updated just now from {0}."
 msgstr "刚刚从 {0} 更新。"
 
 msgctxt "Paradev tool"
+msgid "Updated project repositories"
+msgstr "已更新项目仓库"
+
+msgctxt "Paradev tool"
 msgid "Updated task"
 msgstr "已更新任务"
 
@@ -23535,6 +23825,10 @@ msgstr "正在更新自动化"
 msgctxt "Paradev tool"
 msgid "Updating environment"
 msgstr "正在更新环境"
+
+msgctxt "Paradev tool"
+msgid "Updating project repositories"
+msgstr "正在更新项目仓库"
 
 msgctxt "Paradev tool"
 msgid "Updating task"
@@ -23577,6 +23871,9 @@ msgstr "升级你的套餐"
 
 msgid "Upload files"
 msgstr "上传文件"
+
+msgid "Upload image"
+msgstr "上传图片"
 
 msgid "Upload image…"
 msgstr "上传图片…"
@@ -23999,6 +24296,9 @@ msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "正在等待智能体"
 
+msgid "Waiting for answer"
+msgstr "等待回复"
+
 msgid "Waiting for approval…"
 msgstr "正在等待批准…"
 
@@ -24007,6 +24307,9 @@ msgstr "等待检查"
 
 msgid "Waiting for GitHub…"
 msgstr "正在等待 GitHub…"
+
+msgid "Waiting for input"
+msgstr "等待回复"
 
 msgid "Waiting for it to connect…"
 msgstr "正在等待连接…"
@@ -24454,6 +24757,9 @@ msgstr "用时 {0} 分 {1} 秒"
 msgid "Worked for {seconds}s"
 msgstr "用时 {seconds} 秒"
 
+msgid "Workflow"
+msgstr "工作流"
+
 msgid "Workflow run completed…"
 msgstr "工作流运行完成…"
 
@@ -24618,6 +24924,13 @@ msgstr "写下评论…"
 
 msgid "Write a message first"
 msgstr "请先输入消息"
+
+#. placeholder {0}: pendingProviderSwitch.toLabel
+msgid "Write a message to continue in {0}…"
+msgstr "输入消息以在 {0} 中继续…"
+
+msgid "Write a message to resume this chat…"
+msgstr "输入消息以恢复此聊天…"
 
 msgid "Write a note and pick an agent. Your note arrives with the element's code and a cropped screenshot."
 msgstr "写一条备注并选择智能体。备注会连同该元素的代码和裁剪后的截图一起送达。"

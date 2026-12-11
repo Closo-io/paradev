@@ -462,16 +462,8 @@ function checkInvariants(
 			) {
 				throw new Error(`added hidden conversation ${conversation}`);
 			}
-			if (world.oldHost) continue;
-			if (!isOpen(conversation) && addedForIt.length > 0)
-				throw new Error(`added closed conversation ${conversation}`);
-			if (
-				isOpen(conversation) &&
-				!hidden &&
-				!panes.some((pane) => claims(conversation, pane))
-			) {
-				throw new Error(`open conversation ${conversation} has no pane`);
-			}
+			if (addedForIt.some((pane) => pane.kind === "chat-v3"))
+				throw new Error(`auto-opened chat tab for ${conversation}`);
 			if (addedForIt.length > 1)
 				throw new Error(`added ${addedForIt.length} tabs for ${conversation}`);
 			if (

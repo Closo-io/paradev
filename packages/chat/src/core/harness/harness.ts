@@ -12,6 +12,7 @@ const ACP_HARNESS_BY_PRESET: Record<string, string> = {
 	codex: "codex-acp",
 	agy: "agy-acp",
 	opencode: "opencode-acp",
+	kimi: "kimi-acp",
 	pi: "pi-acp",
 	pdev: "pdev-acp",
 };
@@ -57,6 +58,15 @@ const ACP_START_MODES: Record<
 			{ id: "bypassPermissions", label: "Full access", fullAccess: true },
 		],
 		defaultModeId: "bypassPermissions",
+	},
+	"kimi-acp": {
+		modes: [
+			{ id: "default", label: "Ask for approval" },
+			{ id: "yolo", label: "Approve for me" },
+			{ id: "plan", label: "Plan" },
+			{ id: "auto", label: "Full access", fullAccess: true },
+		],
+		defaultModeId: "auto",
 	},
 };
 

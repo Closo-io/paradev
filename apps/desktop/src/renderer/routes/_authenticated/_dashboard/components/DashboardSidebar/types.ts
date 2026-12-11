@@ -127,6 +127,8 @@ export interface DashboardSidebarProject {
 	githubOwner: string | null;
 	githubRepoName: string | null;
 	iconUrl: string | null;
+	/** Phosphor icon key for folder projects (rendered via TaskProjectIcon). */
+	projectIcon?: string | null;
 	/** Accent color as a `#rrggbb` hex, or null for the default. */
 	color: string | null;
 	createdAt: Date;
@@ -137,7 +139,7 @@ export interface DashboardSidebarProject {
 	 * A `cloud-repo` project stands in for a GitHub repo that no host has a
 	 * checkout of; it exists only to hold that repo's cloud workspaces.
 	 */
-	kind?: "cloud-repo";
+	kind?: "cloud-repo" | "folder";
 }
 
 export type DashboardSidebarGithubHoldReason =

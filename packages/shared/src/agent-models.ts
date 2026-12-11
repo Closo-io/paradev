@@ -393,6 +393,24 @@ export const AGENT_MODEL_SUPPORT: readonly AgentModelSupport[] = [
 		],
 	},
 	{
+		presetId: "kimi",
+		modelFlag: "--model",
+		models: [
+			{ id: "kimi-code/kimi-for-coding", label: "K2.8 Preview" },
+			{
+				id: "kimi-code/kimi-for-coding-highspeed",
+				label: "K2.7 Code Highspeed",
+			},
+			{ id: "kimi-code/k3.1-pro", label: "K3.1 Pro" },
+			{
+				id: "kimi-code/k3.1-pro-highspeed",
+				label: "K3.1 Pro Highspeed",
+			},
+			{ id: "kimi-code/k3", label: "K3" },
+			{ id: "kimi-code/k3-256k", label: "K3-256k" },
+		],
+	},
+	{
 		presetId: "pdev",
 		modelFlag: "--model",
 		models: [
@@ -885,6 +903,7 @@ export type AgentModelListing =
 export const AGENT_MODEL_LISTINGS = {
 	codex: { via: "codex-app-server" },
 	opencode: { via: "acp", args: ["acp"] },
+	kimi: { via: "acp", args: ["acp"] },
 	"cursor-agent": { via: "cli", args: ["--list-models"] },
 	agy: { via: "cli", args: ["models"] },
 } as const satisfies Record<string, AgentModelListing>;

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import type { Notice } from "@superset/chat/protocol";
+import type { Notice, SessionTransition } from "@superset/chat/protocol";
 import { expectSoundLayout } from "renderer/lib/storybook/layoutChecks";
-import { expect } from "storybook/test";
+import { expect, userEvent } from "storybook/test";
 import {
 	expectContentInside,
 	expectNoPageScroll,
@@ -92,4 +92,51 @@ export const LongPathNarrow: Story = {
 export const LongTextWide: Story = {
 	args: { item: notice("info", LONG_TEXT) },
 	parameters: { paneWidth: WIDE_PANE_PX },
+};
+
+const TRANSITION: SessionTransition = {
+	kind: "provider_switch",
+	fromSessionId: "8f1c2d3e-1111-4222-8333-444455556666",
+	toSessionId: "8f1c2d3e-1111-4222-8333-444455556666",
+	fromHarness: "claude-acp",
+	toHarness: "kimi-acp",
+	fromHarnessSessionId: "native-claude-123",
+	toHarnessSessionId: null,
+	cwd: "/Users/dev/workplace/monorepo",
+	atMs: STORY_TIME_MS,
+	context: LONG_TEXT,
+};
+
+const TRANSITION_ITEM: Notice = {
+	...notice("config_change", "Provider changed: Claude → Kimi"),
+	transition: TRANSITION,
+};
+
+export const ProviderSwitch: Story = {
+	tags: ["screenshot"],
+	args: { item: TRANSITION_ITEM },
+	play: async ({ canvasElement }) => {
+		await userEvent.click(
+			canvasElement.querySelector("button") as HTMLButtonElement,
+		);
+		await expect(storyPane(canvasElement).textContent).toContain(
+			"Agent session",
+		);
+	},
+};
+
+export const ResumedNarrow: Story = {
+	args: {
+		item: {
+			...TRANSITION_ITEM,
+			text: "Session resumed (Kimi → Kimi)",
+			transition: {
+				...TRANSITION,
+				kind: "resume",
+				fromHarness: "kimi-acp",
+				toHarness: "kimi-acp",
+			},
+		},
+	},
+	parameters: { paneWidth: NARROW_PANE_PX },
 };

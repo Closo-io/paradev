@@ -23,6 +23,36 @@ export const chatJournal = sqliteTable(
 	],
 );
 
+export type SessionRelationType =
+	| "root"
+	| "fork"
+	| "subagent"
+	| "workflow"
+	| "continuation"
+	| "archive";
+
+export type SessionKind = "dialog" | "agent_run" | "project_lead";
+
+export const sessionProjects = sqliteTable(
+	"session_projects",
+	{
+		id: text("id").primaryKey(),
+		name: text("name").notNull(),
+		path: text("path").notNull(),
+		repositoryPaths: text("repository_paths", { mode: "json" })
+			.$type<string[]>()
+			.notNull()
+			.default([]),
+		leadSessionId: text("lead_session_id"),
+		icon: text("icon"),
+		iconUrl: text("icon_url"),
+		color: text("color"),
+		createdAt: integer("created_at").notNull(),
+		updatedAt: integer("updated_at").notNull(),
+	},
+	(table) => [index("session_projects_path_idx").on(table.path)],
+);
+
 export const chatSessionsLocal = sqliteTable(
 	"chat_sessions_local",
 	{
@@ -30,6 +60,26 @@ export const chatSessionsLocal = sqliteTable(
 		scopeId: text("scope_id").notNull(),
 		harness: text().notNull(),
 		harnessSessionId: text("harness_session_id"),
+		parentSessionId: text("parent_session_id"),
+		relationType: text("relation_type")
+			.$type<SessionRelationType>()
+			.notNull()
+			.default("root"),
+		sessionKind: text("session_kind")
+			.$type<SessionKind>()
+			.notNull()
+			.default("dialog"),
+		source: text("source").notNull().default("paradev"),
+		sourceSessionId: text("source_session_id"),
+		sourceAgentId: text("source_agent_id"),
+		importBatchId: text("import_batch_id"),
+		sourcePath: text("source_path"),
+		contentHash: text("content_hash"),
+		projectId: text("project_id"),
+		repositoryPaths: text("repository_paths", { mode: "json" })
+			.$type<string[]>()
+			.notNull()
+			.default([]),
 		/** The host agent config the chat launched with; its env picks the account. */
 		agentConfigId: text("agent_config_id"),
 		launchTerminalId: text("terminal_id"),
@@ -43,7 +93,12 @@ export const chatSessionsLocal = sqliteTable(
 			.notNull()
 			.default(false),
 	},
-	(table) => [index("chat_sessions_local_scope_id_idx").on(table.scopeId)],
+	(table) => [
+		index("chat_sessions_local_scope_id_idx").on(table.scopeId),
+		index("chat_sessions_local_parent_id_idx").on(table.parentSessionId),
+		index("chat_sessions_local_import_batch_id_idx").on(table.importBatchId),
+		index("chat_sessions_local_project_id_idx").on(table.projectId),
+	],
 );
 
 /** How far a session's journal has been pushed to the cloud, per epoch. */
@@ -57,6 +112,7 @@ export const chatSyncState = sqliteTable("chat_sync_state", {
 export type JournalRow = typeof chatJournal.$inferSelect;
 export type SyncStateRow = typeof chatSyncState.$inferSelect;
 export type ChatSessionRow = typeof chatSessionsLocal.$inferSelect;
+export type SessionProjectRow = typeof sessionProjects.$inferSelect;
 
 /** The model, effort and mode the user last picked for each harness. */
 export const chatSelections = sqliteTable(

@@ -36,6 +36,7 @@ describe("withRailOrder", () => {
 		);
 		expect(order).toEqual([
 			"tasks",
+			"techLeads",
 			"chat",
 			"workspaces",
 			"plugins",
@@ -46,9 +47,15 @@ describe("withRailOrder", () => {
 	});
 
 	test("stores nothing when the order is the default again", () => {
-		const moved = withRailOrder([], ["chat", "workspaces"]);
-		expect(resolveRailOrder(moved).slice(0, 2)).toEqual(["chat", "workspaces"]);
-		expect(withRailOrder(moved, ["workspaces", "chat"])).toEqual([]);
+		const moved = withRailOrder([], ["chat", "workspaces", "techLeads"]);
+		expect(resolveRailOrder(moved).slice(0, 3)).toEqual([
+			"chat",
+			"workspaces",
+			"techLeads",
+		]);
+		expect(withRailOrder(moved, ["workspaces", "techLeads", "chat"])).toEqual(
+			[],
+		);
 	});
 });
 

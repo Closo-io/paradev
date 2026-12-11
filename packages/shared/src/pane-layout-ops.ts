@@ -61,6 +61,7 @@ export const paneLayoutOpSchema = z.discriminatedUnion("type", [
 				sessionId: z.string().min(1),
 				terminalId: z.string().min(1),
 				agentId: z.string().min(1),
+				title: z.string().min(1).optional(),
 			})
 			.optional(),
 		area: area.optional(),

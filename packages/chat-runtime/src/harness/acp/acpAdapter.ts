@@ -898,6 +898,21 @@ export class AcpAdapter implements HarnessAdapter {
 		);
 		const changed = previous.find((option) => option.id === configId);
 		const category = changed && selectionCategoryOf(changed);
+		if (
+			changed &&
+			(category === "model" || category === "thought_level") &&
+			changed.currentValue !== value
+		) {
+			const fromLabel =
+				changed.options?.find((entry) => entry.id === changed.currentValue)
+					?.label ?? changed.currentValue;
+			const toLabel =
+				changed.options?.find((entry) => entry.id === value)?.label ?? value;
+			this.emitNotice(
+				"config_change",
+				`${category === "model" ? "Model" : "Thinking"} changed: ${fromLabel} → ${toLabel}`,
+			);
+		}
 		const field =
 			category === "model"
 				? "modelId"

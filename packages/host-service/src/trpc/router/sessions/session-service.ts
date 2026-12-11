@@ -1,4 +1,8 @@
 import { presetForAcpHarness } from "@superset/chat/core";
+import {
+	sessionContinuationInputSchema,
+	sessionHierarchySchema,
+} from "@superset/chat/protocol";
 import type { ChatRuntime } from "@superset/chat-runtime";
 import { TRPCError } from "@trpc/server";
 import { and, eq, isNull } from "drizzle-orm";
@@ -24,6 +28,12 @@ export const createChatSessionSchema = z
 		continueSessionId: z.string().min(1).optional(),
 		attachmentIds: z.array(z.string().uuid()).optional(),
 		commandId: z.string().uuid().optional(),
+		hierarchy: sessionHierarchySchema.optional(),
+		projectId: z.string().min(1).nullable().optional(),
+		repositoryPaths: z.array(z.string().min(1)).optional(),
+		sessionKind: z.enum(["dialog", "project_lead"]).optional(),
+		title: z.string().trim().min(1).optional(),
+		continuation: sessionContinuationInputSchema.optional(),
 	})
 	.strict()
 	.refine((input) => !(input.resumeSessionId && input.continueSessionId), {
@@ -210,7 +220,7 @@ export async function createChatSessionInWorkspace(
 	}
 	const config = resolveHostAgentConfig(ctx.db, input.agent);
 	if (config) await seedWorkspaceAgentTrust(ctx.db, workspace, config);
-	return createChatSession(
+	return await createChatSession(
 		chat,
 		target,
 		{ ...input, commandId },

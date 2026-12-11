@@ -268,11 +268,26 @@ export const approvalRequestSchema = z.looseObject({
 });
 export type ApprovalRequest = z.infer<typeof approvalRequestSchema>;
 
+export const sessionTransitionSchema = z.looseObject({
+	kind: z.enum(["provider_switch", "resume"]),
+	fromSessionId: z.string().min(1),
+	toSessionId: z.string().min(1),
+	fromHarness: z.string().min(1),
+	toHarness: z.string().min(1),
+	fromHarnessSessionId: z.string().min(1).nullable().optional(),
+	toHarnessSessionId: z.string().min(1).nullable().optional(),
+	cwd: z.string().min(1).optional(),
+	atMs: z.number(),
+	context: z.string().optional(),
+});
+export type SessionTransition = z.infer<typeof sessionTransitionSchema>;
+
 export const noticeSchema = z.looseObject({
 	...itemBaseFields,
 	kind: z.literal("notice"),
 	noticeKind: z.enum(["compaction", "config_change", "error", "info"]),
 	text: z.string().optional(),
+	transition: sessionTransitionSchema.optional(),
 });
 export type Notice = z.infer<typeof noticeSchema>;
 

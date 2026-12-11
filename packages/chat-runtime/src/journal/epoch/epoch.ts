@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { SessionStatus } from "@superset/chat/protocol";
-import type { ChatDb } from "../../db";
+import type { SessionHierarchy, SessionStatus } from "@superset/chat/protocol";
+import type { ChatDb, SessionKind } from "../../db";
 import {
 	insertSessionRow,
 	readSessionRow,
@@ -17,6 +17,11 @@ export type ChatSessionInit = {
 	harnessSessionId?: string | null;
 	status?: SessionStatus;
 	title?: string | null;
+	hierarchy?: SessionHierarchy;
+	projectId?: string | null;
+	repositoryPaths?: string[];
+	sessionKind?: SessionKind;
+	updatedAt?: number;
 };
 
 export type OpenedEpoch = {
@@ -40,6 +45,19 @@ export function openEpoch(db: ChatDb, init: ChatSessionInit): OpenedEpoch {
 			agentConfigId: init.agentConfigId ?? null,
 			launchTerminalId: init.launchTerminalId ?? null,
 			harnessSessionId: init.harnessSessionId ?? null,
+			parentSessionId: init.hierarchy?.parentSessionId ?? null,
+			relationType: init.hierarchy?.relationType ?? "root",
+			sessionKind:
+				init.sessionKind ??
+				(init.hierarchy?.sourceAgentId ? "agent_run" : "dialog"),
+			source: init.hierarchy?.source ?? "paradev",
+			sourceSessionId: init.hierarchy?.sourceSessionId ?? null,
+			sourceAgentId: init.hierarchy?.sourceAgentId ?? null,
+			importBatchId: init.hierarchy?.importBatchId ?? null,
+			sourcePath: init.hierarchy?.sourcePath ?? null,
+			contentHash: init.hierarchy?.contentHash ?? null,
+			projectId: init.projectId ?? null,
+			repositoryPaths: init.repositoryPaths ?? [],
 			epoch,
 			status: init.status ?? "starting",
 			title: init.title ?? null,

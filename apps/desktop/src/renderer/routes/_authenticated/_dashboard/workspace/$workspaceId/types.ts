@@ -109,6 +109,18 @@ export interface ChatPaneData {
 		sessionId?: string;
 	};
 	pendingPrompt?: string;
+	handoff?: {
+		fromSessionId: string;
+		fromLabel: string;
+		toLabel: string;
+	};
+	/** A provider switch waiting for the user's first message in this pane. */
+	pendingProviderSwitch?: {
+		fromSessionId: string;
+		fromPresetId: string;
+		fromLabel: string;
+		toLabel: string;
+	};
 	pendingAttachments?: Array<{
 		attachmentId: string;
 		name: string;

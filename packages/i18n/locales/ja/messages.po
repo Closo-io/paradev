@@ -1900,9 +1900,6 @@ msgstr "チャンネルには少なくとも 1 人の管理者が必要です"
 msgid "A channel with this name already exists"
 msgstr "この名前のチャンネルはすでに存在します"
 
-msgid "A chat can't switch to another provider partway through. Start a fresh {label} chat, or fork this conversation into one. This {currentLabel} chat stays open."
-msgstr "チャットの途中で別のプロバイダーに切り替えることはできません。新しい {label} チャットを始めるか、この会話を新しいチャットに分岐してください。この {currentLabel} チャットは開いたままです。"
-
 msgid "A chat interface for Claude Code, Codex, OpenCode, and Pi. Picks up your Claude Code sessions."
 msgstr "Claude Code、Codex、OpenCode、Pi のためのチャットインターフェース。Claude Code のセッションを引き継ぎます。"
 
@@ -1951,6 +1948,9 @@ msgstr "夜中にアイデアが浮かんで目が覚めると、ついアプリ
 
 msgid "A host must have at least one owner."
 msgstr "ホストには少なくとも1人のオーナーが必要です。"
+
+msgid "A lead coordinates one project: it sees its sessions and repositories, plans long-running work and reviews progress."
+msgstr "テックリードは1つのプロジェクトを統括します。セッションとリポジトリを把握し、長期タスクを計画して進捗を確認します。"
 
 msgid "A living reference of every component exported from"
 msgstr "エクスポートされる全コンポーネントの最新リファレンス。対象は"
@@ -2553,6 +2553,9 @@ msgstr "エージェントの実行に失敗しました"
 
 msgid "Agent self-verification"
 msgstr "エージェントの自己検証"
+
+msgid "Agent session"
+msgstr "エージェントセッション"
 
 msgid "Agent session started"
 msgstr "エージェントセッションを開始しました"
@@ -3259,6 +3262,9 @@ msgstr "{environmentName} をアーカイブしますか？"
 msgid "Archive automation"
 msgstr "オートメーションをアーカイブ"
 
+msgid "Archive chat"
+msgstr "チャットをアーカイブ"
+
 msgid "Archive environment"
 msgstr "環境をアーカイブ"
 
@@ -3437,6 +3443,9 @@ msgstr "Aspect Ratio"
 
 msgid "Assign"
 msgstr "割り当て"
+
+msgid "Assign a lead to coordinate this project's sessions, plan work and report progress here."
+msgstr "テックリードを割り当てて、このプロジェクトのセッション調整、作業計画、進捗レポートをここで確認できます。"
 
 msgid "Assign to…"
 msgstr "担当者を割り当て…"
@@ -4914,6 +4923,9 @@ msgstr "リダイレクトされない場合はこちらをクリック"
 msgid "Click the “↑ update” pill to see the pre-update confirm"
 msgstr "「↑ update」ボタンをクリックすると更新前の確認が表示されます"
 
+msgid "Click the icon to customize the project's icon and color"
+msgstr "アイコンをクリックしてプロジェクトのアイコンと色を変更できます"
+
 msgid "Click to copy"
 msgstr "クリックしてコピー"
 
@@ -5309,6 +5321,9 @@ msgstr "プロジェクトを折りたたむ"
 
 msgid "Collapse thread"
 msgstr "スレッドを折りたたむ"
+
+msgid "Collapse transition details"
+msgstr "切り替えの詳細を折りたたむ"
 
 msgid "Collapse workspace"
 msgstr "ワークスペースを折りたたむ"
@@ -5723,6 +5738,9 @@ msgstr "接続済みアカウント"
 msgid "Connected as"
 msgstr "接続アカウント"
 
+msgid "Connected repositories"
+msgstr "接続されたリポジトリ"
+
 msgid "Connected to"
 msgstr "接続先"
 
@@ -5850,6 +5868,9 @@ msgstr "コンテキストウィンドウ"
 msgid "Context window: {percent} used"
 msgstr "コンテキストウィンドウ: {percent} 使用済み"
 
+msgid "Continuation"
+msgstr "継続"
+
 msgid "Continue"
 msgstr "続行"
 
@@ -5859,6 +5880,9 @@ msgstr "続ける"
 
 msgid "Continue in browser"
 msgstr "ブラウザで続ける"
+
+msgid "Continue in Kimi"
+msgstr "Kimiで続ける"
 
 msgid "Continue in your browser"
 msgstr "ブラウザで続行してください"
@@ -5894,6 +5918,14 @@ msgstr "Googleで続行"
 
 msgid "Continued"
 msgstr "続行済み"
+
+#. placeholder {0}: handoff.fromLabel
+msgid "Continued from {0} — full transcript handed over"
+msgstr "{0}から継続 — 全会話履歴を引き継ぎました"
+
+#. placeholder {0}: handoff.toLabel
+msgid "Continued in {0}"
+msgstr "{0}で継続"
 
 msgid "Continuing an agent session requires a pinned workspace"
 msgstr "エージェントセッションを継続するには、ワークスペースをピン留めする必要があります"
@@ -6966,6 +6998,9 @@ msgstr "グループ<0>「{name}」</0>を作成"
 msgid "Create issue"
 msgstr "Issueを作成"
 
+msgid "Create lead"
+msgstr "テックリードを作成"
+
 msgid "Create Linear issue"
 msgstr "Linear issueを作成"
 
@@ -7119,6 +7154,10 @@ msgid "Created project"
 msgstr "プロジェクトを作成しました"
 
 msgctxt "Paradev tool"
+msgid "Created session project"
+msgstr "セッションプロジェクトを作成しました"
+
+msgctxt "Paradev tool"
 msgid "Created task"
 msgstr "タスクを作成しました"
 
@@ -7153,6 +7192,9 @@ msgctxt "Paradev tool"
 msgid "Creating environment"
 msgstr "環境を作成中"
 
+msgid "Creating lead…"
+msgstr "テックリードを作成中…"
+
 msgid "Creating PR..."
 msgstr "PRを作成中…"
 
@@ -7165,6 +7207,10 @@ msgstr "サンドボックスを作成中"
 
 msgid "Creating session"
 msgstr "セッションを作成中"
+
+msgctxt "Paradev tool"
+msgid "Creating session project"
+msgstr "セッションプロジェクトを作成中"
 
 msgid "Creating session: {name}"
 msgstr "セッションを作成中: {name}"
@@ -8683,6 +8729,9 @@ msgstr "イベントログ"
 msgid "Event triggered"
 msgstr "イベントトリガー"
 
+msgid "events"
+msgstr "件のイベント"
+
 msgid "Every {day}"
 msgstr "毎週{day}"
 
@@ -8853,6 +8902,9 @@ msgstr "右ペインをウィンドウ全体に広げる、または元に戻す
 msgid "Expand thread"
 msgstr "スレッドを展開"
 
+msgid "Expand transition details"
+msgstr "切り替えの詳細を展開"
+
 msgid "Expand voice"
 msgstr "音声を展開"
 
@@ -9017,6 +9069,10 @@ msgstr "Notionに接続できませんでした。もう一度お試しくださ
 msgid "Failed to connect to Slack. Please try again."
 msgstr "Slackに接続できませんでした。もう一度お試しください。"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to continue in Kimi: {0}"
+msgstr "Kimiで続行できませんでした: {0}"
+
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
@@ -9052,6 +9108,10 @@ msgstr "オートメーションを作成できませんでした"
 
 msgid "Failed to create item"
 msgstr "アイテムの作成に失敗しました"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to create lead: {0}"
+msgstr "テックリードの作成に失敗しました: {0}"
 
 msgid "Failed to create Linear issue"
 msgstr "Linear issueを作成できませんでした"
@@ -9163,6 +9223,10 @@ msgstr "ログアウトに失敗しました。もう一度お試しください
 msgid "Failed to move automation"
 msgstr "オートメーションを移動できませんでした"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open chat: {0}"
+msgstr "チャットを開けませんでした: {0}"
+
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
 msgstr "ファイルを開けませんでした: {0}"
@@ -9177,6 +9241,10 @@ msgstr "外部エディタで開くのに失敗しました"
 msgid "Failed to open in Finder: {0}"
 msgstr "Finderで開けませんでした: {0}"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open lead: {0}"
+msgstr "テックリードを開けませんでした: {0}"
+
 #. placeholder {0}: error.message
 msgid "Failed to open new window: {0}"
 msgstr "新規ウィンドウを開けませんでした: {0}"
@@ -9187,6 +9255,10 @@ msgstr "新規ウィンドウを開けませんでした: {message}"
 #. placeholder {0}: error.message
 msgid "Failed to open: {0}"
 msgstr "開けませんでした: {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to organize session: {0}"
+msgstr "セッションの整理に失敗しました: {0}"
 
 msgid "Failed to post reply"
 msgstr "返信の投稿に失敗しました"
@@ -9224,6 +9296,10 @@ msgstr "ホスト名を変更できませんでした"
 
 msgid "Failed to rename session"
 msgstr "セッションの名前の変更に失敗しました"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to rename session: {0}"
+msgstr "セッションの名前を変更できませんでした: {0}"
 
 msgid "Failed to rename workspace"
 msgstr "ワークスペース名を変更できませんでした"
@@ -9264,6 +9340,10 @@ msgstr "デフォルトの復元に失敗しました"
 #. placeholder {0}: candidate.agentLabel
 msgid "Failed to resume {0}"
 msgstr "{0}の再開に失敗しました"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to resume chat: {0}"
+msgstr "チャットを再開できませんでした: {0}"
 
 msgid "Failed to reveal in Finder"
 msgstr "Finderでの表示に失敗しました"
@@ -9329,6 +9409,10 @@ msgstr "サインアップに失敗しました。もう一度お試しくださ
 msgid "Failed to start the selected automations"
 msgstr "選択したオートメーションを開始できませんでした"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to stop chat: {0}"
+msgstr "チャットを停止できませんでした: {0}"
+
 msgid "Failed to stop workspace run command"
 msgstr "ワークスペース実行コマンドの停止に失敗しました"
 
@@ -9347,6 +9431,10 @@ msgstr "アバターの更新に失敗しました"
 msgid "Failed to update branch prefix"
 msgstr "ブランチプレフィックスの更新に失敗しました"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to update chat archive: {0}"
+msgstr "チャットアーカイブを更新できませんでした: {0}"
+
 msgid "Failed to update environment variable"
 msgstr "環境変数を更新できませんでした"
 
@@ -9356,11 +9444,19 @@ msgstr "フックの更新に失敗しました"
 msgid "Failed to update language"
 msgstr "言語の更新に失敗しました"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to update lead: {0}"
+msgstr "テックリードの更新に失敗しました: {0}"
+
 msgid "Failed to update logo"
 msgstr "ロゴの更新に失敗しました"
 
 msgid "Failed to update name"
 msgstr "名前の更新に失敗しました"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to update project: {0}"
+msgstr "プロジェクトの更新に失敗しました: {0}"
 
 msgid "Failed to update role"
 msgstr "ロールを更新できませんでした"
@@ -9397,6 +9493,10 @@ msgstr "ワークスペースを更新できませんでした"
 
 msgid "Failed to upload avatar"
 msgstr "アバターのアップロードに失敗しました"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to upload icon: {0}"
+msgstr "アイコンをアップロードできませんでした: {0}"
 
 msgid "Failed to upload logo"
 msgstr "ロゴのアップロードに失敗しました"
@@ -9866,11 +9966,11 @@ msgstr "外部キー"
 msgid "Forget {domain}"
 msgstr "{domain}を削除"
 
+msgid "Fork"
+msgstr "フォーク"
+
 msgid "Fork args"
 msgstr "フォーク引数"
-
-msgid "Fork conversation"
-msgstr "会話を分岐"
 
 msgid "Fork into Chat"
 msgstr "チャットにフォーク"
@@ -10353,6 +10453,9 @@ msgstr "マージされた変更の半分が編集ゼロのエージェントの
 
 msgid "Hand the browser to your agent."
 msgstr "ブラウザをエージェントに任せましょう。"
+
+msgid "Handed-over context"
+msgstr "引き継いだコンテキスト"
 
 msgid "Handing to agent…"
 msgstr "エージェントに引き渡しています…"
@@ -10902,6 +11005,10 @@ msgid "Imported {joinedMessages}"
 msgstr "{joinedMessages}をインポートしました"
 
 msgctxt "Paradev tool"
+msgid "Imported chat archive"
+msgstr "チャットアーカイブをインポートしました"
+
+msgctxt "Paradev tool"
 msgid "Imported chat session"
 msgstr "チャットセッションをインポートしました"
 
@@ -10910,6 +11017,10 @@ msgstr "Linear からインポート"
 
 msgid "Imported to tasks"
 msgstr "タスクにインポートしました"
+
+msgctxt "Paradev tool"
+msgid "Importing chat archive"
+msgstr "チャットアーカイブをインポート中"
 
 msgctxt "Paradev tool"
 msgid "Importing chat session"
@@ -11016,6 +11127,9 @@ msgstr "プランに含まれる分"
 
 msgid "Includes the Paradev-specific box variant"
 msgstr "Paradev独自のboxバリアントを含みます"
+
+msgid "Including nested sub-sessions:"
+msgstr "ネストされたサブセッションを含む:"
 
 msgid "including thread replies"
 msgstr "スレッドの返信を含む"
@@ -11642,6 +11756,9 @@ msgstr "TODOを片付ける"
 msgid "Knowledge"
 msgstr "ナレッジ"
 
+msgid "Knows the project's sessions, repositories and goals"
+msgstr "プロジェクトのセッション、リポジトリ、目標を把握しています"
+
 msgid "Label"
 msgstr "ラベル"
 
@@ -12108,6 +12225,10 @@ msgid "Listed pull requests"
 msgstr "プルリクエストを一覧表示しました"
 
 msgctxt "Paradev tool"
+msgid "Listed session projects"
+msgstr "セッションプロジェクトを一覧表示しました"
+
+msgctxt "Paradev tool"
 msgid "Listed task statuses"
 msgstr "タスクのステータスを一覧表示しました"
 
@@ -12211,6 +12332,10 @@ msgctxt "Paradev tool"
 msgid "Listing pull requests"
 msgstr "プルリクエストを一覧表示中"
 
+msgctxt "Paradev tool"
+msgid "Listing session projects"
+msgstr "セッションプロジェクトを一覧表示中"
+
 msgid "Listing sessions"
 msgstr "セッションを一覧中"
 
@@ -12286,6 +12411,9 @@ msgstr "読み込み中"
 msgid "Loading and in-flight activity indicators"
 msgstr "読み込みと実行中の活動を示すインジケーター"
 
+msgid "Loading automations…"
+msgstr "自動化を読み込み中…"
+
 msgid "Loading changes..."
 msgstr "変更を読み込み中..."
 
@@ -12318,6 +12446,9 @@ msgstr "GitHubの詳細を読み込み中"
 
 msgid "Loading groups…"
 msgstr "グループを読み込み中…"
+
+msgid "Loading history…"
+msgstr "履歴を読み込み中…"
 
 msgid "Loading issue…"
 msgstr "Issueを読み込み中…"
@@ -12352,6 +12483,9 @@ msgstr "プルリクエストを読み込み中…"
 msgid "Loading pull requests…"
 msgstr "プルリクエストを読み込み中…"
 
+msgid "Loading recent messages…"
+msgstr "最近のメッセージを読み込み中…"
+
 msgid "Loading repositories"
 msgstr "リポジトリを読み込み中"
 
@@ -12360,6 +12494,9 @@ msgstr "リポジトリを読み込み中..."
 
 msgid "Loading review..."
 msgstr "レビューを読み込み中..."
+
+msgid "Loading run…"
+msgstr "実行を読み込み中…"
 
 msgid "Loading terminal scripts..."
 msgstr "ターミナルスクリプトを読み込み中..."
@@ -12600,6 +12737,9 @@ msgstr "Orca の管理対象エージェントアカウント。各エージェ�
 
 msgid "Manual"
 msgstr "手作業"
+
+msgid "Manual or event trigger"
+msgstr "手動またはイベント"
 
 msgid "Manual order"
 msgstr "手動順"
@@ -13120,6 +13260,9 @@ msgstr "グループへ移動"
 msgid "Move to group…"
 msgstr "グループへ移動…"
 
+msgid "Move to project"
+msgstr "プロジェクトへ移動"
+
 msgid "Move to Right Side"
 msgstr "右側に移動"
 
@@ -13144,8 +13287,16 @@ msgstr "「{name}」を {group} へ移動しました"
 msgid "Moved {name} to {destination}"
 msgstr "{name} を {destination} に移動しました"
 
+msgctxt "Paradev tool"
+msgid "Moved chat session"
+msgstr "チャットセッションを移動しました"
+
 msgid "Moving {name} to {destination}"
 msgstr "{name} を {destination} に移動しています"
+
+msgctxt "Paradev tool"
+msgid "Moving chat session"
+msgstr "チャットセッションを移動中"
 
 msgid "Moving its terminals…"
 msgstr "ターミナルを移動しています…"
@@ -13291,6 +13442,9 @@ msgstr "要対応"
 
 msgid "Nerd Fonts"
 msgstr "Nerd Fonts"
+
+msgid "Nest under session"
+msgstr "セッションの下にネスト"
 
 msgid "Network"
 msgstr "ネットワーク"
@@ -13615,6 +13769,9 @@ msgstr "添付ファイルなし"
 msgid "No authors found."
 msgstr "作成者が見つかりません。"
 
+msgid "No automations linked to this project's repositories or sessions yet."
+msgstr "このプロジェクトのリポジトリやセッションにリンクされた自動化はまだありません。"
+
 msgid "No automations match"
 msgstr "一致するオートメーションがありません"
 
@@ -13754,6 +13911,9 @@ msgstr "このプロジェクトにリンクされた環境はありません。
 
 msgid "No environments yet."
 msgstr "環境はまだありません。作成すると、そこからクラウドワークスペースを起動できます。"
+
+msgid "No events recorded for this run."
+msgstr "この実行には記録されたイベントがありません。"
 
 msgid "No events yet"
 msgstr "イベントはまだありません"
@@ -13920,6 +14080,9 @@ msgstr "マージ済みのプルリクエストはありません。"
 msgid "No messages yet"
 msgstr "メッセージはまだありません"
 
+msgid "No messages yet. Open the lead and give it a goal."
+msgstr "メッセージはまだありません。テックリードを開いて目標を与えてください。"
+
 msgid "No mobile simulator available here. This needs either an EAS simulator on a cloud sandbox or a local iOS/Android toolchain."
 msgstr "ここで利用できるモバイルシミュレーターがありません。クラウドサンドボックス上のEASシミュレーターか、ローカルのiOS/Androidツールチェーンのいずれかが必要です。"
 
@@ -14014,6 +14177,9 @@ msgstr "プロジェクトなし"
 msgid "No project available"
 msgstr "利用できるプロジェクトがありません"
 
+msgid "No project lead yet"
+msgstr "このプロジェクトにはまだテックリードがいません"
+
 msgid "No project selected"
 msgstr "プロジェクトが選択されていません"
 
@@ -14065,11 +14231,20 @@ msgstr "プルリクエストが見つかりません。"
 msgid "No release notes at {url}"
 msgstr "{url} にリリースノートがありません"
 
+msgid "No repositories connected"
+msgstr "接続されたリポジトリはありません"
+
+msgid "No repositories connected."
+msgstr "接続されたリポジトリはありません。"
+
 msgid "No repositories found."
 msgstr "リポジトリが見つかりません。"
 
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "リポジトリが見つかりません。GitHub Appにリポジトリへのアクセス権があるか確認してください。"
+
+msgid "No repositories in project"
+msgstr "プロジェクトにリポジトリがありません"
 
 msgid "No repositories yet."
 msgstr "リポジトリはまだありません。"
@@ -14109,6 +14284,15 @@ msgstr "スクリーンショットはまだありません"
 
 msgid "No sessions"
 msgstr "セッションなし"
+
+msgid "No sessions are waiting for your answer right now."
+msgstr "現在、回答を待っているセッションはありません。"
+
+msgid "No sessions in this project yet"
+msgstr "このプロジェクトにはまだセッションがありません"
+
+msgid "No sessions in this project yet."
+msgstr "このプロジェクトにはまだセッションがありません。"
 
 msgid "No sessions running"
 msgstr "実行中のセッションはありません"
@@ -14214,6 +14398,9 @@ msgstr "バージョンはまだありません"
 
 msgid "No versions yet."
 msgstr "バージョンはまだありません。"
+
+msgid "No workspace projects yet. Create a folder project to assign a lead."
+msgstr "プロジェクトがまだありません。フォルダープロジェクトを作成してテックリードを割り当ててください。"
 
 msgid "No workspace run command configured"
 msgstr "ワークスペース実行コマンドが設定されていません"
@@ -14865,9 +15052,6 @@ msgstr "作業中のフォルダを開きましょう。プロジェクトは後
 msgid "Open a multiline prompt composer for the active terminal"
 msgstr "アクティブなターミナル用の複数行プロンプト入力を開く"
 
-msgid "Open a new {label} chat?"
-msgstr "新しい {label} チャットを開きますか？"
-
 msgid "Open a pull request that adds it to the Paradev repository. We review it and add it to the marketplace."
 msgstr "Paradevリポジトリにプラグインを追加するプルリクエストを開いてください。レビューしてマーケットプレイスに追加します。"
 
@@ -14913,6 +15097,9 @@ msgstr "変更を開く"
 msgid "Open Changes"
 msgstr "変更を開く"
 
+msgid "Open chat"
+msgstr "チャットを開く"
+
 msgid "Open Chat"
 msgstr "チャットを開く"
 
@@ -14930,6 +15117,9 @@ msgstr "コマンドパレットを開く"
 
 msgid "Open comment on GitHub"
 msgstr "GitHubでコメントを開く"
+
+msgid "Open dashboard"
+msgstr "ダッシュボードを開く"
 
 msgid "Open DevTools"
 msgstr "DevToolsを開く"
@@ -15098,6 +15288,9 @@ msgstr "GitHubでissueを開く"
 msgid "Open issue in Linear"
 msgstr "Linearでissueを開く"
 
+msgid "Open lead"
+msgstr "テックリードを開く"
+
 msgid "Open leaderboard"
 msgstr "リーダーボードを開く"
 
@@ -15122,6 +15315,9 @@ msgstr "メニューを開く"
 
 msgid "Open navigation"
 msgstr "ナビゲーションを開く"
+
+msgid "Open now"
+msgstr "開いています"
 
 msgid "Open on GitHub"
 msgstr "GitHubで開く"
@@ -15446,6 +15642,14 @@ msgstr "組織: <0>{0}</0>"
 
 msgid "Organize your work into teams. Tasks and integrations can sync per-team."
 msgstr "作業をチームに整理します。タスクと連携はチームごとに同期できます。"
+
+msgctxt "Paradev tool"
+msgid "Organized chat session"
+msgstr "チャットセッションを整理しました"
+
+msgctxt "Paradev tool"
+msgid "Organizing chat session"
+msgstr "チャットセッションを整理中"
 
 msgid "Originals"
 msgstr "独自コンポーネント"
@@ -16219,6 +16423,9 @@ msgstr "tooltipのリファクタリングを計画中"
 msgid "Plans"
 msgstr "プラン"
 
+msgid "Plans across sessions, tracks tasks and reviews progress"
+msgstr "セッション横断で計画し、タスクと進捗を追跡します"
+
 msgid "Plant Floor"
 msgstr "工場フロア"
 
@@ -16636,6 +16843,9 @@ msgstr "プロジェクト: {0}"
 msgid "Project is already at that location"
 msgstr "プロジェクトはすでにその場所にあります"
 
+msgid "Project lead"
+msgstr "プロジェクトのテックリード"
+
 msgid "Project lifecycle scripts"
 msgstr "プロジェクトのライフサイクルスクリプト"
 
@@ -16666,6 +16876,9 @@ msgstr "プロジェクトの準備ができました。サイドバーから開
 #. placeholder {0}: result.repoPath
 msgid "Project relocated to {0}"
 msgstr "プロジェクトを{0}に移動しました"
+
+msgid "Project repositories"
+msgstr "プロジェクトのリポジトリ"
 
 #. placeholder {0}: result.repoPath
 msgid "Project set up at {0}"
@@ -16698,6 +16911,9 @@ msgstr "プロジェクトのホストに到達できません。今は名前を
 
 msgid "Projects"
 msgstr "プロジェクト"
+
+msgid "Promote to root"
+msgstr "最上位に移動"
 
 msgid "Prompt"
 msgstr "プロンプト"
@@ -16737,6 +16953,12 @@ msgstr "プロパティ"
 
 msgid "Provide either id or slug"
 msgstr "idまたはslugのいずれかを指定してください"
+
+msgid "Provider changed: {fromLabel} → {toLabel}"
+msgstr "プロバイダーを変更: {fromLabel} → {toLabel}"
+
+msgid "Provider changed: Claude Code → Kimi Code"
+msgstr "プロバイダーを変更: Claude Code → Kimi Code"
 
 msgctxt "cloud workspace status"
 msgid "Provisioning"
@@ -17307,6 +17529,9 @@ msgstr "最近の請求書"
 
 msgid "Recent prompts"
 msgstr "最近のプロンプト"
+
+msgid "Recent sessions"
+msgstr "最近のセッション"
 
 msgid "Recently deleted"
 msgstr "最近削除した項目"
@@ -18128,6 +18353,9 @@ msgstr "デフォルトを復元"
 msgid "Restore defaults"
 msgstr "デフォルトを復元"
 
+msgid "Restore from archive"
+msgstr "アーカイブから復元"
+
 msgid "Restore plan"
 msgstr "プランを復元"
 
@@ -18241,6 +18469,9 @@ msgstr "リセット時に再開"
 msgid "Resume automation"
 msgstr "オートメーションを再開"
 
+msgid "Resume chat"
+msgstr "チャットを再開"
+
 msgctxt "Paradev tool"
 msgid "Resumed automation"
 msgstr "オートメーションを再開しました"
@@ -18266,6 +18497,9 @@ msgstr "チャットセッションを再開中"
 
 msgid "Resuming in {resumeSeconds}s"
 msgstr "{resumeSeconds}秒後に再開します"
+
+msgid "Resuming the agent…"
+msgstr "エージェントを再開しています…"
 
 msgid "Retry"
 msgstr "再試行"
@@ -19527,6 +19761,9 @@ msgstr "セッション終了"
 msgid "Session ended. Press Enter to start a new shell."
 msgstr "セッションが終了しました。Enter キーを押すと新しいシェルを起動します。"
 
+msgid "Session history"
+msgstr "セッション履歴"
+
 msgctxt "cloud workspace boot"
 msgid "Session limit"
 msgstr "セッション上限"
@@ -19543,6 +19780,9 @@ msgstr "セッションのノートとコンテキスト。"
 msgid "Session renamed to {trimmed}"
 msgstr "セッション名を {trimmed} に変更しました"
 
+msgid "Session resumed ({fromLabel} → {toLabel})"
+msgstr "セッションを再開しました ({fromLabel} → {toLabel})"
+
 msgid "Session snapshots & revert"
 msgstr "セッションのスナップショットと巻き戻し"
 
@@ -19555,6 +19795,9 @@ msgstr "セッション"
 #. placeholder {0}: detail.sessions.length
 msgid "Sessions · top {0} by cost"
 msgstr "セッション · コスト上位{0}件"
+
+msgid "Sessions waiting for input"
+msgstr "回答待ちのセッション"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -19802,6 +20045,9 @@ msgstr "表示"
 #. placeholder {0}: formatNumber(moreCount)
 msgid "Show {0} more"
 msgstr "さらに {0} 件を表示"
+
+msgid "Show 10 more · {remaining} left"
+msgstr "さらに10件表示 · 残り{remaining}件"
 
 msgid "Show a confirmation dialog when quitting the app"
 msgstr "アプリ終了時に確認ダイアログを表示"
@@ -20893,6 +21139,9 @@ msgstr "{label} を停止"
 msgid "Stop {name}"
 msgstr "{name} を停止"
 
+msgid "Stop chat"
+msgstr "チャットを停止"
+
 msgid "Stop dictation"
 msgstr "音声入力を停止"
 
@@ -20971,6 +21220,9 @@ msgstr "構造化された進捗: 思考の連鎖、タスク、計画"
 
 msgid "Subagent"
 msgstr "サブエージェント"
+
+msgid "Subagent runs"
+msgstr "サブエージェントの実行"
 
 msgid "Subagents"
 msgstr "サブエージェント"
@@ -21439,6 +21691,15 @@ msgstr "ティアダウンがシグナル{signal}で終了しました"
 msgid "Teardown timed out after {seconds}s"
 msgstr "ティアダウンが{seconds}秒でタイムアウトしました"
 
+msgid "Tech Lead report"
+msgstr "テックリードレポート"
+
+msgid "Tech Leads"
+msgstr "テックリード"
+
+msgid "Technical agent and workflow runs inside this chat. Read-only; open one in a tab to inspect or continue it."
+msgstr "このチャット内の技術的なエージェントおよびワークフローの実行です。読み取り専用です。タブで開いて確認または続行できます。"
+
 msgid "Technical interview"
 msgstr "技術面接"
 
@@ -21692,6 +21953,9 @@ msgstr "その時刻にチャットへリマインドが届きます"
 msgid "The chat stays as it is. Files edited since this turn, by anyone, are left alone and listed."
 msgstr "チャットはそのまま残ります。このターンの後に誰かが編集したファイルはそのままにし、一覧に表示します。"
 
+msgid "The chat will resume when you send your first message."
+msgstr "最初のメッセージを送信するとチャットが再開されます。"
+
 msgid "the cloud"
 msgstr "クラウド"
 
@@ -21929,6 +22193,10 @@ msgstr "この名前はサイドバーに表示されます。"
 
 msgid "The network connection changed"
 msgstr "ネットワーク接続が変更されました"
+
+#. placeholder {0}: pendingProviderSwitch.toLabel
+msgid "The next message will continue this chat in {0}."
+msgstr "次のメッセージからこのチャットを {0} で続けます。"
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "Claude Code、Codex、そしてあらゆるエージェントのための、オープンソースのワークスペース。ローカルでもクラウドでも。"
@@ -22233,6 +22501,9 @@ msgstr "この操作は元に戻せません。"
 msgid "This channel is archived"
 msgstr "このチャンネルはアーカイブされています"
 
+msgid "This chat continued in a terminal. History is read-only here."
+msgstr "このチャットはターミナルで続行されました。ここでは履歴は読み取り専用です。"
+
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "このチャットをここに移動できませんでした。チャットは移動元のワークスペースに残っています。"
 
@@ -22256,6 +22527,9 @@ msgstr "会話がターミナルで続行されたため、このチャットは
 
 msgid "This chat was stopped."
 msgstr "このチャットは停止されました。"
+
+msgid "This chat was stopped. You can read the full history."
+msgstr "このチャットは停止しました。完全な履歴を閲覧できます。"
 
 msgid "This chat's rules"
 msgstr "このチャットのルール"
@@ -22915,6 +23189,9 @@ msgstr "合計コスト"
 msgid "Total due"
 msgstr "お支払い合計"
 
+msgid "Total sessions"
+msgstr "セッション総数"
+
 msgid "Total spend"
 msgstr "支出合計"
 
@@ -23304,6 +23581,12 @@ msgstr "無制限"
 msgid "Unlimited members"
 msgstr "メンバー数無制限"
 
+msgid "Unlink"
+msgstr "連携を解除"
+
+msgid "Unlink lead"
+msgstr "リードの連携を解除"
+
 msgid "Unlink project"
 msgstr "プロジェクトのリンクを解除"
 
@@ -23375,6 +23658,9 @@ msgstr "無題のページ"
 
 msgid "Untitled script"
 msgstr "無題のスクリプト"
+
+msgid "Untitled session"
+msgstr "無題のセッション"
 
 msgid "Untitled workspace"
 msgstr "無題のワークスペース"
@@ -23518,6 +23804,10 @@ msgid "Updated just now from {0}."
 msgstr "{0}からたった今更新しました。"
 
 msgctxt "Paradev tool"
+msgid "Updated project repositories"
+msgstr "プロジェクトのリポジトリを更新しました"
+
+msgctxt "Paradev tool"
 msgid "Updated task"
 msgstr "タスクを更新しました"
 
@@ -23535,6 +23825,10 @@ msgstr "オートメーションを更新中"
 msgctxt "Paradev tool"
 msgid "Updating environment"
 msgstr "環境を更新中"
+
+msgctxt "Paradev tool"
+msgid "Updating project repositories"
+msgstr "プロジェクトのリポジトリを更新中"
 
 msgctxt "Paradev tool"
 msgid "Updating task"
@@ -23577,6 +23871,9 @@ msgstr "プランをアップグレード"
 
 msgid "Upload files"
 msgstr "ファイルをアップロード"
+
+msgid "Upload image"
+msgstr "画像をアップロード"
 
 msgid "Upload image…"
 msgstr "画像をアップロード…"
@@ -23999,6 +24296,9 @@ msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "エージェントを待っています"
 
+msgid "Waiting for answer"
+msgstr "回答待ち"
+
 msgid "Waiting for approval…"
 msgstr "承認を待っています…"
 
@@ -24007,6 +24307,9 @@ msgstr "チェックを待機中"
 
 msgid "Waiting for GitHub…"
 msgstr "GitHub を待っています…"
+
+msgid "Waiting for input"
+msgstr "回答待ち"
 
 msgid "Waiting for it to connect…"
 msgstr "接続を待っています…"
@@ -24454,6 +24757,9 @@ msgstr "作業時間 {0}分{1}秒"
 msgid "Worked for {seconds}s"
 msgstr "作業時間 {seconds}秒"
 
+msgid "Workflow"
+msgstr "ワークフロー"
+
 msgid "Workflow run completed…"
 msgstr "ワークフロー実行完了…"
 
@@ -24618,6 +24924,13 @@ msgstr "コメントを入力…"
 
 msgid "Write a message first"
 msgstr "先にメッセージを入力してください"
+
+#. placeholder {0}: pendingProviderSwitch.toLabel
+msgid "Write a message to continue in {0}…"
+msgstr "{0} で続けるにはメッセージを入力…"
+
+msgid "Write a message to resume this chat…"
+msgstr "チャットを再開するにはメッセージを入力…"
 
 msgid "Write a note and pick an agent. Your note arrives with the element's code and a cropped screenshot."
 msgstr "メモを書いて、エージェントを選びます。メモは、要素のコードと切り抜いたスクリーンショットと一緒に届きます。"

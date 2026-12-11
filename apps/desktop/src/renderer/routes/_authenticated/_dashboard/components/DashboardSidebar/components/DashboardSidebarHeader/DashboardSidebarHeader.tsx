@@ -8,6 +8,7 @@ import {
 } from "@superset/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { cn } from "@superset/ui/utils";
+import { Bot } from "lucide-react";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 import { GoGitPullRequest } from "react-icons/go";
 import { HiOutlineClipboardDocumentList } from "react-icons/hi2";
@@ -194,6 +195,28 @@ export function DashboardSidebarHeader({
 							) : (
 								<Trans>Automations</Trans>
 							)}
+						</TooltipContent>
+					</Tooltip>
+
+					<Tooltip delayDuration={300}>
+						<TooltipTrigger asChild>
+							<button
+								type="button"
+								onClick={navigation.openTechLeads}
+								aria-label={t({ message: "Tech Leads" })}
+								aria-current={navigation.isTechLeadsOpen ? "page" : undefined}
+								className={cn(
+									"flex size-7 items-center justify-center rounded-md transition-colors",
+									navigation.isTechLeadsOpen
+										? "bg-fill-selected text-muted-foreground"
+										: "text-muted-foreground hover:bg-fill-hover",
+								)}
+							>
+								<Bot className="size-3.5" strokeWidth={1.5} />
+							</button>
+						</TooltipTrigger>
+						<TooltipContent side="right">
+							<Trans>Tech Leads</Trans>
 						</TooltipContent>
 					</Tooltip>
 
@@ -435,6 +458,27 @@ export function DashboardSidebarHeader({
 					</button>
 				)}
 			</div>
+
+			<button
+				type="button"
+				onClick={navigation.openTechLeads}
+				aria-label={t({ message: "Tech Leads" })}
+				aria-current={navigation.isTechLeadsOpen ? "page" : undefined}
+				className={cn(
+					"flex h-7 w-full items-center gap-2 rounded-md px-2 text-[13px] font-medium transition-colors",
+					navigation.isTechLeadsOpen
+						? "bg-fill-selected text-foreground"
+						: "text-muted-foreground hover:bg-fill-hover hover:text-foreground",
+				)}
+			>
+				<Bot
+					className="size-4 shrink-0 text-muted-foreground"
+					strokeWidth={1.5}
+				/>
+				<span {...recordingUnmaskProps} className="flex-1 text-left">
+					<Trans>Tech Leads</Trans>
+				</span>
+			</button>
 
 			<button
 				type="button"

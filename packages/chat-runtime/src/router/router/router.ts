@@ -22,6 +22,7 @@ import {
 	setModeInputSchema,
 	steerSubagentInputSchema,
 	stopBackgroundTaskInputSchema,
+	transitionSessionInputSchema,
 	undoTurnFilesInputSchema,
 	updateQueuedPromptInputSchema,
 } from "@superset/chat/protocol";
@@ -109,6 +110,22 @@ export function createChatRouter(
 						scopeId: workspaceId,
 						cwd,
 						interactive: true,
+					}),
+				);
+			}),
+
+		transitionSession: t.procedure
+			.input(
+				transitionSessionInputSchema.extend({ workspaceId: z.string().min(1) }),
+			)
+			.mutation(async ({ input }) => {
+				const { workspaceId, ...rest } = input;
+				const cwd = await options.resolveCwd(workspaceId);
+				return guarded(() =>
+					runtime.commands.transitionSession({
+						...rest,
+						scopeId: workspaceId,
+						cwd,
 					}),
 				);
 			}),

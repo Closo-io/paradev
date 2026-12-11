@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { errorMessage } from "@superset/i18n/errors";
 import type { RendererContext, WorkspaceStore } from "@superset/panes";
 import {
 	DropdownMenu,
@@ -7,8 +8,18 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@superset/ui/dropdown-menu";
+import { toast } from "@superset/ui/sonner";
 import { cn } from "@superset/ui/utils";
-import { ArrowLeft, ChevronDown, Pencil, Plus, Search } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+	ArrowLeft,
+	ChevronDown,
+	Pencil,
+	Play,
+	Plus,
+	Search,
+	Square,
+} from "lucide-react";
 import {
 	type MouseEvent,
 	type ReactNode,
@@ -16,11 +27,14 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { RenameDialog } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/RenameDialog";
 import type {
 	ChatPaneData,
 	PaneViewerData,
 } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/types";
+import { markChatSessionClosed } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/utils/closedChatSessions";
+import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import type { StoreApi } from "zustand/vanilla";
 import type { SurfaceForkSource } from "../../hooks/useSurfaceFork";
 import { useSurfaceForkSource } from "../../hooks/useSurfaceForkSource";
@@ -62,7 +76,59 @@ export function ChatPaneTitle({
 	const chatKey = data.terminalId;
 	const paneId = context.pane.id;
 	const chatName = context.pane.titleOverride ?? data.chatTitle;
-	const title = chatName ?? t({ message: "Chat" });
+	const { activeHostUrl } = useLocalHostService();
+	const queryClient = useQueryClient();
+	const sessionTitleQuery = useQuery({
+		queryKey: [
+			"chat-session-title",
+			activeHostUrl,
+			workspaceId,
+			data.sessionId,
+		],
+		queryFn: () => {
+			if (!activeHostUrl || !data.sessionId) throw new Error("No chat session");
+			return getHostServiceClientByUrl(activeHostUrl).sessions.get.query({
+				workspaceId,
+				sessionId: data.sessionId,
+			});
+		},
+		enabled: Boolean(activeHostUrl && data.sessionId),
+		staleTime: 10_000,
+	});
+	const sessionTitle = sessionTitleQuery.data?.session?.title?.trim();
+	const title = chatName || sessionTitle || t({ message: "Chat" });
+	const isStopped =
+		sessionTitleQuery.data?.session?.closedByUser === true ||
+		sessionTitleQuery.data?.session?.status === "dead";
+
+	const toggleStopped = async () => {
+		if (!activeHostUrl || !data.sessionId) return;
+		const client = getHostServiceClientByUrl(activeHostUrl);
+		try {
+			if (isStopped) {
+				await client.sessions.resume.mutate({
+					workspaceId,
+					sessionId: data.sessionId,
+				});
+			} else {
+				markChatSessionClosed(data.sessionId);
+				await client.sessions.close.mutate({
+					workspaceId,
+					sessionId: data.sessionId,
+				});
+			}
+			await Promise.all([
+				queryClient.invalidateQueries({ queryKey: ["chat-session-title"] }),
+				queryClient.invalidateQueries({ queryKey: ["project-sessions"] }),
+			]);
+		} catch (error) {
+			toast.error(
+				isStopped
+					? t({ message: `Failed to resume chat: ${errorMessage(error)}` })
+					: t({ message: `Failed to stop chat: ${errorMessage(error)}` }),
+			);
+		}
+	};
 	const path = useChatSubagentStore((state) => state.paths[chatKey] ?? NO_PATH);
 	const openSubagent = useChatSubagentStore((state) => state.open);
 	const [menuOpen, setMenuOpen] = useState(false);
@@ -188,6 +254,16 @@ export function ChatPaneTitle({
 								<Pencil />
 								<Trans>Rename chat</Trans>
 							</DropdownMenuItem>
+							{data.sessionId && (
+								<DropdownMenuItem onSelect={() => void toggleStopped()}>
+									{isStopped ? <Play /> : <Square />}
+									{isStopped ? (
+										<Trans>Resume chat</Trans>
+									) : (
+										<Trans>Stop chat</Trans>
+									)}
+								</DropdownMenuItem>
+							)}
 							<DropdownMenuSeparator />
 							<RecentChatsMenuItems
 								current={data}

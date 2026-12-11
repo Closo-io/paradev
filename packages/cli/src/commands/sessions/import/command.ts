@@ -1,7 +1,11 @@
 import { string } from "@superset/cli-framework";
 import { sessionsImport } from "@superset/tools/operations/sessions/import";
 import { command } from "../../../lib/command";
-import { sessionWorkspaceOptions } from "../../../lib/sessions";
+import {
+	sessionHierarchyFromOptions,
+	sessionHierarchyOptions,
+	sessionWorkspaceOptions,
+} from "../../../lib/sessions";
 import { createCliToolContext, runOperation } from "../../../lib/tool-context";
 
 export default command({
@@ -9,6 +13,7 @@ export default command({
 		"Adopt a session the agent started outside Paradev into a new chat session",
 	options: {
 		...sessionWorkspaceOptions,
+		...sessionHierarchyOptions,
 		agent: string()
 			.required()
 			.desc(
@@ -29,6 +34,7 @@ export default command({
 				workspaceId: options.workspace,
 				agent: options.agent,
 				nativeSessionId: options.nativeSession,
+				hierarchy: sessionHierarchyFromOptions(options),
 			},
 			tools,
 		);

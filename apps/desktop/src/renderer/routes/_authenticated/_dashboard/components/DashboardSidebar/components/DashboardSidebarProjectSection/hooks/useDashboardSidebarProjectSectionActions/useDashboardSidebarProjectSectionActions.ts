@@ -3,6 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { CLOUD_HOST_ID } from "@superset/shared/host-routing";
 import { toast } from "@superset/ui/sonner";
+import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { useMemo, useRef, useState } from "react";
 import { useHostProjects } from "renderer/hooks/host-projects/useHostProjects";
@@ -14,6 +15,11 @@ import {
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { electronTrpcClient } from "renderer/lib/trpc-client";
 import { useDashboardSidebarSectionRename } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/components/DashboardSidebarSectionRenameContext";
+import { useOpenProjectLead } from "renderer/routes/_authenticated/_dashboard/hooks/useOpenProjectLead";
+import type {
+	ProjectSession,
+	SessionProject,
+} from "renderer/routes/_authenticated/_dashboard/hooks/useSessionProjects";
 import { useDashboardSidebarState } from "renderer/routes/_authenticated/hooks/useDashboardSidebarState";
 import { useProjectDeletionHosts } from "renderer/routes/_authenticated/hooks/useProjectDeletionHosts";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
@@ -37,7 +43,9 @@ export function useDashboardSidebarProjectSectionActions({
 	// Prefer the local host when it serves the project (always reachable);
 	// hostIds order is arbitrary and may lead with an offline remote.
 	const { projects: hostProjects } = useHostProjects();
-	const { machineId } = useLocalHostService();
+	const { machineId, activeHostUrl } = useLocalHostService();
+	const queryClient = useQueryClient();
+	const { openProjectLead } = useOpenProjectLead();
 	const projectHostIds = useMemo(
 		() =>
 			hostProjects.find((item) => item.projectKey === project.id)?.hostIds ??
@@ -184,9 +192,31 @@ export function useDashboardSidebarProjectSectionActions({
 
 	// A stand-in repo project has no host checkout to create in; only the
 	// cloud can. Its id is the one the cloud picker gives that repository.
-	const handleNewWorkspace = () => {
+	const handleNewWorkspace = async () => {
 		if (project.kind === "cloud-repo") {
 			openNewWorkspaceForHost(CLOUD_HOST_ID, project.id);
+			return;
+		}
+		if (project.kind === "folder") {
+			if (!activeHostUrl) return;
+			const client = getHostServiceClientByUrl(activeHostUrl);
+			const [folderProject, sessions] = await Promise.all([
+				queryClient.fetchQuery({
+					queryKey: ["session-projects", activeHostUrl],
+					queryFn: () => client.sessionProjects.list.query(),
+				}),
+				queryClient.fetchQuery({
+					queryKey: ["project-sessions", activeHostUrl, project.id],
+					queryFn: () =>
+						client.sessions.listByProject.query({ projectId: project.id }),
+				}),
+			]);
+			const target = (folderProject as SessionProject[]).find(
+				(item) => item.id === project.id,
+			);
+			if (target) {
+				await openProjectLead(target, sessions as ProjectSession[]);
+			}
 			return;
 		}
 		openNewWorkspace(project.id);

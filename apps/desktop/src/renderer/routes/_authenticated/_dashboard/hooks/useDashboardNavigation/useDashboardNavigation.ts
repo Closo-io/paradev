@@ -101,5 +101,8 @@ export function useDashboardNavigation() {
 
 		isPluginsOpen: !!matchRoute({ to: "/plugins", fuzzy: true }),
 		openPlugins: () => navigate({ to: "/plugins" }),
+
+		isTechLeadsOpen: !!matchRoute({ to: "/tech-leads", fuzzy: true }),
+		openTechLeads: () => navigate({ to: "/tech-leads" }),
 	};
 }

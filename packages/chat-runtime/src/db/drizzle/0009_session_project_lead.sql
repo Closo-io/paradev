@@ -1,0 +1,1 @@
+ALTER TABLE `session_projects` ADD `lead_session_id` text;

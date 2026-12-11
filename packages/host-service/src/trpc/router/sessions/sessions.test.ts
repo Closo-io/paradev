@@ -530,4 +530,68 @@ describe("sessions router", () => {
 		expect("notice" in deleted && deleted.notice).toContain("was deleted");
 		expect(launches.at(-1)?.agentConfigId).toBeUndefined();
 	});
+
+	test("transition keeps one titled session without starting a turn, and organize archives it", async () => {
+		const created = await caller.create({
+			workspaceId: WORKSPACE,
+			agent: "claude",
+			prompt: "hello",
+			title: "Original title",
+			projectId: "project",
+		});
+		await waitFor(
+			() => runtime.sessions.get(created.sessionId)?.harnessSessionId != null,
+		);
+		await caller.organize({
+			workspaceId: WORKSPACE,
+			sessionId: created.sessionId,
+			title: "Renamed by user",
+		});
+		const switched = await caller.transition({
+			workspaceId: WORKSPACE,
+			sessionId: created.sessionId,
+			agent: "claude",
+			kind: "resume",
+			notice: "Session resumed (Claude → Claude)",
+		});
+		expect(switched.sessionId).toBe(created.sessionId);
+		expect(runtime.sessions.get(created.sessionId)?.title).toBe(
+			"Renamed by user",
+		);
+
+		const projectRows = await caller.listByProject({
+			projectId: "project",
+		});
+		const listed = projectRows.find(
+			(row) => row.sessionId === created.sessionId,
+		);
+		expect(listed).toMatchObject({
+			title: "Renamed by user",
+			live: true,
+			relationType: "root",
+		});
+
+		await caller.close({
+			workspaceId: WORKSPACE,
+			sessionId: created.sessionId,
+		});
+		await caller.organize({
+			workspaceId: WORKSPACE,
+			sessionId: created.sessionId,
+			archived: true,
+		});
+		expect(runtime.sessions.get(created.sessionId)?.relationType).toBe(
+			"archive",
+		);
+
+		await caller.organize({
+			workspaceId: WORKSPACE,
+			sessionId: created.sessionId,
+			archived: false,
+		});
+		expect(runtime.sessions.get(created.sessionId)).toMatchObject({
+			relationType: "root",
+			parentSessionId: null,
+		});
+	});
 });

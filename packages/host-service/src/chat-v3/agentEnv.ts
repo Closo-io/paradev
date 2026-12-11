@@ -1,3 +1,4 @@
+import { wellKnownAgentBinDirs } from "@superset/agent-setup/agent-binary";
 import {
 	getBinDir,
 	getToolsBinDir,
@@ -35,9 +36,12 @@ function workspacePaths(
 	};
 }
 
-/** Paradev's wrappers first; tools the app installed last, so the user's own win. */
+/** Paradev's wrappers first; tools the app installed and user-level CLI dirs last, so the user's own win. */
 function withAppPathDirs(env: Record<string, string>): Record<string, string> {
-	return withPathDirs(env, { first: [getBinDir()], last: [getToolsBinDir()] });
+	return withPathDirs(env, {
+		first: [getBinDir()],
+		last: [getToolsBinDir(), ...wellKnownAgentBinDirs()],
+	});
 }
 
 function withoutAmbientKeys(

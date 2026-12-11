@@ -25,6 +25,10 @@ export function DraftChat({
 	queued,
 	status,
 	transcript,
+	footer,
+	notice,
+	placeholder,
+	composerHidden = false,
 	workspaceId,
 }: {
 	draftKey: string;
@@ -37,6 +41,12 @@ export function DraftChat({
 	status?: ReactNode;
 	/** The chat so far, when one is known before the agent is. */
 	transcript?: ReactNode;
+	/** Replaces the composer (e.g. the stopped-chat panel). */
+	footer?: ReactNode;
+	/** A banner right above the composer (e.g. resume on first message). */
+	notice?: ReactNode;
+	placeholder?: string;
+	composerHidden?: boolean;
 	workspaceId: string;
 }) {
 	const prompts = useMemo(
@@ -67,28 +77,35 @@ export function DraftChat({
 					) : (
 						<div className="min-h-0 flex-1" />
 					))}
-				<EnvironmentSetupNotice
-					workspaceId={workspaceId}
-					onSetUp={(prompt) => composerRef.current?.insertPrompt(prompt)}
-				/>
-				<WorkDrawer
-					onExit={(exit) =>
-						composerRef.current?.returnFocus(exit === "history")
-					}
-					paneRef={paneRef}
-					ref={drawerRef}
-				/>
-				<Composer
-					availableCommands={NO_COMMANDS}
-					draftKey={draftKey}
-					inputRef={composerRef}
-					isActive={isActive}
-					promptPending={prompts.length > 0}
-					onEnterDrawer={enterDrawer}
-					onOpenHistory={onOpenHistory}
-					onSend={(content) => onQueue(content)}
-					workspaceId={workspaceId}
-				/>
+				{footer}
+				{!composerHidden && (
+					<>
+						{notice}
+						<EnvironmentSetupNotice
+							workspaceId={workspaceId}
+							onSetUp={(prompt) => composerRef.current?.insertPrompt(prompt)}
+						/>
+						<WorkDrawer
+							onExit={(exit) =>
+								composerRef.current?.returnFocus(exit === "history")
+							}
+							paneRef={paneRef}
+							ref={drawerRef}
+						/>
+						<Composer
+							availableCommands={NO_COMMANDS}
+							draftKey={draftKey}
+							inputRef={composerRef}
+							isActive={isActive}
+							placeholder={placeholder}
+							promptPending={prompts.length > 0}
+							onEnterDrawer={enterDrawer}
+							onOpenHistory={onOpenHistory}
+							onSend={(content) => onQueue(content)}
+							workspaceId={workspaceId}
+						/>
+					</>
+				)}
 			</ComposerDropZone>
 		</ChatPaneActionsProvider>
 	);

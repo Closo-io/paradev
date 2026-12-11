@@ -1900,9 +1900,6 @@ msgstr "Een kanaal heeft minstens één beheerder nodig"
 msgid "A channel with this name already exists"
 msgstr "Er bestaat al een kanaal met deze naam"
 
-msgid "A chat can't switch to another provider partway through. Start a fresh {label} chat, or fork this conversation into one. This {currentLabel} chat stays open."
-msgstr "Een chat kan niet halverwege naar een andere provider overstappen. Start een nieuwe {label}-chat of splits dit gesprek af naar een nieuwe chat. Deze {currentLabel}-chat blijft open."
-
 msgid "A chat interface for Claude Code, Codex, OpenCode, and Pi. Picks up your Claude Code sessions."
 msgstr "Een chatinterface voor Claude Code, Codex, OpenCode en Pi. Neemt je Claude Code-sessies over."
 
@@ -1951,6 +1948,9 @@ msgstr "Ik heb de slechte gewoonte om midden in de nacht wakker te worden met ee
 
 msgid "A host must have at least one owner."
 msgstr "Een host moet minstens één eigenaar hebben."
+
+msgid "A lead coordinates one project: it sees its sessions and repositories, plans long-running work and reviews progress."
+msgstr "Een tech lead coördineert een project: hij ziet de sessies en repositories, plant langdurig werk en bewaakt de voortgang."
 
 msgid "A living reference of every component exported from"
 msgstr "Een levende referentie van elk component dat wordt geëxporteerd uit"
@@ -2553,6 +2553,9 @@ msgstr "Agentrun mislukt"
 
 msgid "Agent self-verification"
 msgstr "Zelfverificatie door agents"
+
+msgid "Agent session"
+msgstr "Agentsessie"
 
 msgid "Agent session started"
 msgstr "Agentsessie gestart"
@@ -3259,6 +3262,9 @@ msgstr "{environmentName} archiveren?"
 msgid "Archive automation"
 msgstr "Automatisering archiveren"
 
+msgid "Archive chat"
+msgstr "Chat archiveren"
+
 msgid "Archive environment"
 msgstr "Omgeving archiveren"
 
@@ -3437,6 +3443,9 @@ msgstr "Aspect Ratio"
 
 msgid "Assign"
 msgstr "Toewijzen"
+
+msgid "Assign a lead to coordinate this project's sessions, plan work and report progress here."
+msgstr "Wijs een tech lead toe om de sessies van dit project te coördineren, werk te plannen en voortgang hier te tonen."
 
 msgid "Assign to…"
 msgstr "Toewijzen aan…"
@@ -4914,6 +4923,9 @@ msgstr "Klik hier als je niet wordt doorgestuurd"
 msgid "Click the “↑ update” pill to see the pre-update confirm"
 msgstr "Klik op ‘↑ update’ om de bevestiging vóór de update te bekijken"
 
+msgid "Click the icon to customize the project's icon and color"
+msgstr "Klik op het pictogram om het icoon en de kleur van het project aan te passen"
+
 msgid "Click to copy"
 msgstr "Klik om te kopiëren"
 
@@ -5309,6 +5321,9 @@ msgstr "Project inklappen"
 
 msgid "Collapse thread"
 msgstr "Thread inklappen"
+
+msgid "Collapse transition details"
+msgstr "Overgangsgegevens samenvouwen"
 
 msgid "Collapse workspace"
 msgstr "Werkruimte inklappen"
@@ -5723,6 +5738,9 @@ msgstr "Verbonden accounts"
 msgid "Connected as"
 msgstr "Verbonden als"
 
+msgid "Connected repositories"
+msgstr "Gekoppelde repositories"
+
 msgid "Connected to"
 msgstr "Verbonden met"
 
@@ -5850,6 +5868,9 @@ msgstr "Contextvenster"
 msgid "Context window: {percent} used"
 msgstr "Contextvenster: {percent} gebruikt"
 
+msgid "Continuation"
+msgstr "Vervolg"
+
 msgid "Continue"
 msgstr "Doorgaan"
 
@@ -5859,6 +5880,9 @@ msgstr "Doorgaan"
 
 msgid "Continue in browser"
 msgstr "Doorgaan in de browser"
+
+msgid "Continue in Kimi"
+msgstr "Doorgaan in Kimi"
 
 msgid "Continue in your browser"
 msgstr "Ga verder in je browser"
@@ -5894,6 +5918,14 @@ msgstr "Doorgaan met Google"
 
 msgid "Continued"
 msgstr "Hervat"
+
+#. placeholder {0}: handoff.fromLabel
+msgid "Continued from {0} — full transcript handed over"
+msgstr "Voortgezet vanuit {0} — volledig transcript overgedragen"
+
+#. placeholder {0}: handoff.toLabel
+msgid "Continued in {0}"
+msgstr "Voortgezet in {0}"
 
 msgid "Continuing an agent session requires a pinned workspace"
 msgstr "Een agentsessie voortzetten vereist een vastgezette workspace"
@@ -6966,6 +6998,9 @@ msgstr "Groep <0>\"{name}\"</0> maken"
 msgid "Create issue"
 msgstr "Issue aanmaken"
 
+msgid "Create lead"
+msgstr "Tech lead maken"
+
 msgid "Create Linear issue"
 msgstr "Linear-issue aanmaken"
 
@@ -7119,6 +7154,10 @@ msgid "Created project"
 msgstr "Project aangemaakt"
 
 msgctxt "Paradev tool"
+msgid "Created session project"
+msgstr "Sessieproject gemaakt"
+
+msgctxt "Paradev tool"
 msgid "Created task"
 msgstr "Taak aangemaakt"
 
@@ -7153,6 +7192,9 @@ msgctxt "Paradev tool"
 msgid "Creating environment"
 msgstr "Omgeving aanmaken"
 
+msgid "Creating lead…"
+msgstr "Tech lead wordt gemaakt…"
+
 msgid "Creating PR..."
 msgstr "PR wordt aangemaakt…"
 
@@ -7165,6 +7207,10 @@ msgstr "Sandbox aanmaken"
 
 msgid "Creating session"
 msgstr "Sessie aanmaken"
+
+msgctxt "Paradev tool"
+msgid "Creating session project"
+msgstr "Sessieproject maken"
 
 msgid "Creating session: {name}"
 msgstr "Sessie aanmaken: {name}"
@@ -8683,6 +8729,9 @@ msgstr "Gebeurtenislog"
 msgid "Event triggered"
 msgstr "Gebeurtenis getriggerd"
 
+msgid "events"
+msgstr "gebeurtenissen"
+
 msgid "Every {day}"
 msgstr "Elke {day}"
 
@@ -8853,6 +8902,9 @@ msgstr "Rechterpaneel uitvouwen tot het hele venster, of herstellen"
 msgid "Expand thread"
 msgstr "Thread uitklappen"
 
+msgid "Expand transition details"
+msgstr "Overgangsgegevens uitvouwen"
+
 msgid "Expand voice"
 msgstr "Spraak uitvouwen"
 
@@ -9017,6 +9069,10 @@ msgstr "Verbinden met Notion mislukt. Probeer het opnieuw."
 msgid "Failed to connect to Slack. Please try again."
 msgstr "Verbinden met Slack mislukt. Probeer het opnieuw."
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to continue in Kimi: {0}"
+msgstr "Doorgaan in Kimi mislukt: {0}"
+
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
@@ -9052,6 +9108,10 @@ msgstr "Aanmaken van automatisering mislukt"
 
 msgid "Failed to create item"
 msgstr "Aanmaken van item mislukt"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to create lead: {0}"
+msgstr "Tech lead maken mislukt: {0}"
 
 msgid "Failed to create Linear issue"
 msgstr "Linear-issue aanmaken mislukt"
@@ -9163,6 +9223,10 @@ msgstr "Uitloggen mislukt. Probeer het opnieuw."
 msgid "Failed to move automation"
 msgstr "Automatisering kon niet worden verplaatst"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open chat: {0}"
+msgstr "Kan chat niet openen: {0}"
+
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
 msgstr "Openen van bestand mislukt: {0}"
@@ -9177,6 +9241,10 @@ msgstr "Openen in externe editor mislukt"
 msgid "Failed to open in Finder: {0}"
 msgstr "Openen in Finder mislukt: {0}"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open lead: {0}"
+msgstr "Tech lead openen mislukt: {0}"
+
 #. placeholder {0}: error.message
 msgid "Failed to open new window: {0}"
 msgstr "Openen van nieuw venster mislukt: {0}"
@@ -9187,6 +9255,10 @@ msgstr "Openen van nieuw venster mislukt: {message}"
 #. placeholder {0}: error.message
 msgid "Failed to open: {0}"
 msgstr "Openen mislukt: {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to organize session: {0}"
+msgstr "Sessie organiseren mislukt: {0}"
 
 msgid "Failed to post reply"
 msgstr "Antwoord plaatsen mislukt"
@@ -9224,6 +9296,10 @@ msgstr "Host hernoemen mislukt"
 
 msgid "Failed to rename session"
 msgstr "Naam van de sessie wijzigen mislukt"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to rename session: {0}"
+msgstr "Sessie hernoemen mislukt: {0}"
 
 msgid "Failed to rename workspace"
 msgstr "Workspace hernoemen mislukt"
@@ -9264,6 +9340,10 @@ msgstr "Herstellen van standaardwaarden mislukt"
 #. placeholder {0}: candidate.agentLabel
 msgid "Failed to resume {0}"
 msgstr "Hervatten van {0} mislukt"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to resume chat: {0}"
+msgstr "Chat hervatten mislukt: {0}"
 
 msgid "Failed to reveal in Finder"
 msgstr "Tonen in Finder mislukt"
@@ -9329,6 +9409,10 @@ msgstr "Registreren mislukt. Probeer het opnieuw."
 msgid "Failed to start the selected automations"
 msgstr "Kan de geselecteerde automatiseringen niet starten"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to stop chat: {0}"
+msgstr "Chat stoppen mislukt: {0}"
+
 msgid "Failed to stop workspace run command"
 msgstr "Stoppen van het run-commando mislukt"
 
@@ -9347,6 +9431,10 @@ msgstr "Bijwerken van avatar mislukt"
 msgid "Failed to update branch prefix"
 msgstr "Bijwerken van branchprefix mislukt"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to update chat archive: {0}"
+msgstr "Kan chatarchief niet bijwerken: {0}"
+
 msgid "Failed to update environment variable"
 msgstr "Kan omgevingsvariabele niet bijwerken"
 
@@ -9356,11 +9444,19 @@ msgstr "Bijwerken van hooks mislukt"
 msgid "Failed to update language"
 msgstr "Bijwerken van taal mislukt"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to update lead: {0}"
+msgstr "Tech lead bijwerken mislukt: {0}"
+
 msgid "Failed to update logo"
 msgstr "Bijwerken van logo mislukt"
 
 msgid "Failed to update name"
 msgstr "Bijwerken van naam mislukt"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to update project: {0}"
+msgstr "Project bijwerken mislukt: {0}"
 
 msgid "Failed to update role"
 msgstr "Rol bijwerken mislukt"
@@ -9397,6 +9493,10 @@ msgstr "Workspace bijwerken mislukt"
 
 msgid "Failed to upload avatar"
 msgstr "Uploaden van avatar mislukt"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to upload icon: {0}"
+msgstr "Icoon uploaden mislukt: {0}"
 
 msgid "Failed to upload logo"
 msgstr "Uploaden van logo mislukt"
@@ -9866,11 +9966,11 @@ msgstr "Foreign key"
 msgid "Forget {domain}"
 msgstr "{domain} vergeten"
 
+msgid "Fork"
+msgstr "Fork"
+
 msgid "Fork args"
 msgstr "Fork-argumenten"
-
-msgid "Fork conversation"
-msgstr "Gesprek afsplitsen"
 
 msgid "Fork into Chat"
 msgstr "Afsplitsen naar chat"
@@ -10353,6 +10453,9 @@ msgstr "Helft van de gemergede wijzigingen is agentcode zonder bewerkingen"
 
 msgid "Hand the browser to your agent."
 msgstr "Geef de browser aan je agent."
+
+msgid "Handed-over context"
+msgstr "Overgedragen context"
 
 msgid "Handing to agent…"
 msgstr "Overdragen aan agent…"
@@ -10902,6 +11005,10 @@ msgid "Imported {joinedMessages}"
 msgstr "{joinedMessages} geïmporteerd"
 
 msgctxt "Paradev tool"
+msgid "Imported chat archive"
+msgstr "Chatarchief geïmporteerd"
+
+msgctxt "Paradev tool"
 msgid "Imported chat session"
 msgstr "Chatsessie geïmporteerd"
 
@@ -10910,6 +11017,10 @@ msgstr "Geïmporteerd uit Linear"
 
 msgid "Imported to tasks"
 msgstr "Geïmporteerd naar taken"
+
+msgctxt "Paradev tool"
+msgid "Importing chat archive"
+msgstr "Chatarchief importeren"
 
 msgctxt "Paradev tool"
 msgid "Importing chat session"
@@ -11016,6 +11127,9 @@ msgstr "Inbegrepen in het abonnement"
 
 msgid "Includes the Paradev-specific box variant"
 msgstr "Inclusief de Paradev-specifieke box-variant"
+
+msgid "Including nested sub-sessions:"
+msgstr "Inclusief geneste subsessies:"
 
 msgid "including thread replies"
 msgstr "inclusief antwoorden in threads"
@@ -11642,6 +11756,9 @@ msgstr "Een paar TODO's wegwerken"
 msgid "Knowledge"
 msgstr "Kennis"
 
+msgid "Knows the project's sessions, repositories and goals"
+msgstr "Kent de sessies, repositories en doelen van het project"
+
 msgid "Label"
 msgstr "Label"
 
@@ -12108,6 +12225,10 @@ msgid "Listed pull requests"
 msgstr "Pull requests weergegeven"
 
 msgctxt "Paradev tool"
+msgid "Listed session projects"
+msgstr "Sessieprojecten weergegeven"
+
+msgctxt "Paradev tool"
 msgid "Listed task statuses"
 msgstr "Taakstatussen weergegeven"
 
@@ -12211,6 +12332,10 @@ msgctxt "Paradev tool"
 msgid "Listing pull requests"
 msgstr "Pull requests weergeven"
 
+msgctxt "Paradev tool"
+msgid "Listing session projects"
+msgstr "Sessieprojecten weergeven"
+
 msgid "Listing sessions"
 msgstr "Sessies weergeven"
 
@@ -12286,6 +12411,9 @@ msgstr "Laden"
 msgid "Loading and in-flight activity indicators"
 msgstr "Laad- en activiteitsindicatoren"
 
+msgid "Loading automations…"
+msgstr "Automatiseringen laden…"
+
 msgid "Loading changes..."
 msgstr "Wijzigingen laden..."
 
@@ -12318,6 +12446,9 @@ msgstr "GitHub-details laden"
 
 msgid "Loading groups…"
 msgstr "Groepen laden…"
+
+msgid "Loading history…"
+msgstr "Geschiedenis laden…"
 
 msgid "Loading issue…"
 msgstr "Issue laden…"
@@ -12352,6 +12483,9 @@ msgstr "Pull request laden…"
 msgid "Loading pull requests…"
 msgstr "Pull requests laden…"
 
+msgid "Loading recent messages…"
+msgstr "Recente berichten laden…"
+
 msgid "Loading repositories"
 msgstr "Repository's laden"
 
@@ -12360,6 +12494,9 @@ msgstr "Repository's laden..."
 
 msgid "Loading review..."
 msgstr "Review laden..."
+
+msgid "Loading run…"
+msgstr "Uitvoering laden…"
 
 msgid "Loading terminal scripts..."
 msgstr "Terminalscripts laden..."
@@ -12600,6 +12737,9 @@ msgstr "Beheerde agentaccounts in Orca. Log opnieuw in bij elke agent"
 
 msgid "Manual"
 msgstr "Handmatig"
+
+msgid "Manual or event trigger"
+msgstr "Handmatig of gebeurtenis"
 
 msgid "Manual order"
 msgstr "Handmatige volgorde"
@@ -13120,6 +13260,9 @@ msgstr "Naar groep verplaatsen"
 msgid "Move to group…"
 msgstr "Naar groep verplaatsen…"
 
+msgid "Move to project"
+msgstr "Naar project verplaatsen"
+
 msgid "Move to Right Side"
 msgstr "Naar rechts verplaatsen"
 
@@ -13144,8 +13287,16 @@ msgstr "\"{name}\" verplaatst naar {group}"
 msgid "Moved {name} to {destination}"
 msgstr "{name} verplaatst naar {destination}"
 
+msgctxt "Paradev tool"
+msgid "Moved chat session"
+msgstr "Chatsessie verplaatst"
+
 msgid "Moving {name} to {destination}"
 msgstr "{name} wordt verplaatst naar {destination}"
+
+msgctxt "Paradev tool"
+msgid "Moving chat session"
+msgstr "Chatsessie verplaatsen"
 
 msgid "Moving its terminals…"
 msgstr "Terminals worden verplaatst…"
@@ -13291,6 +13442,9 @@ msgstr "Wacht op jou"
 
 msgid "Nerd Fonts"
 msgstr "Nerd Fonts"
+
+msgid "Nest under session"
+msgstr "Onder sessie nesten"
 
 msgid "Network"
 msgstr "Netwerk"
@@ -13615,6 +13769,9 @@ msgstr "Geen bijlagen"
 msgid "No authors found."
 msgstr "Geen auteurs gevonden."
 
+msgid "No automations linked to this project's repositories or sessions yet."
+msgstr "Nog geen automatiseringen gekoppeld aan de repositories of sessies van dit project."
+
 msgid "No automations match"
 msgstr "Geen overeenkomende automatiseringen"
 
@@ -13754,6 +13911,9 @@ msgstr "Er zijn geen omgevingen aan dit project gekoppeld."
 
 msgid "No environments yet."
 msgstr "Nog geen omgevingen. Maak er een aan om er een cloudwerkruimte vanaf te starten."
+
+msgid "No events recorded for this run."
+msgstr "Geen gebeurtenissen vastgelegd voor deze uitvoering."
 
 msgid "No events yet"
 msgstr "Nog geen gebeurtenissen"
@@ -13920,6 +14080,9 @@ msgstr "Geen gemergede pull requests."
 msgid "No messages yet"
 msgstr "Nog geen berichten"
 
+msgid "No messages yet. Open the lead and give it a goal."
+msgstr "Nog geen berichten. Open de lead en geef hem een doel."
+
 msgid "No mobile simulator available here. This needs either an EAS simulator on a cloud sandbox or a local iOS/Android toolchain."
 msgstr "Hier is geen mobiele simulator beschikbaar. Hiervoor is een EAS-simulator in een cloudsandbox of een lokale iOS/Android-toolchain nodig."
 
@@ -14014,6 +14177,9 @@ msgstr "Geen project"
 msgid "No project available"
 msgstr "Geen project beschikbaar"
 
+msgid "No project lead yet"
+msgstr "Nog geen tech lead voor dit project"
+
 msgid "No project selected"
 msgstr "Geen project geselecteerd"
 
@@ -14065,11 +14231,20 @@ msgstr "Geen pull requests gevonden."
 msgid "No release notes at {url}"
 msgstr "Geen releasenotes op {url}"
 
+msgid "No repositories connected"
+msgstr "Geen repositories gekoppeld"
+
+msgid "No repositories connected."
+msgstr "Geen repositories gekoppeld."
+
 msgid "No repositories found."
 msgstr "Geen repositories gevonden."
 
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "Geen repository's gevonden. Controleer of je GitHub App toegang heeft tot repository's."
+
+msgid "No repositories in project"
+msgstr "Geen repositories in project"
 
 msgid "No repositories yet."
 msgstr "Nog geen repository's."
@@ -14109,6 +14284,15 @@ msgstr "Nog geen screenshots"
 
 msgid "No sessions"
 msgstr "Geen sessies"
+
+msgid "No sessions are waiting for your answer right now."
+msgstr "Momenteel wacht geen sessie op jouw antwoord."
+
+msgid "No sessions in this project yet"
+msgstr "Nog geen sessies in dit project"
+
+msgid "No sessions in this project yet."
+msgstr "Nog geen sessies in dit project."
 
 msgid "No sessions running"
 msgstr "Geen sessies actief"
@@ -14214,6 +14398,9 @@ msgstr "Nog geen versies"
 
 msgid "No versions yet."
 msgstr "Nog geen versies."
+
+msgid "No workspace projects yet. Create a folder project to assign a lead."
+msgstr "Nog geen projecten. Maak een mapproject om een tech lead toe te wijzen."
 
 msgid "No workspace run command configured"
 msgstr "Geen run-commando voor de werkruimte geconfigureerd"
@@ -14865,9 +15052,6 @@ msgstr "Open een map waarin je al werkt. Je kunt er later meer toevoegen."
 msgid "Open a multiline prompt composer for the active terminal"
 msgstr "Een prompt-editor met meerdere regels openen voor de actieve terminal"
 
-msgid "Open a new {label} chat?"
-msgstr "Nieuwe {label}-chat openen?"
-
 msgid "Open a pull request that adds it to the Paradev repository. We review it and add it to the marketplace."
 msgstr "Open een pull request die hem toevoegt aan de Paradev-repository. We beoordelen hem en voegen hem toe aan de marketplace."
 
@@ -14913,6 +15097,9 @@ msgstr "Wijzigingen openen"
 msgid "Open Changes"
 msgstr "Wijzigingen openen"
 
+msgid "Open chat"
+msgstr "Chat openen"
+
 msgid "Open Chat"
 msgstr "Chat openen"
 
@@ -14930,6 +15117,9 @@ msgstr "Opdrachtenpalet openen"
 
 msgid "Open comment on GitHub"
 msgstr "Opmerking openen op GitHub"
+
+msgid "Open dashboard"
+msgstr "Dashboard openen"
 
 msgid "Open DevTools"
 msgstr "DevTools openen"
@@ -15098,6 +15288,9 @@ msgstr "Issue openen in GitHub"
 msgid "Open issue in Linear"
 msgstr "Issue openen in Linear"
 
+msgid "Open lead"
+msgstr "Tech lead openen"
+
 msgid "Open leaderboard"
 msgstr "Ranglijst openen"
 
@@ -15122,6 +15315,9 @@ msgstr "Menu openen"
 
 msgid "Open navigation"
 msgstr "Navigatie openen"
+
+msgid "Open now"
+msgstr "Nu geopend"
 
 msgid "Open on GitHub"
 msgstr "Openen op GitHub"
@@ -15446,6 +15642,14 @@ msgstr "Organisatie: <0>{0}</0>"
 
 msgid "Organize your work into teams. Tasks and integrations can sync per-team."
 msgstr "Organiseer je werk in teams. Taken en integraties kunnen per team synchroniseren."
+
+msgctxt "Paradev tool"
+msgid "Organized chat session"
+msgstr "Chatsessie georganiseerd"
+
+msgctxt "Paradev tool"
+msgid "Organizing chat session"
+msgstr "Chatsessie organiseren"
 
 msgid "Originals"
 msgstr "Originelen"
@@ -16219,6 +16423,9 @@ msgstr "De tooltip-refactor plannen"
 msgid "Plans"
 msgstr "Plannen"
 
+msgid "Plans across sessions, tracks tasks and reviews progress"
+msgstr "Plant over sessies heen, volgt taken en voortgang"
+
 msgid "Plant Floor"
 msgstr "Werkvloer"
 
@@ -16636,6 +16843,9 @@ msgstr "Project: {0}"
 msgid "Project is already at that location"
 msgstr "Project staat al op die locatie"
 
+msgid "Project lead"
+msgstr "Project-tech-lead"
+
 msgid "Project lifecycle scripts"
 msgstr "Lifecycle-scripts van het project"
 
@@ -16666,6 +16876,9 @@ msgstr "Project klaar. Open het via de zijbalk."
 #. placeholder {0}: result.repoPath
 msgid "Project relocated to {0}"
 msgstr "Project verplaatst naar {0}"
+
+msgid "Project repositories"
+msgstr "Projectrepositories"
 
 #. placeholder {0}: result.repoPath
 msgid "Project set up at {0}"
@@ -16698,6 +16911,9 @@ msgstr "De host van het project is onbereikbaar. Naam kan nu niet worden gewijzi
 
 msgid "Projects"
 msgstr "Projecten"
+
+msgid "Promote to root"
+msgstr "Naar hoofdniveau verplaatsen"
 
 msgid "Prompt"
 msgstr "Prompt"
@@ -16737,6 +16953,12 @@ msgstr "Eigenschappen"
 
 msgid "Provide either id or slug"
 msgstr "Geef een id of een slug op"
+
+msgid "Provider changed: {fromLabel} → {toLabel}"
+msgstr "Provider gewijzigd: {fromLabel} → {toLabel}"
+
+msgid "Provider changed: Claude Code → Kimi Code"
+msgstr "Provider gewijzigd: Claude Code → Kimi Code"
 
 msgctxt "cloud workspace status"
 msgid "Provisioning"
@@ -17307,6 +17529,9 @@ msgstr "Recente facturen"
 
 msgid "Recent prompts"
 msgstr "Recente prompts"
+
+msgid "Recent sessions"
+msgstr "Recente sessies"
 
 msgid "Recently deleted"
 msgstr "Onlangs verwijderd"
@@ -18128,6 +18353,9 @@ msgstr "Standaard herstellen"
 msgid "Restore defaults"
 msgstr "Standaardwaarden herstellen"
 
+msgid "Restore from archive"
+msgstr "Herstellen uit archief"
+
 msgid "Restore plan"
 msgstr "Plan herstellen"
 
@@ -18241,6 +18469,9 @@ msgstr "Hervatten bij reset"
 msgid "Resume automation"
 msgstr "Automatisering hervatten"
 
+msgid "Resume chat"
+msgstr "Chat hervatten"
+
 msgctxt "Paradev tool"
 msgid "Resumed automation"
 msgstr "Automatisering hervat"
@@ -18266,6 +18497,9 @@ msgstr "Chatsessie hervatten"
 
 msgid "Resuming in {resumeSeconds}s"
 msgstr "Wordt hervat over {resumeSeconds} s"
+
+msgid "Resuming the agent…"
+msgstr "Agent wordt hervat…"
 
 msgid "Retry"
 msgstr "Opnieuw"
@@ -19527,6 +19761,9 @@ msgstr "Sessie beëindigd"
 msgid "Session ended. Press Enter to start a new shell."
 msgstr "Sessie beëindigd. Druk op Enter om een nieuwe shell te starten."
 
+msgid "Session history"
+msgstr "Sessiegeschiedenis"
+
 msgctxt "cloud workspace boot"
 msgid "Session limit"
 msgstr "Sessielimiet"
@@ -19543,6 +19780,9 @@ msgstr "Sessienotities en context."
 msgid "Session renamed to {trimmed}"
 msgstr "Sessienaam gewijzigd in {trimmed}"
 
+msgid "Session resumed ({fromLabel} → {toLabel})"
+msgstr "Sessie hervat ({fromLabel} → {toLabel})"
+
 msgid "Session snapshots & revert"
 msgstr "Sessiesnapshots en terugdraaien"
 
@@ -19555,6 +19795,9 @@ msgstr "Sessies"
 #. placeholder {0}: detail.sessions.length
 msgid "Sessions · top {0} by cost"
 msgstr "Sessies · top {0} op kosten"
+
+msgid "Sessions waiting for input"
+msgstr "Sessies wachten op antwoord"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -19802,6 +20045,9 @@ msgstr "Tonen"
 #. placeholder {0}: formatNumber(moreCount)
 msgid "Show {0} more"
 msgstr "Nog {0} tonen"
+
+msgid "Show 10 more · {remaining} left"
+msgstr "10 meer tonen · {remaining} over"
 
 msgid "Show a confirmation dialog when quitting the app"
 msgstr "Toon een bevestiging bij het afsluiten van de app"
@@ -20893,6 +21139,9 @@ msgstr "{label} stoppen"
 msgid "Stop {name}"
 msgstr "{name} stoppen"
 
+msgid "Stop chat"
+msgstr "Chat stoppen"
+
 msgid "Stop dictation"
 msgstr "Dicteren stoppen"
 
@@ -20971,6 +21220,9 @@ msgstr "Gestructureerde voortgang: gedachtegang, taken, plannen"
 
 msgid "Subagent"
 msgstr "Subagent"
+
+msgid "Subagent runs"
+msgstr "Subagent-uitvoeringen"
 
 msgid "Subagents"
 msgstr "Subagents"
@@ -21439,6 +21691,15 @@ msgstr "Teardown beëindigd door signaal {signal}"
 msgid "Teardown timed out after {seconds}s"
 msgstr "Teardown is na {seconds}s verlopen"
 
+msgid "Tech Lead report"
+msgstr "Tech-leadrapport"
+
+msgid "Tech Leads"
+msgstr "Tech Leads"
+
+msgid "Technical agent and workflow runs inside this chat. Read-only; open one in a tab to inspect or continue it."
+msgstr "Technische agent- en workflow-uitvoeringen in deze chat. Alleen-lezen; open er een in een tabblad om te inspecteren of voort te zetten."
+
 msgid "Technical interview"
 msgstr "Technisch interview"
 
@@ -21692,6 +21953,9 @@ msgstr "De chat krijgt dan een herinnering"
 msgid "The chat stays as it is. Files edited since this turn, by anyone, are left alone and listed."
 msgstr "De chat blijft zoals hij is. Bestanden die sinds deze beurt door wie dan ook zijn bewerkt, blijven ongemoeid en worden vermeld."
 
+msgid "The chat will resume when you send your first message."
+msgstr "De chat wordt hervat wanneer je je eerste bericht verstuurt."
+
 msgid "the cloud"
 msgstr "de cloud"
 
@@ -21929,6 +22193,10 @@ msgstr "De naam staat in de zijbalk."
 
 msgid "The network connection changed"
 msgstr "De netwerkverbinding is gewijzigd"
+
+#. placeholder {0}: pendingProviderSwitch.toLabel
+msgid "The next message will continue this chat in {0}."
+msgstr "Het volgende bericht gaat verder met deze chat in {0}."
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "De open-source werkruimte voor Claude Code, Codex en elke andere agent. Lokaal of in de cloud."
@@ -22233,6 +22501,9 @@ msgstr "Dit kan niet ongedaan worden gemaakt."
 msgid "This channel is archived"
 msgstr "Dit kanaal is gearchiveerd"
 
+msgid "This chat continued in a terminal. History is read-only here."
+msgstr "Deze chat is voortgezet in een terminal. De geschiedenis is hier alleen-lezen."
+
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "Deze chat kon niet hierheen worden verplaatst. Hij staat nog in de werkruimte waar hij vandaan kwam."
 
@@ -22256,6 +22527,9 @@ msgstr "Deze chat is gestopt omdat het gesprek in een terminal verderging."
 
 msgid "This chat was stopped."
 msgstr "Deze chat is gestopt."
+
+msgid "This chat was stopped. You can read the full history."
+msgstr "Deze chat is gestopt. Je kunt de volledige geschiedenis lezen."
 
 msgid "This chat's rules"
 msgstr "Regels van deze chat"
@@ -22915,6 +23189,9 @@ msgstr "Totale kosten"
 msgid "Total due"
 msgstr "Totaal te betalen"
 
+msgid "Total sessions"
+msgstr "Totaal aantal sessies"
+
 msgid "Total spend"
 msgstr "Totale uitgaven"
 
@@ -23304,6 +23581,12 @@ msgstr "Onbeperkt"
 msgid "Unlimited members"
 msgstr "Onbeperkt aantal leden"
 
+msgid "Unlink"
+msgstr "Loskoppelen"
+
+msgid "Unlink lead"
+msgstr "Lead loskoppelen"
+
 msgid "Unlink project"
 msgstr "Project ontkoppelen"
 
@@ -23375,6 +23658,9 @@ msgstr "Naamloze pagina"
 
 msgid "Untitled script"
 msgstr "Naamloos script"
+
+msgid "Untitled session"
+msgstr "Sessie zonder titel"
 
 msgid "Untitled workspace"
 msgstr "Naamloze werkruimte"
@@ -23518,6 +23804,10 @@ msgid "Updated just now from {0}."
 msgstr "Zojuist bijgewerkt vanaf {0}."
 
 msgctxt "Paradev tool"
+msgid "Updated project repositories"
+msgstr "Projectrepository's bijgewerkt"
+
+msgctxt "Paradev tool"
 msgid "Updated task"
 msgstr "Taak bijgewerkt"
 
@@ -23535,6 +23825,10 @@ msgstr "Automatisering bijwerken"
 msgctxt "Paradev tool"
 msgid "Updating environment"
 msgstr "Omgeving bijwerken"
+
+msgctxt "Paradev tool"
+msgid "Updating project repositories"
+msgstr "Projectrepository's bijwerken"
 
 msgctxt "Paradev tool"
 msgid "Updating task"
@@ -23577,6 +23871,9 @@ msgstr "Upgrade je abonnement"
 
 msgid "Upload files"
 msgstr "Bestanden uploaden"
+
+msgid "Upload image"
+msgstr "Afbeelding uploaden"
 
 msgid "Upload image…"
 msgstr "Afbeelding uploaden…"
@@ -23999,6 +24296,9 @@ msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Wachten op agent"
 
+msgid "Waiting for answer"
+msgstr "Wachten op antwoord"
+
 msgid "Waiting for approval…"
 msgstr "Wachten op goedkeuring…"
 
@@ -24007,6 +24307,9 @@ msgstr "Wachten op checks"
 
 msgid "Waiting for GitHub…"
 msgstr "Wachten op GitHub…"
+
+msgid "Waiting for input"
+msgstr "Wacht op antwoord"
 
 msgid "Waiting for it to connect…"
 msgstr "Wachten op verbinding…"
@@ -24454,6 +24757,9 @@ msgstr "{0} min {1} s gewerkt"
 msgid "Worked for {seconds}s"
 msgstr "{seconds} s gewerkt"
 
+msgid "Workflow"
+msgstr "Workflow"
+
 msgid "Workflow run completed…"
 msgstr "Workflow-run afgerond…"
 
@@ -24618,6 +24924,13 @@ msgstr "Schrijf een opmerking…"
 
 msgid "Write a message first"
 msgstr "Schrijf eerst een bericht"
+
+#. placeholder {0}: pendingProviderSwitch.toLabel
+msgid "Write a message to continue in {0}…"
+msgstr "Schrijf een bericht om door te gaan in {0}…"
+
+msgid "Write a message to resume this chat…"
+msgstr "Schrijf een bericht om deze chat te hervatten…"
 
 msgid "Write a note and pick an agent. Your note arrives with the element's code and a cropped screenshot."
 msgstr "Schrijf een notitie en kies een agent. Je notitie komt aan met de code van het element en een bijgesneden screenshot."

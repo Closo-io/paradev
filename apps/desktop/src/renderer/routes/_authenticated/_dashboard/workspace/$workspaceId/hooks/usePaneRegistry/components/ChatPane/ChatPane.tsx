@@ -1,6 +1,10 @@
+import { useLingui } from "@lingui/react/macro";
 import type { RendererContext } from "@superset/panes";
+import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useMemo, useRef } from "react";
 import { LinkHoverHint } from "renderer/lib/clickPolicy";
+import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+import { SessionRunsBar } from "renderer/routes/_authenticated/_dashboard/components/SessionRunsBar";
 import type { OpenReviewDiff } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/useReviewCommentNavigation";
 import { useRightPaneLinkTarget } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/providers/RightPaneLinkTargetProvider";
 import type {
@@ -9,6 +13,7 @@ import type {
 	PaneViewerData,
 } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/types";
 import { openFilePathsIn } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/utils/openFilePathsIn";
+import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import {
 	attachCloudLaunch,
 	isCloudLaunchHeld,
@@ -45,6 +50,9 @@ export function ChatPane({
 	onRevealPath: (path: string, options?: { isDirectory?: boolean }) => void;
 }) {
 	const data = ctx.pane.data as ChatPaneData;
+	const { t } = useLingui();
+	const { activeHostUrl } = useLocalHostService();
+	const queryClient = useQueryClient();
 	const openPage = useOpenChatPage(ctx.store);
 	const { hint, showHint } = useLinkClickHint();
 	const openLink = useOpenChatLink({
@@ -144,157 +152,232 @@ export function ChatPane({
 	}
 
 	return (
-		<>
-			<AcpChatPane
-				key={`${data.draftId ?? data.terminalId}:${data.agent?.id}`}
-				agent={data.agent}
-				awaitingMove={data.awaitingMove}
-				onMoveArrived={() => {
-					const { awaitingMove: _arrived, ...rest } = latest.current;
-					latest.current = rest;
-					ctx.actions.updateData(rest);
-				}}
-				draftId={data.draftId}
-				isActive={ctx.isActive}
-				onPendingPromptsSent={clearPendingPrompts}
-				onLaunchPromptDelivered={clearLaunchPrompt}
-				onLaunchMoved={(sessionId) => {
-					latest.current = {
-						...latest.current,
-						sessionId,
-						launchSessionId: sessionId,
-					};
-					ctx.actions.updateData(latest.current);
-				}}
-				onLaunchedInTerminal={() => {
-					if (
-						pendingPrompts.length > 0 ||
-						hasComposerDraft(chatDraftKey(data.draftId ?? data.terminalId))
-					) {
-						latest.current = releaseCloudLaunch(latest.current);
+		<div className="flex h-full min-h-0 w-full min-w-0 flex-col">
+			<div className="relative min-h-0 flex-1">
+				<AcpChatPane
+					key={`${data.draftId ?? data.terminalId}:${data.agent?.id}`}
+					agent={data.agent}
+					awaitingMove={data.awaitingMove}
+					onMoveArrived={() => {
+						const { awaitingMove: _arrived, ...rest } = latest.current;
+						latest.current = rest;
+						ctx.actions.updateData(rest);
+					}}
+					draftId={data.draftId}
+					isActive={ctx.isActive}
+					onPendingPromptsSent={clearPendingPrompts}
+					onLaunchPromptDelivered={clearLaunchPrompt}
+					onLaunchMoved={(sessionId) => {
+						latest.current = {
+							...latest.current,
+							sessionId,
+							launchSessionId: sessionId,
+						};
 						ctx.actions.updateData(latest.current);
-						return;
-					}
-					store
-						.getState()
-						.replaceState((state) =>
-							attachCloudLaunch(state, paneId, data.terminalId),
+					}}
+					onLaunchedInTerminal={() => {
+						if (
+							pendingPrompts.length > 0 ||
+							hasComposerDraft(chatDraftKey(data.draftId ?? data.terminalId))
+						) {
+							latest.current = releaseCloudLaunch(latest.current);
+							ctx.actions.updateData(latest.current);
+							return;
+						}
+						store
+							.getState()
+							.replaceState((state) =>
+								attachCloudLaunch(state, paneId, data.terminalId),
+							);
+					}}
+					onQueuePrompt={(content) => {
+						latest.current = {
+							...latest.current,
+							queuedPrompts: [...(latest.current.queuedPrompts ?? []), content],
+						};
+						ctx.actions.updateData(latest.current);
+					}}
+					onRestoreQueuedPrompts={(prompts) => {
+						latest.current = prependChatPrompts(latest.current, prompts);
+						ctx.actions.updateData(latest.current);
+					}}
+					pendingPrompts={pendingPrompts}
+					launching={isCloudLaunchHeld(data)}
+					launchPrompt={data.launchPrompt}
+					modelId={data.chatModelId}
+					effortId={data.chatEffortId}
+					modeId={data.chatModeId}
+					pendingProviderSwitch={data.pendingProviderSwitch}
+					onSessionInfo={(info) => {
+						const next = sessionInfoPaneData(latest.current, info);
+						if (!next) return;
+						latest.current = next;
+						ctx.actions.updateData(next);
+					}}
+					onSwitchAgent={({
+						presetId,
+						label,
+						model,
+						modeId,
+						handoffPrompt,
+						handoff,
+					}) => {
+						if (handoff?.fromSessionId) {
+							const currentSwitch = latest.current.pendingProviderSwitch;
+							const backToOrigin = currentSwitch?.fromPresetId === presetId;
+							const switchingProvider =
+								Boolean(currentSwitch) || data.agent?.id !== presetId;
+							ctx.actions.updateData({
+								...latest.current,
+								agent: { id: presetId },
+								chatTitle: latest.current.chatTitle ?? label,
+								...(model
+									? { chatModelId: model.id }
+									: switchingProvider
+										? { chatModelId: undefined }
+										: {}),
+								...(modeId ? { chatModeId: modeId } : {}),
+								pendingProviderSwitch: backToOrigin
+									? undefined
+									: {
+											fromSessionId: handoff.fromSessionId,
+											fromPresetId:
+												currentSwitch?.fromPresetId ??
+												data.agent?.id ??
+												presetId,
+											fromLabel: handoff.fromLabel,
+											toLabel: handoff.toLabel,
+										},
+							});
+							return;
+						}
+						ctx.actions.updateData(
+							restartedChatPaneData(data, {
+								agent: { id: presetId },
+								chatTitle: data.chatTitle ?? label,
+								...(model ? { chatModelId: model.id } : {}),
+								...(modeId ? { chatModeId: modeId } : {}),
+								...(handoffPrompt ? { pendingPrompt: handoffPrompt } : {}),
+							}),
 						);
-				}}
-				onQueuePrompt={(content) => {
-					latest.current = {
-						...latest.current,
-						queuedPrompts: [...(latest.current.queuedPrompts ?? []), content],
-					};
-					ctx.actions.updateData(latest.current);
-				}}
-				onRestoreQueuedPrompts={(prompts) => {
-					latest.current = prependChatPrompts(latest.current, prompts);
-					ctx.actions.updateData(latest.current);
-				}}
-				pendingPrompts={pendingPrompts}
-				launching={isCloudLaunchHeld(data)}
-				launchPrompt={data.launchPrompt}
-				modelId={data.chatModelId}
-				effortId={data.chatEffortId}
-				modeId={data.chatModeId}
-				onSessionInfo={(info) => {
-					const next = sessionInfoPaneData(latest.current, info);
-					if (!next) return;
-					latest.current = next;
-					ctx.actions.updateData(next);
-				}}
-				onSwitchAgent={({ presetId, label, model, modeId, handoffPrompt }) => {
-					if (ctx.pane.titleOverride) {
-						ctx.store.getState().setPaneTitleOverride({
-							tabId: ctx.tab.id,
-							paneId,
-							titleOverride: undefined,
-						});
+					}}
+					onProviderSwitchHandled={() => {
+						if (!latest.current.pendingProviderSwitch) return;
+						const { pendingProviderSwitch: _handled, ...rest } = latest.current;
+						latest.current = rest;
+						ctx.actions.updateData(rest);
+					}}
+					onOpenAgentChat={({
+						presetId,
+						label,
+						model,
+						modeId,
+						handoffPrompt,
+					}) =>
+						ctx.store.getState().addTab({
+							panes: [
+								{
+									kind: "chat-v3",
+									data: {
+										terminalId: crypto.randomUUID(),
+										sessionId: null,
+										agent: { id: presetId },
+										chatTitle: label,
+										...(model ? { chatModelId: model.id } : {}),
+										...(modeId ? { chatModeId: modeId } : {}),
+										...(handoffPrompt ? { pendingPrompt: handoffPrompt } : {}),
+									} satisfies ChatPaneData,
+								},
+							],
+						})
 					}
-					ctx.actions.updateData(
-						restartedChatPaneData(data, {
-							agent: { id: presetId },
-							chatTitle: label,
-							...(model ? { chatModelId: model.id } : {}),
-							...(modeId ? { chatModeId: modeId } : {}),
-							...(handoffPrompt ? { pendingPrompt: handoffPrompt } : {}),
-						}),
-					);
-				}}
-				onOpenAgentChat={({ presetId, label, model, modeId, handoffPrompt }) =>
-					ctx.store.getState().addTab({
-						panes: [
-							{
-								kind: "chat-v3",
-								data: {
-									terminalId: crypto.randomUUID(),
-									sessionId: null,
-									agent: { id: presetId },
-									chatTitle: label,
-									...(model ? { chatModelId: model.id } : {}),
-									...(modeId ? { chatModeId: modeId } : {}),
-									...(handoffPrompt ? { pendingPrompt: handoffPrompt } : {}),
-								} satisfies ChatPaneData,
-							},
-						],
-					})
-				}
-				onOpenForkedChat={(fork) => {
-					ctx.store.getState().addTab({
-						panes: [
-							{
-								kind: "chat-v3",
-								...(ctx.pane.titleOverride
-									? { titleOverride: ctx.pane.titleOverride }
-									: {}),
-								data: forkedChatPaneData(latest.current, fork),
-							},
-						],
-					});
-				}}
-				onRewound={(prompt) => {
-					const { agent, chatModelId, chatEffortId, chatModeId } =
-						latest.current;
-					ctx.actions.updateData(
-						restartedChatPaneData(latest.current, {
-							...(agent ? { agent: { id: agent.id } } : {}),
-							...(chatModelId ? { chatModelId } : {}),
-							...(chatEffortId ? { chatEffortId } : {}),
-							...(chatModeId ? { chatModeId } : {}),
-							pendingPrompt: prompt,
-						}),
-					);
-				}}
-				onModeChange={(chatModeId) => {
-					latest.current = { ...latest.current, chatModeId };
-					ctx.actions.updateData(latest.current);
-				}}
-				onSessionCreated={(sessionId, pendingPrompt) => {
-					const {
-						launchPrompt: _launch,
-						launchSessionId: _launched,
-						...rest
-					} = latest.current;
-					latest.current = {
-						...rest,
-						sessionId,
-						...(pendingPrompt ? { pendingPrompt } : {}),
-					};
-					ctx.actions.updateData(latest.current);
-				}}
-				onOpenDiff={openDiff}
-				onOpenFile={onOpenFile}
-				onOpenPage={openPage}
-				onOpenLink={openLink}
-				getOpenFilePaths={getOpenFilePaths}
-				onOpenHistory={onOpenHistory}
-				onNewChat={agentId ? onNewChat : undefined}
-				sessionId={data.sessionId}
-				terminalId={data.terminalId}
-				workspaceId={workspaceId}
-			/>
-			<LinkHoverHint hoverLabel={null} hoverPosition={null} clickHint={hint} />
-		</>
+					onOpenForkedChat={(fork) => {
+						ctx.store.getState().addTab({
+							panes: [
+								{
+									kind: "chat-v3",
+									...(ctx.pane.titleOverride
+										? { titleOverride: ctx.pane.titleOverride }
+										: {}),
+									data: forkedChatPaneData(latest.current, fork),
+								},
+							],
+						});
+					}}
+					onRewound={(prompt) => {
+						const { agent, chatModelId, chatEffortId, chatModeId } =
+							latest.current;
+						ctx.actions.updateData(
+							restartedChatPaneData(latest.current, {
+								...(agent ? { agent: { id: agent.id } } : {}),
+								...(chatModelId ? { chatModelId } : {}),
+								...(chatEffortId ? { chatEffortId } : {}),
+								...(chatModeId ? { chatModeId } : {}),
+								pendingPrompt: prompt,
+							}),
+						);
+					}}
+					onModeChange={(chatModeId) => {
+						latest.current = { ...latest.current, chatModeId };
+						ctx.actions.updateData(latest.current);
+					}}
+					onSessionCreated={(sessionId, pendingPrompt) => {
+						const {
+							launchPrompt: _launch,
+							launchSessionId: _launched,
+							handoff,
+							chatTitle,
+							...rest
+						} = latest.current;
+						latest.current = {
+							...rest,
+							sessionId,
+							...(chatTitle ? { chatTitle } : {}),
+							...(pendingPrompt ? { pendingPrompt } : {}),
+						};
+						ctx.actions.updateData(latest.current);
+						if (handoff && activeHostUrl) {
+							void getHostServiceClientByUrl(activeHostUrl)
+								.sessions.organize.mutate({
+									workspaceId,
+									sessionId,
+									continuationFromSessionId: handoff.fromSessionId,
+									...(chatTitle ? { title: chatTitle } : {}),
+									notice: t({
+										message: `Continued from ${handoff.fromLabel} — full transcript handed over`,
+									}),
+									sourceNotice: t({
+										message: `Continued in ${handoff.toLabel}`,
+									}),
+								})
+								.then(() =>
+									queryClient.invalidateQueries({
+										queryKey: ["project-sessions"],
+									}),
+								)
+								.catch(() => undefined);
+						}
+					}}
+					onOpenDiff={openDiff}
+					onOpenFile={onOpenFile}
+					onOpenPage={openPage}
+					onOpenLink={openLink}
+					getOpenFilePaths={getOpenFilePaths}
+					onOpenHistory={onOpenHistory}
+					onNewChat={agentId ? onNewChat : undefined}
+					sessionId={data.sessionId}
+					terminalId={data.terminalId}
+					workspaceId={workspaceId}
+				/>
+				<LinkHoverHint
+					hoverLabel={null}
+					hoverPosition={null}
+					clickHint={hint}
+				/>
+			</div>
+			{data.sessionId && (
+				<SessionRunsBar workspaceId={workspaceId} sessionId={data.sessionId} />
+			)}
+		</div>
 	);
 }
