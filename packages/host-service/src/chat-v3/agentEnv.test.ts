@@ -1,5 +1,5 @@
 import { Database } from "bun:sqlite";
-import { afterEach, beforeEach, describe, expect, it } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -89,6 +89,33 @@ describe("buildChatAgentEnv", () => {
 		const env = await build(db);
 		expect(env.CLAUDE_CONFIG_DIR).toBe(defaultDir);
 		expect(env.ANTHROPIC_API_KEY).toBeUndefined();
+	});
+
+	it("injects the resolved Kimi profile env for kimi-acp chats without leaking it elsewhere", async () => {
+		const db = createTestDb();
+		seed(db);
+		const resolveForLaunch = mock(async () => ({
+			profileId: "p1",
+			source: "organization",
+			env: {
+				KIMI_API_KEY: "sk-kimi-org",
+				KIMI_BASE_URL: "https://api.kimi.com",
+			},
+		}));
+		const api = {
+			credentialProfiles: { resolveForLaunch: { query: resolveForLaunch } },
+		} as never;
+		const env = await buildChatAgentEnv({
+			db,
+			cwd: home,
+			workspaceId: "missing-workspace",
+			presetId: "kimi",
+			api,
+		});
+		expect(env.KIMI_API_KEY).toBe("sk-kimi-org");
+		expect(env.KIMI_BASE_URL).toBe("https://api.kimi.com");
+		expect(env.ANTHROPIC_API_KEY).toBeUndefined();
+		expect(resolveForLaunch).toHaveBeenCalledWith({ harness: "kimi" });
 	});
 
 	it("lets the chat's agent config env beat the default account", async () => {

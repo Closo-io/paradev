@@ -69,6 +69,7 @@ import {
 	SETTING_ITEM_ID,
 	type SettingItemId,
 } from "../../../utils/settings-search";
+import { CredentialProfilesSettings } from "./components/CredentialProfilesSettings";
 import { OpenProjectSettings } from "./components/OpenProjectSettings";
 import { OrganizationLogo } from "./components/OrganizationLogo";
 import { SlugDialog } from "./components/SlugDialog";
@@ -572,6 +573,8 @@ export function OrganizationSettings({
 								{organization.taskTracker === "openproject" && (
 									<OpenProjectSettings />
 								)}
+
+								<CredentialProfilesSettings />
 
 								{showId && (
 									<SettingsRow

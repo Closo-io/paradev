@@ -555,6 +555,10 @@ msgstr "{0} na tom pracuje"
 msgid "{0} more. Refine your search"
 msgstr "Ještě {0}. Upřesněte hledání"
 
+#. placeholder {0}: badge.needsInput
+msgid "{0} needs input"
+msgstr "{0} čeká na vstup"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -593,6 +597,10 @@ msgstr "Možnosti {0}"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0} projektů"
+
+#. placeholder {0}: badge.running
+msgid "{0} running"
+msgstr "{0} běží"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -637,6 +645,10 @@ msgstr "{0} aktualizován"
 #. placeholder {1}: right.name
 msgid "{0} vs {1}"
 msgstr "{0} proti {1}"
+
+#. placeholder {0}: badge.needsInput
+msgid "{0} waiting"
+msgstr "{0} čeká"
 
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
@@ -2292,6 +2304,9 @@ msgstr "Přidat komentář"
 msgid "Add custom audio"
 msgstr "Přidat vlastní zvuk"
 
+msgid "Add default companies"
+msgstr "Přidat výchozí společnosti"
+
 msgid "Add description..."
 msgstr "Přidat popis..."
 
@@ -2349,6 +2364,9 @@ msgstr "Přidat pluginy"
 
 msgid "Add port"
 msgstr "Přidat port"
+
+msgid "Add profile"
+msgstr "Přidat profil"
 
 msgid "Add project"
 msgstr "Přidat projekt"
@@ -2528,6 +2546,9 @@ msgstr "Proti main"
 msgid "Agent"
 msgstr "Agent"
 
+msgid "Agent CLI"
+msgstr "CLI agenta"
+
 msgid "Agent Configs"
 msgstr "Konfigurace agentů"
 
@@ -2660,6 +2681,9 @@ msgstr "AI · Stav"
 
 msgid "AI assistants"
 msgstr "AI asistenti"
+
+msgid "AI subscriptions & API keys"
+msgstr "AI předplatná a API klíče"
 
 msgid "Alert"
 msgstr "Upozornění"
@@ -3610,6 +3634,9 @@ msgstr "Automaticky"
 msgid "Auto (system)"
 msgstr "Automaticky (systém)"
 
+msgid "Auto / local"
+msgstr "Auto / lokálně"
+
 msgid "Auto Save"
 msgstr "Automatické ukládání"
 
@@ -3817,6 +3844,9 @@ msgstr "Základní adresář pro nové pracovní prostory s worktree na tomto ho
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Základní adresář pro nové worktree na {selectedHostName}."
+
+msgid "Base URL (optional)"
+msgstr "Základní URL (volitelné)"
 
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
@@ -5488,6 +5518,9 @@ msgstr "Komunita"
 
 msgid "Compact now"
 msgstr "Zkomprimovat teď"
+
+msgid "Companies"
+msgstr "Společnosti"
 
 msgid "Company"
 msgstr "Firma"
@@ -7291,6 +7324,15 @@ msgstr "Autor"
 msgid "Creator is {0}"
 msgstr "Autor: {0}"
 
+msgid "Credential profile not found for this harness"
+msgstr "Profil přihlašovacích údajů nebyl pro toto CLI nalezen"
+
+msgid "Credential profile saved"
+msgstr "Profil přihlašovacích údajů uložen"
+
+msgid "Credential type"
+msgstr "Typ přihlašovacích údajů"
+
 msgid "Credentials stay on the server"
 msgstr "Přihlašovací údaje zůstávají na serveru"
 
@@ -7353,6 +7395,9 @@ msgstr "Vlastní komponenty nad rámec sady shadcn"
 
 msgid "Custom contracts"
 msgstr "Smlouvy na míru"
+
+msgid "Custom endpoint"
+msgstr "Vlastní koncový bod"
 
 msgid "Custom image"
 msgstr "Vlastní obrázek"
@@ -7484,6 +7529,9 @@ msgstr "default · secondary · outline · ghost · link · destructive"
 msgid "Default branch"
 msgstr "Výchozí větev"
 
+msgid "Default companies are ready"
+msgstr "Výchozí společnosti jsou připraveny"
+
 msgid "Default effort"
 msgstr "Výchozí úsilí"
 
@@ -7492,6 +7540,9 @@ msgstr "Výchozí umístění nových pracovních prostorů s worktree na tomto 
 
 msgid "Default model"
 msgstr "Výchozí model"
+
+msgid "Default profile per company and agent"
+msgstr "Výchozí profil na společnost a agenta"
 
 msgid "Default team for new tasks"
 msgstr "Výchozí tým pro nové úkoly"
@@ -7606,6 +7657,9 @@ msgstr "Smazat stránku"
 
 msgid "Delete permanently"
 msgstr "Trvale smazat"
+
+msgid "Delete profile"
+msgstr "Smazat profil"
 
 msgid "Delete project"
 msgstr "Smazat projekt"
@@ -8660,6 +8714,9 @@ msgstr "Ukončeno"
 
 msgid "Ending the call"
 msgstr "Ukončuje se hovor"
+
+msgid "Endpoint only"
+msgstr "Pouze koncový bod"
 
 msgid "Ensure no regression"
 msgstr "Zajisti žádnou regresi"
@@ -13949,6 +14006,9 @@ msgstr "Zatím žádná srovnání."
 msgid "No contributors found."
 msgstr "Nenalezeni žádní přispěvatelé."
 
+msgid "No credential profiles yet. The agent CLI's local sign-in is used."
+msgstr "Zatím žádné profily. Používá se místní přihlášení CLI agenta."
+
 msgid "No credit card required."
 msgstr "Bez platební karty."
 
@@ -16411,8 +16471,14 @@ msgstr "Osoba"
 msgid "Personal"
 msgstr "Osobní"
 
+msgid "Personal (only me)"
+msgstr "Osobní (pouze já)"
+
 msgid "Personal account"
 msgstr "Osobní účet"
+
+msgid "Personal keys stay private to you. Shared profiles can be assigned to one or more companies and bound to an agent CLI."
+msgstr "Osobní klíče zůstávají soukromé. Sdílené profily lze přiřadit jedné nebo více společnostem a navázat na CLI agenta."
 
 msgid "Personal to you"
 msgstr "Jen pro vás"
@@ -16962,6 +17028,9 @@ msgstr "Produktivita"
 
 msgid "Products"
 msgstr "Produkty"
+
+msgid "Profile name"
+msgstr "Název profilu"
 
 msgid "Programmatic control"
 msgstr "Programové ovládání"
@@ -19171,6 +19240,9 @@ msgstr "Uloženo: {name}"
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "{name} uloženo, ale jeho pracovní prostor pro nastavení se nepodařilo spustit: {reason}"
 
+msgid "Saved encrypted; never shown again"
+msgstr "Uloženo zašifrováno; nikdy se znovu nezobrazí"
+
 msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "Prostředí uloženo"
@@ -19539,6 +19611,9 @@ msgstr "Hledání pluginů"
 
 msgid "Secondary"
 msgstr "Secondary"
+
+msgid "Secret"
+msgstr "Tajemství"
 
 msgid "Secret Shift Lead"
 msgstr "Tajný vedoucí směny"
@@ -20185,6 +20260,9 @@ msgstr "Sdílené JSON soubory motivů, které si můžete naimportovat do Parad
 
 msgid "Shared version"
 msgstr "Sdílená verze"
+
+msgid "Shared with companies"
+msgstr "Sdíleno se společnostmi"
 
 msgid "Shared with everyone"
 msgstr "Sdíleno se všemi"
@@ -21466,6 +21544,9 @@ msgstr "Odebírejte na YouTube"
 msgid "Subscription"
 msgstr "Předplatné"
 
+msgid "Subscription / OAuth token"
+msgstr "Předplatné / OAuth token"
+
 msgid "Success"
 msgstr "Úspěch"
 
@@ -21547,6 +21628,9 @@ msgstr "Pravidelnost · aktivní dny z 30"
 
 msgid "Switch account"
 msgstr "Přepnout účet"
+
+msgid "Switch company"
+msgstr "Přepnout společnost"
 
 msgid "Switch from Orca to {companyName}"
 msgstr "Přejděte z Orca na {companyName}"
@@ -22949,6 +23033,9 @@ msgstr "Tato cesta je adresář"
 msgid "This permanently removes the saved environment for everyone with access to it. Workspaces already running from it stay available."
 msgstr "Uložené prostředí se trvale odebere pro všechny, kdo k němu mají přístup. Pracovní prostory, které z něj už běží, zůstanou dostupné."
 
+msgid "This personal credential profile belongs to another user"
+msgstr "Tento osobní profil patří jinému uživateli"
+
 msgid "This plan allows up to {limit} members and your organization has {members}. Remove members or choose Team."
 msgstr "Maximální počet členů v tomto tarifu: {limit}. Počet členů vaší organizace: {members}. Odeberte členy nebo zvolte Team."
 
@@ -23011,6 +23098,9 @@ msgstr "Tento plán není platný."
 
 msgid "This screen doesn't exist"
 msgstr "Tato obrazovka neexistuje"
+
+msgid "This shared profile is not assigned to this organization"
+msgstr "Tento sdílený profil není přiřazen této organizaci"
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Tento Slack workspace už má připojený {owner}. Požádejte je, ať se nejdřív odpojí."
@@ -24451,6 +24541,9 @@ msgstr "Zobrazujete subagenta {name}"
 msgid "Violence or harassment"
 msgstr "Násilí nebo obtěžování"
 
+msgid "Visibility"
+msgstr "Viditelnost"
+
 msgid "Visible to"
 msgstr "Viditelné pro"
 
@@ -24957,6 +25050,9 @@ msgstr "Práce z ticketů"
 
 msgid "Work packages from your organization's OpenProject"
 msgstr "Pracovní balíky z OpenProject vaší organizace"
+
+msgid "Work subscription"
+msgstr "Pracovní předplatné"
 
 msgid "Work the action items from a call"
 msgstr "Plnění úkolů z hovoru"

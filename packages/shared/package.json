@@ -659,6 +659,10 @@
 		"./open-project": {
 			"types": "./src/open-project/index.ts",
 			"default": "./src/open-project/index.ts"
+		},
+		"./company-workspaces": {
+			"types": "./src/company-workspaces/index.ts",
+			"default": "./src/company-workspaces/index.ts"
 		}
 	},
 	"scripts": {

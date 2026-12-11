@@ -555,6 +555,10 @@ msgstr "{0} 正在处理"
 msgid "{0} more. Refine your search"
 msgstr "还有{0}个。请细化搜索"
 
+#. placeholder {0}: badge.needsInput
+msgid "{0} needs input"
+msgstr "{0} 个待输入"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -593,6 +597,10 @@ msgstr "{0}选项"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0}个项目"
+
+#. placeholder {0}: badge.running
+msgid "{0} running"
+msgstr "{0} 个运行中"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -637,6 +645,10 @@ msgstr "{0} 已更新"
 #. placeholder {1}: right.name
 msgid "{0} vs {1}"
 msgstr "{0} 对战 {1}"
+
+#. placeholder {0}: badge.needsInput
+msgid "{0} waiting"
+msgstr "{0} 个等待中"
 
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
@@ -2292,6 +2304,9 @@ msgstr "添加评论"
 msgid "Add custom audio"
 msgstr "添加自定义音频"
 
+msgid "Add default companies"
+msgstr "添加默认公司"
+
 msgid "Add description..."
 msgstr "添加描述..."
 
@@ -2349,6 +2364,9 @@ msgstr "添加插件"
 
 msgid "Add port"
 msgstr "添加端口"
+
+msgid "Add profile"
+msgstr "添加配置"
 
 msgid "Add project"
 msgstr "添加项目"
@@ -2528,6 +2546,9 @@ msgstr "对比main"
 msgid "Agent"
 msgstr "智能体"
 
+msgid "Agent CLI"
+msgstr "智能体 CLI"
+
 msgid "Agent Configs"
 msgstr "智能体配置"
 
@@ -2660,6 +2681,9 @@ msgstr "AI · 状态"
 
 msgid "AI assistants"
 msgstr "AI 助手"
+
+msgid "AI subscriptions & API keys"
+msgstr "AI 订阅与 API 密钥"
 
 msgid "Alert"
 msgstr "警告"
@@ -3610,6 +3634,9 @@ msgstr "自动"
 msgid "Auto (system)"
 msgstr "自动（跟随系统）"
 
+msgid "Auto / local"
+msgstr "自动 / 本地"
+
 msgid "Auto Save"
 msgstr "自动保存"
 
@@ -3817,6 +3844,9 @@ msgstr "此主机上新建worktree工作区的基准目录。"
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "{selectedHostName}上新建worktree的基准目录。"
+
+msgid "Base URL (optional)"
+msgstr "基础 URL（可选）"
 
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
@@ -5488,6 +5518,9 @@ msgstr "社区"
 
 msgid "Compact now"
 msgstr "立即压缩"
+
+msgid "Companies"
+msgstr "公司"
 
 msgid "Company"
 msgstr "公司"
@@ -7291,6 +7324,15 @@ msgstr "创建者"
 msgid "Creator is {0}"
 msgstr "创建者：{0}"
 
+msgid "Credential profile not found for this harness"
+msgstr "未找到该 CLI 的凭据配置"
+
+msgid "Credential profile saved"
+msgstr "凭据配置已保存"
+
+msgid "Credential type"
+msgstr "凭据类型"
+
 msgid "Credentials stay on the server"
 msgstr "凭据保留在服务器上"
 
@@ -7353,6 +7395,9 @@ msgstr "shadcn组件集之外的自定义组件"
 
 msgid "Custom contracts"
 msgstr "定制合同"
+
+msgid "Custom endpoint"
+msgstr "自定义端点"
 
 msgid "Custom image"
 msgstr "自定义图片"
@@ -7484,6 +7529,9 @@ msgstr "default · secondary · outline · ghost · link · destructive"
 msgid "Default branch"
 msgstr "默认分支"
 
+msgid "Default companies are ready"
+msgstr "默认公司已就绪"
+
 msgid "Default effort"
 msgstr "默认推理强度"
 
@@ -7492,6 +7540,9 @@ msgstr "此主机上新建worktree工作区的默认位置。"
 
 msgid "Default model"
 msgstr "默认模型"
+
+msgid "Default profile per company and agent"
+msgstr "每个公司和智能体的默认配置"
 
 msgid "Default team for new tasks"
 msgstr "新任务的默认团队"
@@ -7606,6 +7657,9 @@ msgstr "删除页面"
 
 msgid "Delete permanently"
 msgstr "永久删除"
+
+msgid "Delete profile"
+msgstr "删除配置"
 
 msgid "Delete project"
 msgstr "删除项目"
@@ -8660,6 +8714,9 @@ msgstr "已结束"
 
 msgid "Ending the call"
 msgstr "正在结束通话"
+
+msgid "Endpoint only"
+msgstr "仅端点"
 
 msgid "Ensure no regression"
 msgstr "确保没有回归"
@@ -13949,6 +14006,9 @@ msgstr "暂无对比。"
 msgid "No contributors found."
 msgstr "未找到贡献者。"
 
+msgid "No credential profiles yet. The agent CLI's local sign-in is used."
+msgstr "暂无凭据配置，使用智能体 CLI 的本地登录。"
+
 msgid "No credit card required."
 msgstr "无需信用卡。"
 
@@ -16411,8 +16471,14 @@ msgstr "人员"
 msgid "Personal"
 msgstr "个人"
 
+msgid "Personal (only me)"
+msgstr "个人（仅自己）"
+
 msgid "Personal account"
 msgstr "个人账号"
+
+msgid "Personal keys stay private to you. Shared profiles can be assigned to one or more companies and bound to an agent CLI."
+msgstr "个人密钥仅自己可见。共享配置可分配给一个或多个公司并绑定到智能体 CLI。"
 
 msgid "Personal to you"
 msgstr "仅限你使用"
@@ -16962,6 +17028,9 @@ msgstr "效率"
 
 msgid "Products"
 msgstr "产品"
+
+msgid "Profile name"
+msgstr "配置名称"
 
 msgid "Programmatic control"
 msgstr "编程控制"
@@ -19171,6 +19240,9 @@ msgstr "已保存 {name}"
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "已保存 {name}，但其设置工作区无法启动：{reason}"
 
+msgid "Saved encrypted; never shown again"
+msgstr "加密保存；不再显示"
+
 msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "已保存环境"
@@ -19539,6 +19611,9 @@ msgstr "正在搜索插件"
 
 msgid "Secondary"
 msgstr "次要"
+
+msgid "Secret"
+msgstr "密钥"
 
 msgid "Secret Shift Lead"
 msgstr "秘密班长"
@@ -20185,6 +20260,9 @@ msgstr "可导入Paradev的共享主题JSON文件。"
 
 msgid "Shared version"
 msgstr "分享的版本"
+
+msgid "Shared with companies"
+msgstr "与公司共享"
 
 msgid "Shared with everyone"
 msgstr "已与所有人共享"
@@ -21466,6 +21544,9 @@ msgstr "在YouTube上订阅"
 msgid "Subscription"
 msgstr "订阅"
 
+msgid "Subscription / OAuth token"
+msgstr "订阅 / OAuth 令牌"
+
 msgid "Success"
 msgstr "成功"
 
@@ -21547,6 +21628,9 @@ msgstr "持续性 · 30 天内的活跃天数"
 
 msgid "Switch account"
 msgstr "切换账号"
+
+msgid "Switch company"
+msgstr "切换公司"
 
 msgid "Switch from Orca to {companyName}"
 msgstr "从 Orca 切换到 {companyName}"
@@ -22949,6 +23033,9 @@ msgstr "该路径是一个目录"
 msgid "This permanently removes the saved environment for everyone with access to it. Workspaces already running from it stay available."
 msgstr "这会为所有有权访问的人永久移除已保存的环境。已从该环境运行的工作区仍然可用。"
 
+msgid "This personal credential profile belongs to another user"
+msgstr "此个人凭据配置属于其他用户"
+
 msgid "This plan allows up to {limit} members and your organization has {members}. Remove members or choose Team."
 msgstr "此套餐最多允许 {limit} 名成员，而你的组织有 {members} 名成员。请移除成员或选择 Team。"
 
@@ -23011,6 +23098,9 @@ msgstr "此计划无效。"
 
 msgid "This screen doesn't exist"
 msgstr "此页面不存在"
+
+msgid "This shared profile is not assigned to this organization"
+msgstr "此共享配置未分配给该组织"
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "这个Slack工作区已被{owner}连接。请让对方先断开连接。"
@@ -24451,6 +24541,9 @@ msgstr "正在查看子智能体 {name}"
 msgid "Violence or harassment"
 msgstr "暴力或骚扰"
 
+msgid "Visibility"
+msgstr "可见性"
+
 msgid "Visible to"
 msgstr "可见范围"
 
@@ -24957,6 +25050,9 @@ msgstr "从工单开始工作"
 
 msgid "Work packages from your organization's OpenProject"
 msgstr "来自您组织 OpenProject 的工作包"
+
+msgid "Work subscription"
+msgstr "工作订阅"
 
 msgid "Work the action items from a call"
 msgstr "处理通话中的待办事项"

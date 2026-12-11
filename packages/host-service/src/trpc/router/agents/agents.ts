@@ -52,6 +52,7 @@ import {
 	type ResolvedHostAgentConfig,
 	resolveHostAgentConfig,
 } from "../../../terminal-agents/agent-config";
+import { resolveLaunchCredentialEnv } from "../../../terminal-agents/credential-env";
 import { hasHarnessSession } from "../../../terminal-agents/harness-sessions";
 import { sendToAgent } from "../../../terminal-agents/send-to-agent";
 import type { HostServiceContext } from "../../../types";
@@ -480,6 +481,7 @@ export async function validateChatLaunchOptions(
 export function buildTerminalAgentLaunch(
 	db: HostDb,
 	input: AgentRunInput,
+	credentialEnv: Record<string, string> = {},
 ): { fullCommand: string; label: string; config: ResolvedHostAgentConfig } {
 	const config = resolveHostAgentConfig(db, input.agent);
 	if (!config) {
@@ -557,7 +559,7 @@ export function buildTerminalAgentLaunch(
 	);
 	const modelEnv = buildAgentModelEnv(launchPresetId, input.model);
 	return {
-		fullCommand: `${envOverlayPrefix({ ...agentLaunchEnv(db, config), ...modelEnv })}${command}`,
+		fullCommand: `${envOverlayPrefix({ ...credentialEnv, ...agentLaunchEnv(db, config), ...modelEnv })}${command}`,
 		label: config.label,
 		config,
 	};
@@ -620,10 +622,17 @@ async function runTerminalAgent(
 	input: AgentRunInput,
 	terminalId: string = crypto.randomUUID(),
 ): Promise<AgentRunResult> {
-	const { fullCommand, label, config } = buildTerminalAgentLaunch(
-		ctx.db,
-		input,
-	);
+	const config = resolveHostAgentConfig(ctx.db, input.agent);
+	const credentialEnv = config
+		? await resolveLaunchCredentialEnv(ctx.api, {
+				harness: chatLaunchPresetId(config),
+			})
+		: {};
+	const {
+		fullCommand,
+		label,
+		config: launchedConfig,
+	} = buildTerminalAgentLaunch(ctx.db, input, credentialEnv);
 
 	const result = await createTerminalSessionInternal({
 		terminalId,
@@ -639,7 +648,7 @@ async function runTerminalAgent(
 	}
 
 	bindResumedSession(ctx, input, result.terminalId);
-	trackTerminalAgentLaunched(ctx, config, input);
+	trackTerminalAgentLaunched(ctx, launchedConfig, input);
 
 	return {
 		kind: "terminal",

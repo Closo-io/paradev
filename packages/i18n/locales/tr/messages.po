@@ -555,6 +555,10 @@ msgstr "{0} bunun üzerinde çalışıyor"
 msgid "{0} more. Refine your search"
 msgstr "{0} tane daha. Aramanızı daraltın"
 
+#. placeholder {0}: badge.needsInput
+msgid "{0} needs input"
+msgstr "{0} giriş bekliyor"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -593,6 +597,10 @@ msgstr "{0} seçenekleri"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0} proje"
+
+#. placeholder {0}: badge.running
+msgid "{0} running"
+msgstr "{0} çalışıyor"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -637,6 +645,10 @@ msgstr "{0} güncellendi"
 #. placeholder {1}: right.name
 msgid "{0} vs {1}"
 msgstr "{0} - {1}"
+
+#. placeholder {0}: badge.needsInput
+msgid "{0} waiting"
+msgstr "{0} bekliyor"
 
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
@@ -2292,6 +2304,9 @@ msgstr "Yorum ekle"
 msgid "Add custom audio"
 msgstr "Özel ses ekle"
 
+msgid "Add default companies"
+msgstr "Varsayılan şirketleri ekle"
+
 msgid "Add description..."
 msgstr "Açıklama ekleyin..."
 
@@ -2349,6 +2364,9 @@ msgstr "Eklenti ekle"
 
 msgid "Add port"
 msgstr "Port ekle"
+
+msgid "Add profile"
+msgstr "Profil ekle"
 
 msgid "Add project"
 msgstr "Proje ekle"
@@ -2528,6 +2546,9 @@ msgstr "main ile karşılaştır"
 msgid "Agent"
 msgstr "Ajan"
 
+msgid "Agent CLI"
+msgstr "Ajan CLI"
+
 msgid "Agent Configs"
 msgstr "Ajan yapılandırmaları"
 
@@ -2660,6 +2681,9 @@ msgstr "AI · Durum"
 
 msgid "AI assistants"
 msgstr "Yapay zekâ asistanları"
+
+msgid "AI subscriptions & API keys"
+msgstr "AI abonelikleri ve API anahtarları"
 
 msgid "Alert"
 msgstr "Uyarı"
@@ -3610,6 +3634,9 @@ msgstr "Otomatik"
 msgid "Auto (system)"
 msgstr "Otomatik (sistem)"
 
+msgid "Auto / local"
+msgstr "Otomatik / yerel"
+
 msgid "Auto Save"
 msgstr "Otomatik Kaydetme"
 
@@ -3817,6 +3844,9 @@ msgstr "Bu host'taki yeni worktree çalışma alanları için temel dizin."
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "{selectedHostName} üzerindeki yeni worktree'ler için temel dizin."
+
+msgid "Base URL (optional)"
+msgstr "Temel URL (isteğe bağlı)"
 
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
@@ -5488,6 +5518,9 @@ msgstr "Topluluk"
 
 msgid "Compact now"
 msgstr "Şimdi sıkıştır"
+
+msgid "Companies"
+msgstr "Şirketler"
 
 msgid "Company"
 msgstr "Şirket"
@@ -7291,6 +7324,15 @@ msgstr "Oluşturan"
 msgid "Creator is {0}"
 msgstr "Oluşturan: {0}"
 
+msgid "Credential profile not found for this harness"
+msgstr "Bu CLI için kimlik bilgisi profili bulunamadı"
+
+msgid "Credential profile saved"
+msgstr "Kimlik bilgisi profili kaydedildi"
+
+msgid "Credential type"
+msgstr "Kimlik bilgisi türü"
+
 msgid "Credentials stay on the server"
 msgstr "Kimlik bilgileri sunucuda kalır"
 
@@ -7353,6 +7395,9 @@ msgstr "shadcn setinin ötesindeki özel bileşenler"
 
 msgid "Custom contracts"
 msgstr "Özel sözleşmeler"
+
+msgid "Custom endpoint"
+msgstr "Özel uç nokta"
 
 msgid "Custom image"
 msgstr "Özel görsel"
@@ -7484,6 +7529,9 @@ msgstr "default · secondary · outline · ghost · link · destructive"
 msgid "Default branch"
 msgstr "Varsayılan dal"
 
+msgid "Default companies are ready"
+msgstr "Varsayılan şirketler hazır"
+
 msgid "Default effort"
 msgstr "Varsayılan çaba"
 
@@ -7492,6 +7540,9 @@ msgstr "Bu host'taki yeni worktree çalışma alanları için varsayılan konum.
 
 msgid "Default model"
 msgstr "Varsayılan model"
+
+msgid "Default profile per company and agent"
+msgstr "Şirket ve ajan başına varsayılan profil"
 
 msgid "Default team for new tasks"
 msgstr "Yeni görevler için varsayılan takım"
@@ -7606,6 +7657,9 @@ msgstr "Sayfayı sil"
 
 msgid "Delete permanently"
 msgstr "Kalıcı olarak sil"
+
+msgid "Delete profile"
+msgstr "Profili sil"
 
 msgid "Delete project"
 msgstr "Projeyi sil"
@@ -8660,6 +8714,9 @@ msgstr "Bitti"
 
 msgid "Ending the call"
 msgstr "Arama sonlandırılıyor"
+
+msgid "Endpoint only"
+msgstr "Yalnızca uç nokta"
 
 msgid "Ensure no regression"
 msgstr "Regresyon olmadığından emin ol"
@@ -13949,6 +14006,9 @@ msgstr "Henüz karşılaştırma yok."
 msgid "No contributors found."
 msgstr "Katkıda bulunan bulunamadı."
 
+msgid "No credential profiles yet. The agent CLI's local sign-in is used."
+msgstr "Henüz kimlik bilgisi profili yok. Ajan CLI'sının yerel oturumu kullanılıyor."
+
 msgid "No credit card required."
 msgstr "Kredi kartı gerekmez."
 
@@ -16411,8 +16471,14 @@ msgstr "Kişi"
 msgid "Personal"
 msgstr "Kişisel"
 
+msgid "Personal (only me)"
+msgstr "Kişisel (yalnızca ben)"
+
 msgid "Personal account"
 msgstr "Kişisel hesap"
+
+msgid "Personal keys stay private to you. Shared profiles can be assigned to one or more companies and bound to an agent CLI."
+msgstr "Kişisel anahtarlar size özel kalır. Paylaşılan profiller bir veya daha fazla şirkete atanabilir ve bir ajan CLI'sına bağlanabilir."
 
 msgid "Personal to you"
 msgstr "Yalnızca size özel"
@@ -16962,6 +17028,9 @@ msgstr "Verimlilik"
 
 msgid "Products"
 msgstr "Ürünler"
+
+msgid "Profile name"
+msgstr "Profil adı"
 
 msgid "Programmatic control"
 msgstr "Programatik kontrol"
@@ -19171,6 +19240,9 @@ msgstr "{name} kaydedildi"
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "{name} kaydedildi, ancak kurulum çalışma alanı başlatılamadı: {reason}"
 
+msgid "Saved encrypted; never shown again"
+msgstr "Şifreli kaydedildi; bir daha asla gösterilmez"
+
 msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "Ortam kaydedildi"
@@ -19539,6 +19611,9 @@ msgstr "Eklentiler aranıyor"
 
 msgid "Secondary"
 msgstr "İkincil"
+
+msgid "Secret"
+msgstr "Gizli anahtar"
 
 msgid "Secret Shift Lead"
 msgstr "Gizli Vardiya Amiri"
@@ -20185,6 +20260,9 @@ msgstr "Paradev'e içe aktarabileceğiniz paylaşılan tema JSON dosyaları."
 
 msgid "Shared version"
 msgstr "Paylaşılan sürüm"
+
+msgid "Shared with companies"
+msgstr "Şirketlerle paylaşılan"
 
 msgid "Shared with everyone"
 msgstr "Herkesle paylaşıldı"
@@ -21466,6 +21544,9 @@ msgstr "YouTube'da abone olun"
 msgid "Subscription"
 msgstr "Abonelik"
 
+msgid "Subscription / OAuth token"
+msgstr "Abonelik / OAuth belirteci"
+
 msgid "Success"
 msgstr "Başarılı"
 
@@ -21547,6 +21628,9 @@ msgstr "Süreklilik · 30 günde etkin gün"
 
 msgid "Switch account"
 msgstr "Hesap değiştir"
+
+msgid "Switch company"
+msgstr "Şirket değiştir"
 
 msgid "Switch from Orca to {companyName}"
 msgstr "Orca'dan {companyName}'e geçin"
@@ -22949,6 +23033,9 @@ msgstr "Bu yol bir dizin"
 msgid "This permanently removes the saved environment for everyone with access to it. Workspaces already running from it stay available."
 msgstr "Bu işlem kayıtlı ortamı erişimi olan herkes için kalıcı olarak kaldırır. Bu ortamdan zaten çalışan çalışma alanları kullanılabilir kalır."
 
+msgid "This personal credential profile belongs to another user"
+msgstr "Bu kişisel kimlik profili başka bir kullanıcıya ait"
+
 msgid "This plan allows up to {limit} members and your organization has {members}. Remove members or choose Team."
 msgstr "Bu plan en fazla {limit} üyeye izin veriyor ve kuruluşunuzda {members} üye var. Üye kaldırın veya Team'i seçin."
 
@@ -23011,6 +23098,9 @@ msgstr "Bu zamanlama geçerli değil."
 
 msgid "This screen doesn't exist"
 msgstr "Bu ekran mevcut değil"
+
+msgid "This shared profile is not assigned to this organization"
+msgstr "Bu paylaşılan profil bu kuruluşa atanmamış"
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Bu Slack çalışma alanı {owner} tarafından zaten bağlanmış. Önce bağlantıyı kesmesini isteyin."
@@ -24451,6 +24541,9 @@ msgstr "{name} alt ajanı görüntüleniyor"
 msgid "Violence or harassment"
 msgstr "Şiddet veya taciz"
 
+msgid "Visibility"
+msgstr "Görünürlük"
+
 msgid "Visible to"
 msgstr "Görebilenler"
 
@@ -24957,6 +25050,9 @@ msgstr "Biletlerden çalışma"
 
 msgid "Work packages from your organization's OpenProject"
 msgstr "Kuruluşunuzun OpenProject'inden iş paketleri"
+
+msgid "Work subscription"
+msgstr "İş aboneliği"
 
 msgid "Work the action items from a call"
 msgstr "Bir görüşmenin aksiyon maddelerini yürütün"

@@ -555,6 +555,10 @@ msgstr "{0} работает над этим"
 msgid "{0} more. Refine your search"
 msgstr "ещё {0}. Уточните запрос"
 
+#. placeholder {0}: badge.needsInput
+msgid "{0} needs input"
+msgstr "{0} ожидает ввода"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -593,6 +597,10 @@ msgstr "Параметры {0}"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0} проектов"
+
+#. placeholder {0}: badge.running
+msgid "{0} running"
+msgstr "{0} выполняется"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -637,6 +645,10 @@ msgstr "{0} обновлён"
 #. placeholder {1}: right.name
 msgid "{0} vs {1}"
 msgstr "{0} против {1}"
+
+#. placeholder {0}: badge.needsInput
+msgid "{0} waiting"
+msgstr "{0} ожидает"
 
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
@@ -2292,6 +2304,9 @@ msgstr "Добавить комментарий"
 msgid "Add custom audio"
 msgstr "Добавить свой звук"
 
+msgid "Add default companies"
+msgstr "Добавить стандартные компании"
+
 msgid "Add description..."
 msgstr "Добавьте описание..."
 
@@ -2349,6 +2364,9 @@ msgstr "Добавить плагины"
 
 msgid "Add port"
 msgstr "Добавить порт"
+
+msgid "Add profile"
+msgstr "Добавить профиль"
 
 msgid "Add project"
 msgstr "Добавить проект"
@@ -2528,6 +2546,9 @@ msgstr "Против main"
 msgid "Agent"
 msgstr "Агент"
 
+msgid "Agent CLI"
+msgstr "CLI агента"
+
 msgid "Agent Configs"
 msgstr "Конфигурации агентов"
 
@@ -2660,6 +2681,9 @@ msgstr "AI · статус"
 
 msgid "AI assistants"
 msgstr "ИИ-ассистенты"
+
+msgid "AI subscriptions & API keys"
+msgstr "AI-подписки и API-ключи"
 
 msgid "Alert"
 msgstr "Оповещение"
@@ -3610,6 +3634,9 @@ msgstr "Авто"
 msgid "Auto (system)"
 msgstr "Авто (система)"
 
+msgid "Auto / local"
+msgstr "Авто / локально"
+
 msgid "Auto Save"
 msgstr "Автосохранение"
 
@@ -3817,6 +3844,9 @@ msgstr "Базовая папка для новых рабочих област�
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Базовая папка для новых worktree на {selectedHostName}."
+
+msgid "Base URL (optional)"
+msgstr "Base URL (необязательно)"
 
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
@@ -5488,6 +5518,9 @@ msgstr "Сообщество"
 
 msgid "Compact now"
 msgstr "Сжать сейчас"
+
+msgid "Companies"
+msgstr "Компании"
 
 msgid "Company"
 msgstr "Компания"
@@ -7291,6 +7324,15 @@ msgstr "Автор"
 msgid "Creator is {0}"
 msgstr "Автор: {0}"
 
+msgid "Credential profile not found for this harness"
+msgstr "Профиль учётных данных не найден для этого CLI"
+
+msgid "Credential profile saved"
+msgstr "Профиль учётных данных сохранён"
+
+msgid "Credential type"
+msgstr "Тип учётных данных"
+
 msgid "Credentials stay on the server"
 msgstr "Учётные данные остаются на сервере"
 
@@ -7353,6 +7395,9 @@ msgstr "Свои компоненты за пределами набора shadc
 
 msgid "Custom contracts"
 msgstr "Индивидуальные договоры"
+
+msgid "Custom endpoint"
+msgstr "Пользовательский endpoint"
 
 msgid "Custom image"
 msgstr "Своё изображение"
@@ -7484,6 +7529,9 @@ msgstr "default · secondary · outline · ghost · link · destructive"
 msgid "Default branch"
 msgstr "Ветка по умолчанию"
 
+msgid "Default companies are ready"
+msgstr "Стандартные компании готовы"
+
 msgid "Default effort"
 msgstr "Уровень усилий по умолчанию"
 
@@ -7492,6 +7540,9 @@ msgstr "Расположение по умолчанию для новых ра�
 
 msgid "Default model"
 msgstr "Модель по умолчанию"
+
+msgid "Default profile per company and agent"
+msgstr "Профиль по умолчанию для каждой компании и агента"
 
 msgid "Default team for new tasks"
 msgstr "Команда по умолчанию для новых задач"
@@ -7606,6 +7657,9 @@ msgstr "Удалить страницу"
 
 msgid "Delete permanently"
 msgstr "Удалить навсегда"
+
+msgid "Delete profile"
+msgstr "Удалить профиль"
 
 msgid "Delete project"
 msgstr "Удалить проект"
@@ -8660,6 +8714,9 @@ msgstr "Завершено"
 
 msgid "Ending the call"
 msgstr "Завершение звонка"
+
+msgid "Endpoint only"
+msgstr "Только endpoint"
 
 msgid "Ensure no regression"
 msgstr "Убедись, что нет регрессии"
@@ -13949,6 +14006,9 @@ msgstr "Сравнений пока нет."
 msgid "No contributors found."
 msgstr "Контрибьюторы не найдены."
 
+msgid "No credential profiles yet. The agent CLI's local sign-in is used."
+msgstr "Профилей пока нет. Используется локальный вход CLI агента."
+
 msgid "No credit card required."
 msgstr "Карта не нужна."
 
@@ -16411,8 +16471,14 @@ msgstr "Человек"
 msgid "Personal"
 msgstr "Личное"
 
+msgid "Personal (only me)"
+msgstr "Личный (только я)"
+
 msgid "Personal account"
 msgstr "Личный аккаунт"
+
+msgid "Personal keys stay private to you. Shared profiles can be assigned to one or more companies and bound to an agent CLI."
+msgstr "Личные ключи видны только вам. Общие профили можно назначать одной или нескольким компаниям и привязывать к CLI агента."
 
 msgid "Personal to you"
 msgstr "Только для вас"
@@ -16962,6 +17028,9 @@ msgstr "Продуктивность"
 
 msgid "Products"
 msgstr "Продукты"
+
+msgid "Profile name"
+msgstr "Название профиля"
 
 msgid "Programmatic control"
 msgstr "Программное управление"
@@ -19171,6 +19240,9 @@ msgstr "{name} сохранено"
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "{name} сохранено, но не удалось запустить рабочее пространство для настройки: {reason}"
 
+msgid "Saved encrypted; never shown again"
+msgstr "Хранится в зашифрованном виде и больше не отображается"
+
 msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "Окружение сохранено"
@@ -19539,6 +19611,9 @@ msgstr "Поиск плагинов"
 
 msgid "Secondary"
 msgstr "Вторичная"
+
+msgid "Secret"
+msgstr "Секрет"
 
 msgid "Secret Shift Lead"
 msgstr "Тайный начальник смены"
@@ -20185,6 +20260,9 @@ msgstr "Общие JSON-файлы тем, которые можно импор�
 
 msgid "Shared version"
 msgstr "Общедоступная версия"
+
+msgid "Shared with companies"
+msgstr "Общий для компаний"
 
 msgid "Shared with everyone"
 msgstr "Доступна всем"
@@ -21466,6 +21544,9 @@ msgstr "Подписывайтесь на YouTube"
 msgid "Subscription"
 msgstr "Подписка"
 
+msgid "Subscription / OAuth token"
+msgstr "Подписка / OAuth-токен"
+
 msgid "Success"
 msgstr "Успех"
 
@@ -21547,6 +21628,9 @@ msgstr "Регулярность · активных дней из 30"
 
 msgid "Switch account"
 msgstr "Сменить аккаунт"
+
+msgid "Switch company"
+msgstr "Переключить компанию"
 
 msgid "Switch from Orca to {companyName}"
 msgstr "Перейдите с Orca на {companyName}"
@@ -22949,6 +23033,9 @@ msgstr "Этот путь — папка"
 msgid "This permanently removes the saved environment for everyone with access to it. Workspaces already running from it stay available."
 msgstr "Сохранённое окружение будет навсегда удалено для всех, у кого есть к нему доступ. Рабочие области, которые уже запущены из него, останутся доступными."
 
+msgid "This personal credential profile belongs to another user"
+msgstr "Этот личный профиль принадлежит другому пользователю"
+
 msgid "This plan allows up to {limit} members and your organization has {members}. Remove members or choose Team."
 msgstr "Максимум участников в этом тарифе: {limit}. Участников в вашей организации: {members}. Удалите участников или выберите Team."
 
@@ -23011,6 +23098,9 @@ msgstr "Это расписание недействительно."
 
 msgid "This screen doesn't exist"
 msgstr "Такого экрана нет"
+
+msgid "This shared profile is not assigned to this organization"
+msgstr "Этот общий профиль не назначен данной организации"
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Это рабочее пространство Slack уже подключено пользователем {owner}. Попросите отключить его."
@@ -24451,6 +24541,9 @@ msgstr "Просмотр субагента {name}"
 msgid "Violence or harassment"
 msgstr "Насилие или травля"
 
+msgid "Visibility"
+msgstr "Видимость"
+
 msgid "Visible to"
 msgstr "Видно"
 
@@ -24957,6 +25050,9 @@ msgstr "Работа из тикетов"
 
 msgid "Work packages from your organization's OpenProject"
 msgstr "Рабочие пакеты из OpenProject вашей организации"
+
+msgid "Work subscription"
+msgstr "Рабочая подписка"
 
 msgid "Work the action items from a call"
 msgstr "Разбор задач из созвона"

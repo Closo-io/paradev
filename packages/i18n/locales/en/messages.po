@@ -555,6 +555,10 @@ msgstr "{0} is working on it"
 msgid "{0} more. Refine your search"
 msgstr "{0} more. Refine your search"
 
+#. placeholder {0}: badge.needsInput
+msgid "{0} needs input"
+msgstr "{0} needs input"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -593,6 +597,10 @@ msgstr "{0} options"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0} projects"
+
+#. placeholder {0}: badge.running
+msgid "{0} running"
+msgstr "{0} running"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -637,6 +645,10 @@ msgstr "{0} updated"
 #. placeholder {1}: right.name
 msgid "{0} vs {1}"
 msgstr "{0} vs {1}"
+
+#. placeholder {0}: badge.needsInput
+msgid "{0} waiting"
+msgstr "{0} waiting"
 
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
@@ -2292,6 +2304,9 @@ msgstr "Add comment"
 msgid "Add custom audio"
 msgstr "Add custom audio"
 
+msgid "Add default companies"
+msgstr "Add default companies"
+
 msgid "Add description..."
 msgstr "Add description..."
 
@@ -2349,6 +2364,9 @@ msgstr "Add plugins"
 
 msgid "Add port"
 msgstr "Add port"
+
+msgid "Add profile"
+msgstr "Add profile"
 
 msgid "Add project"
 msgstr "Add project"
@@ -2528,6 +2546,9 @@ msgstr "Against Main"
 msgid "Agent"
 msgstr "Agent"
 
+msgid "Agent CLI"
+msgstr "Agent CLI"
+
 msgid "Agent Configs"
 msgstr "Agent Configs"
 
@@ -2660,6 +2681,9 @@ msgstr "AI · Status"
 
 msgid "AI assistants"
 msgstr "AI assistants"
+
+msgid "AI subscriptions & API keys"
+msgstr "AI subscriptions & API keys"
 
 msgid "Alert"
 msgstr "Alert"
@@ -3610,6 +3634,9 @@ msgstr "Auto"
 msgid "Auto (system)"
 msgstr "Auto (system)"
 
+msgid "Auto / local"
+msgstr "Auto / local"
+
 msgid "Auto Save"
 msgstr "Auto Save"
 
@@ -3817,6 +3844,9 @@ msgstr "Base directory for new worktree workspaces on this host."
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Base directory for new worktrees on {selectedHostName}."
+
+msgid "Base URL (optional)"
+msgstr "Base URL (optional)"
 
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
@@ -5488,6 +5518,9 @@ msgstr "Community"
 
 msgid "Compact now"
 msgstr "Compact now"
+
+msgid "Companies"
+msgstr "Companies"
 
 msgid "Company"
 msgstr "Company"
@@ -7291,6 +7324,15 @@ msgstr "Creator"
 msgid "Creator is {0}"
 msgstr "Creator is {0}"
 
+msgid "Credential profile not found for this harness"
+msgstr "Credential profile not found for this harness"
+
+msgid "Credential profile saved"
+msgstr "Credential profile saved"
+
+msgid "Credential type"
+msgstr "Credential type"
+
 msgid "Credentials stay on the server"
 msgstr "Credentials stay on the server"
 
@@ -7353,6 +7395,9 @@ msgstr "Custom components beyond the shadcn set"
 
 msgid "Custom contracts"
 msgstr "Custom contracts"
+
+msgid "Custom endpoint"
+msgstr "Custom endpoint"
 
 msgid "Custom image"
 msgstr "Custom image"
@@ -7484,6 +7529,9 @@ msgstr "default · secondary · outline · ghost · link · destructive"
 msgid "Default branch"
 msgstr "Default branch"
 
+msgid "Default companies are ready"
+msgstr "Default companies are ready"
+
 msgid "Default effort"
 msgstr "Default effort"
 
@@ -7492,6 +7540,9 @@ msgstr "Default location for new worktree workspaces on this host."
 
 msgid "Default model"
 msgstr "Default model"
+
+msgid "Default profile per company and agent"
+msgstr "Default profile per company and agent"
 
 msgid "Default team for new tasks"
 msgstr "Default team for new tasks"
@@ -7606,6 +7657,9 @@ msgstr "Delete page"
 
 msgid "Delete permanently"
 msgstr "Delete permanently"
+
+msgid "Delete profile"
+msgstr "Delete profile"
 
 msgid "Delete project"
 msgstr "Delete project"
@@ -8660,6 +8714,9 @@ msgstr "Ended"
 
 msgid "Ending the call"
 msgstr "Ending the call"
+
+msgid "Endpoint only"
+msgstr "Endpoint only"
 
 msgid "Ensure no regression"
 msgstr "Ensure no regression"
@@ -13949,6 +14006,9 @@ msgstr "No comparisons yet."
 msgid "No contributors found."
 msgstr "No contributors found."
 
+msgid "No credential profiles yet. The agent CLI's local sign-in is used."
+msgstr "No credential profiles yet. The agent CLI's local sign-in is used."
+
 msgid "No credit card required."
 msgstr "No credit card required."
 
@@ -16411,8 +16471,14 @@ msgstr "Person"
 msgid "Personal"
 msgstr "Personal"
 
+msgid "Personal (only me)"
+msgstr "Personal (only me)"
+
 msgid "Personal account"
 msgstr "Personal account"
+
+msgid "Personal keys stay private to you. Shared profiles can be assigned to one or more companies and bound to an agent CLI."
+msgstr "Personal keys stay private to you. Shared profiles can be assigned to one or more companies and bound to an agent CLI."
 
 msgid "Personal to you"
 msgstr "Personal to you"
@@ -16962,6 +17028,9 @@ msgstr "Productivity"
 
 msgid "Products"
 msgstr "Products"
+
+msgid "Profile name"
+msgstr "Profile name"
 
 msgid "Programmatic control"
 msgstr "Programmatic control"
@@ -19171,6 +19240,9 @@ msgstr "Saved {name}"
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "Saved {name}, but its setup workspace could not start: {reason}"
 
+msgid "Saved encrypted; never shown again"
+msgstr "Saved encrypted; never shown again"
+
 msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "Saved environment"
@@ -19539,6 +19611,9 @@ msgstr "Searching plugins"
 
 msgid "Secondary"
 msgstr "Secondary"
+
+msgid "Secret"
+msgstr "Secret"
 
 msgid "Secret Shift Lead"
 msgstr "Secret Shift Lead"
@@ -20185,6 +20260,9 @@ msgstr "Shared theme JSON files you can import into Paradev."
 
 msgid "Shared version"
 msgstr "Shared version"
+
+msgid "Shared with companies"
+msgstr "Shared with companies"
 
 msgid "Shared with everyone"
 msgstr "Shared with everyone"
@@ -21466,6 +21544,9 @@ msgstr "Subscribe on YouTube"
 msgid "Subscription"
 msgstr "Subscription"
 
+msgid "Subscription / OAuth token"
+msgstr "Subscription / OAuth token"
+
 msgid "Success"
 msgstr "Success"
 
@@ -21547,6 +21628,9 @@ msgstr "Sustain · active days in 30"
 
 msgid "Switch account"
 msgstr "Switch account"
+
+msgid "Switch company"
+msgstr "Switch company"
 
 msgid "Switch from Orca to {companyName}"
 msgstr "Switch from Orca to {companyName}"
@@ -22949,6 +23033,9 @@ msgstr "This path is a directory"
 msgid "This permanently removes the saved environment for everyone with access to it. Workspaces already running from it stay available."
 msgstr "This permanently removes the saved environment for everyone with access to it. Workspaces already running from it stay available."
 
+msgid "This personal credential profile belongs to another user"
+msgstr "This personal credential profile belongs to another user"
+
 msgid "This plan allows up to {limit} members and your organization has {members}. Remove members or choose Team."
 msgstr "This plan allows up to {limit} members and your organization has {members}. Remove members or choose Team."
 
@@ -23011,6 +23098,9 @@ msgstr "This schedule isn't valid."
 
 msgid "This screen doesn't exist"
 msgstr "This screen doesn't exist"
+
+msgid "This shared profile is not assigned to this organization"
+msgstr "This shared profile is not assigned to this organization"
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
@@ -24451,6 +24541,9 @@ msgstr "Viewing subagent {name}"
 msgid "Violence or harassment"
 msgstr "Violence or harassment"
 
+msgid "Visibility"
+msgstr "Visibility"
+
 msgid "Visible to"
 msgstr "Visible to"
 
@@ -24957,6 +25050,9 @@ msgstr "Work from tickets"
 
 msgid "Work packages from your organization's OpenProject"
 msgstr "Work packages from your organization's OpenProject"
+
+msgid "Work subscription"
+msgstr "Work subscription"
 
 msgid "Work the action items from a call"
 msgstr "Work the action items from a call"

@@ -555,6 +555,10 @@ msgstr "{0} が作業中です"
 msgid "{0} more. Refine your search"
 msgstr "他{0}件。検索条件を絞ってください"
 
+#. placeholder {0}: badge.needsInput
+msgid "{0} needs input"
+msgstr "{0} 件の入力待ち"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -593,6 +597,10 @@ msgstr "{0}のオプション"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0}件のプロジェクト"
+
+#. placeholder {0}: badge.running
+msgid "{0} running"
+msgstr "{0} 件実行中"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -637,6 +645,10 @@ msgstr "{0} を更新しました"
 #. placeholder {1}: right.name
 msgid "{0} vs {1}"
 msgstr "{0} 対 {1}"
+
+#. placeholder {0}: badge.needsInput
+msgid "{0} waiting"
+msgstr "{0} 件待機中"
 
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
@@ -2292,6 +2304,9 @@ msgstr "コメントを追加"
 msgid "Add custom audio"
 msgstr "カスタム音声を追加"
 
+msgid "Add default companies"
+msgstr "デフォルトの会社を追加"
+
 msgid "Add description..."
 msgstr "説明を追加..."
 
@@ -2349,6 +2364,9 @@ msgstr "プラグインを追加"
 
 msgid "Add port"
 msgstr "ポートを追加"
+
+msgid "Add profile"
+msgstr "プロファイルを追加"
 
 msgid "Add project"
 msgstr "プロジェクトを追加"
@@ -2528,6 +2546,9 @@ msgstr "mainとの比較"
 msgid "Agent"
 msgstr "エージェント"
 
+msgid "Agent CLI"
+msgstr "エージェント CLI"
+
 msgid "Agent Configs"
 msgstr "エージェント設定"
 
@@ -2660,6 +2681,9 @@ msgstr "AI · ステータス"
 
 msgid "AI assistants"
 msgstr "AI アシスタント"
+
+msgid "AI subscriptions & API keys"
+msgstr "AI サブスクリプションと API キー"
 
 msgid "Alert"
 msgstr "Alert"
@@ -3610,6 +3634,9 @@ msgstr "自動"
 msgid "Auto (system)"
 msgstr "自動(システム)"
 
+msgid "Auto / local"
+msgstr "自動 / ローカル"
+
 msgid "Auto Save"
 msgstr "自動保存"
 
@@ -3817,6 +3844,9 @@ msgstr "このホストの新規ワークツリーワークスペースのベー
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "{selectedHostName}の新規ワークツリーのベースディレクトリ。"
+
+msgid "Base URL (optional)"
+msgstr "ベース URL（任意）"
 
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
@@ -5488,6 +5518,9 @@ msgstr "コミュニティ"
 
 msgid "Compact now"
 msgstr "今すぐ圧縮"
+
+msgid "Companies"
+msgstr "会社"
 
 msgid "Company"
 msgstr "会社"
@@ -7291,6 +7324,15 @@ msgstr "作成者"
 msgid "Creator is {0}"
 msgstr "作成者: {0}"
 
+msgid "Credential profile not found for this harness"
+msgstr "この CLI の認証プロファイルが見つかりません"
+
+msgid "Credential profile saved"
+msgstr "認証プロファイルを保存しました"
+
+msgid "Credential type"
+msgstr "認証情報の種類"
+
 msgid "Credentials stay on the server"
 msgstr "認証情報はサーバー上に保持されます"
 
@@ -7353,6 +7395,9 @@ msgstr "shadcnのセットにない独自コンポーネント"
 
 msgid "Custom contracts"
 msgstr "個別契約"
+
+msgid "Custom endpoint"
+msgstr "カスタムエンドポイント"
 
 msgid "Custom image"
 msgstr "カスタム画像"
@@ -7484,6 +7529,9 @@ msgstr "default · secondary · outline · ghost · link · destructive"
 msgid "Default branch"
 msgstr "デフォルトブランチ"
 
+msgid "Default companies are ready"
+msgstr "デフォルトの会社の準備ができました"
+
 msgid "Default effort"
 msgstr "デフォルトのエフォート"
 
@@ -7492,6 +7540,9 @@ msgstr "このホストの新規ワークツリーワークスペースの既定
 
 msgid "Default model"
 msgstr "デフォルトのモデル"
+
+msgid "Default profile per company and agent"
+msgstr "会社およびエージェントごとのデフォルトプロファイル"
 
 msgid "Default team for new tasks"
 msgstr "新しいタスクの既定チーム"
@@ -7606,6 +7657,9 @@ msgstr "ページを削除"
 
 msgid "Delete permanently"
 msgstr "完全に削除"
+
+msgid "Delete profile"
+msgstr "プロファイルを削除"
 
 msgid "Delete project"
 msgstr "プロジェクトを削除"
@@ -8660,6 +8714,9 @@ msgstr "終了しました"
 
 msgid "Ending the call"
 msgstr "通話を終了中"
+
+msgid "Endpoint only"
+msgstr "エンドポイントのみ"
 
 msgid "Ensure no regression"
 msgstr "デグレがないことを確認して"
@@ -13949,6 +14006,9 @@ msgstr "比較はまだありません。"
 msgid "No contributors found."
 msgstr "コントリビューターが見つかりません。"
 
+msgid "No credential profiles yet. The agent CLI's local sign-in is used."
+msgstr "認証プロファイルがまだありません。エージェント CLI のローカルサインインを使用します。"
+
 msgid "No credit card required."
 msgstr "クレジットカードは不要です。"
 
@@ -16411,8 +16471,14 @@ msgstr "人"
 msgid "Personal"
 msgstr "個人"
 
+msgid "Personal (only me)"
+msgstr "個人（自分のみ）"
+
 msgid "Personal account"
 msgstr "個人アカウント"
+
+msgid "Personal keys stay private to you. Shared profiles can be assigned to one or more companies and bound to an agent CLI."
+msgstr "個人キーは非公開のままです。共有プロファイルは1つ以上の会社に割り当て、エージェント CLI に紐付けられます。"
 
 msgid "Personal to you"
 msgstr "あなた専用"
@@ -16962,6 +17028,9 @@ msgstr "生産性"
 
 msgid "Products"
 msgstr "プロダクト"
+
+msgid "Profile name"
+msgstr "プロファイル名"
 
 msgid "Programmatic control"
 msgstr "プログラムからの操作"
@@ -19171,6 +19240,9 @@ msgstr "{name} を保存しました"
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "{name} を保存しましたが、セットアップ用ワークスペースを開始できませんでした: {reason}"
 
+msgid "Saved encrypted; never shown again"
+msgstr "暗号化して保存され、再表示されません"
+
 msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "環境を保存しました"
@@ -19539,6 +19611,9 @@ msgstr "プラグインを検索中"
 
 msgid "Secondary"
 msgstr "Secondary"
+
+msgid "Secret"
+msgstr "シークレット"
 
 msgid "Secret Shift Lead"
 msgstr "秘密のシフトリーダー"
@@ -20185,6 +20260,9 @@ msgstr "Paradevにインポートできる、共有されたテーマJSONファ�
 
 msgid "Shared version"
 msgstr "共有バージョン"
+
+msgid "Shared with companies"
+msgstr "会社と共有"
 
 msgid "Shared with everyone"
 msgstr "全員と共有中"
@@ -21466,6 +21544,9 @@ msgstr "YouTubeで登録"
 msgid "Subscription"
 msgstr "サブスクリプション"
 
+msgid "Subscription / OAuth token"
+msgstr "サブスクリプション / OAuth トークン"
+
 msgid "Success"
 msgstr "成功"
 
@@ -21547,6 +21628,9 @@ msgstr "継続 · 30日間のアクティブ日数"
 
 msgid "Switch account"
 msgstr "アカウントを切り替え"
+
+msgid "Switch company"
+msgstr "会社を切り替え"
 
 msgid "Switch from Orca to {companyName}"
 msgstr "Orca から {companyName} に乗り換える"
@@ -22949,6 +23033,9 @@ msgstr "このパスはディレクトリです"
 msgid "This permanently removes the saved environment for everyone with access to it. Workspaces already running from it stay available."
 msgstr "保存された環境は、アクセスできるすべてのユーザーから完全に削除されます。この環境からすでに実行中のワークスペースは引き続き利用できます。"
 
+msgid "This personal credential profile belongs to another user"
+msgstr "この個人認証プロファイルは別のユーザーに属しています"
+
 msgid "This plan allows up to {limit} members and your organization has {members}. Remove members or choose Team."
 msgstr "このプランのメンバー上限は {limit} 人ですが、組織には {members} 人のメンバーがいます。メンバーを削除するか、Team を選択してください。"
 
@@ -23011,6 +23098,9 @@ msgstr "このスケジュールは無効です。"
 
 msgid "This screen doesn't exist"
 msgstr "この画面は存在しません"
+
+msgid "This shared profile is not assigned to this organization"
+msgstr "この共有プロファイルはこの組織に割り当てられていません"
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "このSlackワークスペースは{owner}がすでに接続しています。先に接続を解除してもらってください。"
@@ -24451,6 +24541,9 @@ msgstr "サブエージェント {name} を表示中"
 msgid "Violence or harassment"
 msgstr "暴力または嫌がらせ"
 
+msgid "Visibility"
+msgstr "公開範囲"
+
 msgid "Visible to"
 msgstr "公開範囲"
 
@@ -24957,6 +25050,9 @@ msgstr "チケットから作業を始める"
 
 msgid "Work packages from your organization's OpenProject"
 msgstr "組織の OpenProject の作業パッケージ"
+
+msgid "Work subscription"
+msgstr "業務用サブスクリプション"
 
 msgid "Work the action items from a call"
 msgstr "通話のアクションアイテムを処理"

@@ -16,7 +16,9 @@ import {
 	chatLaunchPresetId,
 	resolveHostAgentConfig,
 } from "../terminal-agents/agent-config";
+import { resolveLaunchCredentialEnv } from "../terminal-agents/credential-env";
 import { resolveDefaultAccountTerminalEnv } from "../trpc/router/usage/default-account";
+import type { ApiClient } from "../types";
 
 function workspacePaths(
 	db: HostDb,
@@ -99,6 +101,7 @@ export async function buildChatAgentEnv(options: {
 	agentConfigId?: string;
 	/** The CLI the chat runs (`claude`, `codex`, …); a config applies only to its own. */
 	presetId?: string;
+	api?: ApiClient;
 }): Promise<Record<string, string>> {
 	await Promise.all([
 		waitForTerminalBaseEnv(),
@@ -110,11 +113,24 @@ export async function buildChatAgentEnv(options: {
 		options.workspaceId,
 		options.projectId,
 	);
-	const overlay = configEnv(
-		options.db,
-		options.agentConfigId,
-		options.presetId,
-	);
+	const config = options.agentConfigId
+		? resolveHostAgentConfig(options.db, options.agentConfigId)
+		: null;
+	const resolvedPreset =
+		config &&
+		options.presetId &&
+		chatLaunchPresetId(config) === options.presetId
+			? chatLaunchPresetId(config)
+			: options.presetId;
+	const credentialEnv = resolvedPreset
+		? await resolveLaunchCredentialEnv(options.api, {
+				harness: resolvedPreset,
+			})
+		: {};
+	const overlay = {
+		...credentialEnv,
+		...configEnv(options.db, options.agentConfigId, options.presetId),
+	};
 	return withAppPathDirs({
 		...withoutReplacedKeys(
 			withoutAmbientKeys({

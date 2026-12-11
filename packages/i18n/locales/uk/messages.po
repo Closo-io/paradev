@@ -549,6 +549,10 @@ msgstr "{0} працює над цим"
 msgid "{0} more. Refine your search"
 msgstr "Ще {0}. Уточніть пошук"
 
+#. placeholder {0}: badge.needsInput
+msgid "{0} needs input"
+msgstr "{0} очікує введення"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -587,6 +591,10 @@ msgstr "Параметри {0}"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "Проєктів: {0}"
+
+#. placeholder {0}: badge.running
+msgid "{0} running"
+msgstr "{0} виконується"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -631,6 +639,10 @@ msgstr "{0} оновлено"
 #. placeholder {1}: right.name
 msgid "{0} vs {1}"
 msgstr "{0} проти {1}"
+
+#. placeholder {0}: badge.needsInput
+msgid "{0} waiting"
+msgstr "{0} очікує"
 
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
@@ -2286,6 +2298,9 @@ msgstr "Додати коментар"
 msgid "Add custom audio"
 msgstr "Додати власний звук"
 
+msgid "Add default companies"
+msgstr "Додати стандартні компанії"
+
 msgid "Add description..."
 msgstr "Додайте опис..."
 
@@ -2343,6 +2358,9 @@ msgstr "Додати плагіни"
 
 msgid "Add port"
 msgstr "Додати порт"
+
+msgid "Add profile"
+msgstr "Додати профіль"
 
 msgid "Add project"
 msgstr "Додати проєкт"
@@ -2522,6 +2540,9 @@ msgstr "Порівняно з main"
 msgid "Agent"
 msgstr "Агент"
 
+msgid "Agent CLI"
+msgstr "CLI агента"
+
 msgid "Agent Configs"
 msgstr "Конфігурації агентів"
 
@@ -2654,6 +2675,9 @@ msgstr "ШІ · Статус"
 
 msgid "AI assistants"
 msgstr "ШІ-асистенти"
+
+msgid "AI subscriptions & API keys"
+msgstr "AI-підписки та API-ключі"
 
 msgid "Alert"
 msgstr "Попередження"
@@ -3604,6 +3628,9 @@ msgstr "Авто"
 msgid "Auto (system)"
 msgstr "Авто (як у системі)"
 
+msgid "Auto / local"
+msgstr "Авто / локально"
+
 msgid "Auto Save"
 msgstr "Автозбереження"
 
@@ -3811,6 +3838,9 @@ msgstr "Базова папка для нових робочих простор�
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Базова папка для нових worktree на {selectedHostName}."
+
+msgid "Base URL (optional)"
+msgstr "Base URL (необов'язково)"
 
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
@@ -5482,6 +5512,9 @@ msgstr "Спільнота"
 
 msgid "Compact now"
 msgstr "Стиснути зараз"
+
+msgid "Companies"
+msgstr "Компанії"
 
 msgid "Company"
 msgstr "Компанія"
@@ -7285,6 +7318,15 @@ msgstr "Автор"
 msgid "Creator is {0}"
 msgstr "Автор: {0}"
 
+msgid "Credential profile not found for this harness"
+msgstr "Профіль облікових даних не знайдено для цього CLI"
+
+msgid "Credential profile saved"
+msgstr "Профіль облікових даних збережено"
+
+msgid "Credential type"
+msgstr "Тип облікових даних"
+
 msgid "Credentials stay on the server"
 msgstr "Облікові дані залишаються на сервері"
 
@@ -7347,6 +7389,9 @@ msgstr "Власні компоненти поза набором shadcn"
 
 msgid "Custom contracts"
 msgstr "Індивідуальні договори"
+
+msgid "Custom endpoint"
+msgstr "Власний endpoint"
 
 msgid "Custom image"
 msgstr "Власне зображення"
@@ -7478,6 +7523,9 @@ msgstr "default · secondary · outline · ghost · link · destructive"
 msgid "Default branch"
 msgstr "Гілка за замовчуванням"
 
+msgid "Default companies are ready"
+msgstr "Стандартні компанії готові"
+
 msgid "Default effort"
 msgstr "Рівень зусиль за замовчуванням"
 
@@ -7486,6 +7534,9 @@ msgstr "Розташування за замовчуванням для нови
 
 msgid "Default model"
 msgstr "Модель за замовчуванням"
+
+msgid "Default profile per company and agent"
+msgstr "Профіль за замовчуванням для кожної компанії та агента"
 
 msgid "Default team for new tasks"
 msgstr "Команда за замовчуванням для нових завдань"
@@ -7600,6 +7651,9 @@ msgstr "Видалити сторінку"
 
 msgid "Delete permanently"
 msgstr "Видалити назавжди"
+
+msgid "Delete profile"
+msgstr "Видалити профіль"
 
 msgid "Delete project"
 msgstr "Видалити проєкт"
@@ -8654,6 +8708,9 @@ msgstr "Завершено"
 
 msgid "Ending the call"
 msgstr "Завершення дзвінка"
+
+msgid "Endpoint only"
+msgstr "Лише endpoint"
 
 msgid "Ensure no regression"
 msgstr "Переконайся, що немає регресії"
@@ -13943,6 +14000,9 @@ msgstr "Порівнянь ще немає."
 msgid "No contributors found."
 msgstr "Учасників не знайдено."
 
+msgid "No credential profiles yet. The agent CLI's local sign-in is used."
+msgstr "Профілів поки немає. Використовується локальний вхід CLI агента."
+
 msgid "No credit card required."
 msgstr "Кредитна картка не потрібна."
 
@@ -16405,8 +16465,14 @@ msgstr "Людина"
 msgid "Personal"
 msgstr "Особисте"
 
+msgid "Personal (only me)"
+msgstr "Особистий (лише я)"
+
 msgid "Personal account"
 msgstr "Особистий обліковий запис"
+
+msgid "Personal keys stay private to you. Shared profiles can be assigned to one or more companies and bound to an agent CLI."
+msgstr "Особисті ключі видимі лише вам. Спільні профілі можна призначати одній чи кільком компаніям і прив'язувати до CLI агента."
 
 msgid "Personal to you"
 msgstr "Лише для вас"
@@ -16956,6 +17022,9 @@ msgstr "Продуктивність"
 
 msgid "Products"
 msgstr "Продукти"
+
+msgid "Profile name"
+msgstr "Назва профілю"
 
 msgid "Programmatic control"
 msgstr "Програмне керування"
@@ -19165,6 +19234,9 @@ msgstr "{name} збережено"
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "{name} збережено, але не вдалося запустити робочий простір для налаштування: {reason}"
 
+msgid "Saved encrypted; never shown again"
+msgstr "Зберігається в зашифрованому вигляді і більше не відображається"
+
 msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "Збережено середовище"
@@ -19533,6 +19605,9 @@ msgstr "Пошук плагінів"
 
 msgid "Secondary"
 msgstr "Другорядний"
+
+msgid "Secret"
+msgstr "Секрет"
 
 msgid "Secret Shift Lead"
 msgstr "Таємний начальник зміни"
@@ -20179,6 +20254,9 @@ msgstr "Спільні JSON-файли тем, які можна імпорту�
 
 msgid "Shared version"
 msgstr "Спільна версія"
+
+msgid "Shared with companies"
+msgstr "Спільний для компаній"
 
 msgid "Shared with everyone"
 msgstr "Доступно всім"
@@ -21460,6 +21538,9 @@ msgstr "Підписатися на YouTube"
 msgid "Subscription"
 msgstr "Підписка"
 
+msgid "Subscription / OAuth token"
+msgstr "Підписка / OAuth-токен"
+
 msgid "Success"
 msgstr "Успіх"
 
@@ -21541,6 +21622,9 @@ msgstr "Регулярність · активних днів із 30"
 
 msgid "Switch account"
 msgstr "Змінити обліковий запис"
+
+msgid "Switch company"
+msgstr "Перемкнути компанію"
 
 msgid "Switch from Orca to {companyName}"
 msgstr "Перейдіть із Orca на {companyName}"
@@ -22943,6 +23027,9 @@ msgstr "Цей шлях — папка"
 msgid "This permanently removes the saved environment for everyone with access to it. Workspaces already running from it stay available."
 msgstr "Це назавжди видалить збережене середовище для всіх, хто має до нього доступ. Робочі простори, уже запущені з нього, залишаться доступними."
 
+msgid "This personal credential profile belongs to another user"
+msgstr "Цей особистий профіль належить іншому користувачу"
+
 msgid "This plan allows up to {limit} members and your organization has {members}. Remove members or choose Team."
 msgstr "Максимум учасників у цьому тарифі: {limit}. Учасників у вашій організації: {members}. Видаліть учасників або виберіть Team."
 
@@ -23005,6 +23092,9 @@ msgstr "Цей розклад недійсний."
 
 msgid "This screen doesn't exist"
 msgstr "Цього екрана не існує"
+
+msgid "This shared profile is not assigned to this organization"
+msgstr "Цей спільний профіль не призначено цій організації"
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Цей робочий простір Slack уже підключив {owner}. Попросіть спершу відключити його."
@@ -24445,6 +24535,9 @@ msgstr "Перегляд субагента {name}"
 msgid "Violence or harassment"
 msgstr "Насильство або цькування"
 
+msgid "Visibility"
+msgstr "Видимість"
+
 msgid "Visible to"
 msgstr "Видно для"
 
@@ -24951,6 +25044,9 @@ msgstr "Робота за тікетами"
 
 msgid "Work packages from your organization's OpenProject"
 msgstr "Робочі пакети з OpenProject вашої організації"
+
+msgid "Work subscription"
+msgstr "Робоча підписка"
 
 msgid "Work the action items from a call"
 msgstr "Опрацювання завдань після дзвінка"
