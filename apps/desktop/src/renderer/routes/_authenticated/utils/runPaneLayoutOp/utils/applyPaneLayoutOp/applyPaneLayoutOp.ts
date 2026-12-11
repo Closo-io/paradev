@@ -192,6 +192,7 @@ function newTabPane(op: NewTabOp): Omit<CreatePaneInput<PaneViewerData>, "id"> {
 				terminalId: op.chat.terminalId,
 				sessionId: op.chat.sessionId,
 				agent: { id: op.chat.agentId },
+				...(op.chat.title ? { chatTitle: op.chat.title } : {}),
 			} satisfies ChatPaneData,
 		};
 	}
@@ -234,13 +235,17 @@ function showRequestedSession(
 	if (!op.chat || pane.kind !== "chat-v3") return areas;
 	const data = pane.data as ChatPaneData;
 	const { sessionId } = op.chat;
-	if (data.sessionId === sessionId) return areas;
+	const nextTitle =
+		!pane.titleOverride && op.chat.title ? op.chat.title : data.chatTitle;
+	if (data.sessionId === sessionId && nextTitle === data.chatTitle)
+		return areas;
 	return inArea(open.area, (store) =>
 		store.setPaneData({
 			paneId: pane.id,
 			data: {
 				...data,
 				sessionId,
+				...(nextTitle ? { chatTitle: nextTitle } : {}),
 				...(data.agent ? { agent: { id: data.agent.id } } : {}),
 			},
 		}),

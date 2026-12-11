@@ -1,4 +1,4 @@
-import { accessSync, constants, statSync } from "node:fs";
+import { accessSync, constants, existsSync, statSync } from "node:fs";
 import path from "node:path";
 import {
 	isManagedCodingAgent,
@@ -76,6 +76,20 @@ export interface AgentBinary {
  * dirs skipped, then the copy the app installed. The desktop, host-service
  * and the wrapper scripts all resolve agents this way.
  */
+const WELL_KNOWN_HOME_BIN_DIRS: Readonly<Record<string, readonly string[]>> = {
+	kimi: [".kimi-code/bin"],
+};
+
+/** User-level CLI install dirs outside the default PATH (e.g. Kimi Code's bundled CLI). */
+export function wellKnownAgentBinDirs(
+	homeDir: string = resolveUserHomeDir(),
+): string[] {
+	return Object.values(WELL_KNOWN_HOME_BIN_DIRS)
+		.flat()
+		.map((relDir) => path.join(homeDir, relDir))
+		.filter((dir) => existsSync(dir));
+}
+
 export function resolveAgentBinary(
 	binary: string,
 	pathValue: string,
@@ -88,6 +102,13 @@ export function resolveAgentBinary(
 		if (!dir || isWrapperBinDir(dir, options.homeDir)) continue;
 		for (const name of binaryNames(binary, platform)) {
 			const candidate = path.join(dir, name);
+			if (isExecutable(candidate)) return { path: candidate, source: "path" };
+		}
+	}
+	const homeDir = options.homeDir ?? resolveUserHomeDir();
+	for (const relDir of WELL_KNOWN_HOME_BIN_DIRS[binary] ?? []) {
+		for (const name of binaryNames(binary, platform)) {
+			const candidate = path.join(homeDir, relDir, name);
 			if (isExecutable(candidate)) return { path: candidate, source: "path" };
 		}
 	}

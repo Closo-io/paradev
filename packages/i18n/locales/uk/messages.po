@@ -1894,9 +1894,6 @@ msgstr "Каналу потрібен принаймні один адмініс
 msgid "A channel with this name already exists"
 msgstr "Канал із такою назвою вже існує"
 
-msgid "A chat can't switch to another provider partway through. Start a fresh {label} chat, or fork this conversation into one. This {currentLabel} chat stays open."
-msgstr "Чат не можна перемкнути на іншого провайдера посеред розмови. Почніть новий чат {label} або створіть його як форк цієї розмови. Цей чат {currentLabel} залишиться відкритим."
-
 msgid "A chat interface for Claude Code, Codex, OpenCode, and Pi. Picks up your Claude Code sessions."
 msgstr "Чат-інтерфейс для Claude Code, Codex, OpenCode і Pi. Підхоплює ваші сеанси Claude Code."
 
@@ -1945,6 +1942,9 @@ msgstr "Маю одну погану звичку: прокидаюся сере
 
 msgid "A host must have at least one owner."
 msgstr "У хоста має бути принаймні один власник."
+
+msgid "A lead coordinates one project: it sees its sessions and repositories, plans long-running work and reviews progress."
+msgstr "Техлід веде один проєкт: бачить його сесії та репозиторії, планує тривалі задачі й перевіряє прогрес."
 
 msgid "A living reference of every component exported from"
 msgstr "Живий довідник усіх компонентів, що експортуються з"
@@ -2547,6 +2547,9 @@ msgstr "Запуск агента завершився помилкою"
 
 msgid "Agent self-verification"
 msgstr "Самоперевірка агента"
+
+msgid "Agent session"
+msgstr "Сесія агента"
 
 msgid "Agent session started"
 msgstr "Сеанс агента запущено"
@@ -3253,6 +3256,9 @@ msgstr "Архівувати {environmentName}?"
 msgid "Archive automation"
 msgstr "Архівувати автоматизацію"
 
+msgid "Archive chat"
+msgstr "Архівувати чат"
+
 msgid "Archive environment"
 msgstr "Архівувати середовище"
 
@@ -3431,6 +3437,9 @@ msgstr "Співвідношення сторін"
 
 msgid "Assign"
 msgstr "Призначити"
+
+msgid "Assign a lead to coordinate this project's sessions, plan work and report progress here."
+msgstr "Призначте техліда, щоб він координував сесії проєкту, планував роботу й показував звіти тут."
 
 msgid "Assign to…"
 msgstr "Призначити…"
@@ -4908,6 +4917,9 @@ msgstr "Натисніть тут, якщо переспрямування не 
 msgid "Click the “↑ update” pill to see the pre-update confirm"
 msgstr "Натисніть «↑ update», щоб побачити підтвердження перед оновленням"
 
+msgid "Click the icon to customize the project's icon and color"
+msgstr "Натисніть на іконку, щоб змінити значок і колір проєкту"
+
 msgid "Click to copy"
 msgstr "Натисніть, щоб скопіювати"
 
@@ -5303,6 +5315,9 @@ msgstr "Згорнути проєкт"
 
 msgid "Collapse thread"
 msgstr "Згорнути тред"
+
+msgid "Collapse transition details"
+msgstr "Згорнути деталі переходу"
 
 msgid "Collapse workspace"
 msgstr "Згорнути робочий простір"
@@ -5717,6 +5732,9 @@ msgstr "Підключені облікові записи"
 msgid "Connected as"
 msgstr "Підключено як"
 
+msgid "Connected repositories"
+msgstr "Підключені репозиторії"
+
 msgid "Connected to"
 msgstr "Підключено до"
 
@@ -5844,6 +5862,9 @@ msgstr "Контекстне вікно"
 msgid "Context window: {percent} used"
 msgstr "Контекстне вікно: використано {percent}"
 
+msgid "Continuation"
+msgstr "Продовження"
+
 msgid "Continue"
 msgstr "Продовжити"
 
@@ -5853,6 +5874,9 @@ msgstr "Продовжити"
 
 msgid "Continue in browser"
 msgstr "Продовжити в браузері"
+
+msgid "Continue in Kimi"
+msgstr "Продовжити в Kimi"
 
 msgid "Continue in your browser"
 msgstr "Продовжте в браузері"
@@ -5888,6 +5912,14 @@ msgstr "Продовжити через Google"
 
 msgid "Continued"
 msgstr "Продовжено"
+
+#. placeholder {0}: handoff.fromLabel
+msgid "Continued from {0} — full transcript handed over"
+msgstr "Продовжено з {0} — повну історію перенесено"
+
+#. placeholder {0}: handoff.toLabel
+msgid "Continued in {0}"
+msgstr "Продовжено в {0}"
 
 msgid "Continuing an agent session requires a pinned workspace"
 msgstr "Щоб продовжити сеанс агента, потрібен закріплений робочий простір"
@@ -6960,6 +6992,9 @@ msgstr "Створити групу <0>«{name}»</0>"
 msgid "Create issue"
 msgstr "Створити issue"
 
+msgid "Create lead"
+msgstr "Створити техліда"
+
 msgid "Create Linear issue"
 msgstr "Створити issue в Linear"
 
@@ -7113,6 +7148,10 @@ msgid "Created project"
 msgstr "Створено проєкт"
 
 msgctxt "Paradev tool"
+msgid "Created session project"
+msgstr "Проєкт сесій створено"
+
+msgctxt "Paradev tool"
 msgid "Created task"
 msgstr "Створено завдання"
 
@@ -7147,6 +7186,9 @@ msgctxt "Paradev tool"
 msgid "Creating environment"
 msgstr "Створення середовища"
 
+msgid "Creating lead…"
+msgstr "Створюємо техліда…"
+
 msgid "Creating PR..."
 msgstr "Створення PR..."
 
@@ -7159,6 +7201,10 @@ msgstr "Створення пісочниці"
 
 msgid "Creating session"
 msgstr "Створення сеансу"
+
+msgctxt "Paradev tool"
+msgid "Creating session project"
+msgstr "Створення проєкту сесій"
 
 msgid "Creating session: {name}"
 msgstr "Створення сеансу: {name}"
@@ -8677,6 +8723,9 @@ msgstr "Журнал подій"
 msgid "Event triggered"
 msgstr "За подією"
 
+msgid "events"
+msgstr "подій"
+
 msgid "Every {day}"
 msgstr "Щотижня: {day}"
 
@@ -8847,6 +8896,9 @@ msgstr "Розгорнути праву панель на все вікно аб
 msgid "Expand thread"
 msgstr "Розгорнути тред"
 
+msgid "Expand transition details"
+msgstr "Розгорнути деталі переходу"
+
 msgid "Expand voice"
 msgstr "Розгорнути голосову панель"
 
@@ -9011,6 +9063,10 @@ msgstr "Не вдалося підключитися до Notion. Спробуй
 msgid "Failed to connect to Slack. Please try again."
 msgstr "Не вдалося підключитися до Slack. Спробуйте ще раз."
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to continue in Kimi: {0}"
+msgstr "Не вдалося продовжити в Kimi: {0}"
+
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
@@ -9046,6 +9102,10 @@ msgstr "Не вдалося створити автоматизацію"
 
 msgid "Failed to create item"
 msgstr "Не вдалося створити елемент"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to create lead: {0}"
+msgstr "Не вдалося створити техліда: {0}"
 
 msgid "Failed to create Linear issue"
 msgstr "Не вдалося створити issue в Linear"
@@ -9157,6 +9217,10 @@ msgstr "Не вдалося вийти. Спробуйте ще раз."
 msgid "Failed to move automation"
 msgstr "Не вдалося перемістити автоматизацію"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open chat: {0}"
+msgstr "Не вдалося відкрити чат: {0}"
+
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
 msgstr "Не вдалося відкрити файл: {0}"
@@ -9171,6 +9235,10 @@ msgstr "Не вдалося відкрити в зовнішньому реда�
 msgid "Failed to open in Finder: {0}"
 msgstr "Не вдалося відкрити у Finder: {0}"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open lead: {0}"
+msgstr "Не вдалося відкрити техліда: {0}"
+
 #. placeholder {0}: error.message
 msgid "Failed to open new window: {0}"
 msgstr "Не вдалося відкрити нове вікно: {0}"
@@ -9181,6 +9249,10 @@ msgstr "Не вдалося відкрити нове вікно: {message}"
 #. placeholder {0}: error.message
 msgid "Failed to open: {0}"
 msgstr "Не вдалося відкрити: {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to organize session: {0}"
+msgstr "Не вдалося змінити структуру сесії: {0}"
 
 msgid "Failed to post reply"
 msgstr "Не вдалося надіслати відповідь"
@@ -9218,6 +9290,10 @@ msgstr "Не вдалося перейменувати хост"
 
 msgid "Failed to rename session"
 msgstr "Не вдалося перейменувати сеанс"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to rename session: {0}"
+msgstr "Не вдалося перейменувати сесію: {0}"
 
 msgid "Failed to rename workspace"
 msgstr "Не вдалося перейменувати робочий простір"
@@ -9258,6 +9334,10 @@ msgstr "Не вдалося відновити значення за замов�
 #. placeholder {0}: candidate.agentLabel
 msgid "Failed to resume {0}"
 msgstr "Не вдалося відновити {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to resume chat: {0}"
+msgstr "Не вдалося відновити чат: {0}"
 
 msgid "Failed to reveal in Finder"
 msgstr "Не вдалося показати у Finder"
@@ -9323,6 +9403,10 @@ msgstr "Не вдалося зареєструватися. Спробуйте �
 msgid "Failed to start the selected automations"
 msgstr "Не вдалося запустити вибрані автоматизації"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to stop chat: {0}"
+msgstr "Не вдалося зупинити чат: {0}"
+
 msgid "Failed to stop workspace run command"
 msgstr "Не вдалося зупинити команду запуску робочого простору"
 
@@ -9341,6 +9425,10 @@ msgstr "Не вдалося оновити аватар"
 msgid "Failed to update branch prefix"
 msgstr "Не вдалося оновити префікс гілки"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to update chat archive: {0}"
+msgstr "Не вдалося оновити архів чату: {0}"
+
 msgid "Failed to update environment variable"
 msgstr "Не вдалося оновити змінну середовища"
 
@@ -9350,11 +9438,19 @@ msgstr "Не вдалося оновити хуки"
 msgid "Failed to update language"
 msgstr "Не вдалося змінити мову"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to update lead: {0}"
+msgstr "Не вдалося оновити техліда: {0}"
+
 msgid "Failed to update logo"
 msgstr "Не вдалося оновити логотип"
 
 msgid "Failed to update name"
 msgstr "Не вдалося оновити ім'я"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to update project: {0}"
+msgstr "Не вдалося оновити проєкт: {0}"
 
 msgid "Failed to update role"
 msgstr "Не вдалося змінити роль"
@@ -9391,6 +9487,10 @@ msgstr "Не вдалося оновити робочий простір"
 
 msgid "Failed to upload avatar"
 msgstr "Не вдалося завантажити аватар"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to upload icon: {0}"
+msgstr "Не вдалося завантажити іконку: {0}"
 
 msgid "Failed to upload logo"
 msgstr "Не вдалося завантажити логотип"
@@ -9860,11 +9960,11 @@ msgstr "Зовнішній ключ"
 msgid "Forget {domain}"
 msgstr "Забути {domain}"
 
+msgid "Fork"
+msgstr "Форк"
+
 msgid "Fork args"
 msgstr "Аргументи форка"
-
-msgid "Fork conversation"
-msgstr "Форкнути розмову"
 
 msgid "Fork into Chat"
 msgstr "Відгалузити в чат"
@@ -10347,6 +10447,9 @@ msgstr "Половина злитих змін складається з код�
 
 msgid "Hand the browser to your agent."
 msgstr "Передайте браузер своєму агенту."
+
+msgid "Handed-over context"
+msgstr "Переданий контекст"
 
 msgid "Handing to agent…"
 msgstr "Передавання агенту…"
@@ -10896,6 +10999,10 @@ msgid "Imported {joinedMessages}"
 msgstr "Імпортовано {joinedMessages}"
 
 msgctxt "Paradev tool"
+msgid "Imported chat archive"
+msgstr "Архів чатів імпортовано"
+
+msgctxt "Paradev tool"
 msgid "Imported chat session"
 msgstr "Імпортовано сеанс чату"
 
@@ -10904,6 +11011,10 @@ msgstr "Імпортовано з Linear"
 
 msgid "Imported to tasks"
 msgstr "Імпортовано в завдання"
+
+msgctxt "Paradev tool"
+msgid "Importing chat archive"
+msgstr "Імпорт архіву чатів"
 
 msgctxt "Paradev tool"
 msgid "Importing chat session"
@@ -11010,6 +11121,9 @@ msgstr "Входить у тариф"
 
 msgid "Includes the Paradev-specific box variant"
 msgstr "Містить варіант box для Paradev"
+
+msgid "Including nested sub-sessions:"
+msgstr "Включаючи вкладені підсесії:"
 
 msgid "including thread replies"
 msgstr "включно з відповідями в тредах"
@@ -11636,6 +11750,9 @@ msgstr "Розберися з кількома TODO"
 msgid "Knowledge"
 msgstr "Знання"
 
+msgid "Knows the project's sessions, repositories and goals"
+msgstr "Знає сесії, репозиторії та цілі проєкту"
+
 msgid "Label"
 msgstr "Назва"
 
@@ -12102,6 +12219,10 @@ msgid "Listed pull requests"
 msgstr "Отримано список пул-реквестів"
 
 msgctxt "Paradev tool"
+msgid "Listed session projects"
+msgstr "Отримано список проєктів сесій"
+
+msgctxt "Paradev tool"
 msgid "Listed task statuses"
 msgstr "Отримано статуси завдань"
 
@@ -12205,6 +12326,10 @@ msgctxt "Paradev tool"
 msgid "Listing pull requests"
 msgstr "Отримання списку пул-реквестів"
 
+msgctxt "Paradev tool"
+msgid "Listing session projects"
+msgstr "Отримання списку проєктів сесій"
+
 msgid "Listing sessions"
 msgstr "Отримуємо список сеансів"
 
@@ -12280,6 +12405,9 @@ msgstr "Завантаження"
 msgid "Loading and in-flight activity indicators"
 msgstr "Індикатори завантаження й поточної активності"
 
+msgid "Loading automations…"
+msgstr "Завантаження автоматизацій…"
+
 msgid "Loading changes..."
 msgstr "Завантаження змін..."
 
@@ -12312,6 +12440,9 @@ msgstr "Завантаження даних GitHub"
 
 msgid "Loading groups…"
 msgstr "Завантаження груп…"
+
+msgid "Loading history…"
+msgstr "Завантажуємо історію…"
 
 msgid "Loading issue…"
 msgstr "Завантаження issue…"
@@ -12346,6 +12477,9 @@ msgstr "Завантаження пул-реквесту…"
 msgid "Loading pull requests…"
 msgstr "Завантаження пул-реквестів…"
 
+msgid "Loading recent messages…"
+msgstr "Завантаження останніх повідомлень…"
+
 msgid "Loading repositories"
 msgstr "Завантаження репозиторіїв"
 
@@ -12354,6 +12488,9 @@ msgstr "Завантаження репозиторіїв..."
 
 msgid "Loading review..."
 msgstr "Завантаження рев'ю..."
+
+msgid "Loading run…"
+msgstr "Завантаження запуску…"
 
 msgid "Loading terminal scripts..."
 msgstr "Завантаження скриптів термінала..."
@@ -12594,6 +12731,9 @@ msgstr "Керовані облікові записи агентів в Orca. �
 
 msgid "Manual"
 msgstr "Вручну"
+
+msgid "Manual or event trigger"
+msgstr "Ручний запуск або подія"
 
 msgid "Manual order"
 msgstr "Порядок вручну"
@@ -13114,6 +13254,9 @@ msgstr "Перемістити до групи"
 msgid "Move to group…"
 msgstr "Перемістити до групи…"
 
+msgid "Move to project"
+msgstr "Перемістити в проєкт"
+
 msgid "Move to Right Side"
 msgstr "Перемістити праворуч"
 
@@ -13138,8 +13281,16 @@ msgstr "«{name}» переміщено до {group}"
 msgid "Moved {name} to {destination}"
 msgstr "{name} переміщено: {destination}"
 
+msgctxt "Paradev tool"
+msgid "Moved chat session"
+msgstr "Сесію чату переміщено"
+
 msgid "Moving {name} to {destination}"
 msgstr "Переміщення {name}: {destination}"
+
+msgctxt "Paradev tool"
+msgid "Moving chat session"
+msgstr "Переміщення сесії чату"
 
 msgid "Moving its terminals…"
 msgstr "Перенесення терміналів…"
@@ -13285,6 +13436,9 @@ msgstr "Чекає на вас"
 
 msgid "Nerd Fonts"
 msgstr "Nerd Fonts"
+
+msgid "Nest under session"
+msgstr "Вкласти під сесію"
 
 msgid "Network"
 msgstr "Мережа"
@@ -13609,6 +13763,9 @@ msgstr "Немає вкладень"
 msgid "No authors found."
 msgstr "Авторів не знайдено."
 
+msgid "No automations linked to this project's repositories or sessions yet."
+msgstr "До репозиторіїв або сесій цього проєкту поки не прив'язано автоматизацій."
+
 msgid "No automations match"
 msgstr "Немає відповідних автоматизацій"
 
@@ -13748,6 +13905,9 @@ msgstr "До цього проєкту не прив'язано жодного �
 
 msgid "No environments yet."
 msgstr "Середовищ ще немає."
+
+msgid "No events recorded for this run."
+msgstr "У цьому запуску немає записаних подій."
 
 msgid "No events yet"
 msgstr "Подій ще немає"
@@ -13914,6 +14074,9 @@ msgstr "Немає злитих пул-реквестів."
 msgid "No messages yet"
 msgstr "Повідомлень ще немає"
 
+msgid "No messages yet. Open the lead and give it a goal."
+msgstr "Повідомлень поки немає. Відкрийте техліда й поставте йому мету."
+
 msgid "No mobile simulator available here. This needs either an EAS simulator on a cloud sandbox or a local iOS/Android toolchain."
 msgstr "Тут немає мобільного симулятора. Потрібен або симулятор EAS у хмарній пісочниці, або локальний набір інструментів iOS/Android."
 
@@ -14008,6 +14171,9 @@ msgstr "Без проєкту"
 msgid "No project available"
 msgstr "Немає доступного проєкту"
 
+msgid "No project lead yet"
+msgstr "У проєкту поки немає техліда"
+
 msgid "No project selected"
 msgstr "Проєкт не вибрано"
 
@@ -14059,11 +14225,20 @@ msgstr "Пул-реквестів не знайдено."
 msgid "No release notes at {url}"
 msgstr "Немає нотаток до релізу за адресою {url}"
 
+msgid "No repositories connected"
+msgstr "Репозиторії не підключені"
+
+msgid "No repositories connected."
+msgstr "Репозиторії не підключені."
+
 msgid "No repositories found."
 msgstr "Репозиторіїв не знайдено."
 
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "Репозиторіїв не знайдено. Переконайтеся, що ваш GitHub App має доступ до репозиторіїв."
+
+msgid "No repositories in project"
+msgstr "У проєкті немає репозиторіїв"
 
 msgid "No repositories yet."
 msgstr "Репозиторіїв ще немає."
@@ -14103,6 +14278,15 @@ msgstr "Знімків екрана ще немає"
 
 msgid "No sessions"
 msgstr "Немає сеансів"
+
+msgid "No sessions are waiting for your answer right now."
+msgstr "Зараз жодна сесія не чекає на вашу відповідь."
+
+msgid "No sessions in this project yet"
+msgstr "У цьому проєкті поки немає сесій"
+
+msgid "No sessions in this project yet."
+msgstr "У цьому проєкті поки немає сесій."
 
 msgid "No sessions running"
 msgstr "Немає запущених сеансів"
@@ -14208,6 +14392,9 @@ msgstr "Версій ще немає"
 
 msgid "No versions yet."
 msgstr "Версій ще немає."
+
+msgid "No workspace projects yet. Create a folder project to assign a lead."
+msgstr "Проєктів поки немає. Створіть папку проєкту, щоб призначити техліда."
 
 msgid "No workspace run command configured"
 msgstr "Не налаштовано команду запуску робочого простору"
@@ -14859,9 +15046,6 @@ msgstr "Відкрийте папку, з якою ви вже працюєте.
 msgid "Open a multiline prompt composer for the active terminal"
 msgstr "Відкрити багаторядковий редактор промпту для активного термінала"
 
-msgid "Open a new {label} chat?"
-msgstr "Відкрити новий чат {label}?"
-
 msgid "Open a pull request that adds it to the Paradev repository. We review it and add it to the marketplace."
 msgstr "Відкрийте пул-реквест, який додає плагін до репозиторію Paradev. Ми перевіримо його й додамо до маркетплейсу."
 
@@ -14907,6 +15091,9 @@ msgstr "Відкрити зміни"
 msgid "Open Changes"
 msgstr "Відкрити зміни"
 
+msgid "Open chat"
+msgstr "Відкрити чат"
+
 msgid "Open Chat"
 msgstr "Відкрити чат"
 
@@ -14924,6 +15111,9 @@ msgstr "Відкрити палітру команд"
 
 msgid "Open comment on GitHub"
 msgstr "Відкрити коментар на GitHub"
+
+msgid "Open dashboard"
+msgstr "Відкрити дашборд"
 
 msgid "Open DevTools"
 msgstr "Відкрити DevTools"
@@ -15092,6 +15282,9 @@ msgstr "Відкрити issue в GitHub"
 msgid "Open issue in Linear"
 msgstr "Відкрити issue в Linear"
 
+msgid "Open lead"
+msgstr "Відкрити техліда"
+
 msgid "Open leaderboard"
 msgstr "Відкрити таблицю лідерів"
 
@@ -15116,6 +15309,9 @@ msgstr "Відкрити меню"
 
 msgid "Open navigation"
 msgstr "Відкрити навігацію"
+
+msgid "Open now"
+msgstr "Відкрито зараз"
 
 msgid "Open on GitHub"
 msgstr "Відкрити на GitHub"
@@ -15440,6 +15636,14 @@ msgstr "Організація: <0>{0}</0>"
 
 msgid "Organize your work into teams. Tasks and integrations can sync per-team."
 msgstr "Організуйте роботу за командами. Завдання й інтеграції можуть синхронізуватися окремо для кожної команди."
+
+msgctxt "Paradev tool"
+msgid "Organized chat session"
+msgstr "Сесію чату впорядковано"
+
+msgctxt "Paradev tool"
+msgid "Organizing chat session"
+msgstr "Впорядкування сесії чату"
 
 msgid "Originals"
 msgstr "Оригінали"
@@ -16213,6 +16417,9 @@ msgstr "Плануємо рефакторинг підказок"
 msgid "Plans"
 msgstr "Тарифи"
 
+msgid "Plans across sessions, tracks tasks and reviews progress"
+msgstr "Планує роботу між сесіями, стежить за задачами та прогресом"
+
 msgid "Plant Floor"
 msgstr "Цех"
 
@@ -16630,6 +16837,9 @@ msgstr "Проєкт: {0}"
 msgid "Project is already at that location"
 msgstr "Проєкт уже в цьому розташуванні"
 
+msgid "Project lead"
+msgstr "Техлід проєкту"
+
 msgid "Project lifecycle scripts"
 msgstr "Скрипти життєвого циклу проєкту"
 
@@ -16660,6 +16870,9 @@ msgstr "Проєкт готовий. Відкрийте його з бічної
 #. placeholder {0}: result.repoPath
 msgid "Project relocated to {0}"
 msgstr "Проєкт переміщено в {0}"
+
+msgid "Project repositories"
+msgstr "Репозиторії проєкту"
 
 #. placeholder {0}: result.repoPath
 msgid "Project set up at {0}"
@@ -16692,6 +16905,9 @@ msgstr "Хост проєкту недоступний. Зараз неможл�
 
 msgid "Projects"
 msgstr "Проєкти"
+
+msgid "Promote to root"
+msgstr "Підняти нагору"
 
 msgid "Prompt"
 msgstr "Промпт"
@@ -16731,6 +16947,12 @@ msgstr "Властивості"
 
 msgid "Provide either id or slug"
 msgstr "Укажіть id або slug"
+
+msgid "Provider changed: {fromLabel} → {toLabel}"
+msgstr "Провайдера змінено: {fromLabel} → {toLabel}"
+
+msgid "Provider changed: Claude Code → Kimi Code"
+msgstr "Провайдера змінено: Claude Code → Kimi Code"
 
 msgctxt "cloud workspace status"
 msgid "Provisioning"
@@ -17301,6 +17523,9 @@ msgstr "Нещодавні рахунки"
 
 msgid "Recent prompts"
 msgstr "Нещодавні промпти"
+
+msgid "Recent sessions"
+msgstr "Останні сесії"
 
 msgid "Recently deleted"
 msgstr "Нещодавно видалені"
@@ -18122,6 +18347,9 @@ msgstr "Відновити значення за замовчуванням"
 msgid "Restore defaults"
 msgstr "Відновити значення за замовчуванням"
 
+msgid "Restore from archive"
+msgstr "Відновити з архіву"
+
 msgid "Restore plan"
 msgstr "Відновити тариф"
 
@@ -18235,6 +18463,9 @@ msgstr "Відновити після скидання ліміту"
 msgid "Resume automation"
 msgstr "Відновити автоматизацію"
 
+msgid "Resume chat"
+msgstr "Відновити чат"
+
 msgctxt "Paradev tool"
 msgid "Resumed automation"
 msgstr "Поновлено автоматизацію"
@@ -18260,6 +18491,9 @@ msgstr "Відновлення сеансу чату"
 
 msgid "Resuming in {resumeSeconds}s"
 msgstr "Відновлення через {resumeSeconds} с"
+
+msgid "Resuming the agent…"
+msgstr "Відновлюємо агента…"
 
 msgid "Retry"
 msgstr "Повторити"
@@ -19521,6 +19755,9 @@ msgstr "Сеанс завершено"
 msgid "Session ended. Press Enter to start a new shell."
 msgstr "Сеанс завершено. Натисніть Enter, щоб запустити нову оболонку."
 
+msgid "Session history"
+msgstr "Історія сесій"
+
 msgctxt "cloud workspace boot"
 msgid "Session limit"
 msgstr "Ліміт сеансу"
@@ -19537,6 +19774,9 @@ msgstr "Нотатки та контекст сеансу."
 msgid "Session renamed to {trimmed}"
 msgstr "Сеанс перейменовано на {trimmed}"
 
+msgid "Session resumed ({fromLabel} → {toLabel})"
+msgstr "Сесію відновлено ({fromLabel} → {toLabel})"
+
 msgid "Session snapshots & revert"
 msgstr "Знімки сеансів і відкат"
 
@@ -19549,6 +19789,9 @@ msgstr "Сеанси"
 #. placeholder {0}: detail.sessions.length
 msgid "Sessions · top {0} by cost"
 msgstr "Сеанси · топ-{0} за вартістю"
+
+msgid "Sessions waiting for input"
+msgstr "Сесії, що очікують відповіді"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -19796,6 +20039,9 @@ msgstr "Показати"
 #. placeholder {0}: formatNumber(moreCount)
 msgid "Show {0} more"
 msgstr "Показати ще {0}"
+
+msgid "Show 10 more · {remaining} left"
+msgstr "Показати ще 10 · залишилося {remaining}"
 
 msgid "Show a confirmation dialog when quitting the app"
 msgstr "Показувати діалог підтвердження під час виходу із застосунку"
@@ -20887,6 +21133,9 @@ msgstr "Зупинити {label}"
 msgid "Stop {name}"
 msgstr "Зупинити {name}"
 
+msgid "Stop chat"
+msgstr "Зупинити чат"
+
 msgid "Stop dictation"
 msgstr "Зупинити диктування"
 
@@ -20965,6 +21214,9 @@ msgstr "Структурований прогрес: ланцюжок мірку
 
 msgid "Subagent"
 msgstr "Субагент"
+
+msgid "Subagent runs"
+msgstr "Запуски субагентів"
 
 msgid "Subagents"
 msgstr "Субагенти"
@@ -21433,6 +21685,15 @@ msgstr "Очищення перервано сигналом {signal}"
 msgid "Teardown timed out after {seconds}s"
 msgstr "Очищення перевищило час очікування: {seconds} с"
 
+msgid "Tech Lead report"
+msgstr "Звіт техліда"
+
+msgid "Tech Leads"
+msgstr "Техліди"
+
+msgid "Technical agent and workflow runs inside this chat. Read-only; open one in a tab to inspect or continue it."
+msgstr "Технічні запуски агентів і workflow у цьому чаті. Лише читання; відкрийте у вкладці, щоб вивчити чи продовжити."
+
 msgid "Technical interview"
 msgstr "Технічна співбесіда"
 
@@ -21686,6 +21947,9 @@ msgstr "Чат отримає нагадування в цей час"
 msgid "The chat stays as it is. Files edited since this turn, by anyone, are left alone and listed."
 msgstr "Чат залишиться без змін. Файли, які будь-хто змінив після цього ходу, не зачіпаються й показуються в списку."
 
+msgid "The chat will resume when you send your first message."
+msgstr "Чат відновиться після надсилання першого повідомлення."
+
 msgid "the cloud"
 msgstr "хмара"
 
@@ -21923,6 +22187,10 @@ msgstr "Ця назва показується на бічній панелі."
 
 msgid "The network connection changed"
 msgstr "Мережеве з'єднання змінилося"
+
+#. placeholder {0}: pendingProviderSwitch.toLabel
+msgid "The next message will continue this chat in {0}."
+msgstr "Наступне повідомлення продовжить цей чат у {0}."
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "Робочий простір з відкритим кодом для Claude Code, Codex і будь-якого агента. Локально або в хмарі."
@@ -22227,6 +22495,9 @@ msgstr "Цю дію неможливо скасувати."
 msgid "This channel is archived"
 msgstr "Цей канал архівовано"
 
+msgid "This chat continued in a terminal. History is read-only here."
+msgstr "Цей чат продовжився в терміналі. Тут історія доступна лише для читання."
+
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "Не вдалося перенести цей чат сюди. Він і далі в робочому просторі, звідки прийшов."
 
@@ -22250,6 +22521,9 @@ msgstr "Цей чат зупинено, бо розмова продовжила
 
 msgid "This chat was stopped."
 msgstr "Цей чат зупинено."
+
+msgid "This chat was stopped. You can read the full history."
+msgstr "Чат зупинено. Повна історія доступна для перегляду."
 
 msgid "This chat's rules"
 msgstr "Правила цього чату"
@@ -22909,6 +23183,9 @@ msgstr "Загальна вартість"
 msgid "Total due"
 msgstr "Разом до сплати"
 
+msgid "Total sessions"
+msgstr "Усього сесій"
+
 msgid "Total spend"
 msgstr "Загальні витрати"
 
@@ -23298,6 +23575,12 @@ msgstr "Без обмежень"
 msgid "Unlimited members"
 msgstr "Необмежена кількість учасників"
 
+msgid "Unlink"
+msgstr "Відв'язати"
+
+msgid "Unlink lead"
+msgstr "Відв'язати керівника"
+
 msgid "Unlink project"
 msgstr "Відв'язати проєкт"
 
@@ -23369,6 +23652,9 @@ msgstr "Сторінка без назви"
 
 msgid "Untitled script"
 msgstr "Скрипт без назви"
+
+msgid "Untitled session"
+msgstr "Сесія без назви"
 
 msgid "Untitled workspace"
 msgstr "Робочий простір без назви"
@@ -23512,6 +23798,10 @@ msgid "Updated just now from {0}."
 msgstr "Щойно оновлено з версії {0}."
 
 msgctxt "Paradev tool"
+msgid "Updated project repositories"
+msgstr "Репозиторії проєкту оновлено"
+
+msgctxt "Paradev tool"
 msgid "Updated task"
 msgstr "Оновлено завдання"
 
@@ -23529,6 +23819,10 @@ msgstr "Оновлення автоматизації"
 msgctxt "Paradev tool"
 msgid "Updating environment"
 msgstr "Оновлення середовища"
+
+msgctxt "Paradev tool"
+msgid "Updating project repositories"
+msgstr "Оновлення репозиторіїв проєкту"
 
 msgctxt "Paradev tool"
 msgid "Updating task"
@@ -23571,6 +23865,9 @@ msgstr "Покращте свій тариф"
 
 msgid "Upload files"
 msgstr "Завантажити файли"
+
+msgid "Upload image"
+msgstr "Завантажити зображення"
 
 msgid "Upload image…"
 msgstr "Завантажити зображення…"
@@ -23993,6 +24290,9 @@ msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Очікування агента"
 
+msgid "Waiting for answer"
+msgstr "Чекають відповіді"
+
 msgid "Waiting for approval…"
 msgstr "Очікування підтвердження…"
 
@@ -24001,6 +24301,9 @@ msgstr "Очікування перевірок"
 
 msgid "Waiting for GitHub…"
 msgstr "Очікування GitHub…"
+
+msgid "Waiting for input"
+msgstr "Чекає відповіді"
 
 msgid "Waiting for it to connect…"
 msgstr "Очікування підключення…"
@@ -24448,6 +24751,9 @@ msgstr "Працював {0} хв {1} с"
 msgid "Worked for {seconds}s"
 msgstr "Працював {seconds} с"
 
+msgid "Workflow"
+msgstr "Робочий процес"
+
 msgid "Workflow run completed…"
 msgstr "Запуск workflow завершено…"
 
@@ -24612,6 +24918,13 @@ msgstr "Напишіть коментар…"
 
 msgid "Write a message first"
 msgstr "Спершу напишіть повідомлення"
+
+#. placeholder {0}: pendingProviderSwitch.toLabel
+msgid "Write a message to continue in {0}…"
+msgstr "Напишіть повідомлення, щоб продовжити в {0}…"
+
+msgid "Write a message to resume this chat…"
+msgstr "Напишіть повідомлення, щоб відновити чат…"
 
 msgid "Write a note and pick an agent. Your note arrives with the element's code and a cropped screenshot."
 msgstr "Напишіть нотатку й виберіть агента. Ваша нотатка надійде разом із кодом елемента та обрізаним знімком екрана."

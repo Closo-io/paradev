@@ -1,0 +1,1 @@
+ALTER TABLE `session_projects` ADD `icon_url` text;

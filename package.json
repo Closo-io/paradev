@@ -28,6 +28,8 @@
 		"predev:desktop": "bun scripts/check-dev-ports.ts",
 		"dev:desktop": "turbo run dev --filter=@superset/api --filter=@superset/desktop --filter=@superset/relay --filter=//",
 		"dev:docs": "turbo dev --filter=@superset/docs",
+		"migration:import": "bun run scripts/migration/closo/import.ts",
+		"migration:verify": "bun run scripts/migration/closo/verify.ts",
 		"dev:marketing": "turbo dev --filter=@superset/marketing --filter=@superset/docs",
 		"dev:relay": "turbo dev --filter=@superset/relay",
 		"dev:realtime": "bash apps/realtime/scripts/dev-local.sh",

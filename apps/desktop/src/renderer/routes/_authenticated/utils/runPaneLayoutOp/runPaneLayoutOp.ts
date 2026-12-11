@@ -9,11 +9,7 @@ import type {
 	ChatPaneData,
 	PaneViewerData,
 } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/types";
-import {
-	ignoreChatTerminal,
-	markChatSessionClosed,
-} from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/utils/closedChatSessions";
-import { addPendingChatStop } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/utils/pendingChatStops";
+import { ignoreChatTerminal } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/utils/closedChatSessions";
 import type { AppCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider/collections";
 import { forgetAgentSidebar } from "renderer/stores/agent-sidebar-reveal";
 import {
@@ -68,19 +64,15 @@ function backgroundClosedTerminal(
 /** Keeps a chat closed with `superset panes close` from being adopted back into a new tab. */
 function forgetClosedChat(
 	areas: PaneAreas,
-	workspaceId: string,
+	_workspaceId: string,
 	op: PaneLayoutOp,
 ): void {
 	if (op.type !== "close") return;
 	for (const tab of [...areas.main.tabs, ...areas.sidebar.tabs]) {
 		const pane = tab.panes[op.paneId];
 		if (pane?.kind !== "chat-v3") continue;
-		const { sessionId, terminalId } = pane.data as ChatPaneData;
+		const { terminalId } = pane.data as ChatPaneData;
 		ignoreChatTerminal(terminalId);
-		if (sessionId && !op.keepTerminal) {
-			markChatSessionClosed(sessionId);
-			addPendingChatStop(workspaceId, sessionId, terminalId);
-		}
 		return;
 	}
 }

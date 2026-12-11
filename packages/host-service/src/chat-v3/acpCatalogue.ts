@@ -94,6 +94,15 @@ export const ACP_HARNESSES: Record<string, AcpHarness> = {
 		upgrade: "npm i -g opencode-ai@latest",
 		note: "1.15.5 verified: initialize reports OpenCode 1.15.5 and session/new returns a session with model options.",
 	},
+	"kimi-acp": {
+		registryId: "kimi",
+		binary: "kimi",
+		args: ["acp"],
+		minVersion: "2.9.1",
+		upgrade: "kimi upgrade",
+		startModeId: "auto",
+		note: "2.9.1 verified: `kimi acp` is its own ACP server on protocol v1 and returns model, thought_level and mode config options.",
+	},
 	"pi-acp": {
 		registryId: "pi-acp",
 		binary: "pi",
@@ -137,6 +146,7 @@ const ACP_HARNESS_BY_PRESET: Record<string, string> = {
 	codex: "codex-acp",
 	agy: "agy-acp",
 	opencode: "opencode-acp",
+	kimi: "kimi-acp",
 	pi: "pi-acp",
 	pdev: "pdev-acp",
 };

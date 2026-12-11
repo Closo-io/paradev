@@ -15,6 +15,7 @@ import type { HostServiceContext } from "../../../types";
 import { getLocalWorkspace } from "../../../workspaces/local-workspace-store";
 import { createCallerFactory, protectedProcedure, router } from "../../index";
 import { requireChatSession } from "../sessions/session-service";
+import { resolveSessionTitle } from "../sessions/session-title";
 import { terminalRouter } from "../terminal";
 import { addPaneDetails } from "./add-pane-details";
 import { closeChatsOnTerminal } from "./close-chats-on-terminal";
@@ -75,10 +76,12 @@ function chatTabTarget(
 			message: "This is not an ACP chat session.",
 		});
 	}
+	const title = resolveSessionTitle(chat.db, session);
 	return {
 		sessionId,
 		terminalId: chat.live.get(sessionId)?.terminalId ?? sessionId,
 		agentId,
+		...(title ? { title } : {}),
 	};
 }
 

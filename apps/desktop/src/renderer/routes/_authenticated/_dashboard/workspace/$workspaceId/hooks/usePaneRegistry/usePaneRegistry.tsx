@@ -128,7 +128,6 @@ import { TerminalPaneIcon } from "./components/TerminalPane/components/TerminalP
 import { TerminalSessionDropdown } from "./components/TerminalPane/components/TerminalSessionDropdown";
 import { terminalContextMenuLinkStore } from "./components/TerminalPane/contextMenuLinkStore";
 import { useSurfaceFork } from "./hooks/useSurfaceFork";
-import { useUndoableChatClose } from "./hooks/useUndoableChatClose";
 import { closeHeldCloudLaunch } from "./utils/closeHeldCloudLaunch";
 import { openInActions } from "./utils/openInActions";
 import { pagePaneLabel } from "./utils/pagePaneLabel";
@@ -209,11 +208,6 @@ export function usePaneRegistry({
 	const { t } = useLingui();
 	const { workspace } = useWorkspace();
 	const workspaceId = workspace.id;
-	const closeChatWithUndo = useUndoableChatClose({
-		workspaceId,
-		store,
-		linkedStores,
-	});
 	const host = useWorkspaceHostTarget(workspaceId);
 	const desktopUrl =
 		host.status === "ready" && host.kind === "sandbox" ? host.desktopUrl : null;
@@ -992,7 +986,9 @@ export function usePaneRegistry({
 						};
 					},
 					onAfterClose: (pane) => {
-						if (!closeHeldCloudLaunch(pane)) closeChatWithUndo(pane);
+						if (closeHeldCloudLaunch(pane)) return;
+						const { terminalId } = pane.data as ChatPaneData;
+						ignoreChatTerminal(terminalId);
 					},
 					insetsAside: true,
 					renderTitle: (ctx: RendererContext<PaneViewerData>) => (
@@ -1187,7 +1183,6 @@ export function usePaneRegistry({
 			workspaceId,
 			startNewShell,
 			forkIntoOtherSurface,
-			closeChatWithUndo,
 			clearWorkspaceRunTerminal,
 			clearShortcut,
 			scrollToBottomShortcut,

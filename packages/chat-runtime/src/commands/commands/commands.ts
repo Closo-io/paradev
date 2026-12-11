@@ -69,11 +69,13 @@ import {
 	setModeInputSchema,
 	steerSubagentInputSchema,
 	stopBackgroundTaskInputSchema,
+	transitionSessionInputSchema,
 	type UndoTurnFilesInput,
 	type UpdateQueuedPromptInput,
 	undoTurnFilesInputSchema,
 	updateQueuedPromptInputSchema,
 } from "@superset/chat/protocol";
+import { eq } from "drizzle-orm";
 import { z } from "zod";
 import type {
 	ChatCheckpoints,
@@ -82,6 +84,7 @@ import type {
 	TurnUndoResult,
 } from "../../checkpoints";
 import type { ChatDb, ChatSessionRow } from "../../db";
+import { sessionProjects } from "../../db/schema";
 import type { ChatJournal } from "../../journal";
 import type { ChatSessionStore } from "../../projection";
 import type { ChatResetReason, PageResult } from "../../replay";
@@ -115,9 +118,19 @@ export const createSessionCommandSchema = createSessionInputSchema
 				replacesSessionId: z.string().min(1).optional(),
 			})
 			.optional(),
+		sessionKind: z.enum(["dialog", "agent_run", "project_lead"]).optional(),
 	});
 export type CreateSessionCommandInput = z.input<
 	typeof createSessionCommandSchema
+>;
+
+export const transitionSessionCommandSchema =
+	transitionSessionInputSchema.extend({
+		scopeId: z.string().min(1),
+		cwd: z.string().min(1),
+	});
+export type TransitionSessionCommandInput = z.input<
+	typeof transitionSessionCommandSchema
 >;
 
 export const forkSessionCommandSchema = forkSessionInputSchema.extend({
@@ -300,6 +313,9 @@ export type ChatSessionListEntry = ChatSessionRow & {
 
 export type ChatCommands = {
 	createSession(input: CreateSessionCommandInput): CreateSessionResult;
+	transitionSession(
+		input: TransitionSessionCommandInput,
+	): Promise<CreateSessionResult>;
 	resumeSession(input: ResumeSessionInput): CreateSessionResult;
 	continueSession(input: ContinueSessionInput): CreateSessionResult;
 	prompt(input: PromptInput): PromptResult;
@@ -358,6 +374,7 @@ export type CommandsOptions = {
 	mintSessionId?: () => string;
 	subagentItems?: SubagentItems;
 	selections?: SelectionMemory;
+	onReset?: (sessionId: string, reason: ChatResetReason) => void;
 };
 
 const MAX_CACHED_REPLAY_EVENTS = 20_000;
@@ -624,10 +641,127 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 			? (replacedRow.launchTerminalId ?? null)
 			: null;
 
+	const pendingHandoffs = new Map<string, string>();
+
+	const rotateForContinuation = (
+		sessionId: string,
+		input: {
+			harness: string;
+			kind: "provider_switch" | "resume";
+			notice: string;
+			context?: string;
+			agentConfigId?: string | null;
+			modelId?: string;
+			effortId?: string;
+			modeId?: string;
+			terminalId?: string;
+			cwd: string;
+		},
+	): CreateSessionResult => {
+		const row = options.sessions.get(sessionId);
+		if (!row) throw new Error(`chat session ${sessionId} not found`);
+		if (!options.live.supports(input.harness)) {
+			throw new Error(`unknown harness ${input.harness}`);
+		}
+		const replay = replaySession(sessionId);
+		const fromHarness = row.harness;
+		const fromHarnessSessionId = row.harnessSessionId;
+		const resumeHarness =
+			input.kind === "resume" || fromHarness === input.harness;
+		const resume =
+			resumeHarness && fromHarnessSessionId
+				? { harnessSessionId: fromHarnessSessionId, quiet: true }
+				: undefined;
+		const agentConfigId =
+			input.agentConfigId !== undefined
+				? input.agentConfigId
+				: (row.agentConfigId ?? null);
+		const selections: ChatSelections = {
+			...(replay.ok ? sessionSelections(replay.snapshot.session) : {}),
+			...explicitSelections(input),
+		};
+		const terminalId = input.terminalId ?? row.launchTerminalId ?? undefined;
+		const rotated = options.journal.rotate(sessionId, {
+			scopeId: row.scopeId,
+			harness: input.harness,
+			agentConfigId,
+			harnessSessionId: resume?.harnessSessionId ?? null,
+			launchTerminalId: terminalId ?? null,
+		});
+		options.live.create({
+			sessionId,
+			scopeId: row.scopeId,
+			harness: input.harness,
+			...(agentConfigId ? { agentConfigId } : {}),
+			cwd: input.cwd,
+			...selections,
+			...(resume ? { resume } : {}),
+			...(terminalId ? { terminalId } : {}),
+		});
+		if (replay.ok) {
+			options.live
+				.require(sessionId)
+				.carryFrom(carriedFrom(replay.snapshot, input.harness));
+		}
+		const atMs = Date.now();
+		options.journal.append(sessionId, {
+			type: "item",
+			turnId: `transition-${randomUUID()}`,
+			item: {
+				id: randomUUID(),
+				kind: "notice",
+				noticeKind: "config_change",
+				startedAtMs: atMs,
+				completedAtMs: atMs,
+				text: input.notice,
+				transition: {
+					kind: input.kind,
+					fromSessionId: sessionId,
+					toSessionId: sessionId,
+					fromHarness,
+					toHarness: input.harness,
+					fromHarnessSessionId,
+					toHarnessSessionId: resume?.harnessSessionId ?? null,
+					cwd: input.cwd,
+					atMs,
+					...(input.context ? { context: input.context } : {}),
+				},
+			},
+		});
+		if (input.context?.trim()) {
+			pendingHandoffs.set(sessionId, input.context);
+		} else {
+			pendingHandoffs.delete(sessionId);
+		}
+		options.onReset?.(sessionId, "epoch_changed");
+		return { sessionId, epoch: rotated.epoch };
+	};
+
 	return {
 		createSession(input) {
 			const parsed = createSessionCommandSchema.parse(input);
 			return options.dedupe.run(`createSession:${parsed.commandId}`, () => {
+				if (parsed.continuation) {
+					if (running(parsed.continuation.fromSessionId)) {
+						throw new Error(
+							`chat session ${parsed.continuation.fromSessionId} is still running`,
+						);
+					}
+					return rotateForContinuation(parsed.continuation.fromSessionId, {
+						harness: parsed.harness,
+						kind: parsed.continuation.kind,
+						notice: parsed.continuation.notice,
+						...(parsed.continuation.context
+							? { context: parsed.continuation.context }
+							: {}),
+						...(parsed.agentConfigId !== undefined
+							? { agentConfigId: parsed.agentConfigId }
+							: {}),
+						...explicitSelections(parsed),
+						...(parsed.terminalId ? { terminalId: parsed.terminalId } : {}),
+						cwd: parsed.cwd,
+					});
+				}
 				const pending = resumedFor(parsed);
 				// Recovery prompts stay with the account they were queued under.
 				const resumed =
@@ -655,6 +789,19 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 				}
 				const replaced = parsed.resume?.replacesSessionId;
 				const replacedRow = replaced ? options.sessions.get(replaced) : null;
+				const sourceRow =
+					parsed.resume &&
+					replacedRow?.scopeId === parsed.scopeId &&
+					replacedRow.harness === parsed.harness &&
+					replacedRow.harnessSessionId === parsed.resume.harnessSessionId
+						? replacedRow
+						: parsed.resume
+							? options.sessions.findByHarnessSession(
+									parsed.scopeId,
+									parsed.harness,
+									parsed.resume.harnessSessionId,
+								)
+							: null;
 				const replay =
 					replaced && replacedRow?.scopeId === parsed.scopeId
 						? replaySession(replaced)
@@ -690,7 +837,38 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 					agentConfigId,
 					harnessSessionId: parsed.resume?.harnessSessionId,
 					launchTerminalId: terminalId,
+					hierarchy:
+						parsed.hierarchy ??
+						(sourceRow
+							? {
+									parentSessionId: sourceRow.parentSessionId ?? undefined,
+									relationType: sourceRow.relationType,
+									source: sourceRow.source,
+									sourceSessionId: sourceRow.sourceSessionId ?? undefined,
+									sourceAgentId: sourceRow.sourceAgentId ?? undefined,
+									importBatchId: sourceRow.importBatchId ?? undefined,
+									sourcePath: sourceRow.sourcePath ?? undefined,
+								}
+							: undefined),
+					projectId:
+						parsed.projectId !== undefined
+							? parsed.projectId
+							: (sourceRow?.projectId ?? null),
+					repositoryPaths: parsed.repositoryPaths ?? sourceRow?.repositoryPaths,
+					sessionKind:
+						parsed.sessionKind ??
+						(sourceRow?.sessionKind === "project_lead"
+							? "project_lead"
+							: undefined),
+					title: parsed.title ?? sourceRow?.title ?? undefined,
 				});
+				if (sourceRow?.sessionKind === "project_lead") {
+					options.db
+						.update(sessionProjects)
+						.set({ leadSessionId: sessionId, updatedAt: Date.now() })
+						.where(eq(sessionProjects.leadSessionId, sourceRow.sessionId))
+						.run();
+				}
 				try {
 					options.live.create({
 						sessionId,
@@ -728,6 +906,27 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 				retireStopped(sharing, sessionId);
 				return { sessionId, epoch: opened.epoch };
 			});
+		},
+
+		async transitionSession(input) {
+			const parsed = transitionSessionCommandSchema.parse(input);
+			return options.dedupe.run(
+				`transitionSession:${parsed.commandId}`,
+				async () => {
+					const row = options.sessions.get(parsed.sessionId);
+					if (!row)
+						throw new Error(`chat session ${parsed.sessionId} not found`);
+					if (row.scopeId !== parsed.scopeId) {
+						throw new Error(
+							`chat session ${parsed.sessionId} belongs to another workspace`,
+						);
+					}
+					if (running(parsed.sessionId)) {
+						await options.live.dispose(parsed.sessionId);
+					}
+					return rotateForContinuation(parsed.sessionId, parsed);
+				},
+			);
 		},
 
 		resumeSession(input) {
@@ -818,16 +1017,21 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 
 		prompt(input) {
 			const parsed: PromptInput = promptInputSchema.parse(input);
-			return options.dedupe.run(`prompt:${parsed.commandId}`, () =>
-				options.live
+			return options.dedupe.run(`prompt:${parsed.commandId}`, () => {
+				const handoff = pendingHandoffs.get(parsed.sessionId);
+				if (handoff) pendingHandoffs.delete(parsed.sessionId);
+				const content: PromptInput["content"] = handoff
+					? [...parsed.content, { type: "text", text: handoff, hidden: true }]
+					: parsed.content;
+				return options.live
 					.require(parsed.sessionId)
-					.prompt(parsed.content, parsed.clientId, {
+					.prompt(content, parsed.clientId, {
 						steerTurnId:
 							parsed.steer?.expectedTurnId ?? parsed.softSteer?.expectedTurnId,
 						softSteer: parsed.steer === undefined,
 						snapshotWorktree: parsed.snapshotWorktree === true,
-					}),
-			);
+					});
+			});
 		},
 
 		removeQueuedPrompt(input) {

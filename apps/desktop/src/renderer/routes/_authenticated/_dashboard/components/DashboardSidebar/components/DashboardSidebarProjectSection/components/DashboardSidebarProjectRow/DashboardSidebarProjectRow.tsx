@@ -3,6 +3,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { cn } from "@superset/ui/utils";
 import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { HiChevronRight, HiMiniPlus } from "react-icons/hi2";
+import { TaskProjectIcon } from "renderer/routes/_authenticated/_dashboard/components/TaskProjectIcon";
 import { ProjectThumbnail } from "renderer/routes/_authenticated/components/ProjectThumbnail";
 import { RenameInput } from "renderer/screens/main/components/WorkspaceSidebar/RenameInput";
 
@@ -10,6 +11,7 @@ interface DashboardSidebarProjectRowProps
 	extends ComponentPropsWithoutRef<"div"> {
 	projectName: string;
 	iconUrl: string | null;
+	projectIcon?: string | null;
 	projectColor: string | null;
 	isCollapsed: boolean;
 	isActive?: boolean;
@@ -21,6 +23,7 @@ interface DashboardSidebarProjectRowProps
 	/** Absent when the name is not the user's to change. */
 	onStartRename?: () => void;
 	onToggleCollapse: () => void;
+	onOpenProject?: () => void;
 	onNewWorkspace: () => void;
 }
 
@@ -32,6 +35,7 @@ export const DashboardSidebarProjectRow = forwardRef<
 		{
 			projectName,
 			iconUrl,
+			projectIcon,
 			projectColor,
 			isCollapsed,
 			isActive = false,
@@ -42,6 +46,7 @@ export const DashboardSidebarProjectRow = forwardRef<
 			onCancelRename,
 			onStartRename,
 			onToggleCollapse,
+			onOpenProject,
 			onNewWorkspace,
 			className,
 			...props
@@ -49,13 +54,14 @@ export const DashboardSidebarProjectRow = forwardRef<
 		ref,
 	) => {
 		const { t } = useLingui();
+		const handleRowActivate = onOpenProject ?? onToggleCollapse;
 		return (
 			// biome-ignore lint/a11y/noStaticElementInteractions: The header acts as a single toggle target in view mode while preserving nested inline controls.
 			<div
 				ref={ref}
 				role={isRenaming ? undefined : "button"}
 				tabIndex={isRenaming ? undefined : 0}
-				onClick={isRenaming ? undefined : onToggleCollapse}
+				onClick={isRenaming ? undefined : handleRowActivate}
 				onDoubleClick={isRenaming ? undefined : onStartRename}
 				onKeyDown={
 					isRenaming
@@ -63,7 +69,7 @@ export const DashboardSidebarProjectRow = forwardRef<
 						: (event) => {
 								if (event.key === "Enter" || event.key === " ") {
 									event.preventDefault();
-									onToggleCollapse();
+									handleRowActivate();
 								}
 							}
 				}
@@ -78,20 +84,41 @@ export const DashboardSidebarProjectRow = forwardRef<
 				{...props}
 			>
 				<div className="flex min-w-0 flex-1 items-center gap-2">
-					<div className="flex size-4 shrink-0 items-center justify-center">
-						<ProjectThumbnail
-							projectName={projectName}
-							iconUrl={iconUrl}
-							color={projectColor}
-							className="size-4 group-hover:hidden"
-						/>
+					<button
+						type="button"
+						aria-label={
+							isCollapsed
+								? t({ message: "Expand" })
+								: t({ message: "Collapse" })
+						}
+						onClick={(event) => {
+							event.stopPropagation();
+							onToggleCollapse();
+						}}
+						onKeyDown={(event) => event.stopPropagation()}
+						className="flex size-4 shrink-0 items-center justify-center rounded-sm hover:bg-fill-selected"
+					>
+						{projectIcon ? (
+							<TaskProjectIcon
+								icon={projectIcon}
+								color={projectColor}
+								className="size-4 group-hover:hidden"
+							/>
+						) : (
+							<ProjectThumbnail
+								projectName={projectName}
+								iconUrl={iconUrl}
+								color={projectColor}
+								className="size-4 group-hover:hidden"
+							/>
+						)}
 						<HiChevronRight
 							className={cn(
 								"hidden size-4 text-muted-foreground transition-transform group-hover:block",
 								!isCollapsed && "rotate-90",
 							)}
 						/>
-					</div>
+					</button>
 					{isRenaming ? (
 						<RenameInput
 							value={renameValue}

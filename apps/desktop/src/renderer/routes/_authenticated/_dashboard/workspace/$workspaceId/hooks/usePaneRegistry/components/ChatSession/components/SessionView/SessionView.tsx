@@ -114,6 +114,8 @@ export function SessionView({
 	presetId,
 	agentLabel,
 	agentSwitch,
+	composerNotice,
+	composerPlaceholder,
 	canForkToWorktree,
 	chatKey,
 	client,
@@ -191,6 +193,8 @@ export function SessionView({
 	onUserPrompt?: () => void;
 	/** Names the speaker in a handed-over transcript. */
 	agentLabel?: string;
+	composerNotice?: ReactNode;
+	composerPlaceholder?: string;
 	/** The transcript goes with the switch: the next agent cannot load this session. */
 	agentSwitch?: {
 		currentPresetId: string;
@@ -925,6 +929,7 @@ export function SessionView({
 					queue={drawerQueue}
 					ref={drawerRef}
 				/>
+				{!focusedSubagentId && composerNotice}
 				<Composer
 					presetId={presetId}
 					sessionId={client.sessionId}
@@ -941,6 +946,7 @@ export function SessionView({
 					inputRef={composerRef}
 					history={history}
 					isActive={isActive}
+					placeholder={composerPlaceholder}
 					onCancelTurn={onCancelTurn}
 					escapeGoesBack={focusedSubagentId !== null}
 					onEnterDrawer={enterDrawer}

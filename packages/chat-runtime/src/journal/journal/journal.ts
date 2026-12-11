@@ -95,6 +95,66 @@ export class ChatJournal {
 		};
 	}
 
+	rotate(
+		sessionId: string,
+		init: Omit<ChatSessionInit, "sessionId" | "updatedAt">,
+	): { epoch: string; previous: DurableEnvelope[] } {
+		const row = readSessionRow(this.db, sessionId);
+		if (!row) throw new Error(`chat session ${sessionId} not found`);
+		const replay = readSince(this.db, sessionId, {
+			epoch: row.epoch,
+			seq: 0,
+		});
+		if (!replay.ok) {
+			throw new Error(
+				`chat journal unreadable for ${sessionId}: ${replay.reset}`,
+			);
+		}
+		const epoch = mintEpoch();
+		const now = Date.now();
+		this.db.transaction(() => {
+			this.db
+				.update(chatSessionsLocal)
+				.set({
+					harness: init.harness,
+					agentConfigId: init.agentConfigId ?? null,
+					harnessSessionId: init.harnessSessionId ?? null,
+					epoch,
+					status: init.status ?? "starting",
+					queuedCount: 0,
+					updatedAt: now,
+					closedAt: null,
+					closedByUser: false,
+				})
+				.where(eq(chatSessionsLocal.sessionId, sessionId))
+				.run();
+			let seq = 0;
+			for (const envelope of replay.envelopes) {
+				seq += 1;
+				const event =
+					envelope.event.type === "session" && row.title
+						? {
+								...envelope.event,
+								session: { ...envelope.event.session, title: row.title },
+							}
+						: envelope.event;
+				this.db
+					.insert(chatJournal)
+					.values({
+						sessionId,
+						epoch,
+						seq,
+						ts: envelope.ts,
+						eventJson: JSON.stringify(event),
+					})
+					.run();
+			}
+		});
+		this.sessions.delete(sessionId);
+		this.notify(sessionId, row.scopeId, now);
+		return { epoch, previous: replay.envelopes };
+	}
+
 	append(sessionId: string, event: DurableEvent): Cursor {
 		return this.appendEnvelope(sessionId, event).cursor;
 	}
@@ -237,7 +297,7 @@ export class ChatJournal {
 		}
 
 		const epoch = mintEpoch();
-		const now = Date.now();
+		const now = session.updatedAt ?? Date.now();
 		const status = session.status ?? "idle";
 		const sessionEvent = durableEventSchema.parse({
 			type: "session",
@@ -281,6 +341,19 @@ export class ChatJournal {
 				scopeId: session.scopeId,
 				harness: session.harness,
 				harnessSessionId: session.harnessSessionId ?? null,
+				parentSessionId: session.hierarchy?.parentSessionId ?? null,
+				relationType: session.hierarchy?.relationType ?? "root",
+				sessionKind:
+					session.sessionKind ??
+					(session.hierarchy?.sourceAgentId ? "agent_run" : "dialog"),
+				source: session.hierarchy?.source ?? "paradev",
+				sourceSessionId: session.hierarchy?.sourceSessionId ?? null,
+				sourceAgentId: session.hierarchy?.sourceAgentId ?? null,
+				importBatchId: session.hierarchy?.importBatchId ?? null,
+				sourcePath: session.hierarchy?.sourcePath ?? null,
+				contentHash: session.hierarchy?.contentHash ?? null,
+				projectId: session.projectId ?? null,
+				repositoryPaths: session.repositoryPaths ?? [],
 				epoch,
 				status,
 				title: session.title ?? null,

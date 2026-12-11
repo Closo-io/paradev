@@ -102,6 +102,7 @@ export const PERSISTED_KEY_REGISTRY: ReadonlyArray<
 		"src/renderer/stores/sidebar-sections-collapse.ts",
 		["sidebar-workspaces-collapse"],
 	],
+	["src/renderer/stores/session-tree-collapse.ts", ["session-tree-collapse"]],
 	[
 		"src/renderer/stores/workspace-create-defaults.ts",
 		["v2-workspace-create-defaults"],

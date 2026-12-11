@@ -2,6 +2,7 @@ import type {
 	DraggableAttributes,
 	DraggableSyntheticListeners,
 } from "@dnd-kit/core";
+import { useMatchRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { DeleteProjectDialog } from "renderer/routes/_authenticated/components/DeleteProjectDialog";
 import { useHidesActiveWorkspace } from "../../hooks/useHidesActiveWorkspace";
@@ -13,6 +14,7 @@ import { DashboardSidebarExpandedProjectContent } from "./components/DashboardSi
 import { DashboardSidebarProjectContextMenu } from "./components/DashboardSidebarProjectContextMenu";
 import { DashboardSidebarProjectRow } from "./components/DashboardSidebarProjectRow";
 import { ImportWorktreesDialog } from "./components/ImportWorktreesDialog";
+import { SessionProjectTree } from "./components/SessionProjectTree";
 import { useDashboardSidebarProjectSectionActions } from "./hooks/useDashboardSidebarProjectSectionActions";
 
 interface DashboardSidebarProjectSectionProps {
@@ -77,6 +79,23 @@ export function DashboardSidebarProjectSection({
 	});
 
 	const isCloudRepo = project.kind === "cloud-repo";
+	const isFolder = project.kind === "folder";
+	const navigate = useNavigate();
+	const matchRoute = useMatchRoute();
+	const dashboardMatch = matchRoute({
+		to: "/session-projects/$projectId",
+	});
+	const isDashboardOpen =
+		isFolder &&
+		dashboardMatch !== false &&
+		dashboardMatch.projectId === project.id;
+	const openProjectDashboard = isFolder
+		? () =>
+				navigate({
+					to: "/session-projects/$projectId",
+					params: { projectId: project.id },
+				})
+		: undefined;
 	const totalWorkspaceCount = flattenedCollapsedWorkspaces.length;
 
 	const deleteProjectDialog = canDeleteProject && (
@@ -149,20 +168,23 @@ export function DashboardSidebarProjectSection({
 				onHide={hideProject}
 				onDelete={canDeleteProject ? openDeleteDialog : null}
 				onRename={startRename}
+				onOpenDashboard={openProjectDashboard}
 			>
 				<DashboardSidebarProjectRow
 					projectName={project.name}
 					iconUrl={project.iconUrl}
+					projectIcon={project.iconUrl ? null : project.projectIcon}
 					projectColor={project.color}
 					isCollapsed={project.isCollapsed}
-					isActive={hidesActiveWorkspace}
+					isActive={hidesActiveWorkspace || isDashboardOpen}
 					isRenaming={isRenaming}
 					renameValue={renameValue}
 					onRenameValueChange={setRenameValue}
 					onSubmitRename={submitRename}
 					onCancelRename={cancelRename}
-					onStartRename={isCloudRepo ? undefined : startRename}
+					onStartRename={isCloudRepo || isFolder ? undefined : startRename}
 					onToggleCollapse={() => onToggleCollapse(project.id)}
+					onOpenProject={openProjectDashboard}
 					onNewWorkspace={handleNewWorkspace}
 					{...(dragHandleAttributes ?? {})}
 					{...(dragHandleListeners ?? {})}
@@ -181,6 +203,9 @@ export function DashboardSidebarProjectSection({
 					onRenameSection={renameSection}
 					onToggleSectionCollapse={toggleSectionCollapsed}
 				/>
+				{project.kind === "folder" && (
+					<SessionProjectTree projectId={project.id} />
+				)}
 			</DashboardSidebarCollapsible>
 			{importWorktreesDialog}
 			{deleteProjectDialog}

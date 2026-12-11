@@ -9,5 +9,10 @@ export type {
 	DiscoverSessionsCommandInput,
 	GetSessionResult,
 	ResumeSessionInput,
+	TransitionSessionCommandInput,
 } from "./commands";
-export { createCommands, createSessionCommandSchema } from "./commands";
+export {
+	createCommands,
+	createSessionCommandSchema,
+	transitionSessionCommandSchema,
+} from "./commands";

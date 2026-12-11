@@ -1900,9 +1900,6 @@ msgstr "Un canal necesita al menos un administrador"
 msgid "A channel with this name already exists"
 msgstr "Ya existe un canal con este nombre"
 
-msgid "A chat can't switch to another provider partway through. Start a fresh {label} chat, or fork this conversation into one. This {currentLabel} chat stays open."
-msgstr "Un chat no puede cambiar de proveedor a mitad de camino. Inicia un chat nuevo de {label} o bifurca esta conversación en uno. Este chat de {currentLabel} sigue abierto."
-
 msgid "A chat interface for Claude Code, Codex, OpenCode, and Pi. Picks up your Claude Code sessions."
 msgstr "Una interfaz de chat para Claude Code, Codex, OpenCode y Pi. Retoma tus sesiones de Claude Code."
 
@@ -1951,6 +1948,9 @@ msgstr "Tengo la mala costumbre de despertarme con una idea en mitad de la noche
 
 msgid "A host must have at least one owner."
 msgstr "Un host debe tener al menos un propietario."
+
+msgid "A lead coordinates one project: it sees its sessions and repositories, plans long-running work and reviews progress."
+msgstr "Un tech lead coordina un proyecto: ve sus sesiones y repositorios, planifica el trabajo a largo plazo y revisa el progreso."
 
 msgid "A living reference of every component exported from"
 msgstr "Una referencia viva de todos los componentes exportados desde"
@@ -2553,6 +2553,9 @@ msgstr "La ejecución del agente falló"
 
 msgid "Agent self-verification"
 msgstr "Autoverificación de los agentes"
+
+msgid "Agent session"
+msgstr "Sesión del agente"
 
 msgid "Agent session started"
 msgstr "Sesión de agente iniciada"
@@ -3259,6 +3262,9 @@ msgstr "¿Archivar {environmentName}?"
 msgid "Archive automation"
 msgstr "Archivar automatización"
 
+msgid "Archive chat"
+msgstr "Archivar chat"
+
 msgid "Archive environment"
 msgstr "Archivar entorno"
 
@@ -3437,6 +3443,9 @@ msgstr "Relación de aspecto"
 
 msgid "Assign"
 msgstr "Asignar"
+
+msgid "Assign a lead to coordinate this project's sessions, plan work and report progress here."
+msgstr "Asigna un tech lead para coordinar las sesiones de este proyecto, planificar el trabajo y mostrar informes aquí."
 
 msgid "Assign to…"
 msgstr "Asignar a…"
@@ -4914,6 +4923,9 @@ msgstr "Haz clic aquí si no se te redirige"
 msgid "Click the “↑ update” pill to see the pre-update confirm"
 msgstr "Haz clic en «↑ update» para ver la confirmación previa a la actualización"
 
+msgid "Click the icon to customize the project's icon and color"
+msgstr "Haz clic en el icono para personalizar el icono y el color del proyecto"
+
 msgid "Click to copy"
 msgstr "Haz clic para copiar"
 
@@ -5309,6 +5321,9 @@ msgstr "Contraer el proyecto"
 
 msgid "Collapse thread"
 msgstr "Contraer el hilo"
+
+msgid "Collapse transition details"
+msgstr "Contraer detalles de la transición"
 
 msgid "Collapse workspace"
 msgstr "Contraer el espacio de trabajo"
@@ -5723,6 +5738,9 @@ msgstr "Cuentas conectadas"
 msgid "Connected as"
 msgstr "Conectado como"
 
+msgid "Connected repositories"
+msgstr "Repositorios conectados"
+
 msgid "Connected to"
 msgstr "Conectado a"
 
@@ -5850,6 +5868,9 @@ msgstr "Ventana de contexto"
 msgid "Context window: {percent} used"
 msgstr "Ventana de contexto: {percent} usado"
 
+msgid "Continuation"
+msgstr "Continuación"
+
 msgid "Continue"
 msgstr "Continuar"
 
@@ -5859,6 +5880,9 @@ msgstr "Continuar"
 
 msgid "Continue in browser"
 msgstr "Continuar en el navegador"
+
+msgid "Continue in Kimi"
+msgstr "Continuar en Kimi"
 
 msgid "Continue in your browser"
 msgstr "Continúa en tu navegador"
@@ -5894,6 +5918,14 @@ msgstr "Continuar con Google"
 
 msgid "Continued"
 msgstr "Continuado"
+
+#. placeholder {0}: handoff.fromLabel
+msgid "Continued from {0} — full transcript handed over"
+msgstr "Continuado desde {0} — historial completo transferido"
+
+#. placeholder {0}: handoff.toLabel
+msgid "Continued in {0}"
+msgstr "Continuado en {0}"
 
 msgid "Continuing an agent session requires a pinned workspace"
 msgstr "Continuar una sesión de agente requiere un espacio de trabajo fijado"
@@ -6966,6 +6998,9 @@ msgstr "Crear grupo <0>«{name}»</0>"
 msgid "Create issue"
 msgstr "Crear issue"
 
+msgid "Create lead"
+msgstr "Crear tech lead"
+
 msgid "Create Linear issue"
 msgstr "Crear issue de Linear"
 
@@ -7119,6 +7154,10 @@ msgid "Created project"
 msgstr "Proyecto creado"
 
 msgctxt "Paradev tool"
+msgid "Created session project"
+msgstr "Proyecto de sesiones creado"
+
+msgctxt "Paradev tool"
 msgid "Created task"
 msgstr "Tarea creada"
 
@@ -7153,6 +7192,9 @@ msgctxt "Paradev tool"
 msgid "Creating environment"
 msgstr "Creando entorno"
 
+msgid "Creating lead…"
+msgstr "Creando tech lead…"
+
 msgid "Creating PR..."
 msgstr "Creando PR…"
 
@@ -7165,6 +7207,10 @@ msgstr "Creando el sandbox"
 
 msgid "Creating session"
 msgstr "Creando la sesión"
+
+msgctxt "Paradev tool"
+msgid "Creating session project"
+msgstr "Creando proyecto de sesiones"
 
 msgid "Creating session: {name}"
 msgstr "Creando la sesión: {name}"
@@ -8683,6 +8729,9 @@ msgstr "Registro de eventos"
 msgid "Event triggered"
 msgstr "Disparada por un evento"
 
+msgid "events"
+msgstr "eventos"
+
 msgid "Every {day}"
 msgstr "Cada {day}"
 
@@ -8853,6 +8902,9 @@ msgstr "Expandir el panel derecho para llenar la ventana, o restaurarlo"
 msgid "Expand thread"
 msgstr "Expandir el hilo"
 
+msgid "Expand transition details"
+msgstr "Expandir detalles de la transición"
+
 msgid "Expand voice"
 msgstr "Expandir voz"
 
@@ -9017,6 +9069,10 @@ msgstr "No se pudo conectar con Notion. Inténtalo de nuevo."
 msgid "Failed to connect to Slack. Please try again."
 msgstr "No se pudo conectar con Slack. Inténtalo de nuevo."
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to continue in Kimi: {0}"
+msgstr "No se pudo continuar en Kimi: {0}"
+
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
@@ -9052,6 +9108,10 @@ msgstr "No se pudo crear la automatización"
 
 msgid "Failed to create item"
 msgstr "No se pudo crear el elemento"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to create lead: {0}"
+msgstr "No se pudo crear el tech lead: {0}"
 
 msgid "Failed to create Linear issue"
 msgstr "No se pudo crear el issue de Linear"
@@ -9163,6 +9223,10 @@ msgstr "No se pudo cerrar la sesión. Inténtalo de nuevo."
 msgid "Failed to move automation"
 msgstr "No se pudo mover la automatización"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open chat: {0}"
+msgstr "No se pudo abrir el chat: {0}"
+
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
 msgstr "No se pudo abrir el archivo: {0}"
@@ -9177,6 +9241,10 @@ msgstr "No se pudo abrir en el editor externo"
 msgid "Failed to open in Finder: {0}"
 msgstr "No se pudo abrir en Finder: {0}"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open lead: {0}"
+msgstr "No se pudo abrir el tech lead: {0}"
+
 #. placeholder {0}: error.message
 msgid "Failed to open new window: {0}"
 msgstr "No se pudo abrir la ventana nueva: {0}"
@@ -9187,6 +9255,10 @@ msgstr "No se pudo abrir la ventana nueva: {message}"
 #. placeholder {0}: error.message
 msgid "Failed to open: {0}"
 msgstr "No se pudo abrir: {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to organize session: {0}"
+msgstr "No se pudo organizar la sesión: {0}"
 
 msgid "Failed to post reply"
 msgstr "No se pudo publicar la respuesta"
@@ -9224,6 +9296,10 @@ msgstr "No se pudo cambiar el nombre del host"
 
 msgid "Failed to rename session"
 msgstr "Error al cambiar el nombre de la sesión"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to rename session: {0}"
+msgstr "No se pudo renombrar la sesión: {0}"
 
 msgid "Failed to rename workspace"
 msgstr "No se pudo cambiar el nombre del espacio de trabajo"
@@ -9264,6 +9340,10 @@ msgstr "No se pudieron restaurar los valores predeterminados"
 #. placeholder {0}: candidate.agentLabel
 msgid "Failed to resume {0}"
 msgstr "No se pudo retomar {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to resume chat: {0}"
+msgstr "No se pudo reanudar el chat: {0}"
 
 msgid "Failed to reveal in Finder"
 msgstr "No se pudo mostrar en Finder"
@@ -9329,6 +9409,10 @@ msgstr "No se pudo completar el registro. Inténtalo de nuevo."
 msgid "Failed to start the selected automations"
 msgstr "No se pudieron iniciar las automatizaciones seleccionadas"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to stop chat: {0}"
+msgstr "No se pudo detener el chat: {0}"
+
 msgid "Failed to stop workspace run command"
 msgstr "No se pudo detener el comando de ejecución del espacio de trabajo"
 
@@ -9347,6 +9431,10 @@ msgstr "No se pudo actualizar el avatar"
 msgid "Failed to update branch prefix"
 msgstr "No se pudo actualizar el prefijo de rama"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to update chat archive: {0}"
+msgstr "No se pudo actualizar el archivo del chat: {0}"
+
 msgid "Failed to update environment variable"
 msgstr "No se pudo actualizar la variable de entorno"
 
@@ -9356,11 +9444,19 @@ msgstr "No se pudieron actualizar los hooks"
 msgid "Failed to update language"
 msgstr "No se pudo actualizar el idioma"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to update lead: {0}"
+msgstr "No se pudo actualizar el tech lead: {0}"
+
 msgid "Failed to update logo"
 msgstr "No se pudo actualizar el logotipo"
 
 msgid "Failed to update name"
 msgstr "No se pudo actualizar el nombre"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to update project: {0}"
+msgstr "No se pudo actualizar el proyecto: {0}"
 
 msgid "Failed to update role"
 msgstr "No se pudo actualizar el rol"
@@ -9397,6 +9493,10 @@ msgstr "No se pudo actualizar el espacio de trabajo"
 
 msgid "Failed to upload avatar"
 msgstr "No se pudo subir el avatar"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to upload icon: {0}"
+msgstr "No se pudo subir el icono: {0}"
 
 msgid "Failed to upload logo"
 msgstr "No se pudo subir el logotipo"
@@ -9866,11 +9966,11 @@ msgstr "Clave externa"
 msgid "Forget {domain}"
 msgstr "Olvidar {domain}"
 
+msgid "Fork"
+msgstr "Fork"
+
 msgid "Fork args"
 msgstr "Argumentos de fork"
-
-msgid "Fork conversation"
-msgstr "Bifurcar conversación"
 
 msgid "Fork into Chat"
 msgstr "Bifurcar en el chat"
@@ -10353,6 +10453,9 @@ msgstr "La mitad de los cambios fusionados son código de agentes sin ediciones"
 
 msgid "Hand the browser to your agent."
 msgstr "Deja el navegador en manos de tu agente."
+
+msgid "Handed-over context"
+msgstr "Contexto transferido"
 
 msgid "Handing to agent…"
 msgstr "Entregando al agente…"
@@ -10902,6 +11005,10 @@ msgid "Imported {joinedMessages}"
 msgstr "Se importó {joinedMessages}"
 
 msgctxt "Paradev tool"
+msgid "Imported chat archive"
+msgstr "Archivo de chats importado"
+
+msgctxt "Paradev tool"
 msgid "Imported chat session"
 msgstr "Sesión de chat importada"
 
@@ -10910,6 +11017,10 @@ msgstr "Importada desde Linear"
 
 msgid "Imported to tasks"
 msgstr "Importado a tareas"
+
+msgctxt "Paradev tool"
+msgid "Importing chat archive"
+msgstr "Importando archivo de chats"
 
 msgctxt "Paradev tool"
 msgid "Importing chat session"
@@ -11016,6 +11127,9 @@ msgstr "Incluido en el plan"
 
 msgid "Includes the Paradev-specific box variant"
 msgstr "Incluye la variante de caja propia de Paradev"
+
+msgid "Including nested sub-sessions:"
+msgstr "Incluyendo subsesiones anidadas:"
 
 msgid "including thread replies"
 msgstr "incluidas las respuestas en hilos"
@@ -11642,6 +11756,9 @@ msgstr "Despachar algunos TODO"
 msgid "Knowledge"
 msgstr "Conocimiento"
 
+msgid "Knows the project's sessions, repositories and goals"
+msgstr "Conoce las sesiones, repositorios y objetivos del proyecto"
+
 msgid "Label"
 msgstr "Etiqueta"
 
@@ -12108,6 +12225,10 @@ msgid "Listed pull requests"
 msgstr "Pull requests listadas"
 
 msgctxt "Paradev tool"
+msgid "Listed session projects"
+msgstr "Proyectos de sesiones listados"
+
+msgctxt "Paradev tool"
 msgid "Listed task statuses"
 msgstr "Estados de tarea listados"
 
@@ -12211,6 +12332,10 @@ msgctxt "Paradev tool"
 msgid "Listing pull requests"
 msgstr "Listando pull requests"
 
+msgctxt "Paradev tool"
+msgid "Listing session projects"
+msgstr "Listando proyectos de sesiones"
+
 msgid "Listing sessions"
 msgstr "Listando las sesiones"
 
@@ -12286,6 +12411,9 @@ msgstr "Cargando"
 msgid "Loading and in-flight activity indicators"
 msgstr "Indicadores de carga y de actividad en curso"
 
+msgid "Loading automations…"
+msgstr "Cargando automatizaciones…"
+
 msgid "Loading changes..."
 msgstr "Cargando los cambios..."
 
@@ -12318,6 +12446,9 @@ msgstr "Cargando los detalles de GitHub"
 
 msgid "Loading groups…"
 msgstr "Cargando grupos…"
+
+msgid "Loading history…"
+msgstr "Cargando historial…"
 
 msgid "Loading issue…"
 msgstr "Cargando issue…"
@@ -12352,6 +12483,9 @@ msgstr "Cargando pull request…"
 msgid "Loading pull requests…"
 msgstr "Cargando pull requests…"
 
+msgid "Loading recent messages…"
+msgstr "Cargando mensajes recientes…"
+
 msgid "Loading repositories"
 msgstr "Cargando repositorios"
 
@@ -12360,6 +12494,9 @@ msgstr "Cargando los repositorios..."
 
 msgid "Loading review..."
 msgstr "Cargando la revisión..."
+
+msgid "Loading run…"
+msgstr "Cargando ejecución…"
 
 msgid "Loading terminal scripts..."
 msgstr "Cargando los scripts de terminal..."
@@ -12600,6 +12737,9 @@ msgstr "Cuentas de agentes gestionadas en Orca. Inicia sesión de nuevo en cada 
 
 msgid "Manual"
 msgstr "Manual"
+
+msgid "Manual or event trigger"
+msgstr "Manual o evento"
 
 msgid "Manual order"
 msgstr "Orden manual"
@@ -13120,6 +13260,9 @@ msgstr "Mover a un grupo"
 msgid "Move to group…"
 msgstr "Mover a un grupo…"
 
+msgid "Move to project"
+msgstr "Mover al proyecto"
+
 msgid "Move to Right Side"
 msgstr "Mover a la derecha"
 
@@ -13144,8 +13287,16 @@ msgstr "«{name}» movida a {group}"
 msgid "Moved {name} to {destination}"
 msgstr "{name} se movió a {destination}"
 
+msgctxt "Paradev tool"
+msgid "Moved chat session"
+msgstr "Sesión de chat movida"
+
 msgid "Moving {name} to {destination}"
 msgstr "Moviendo {name} a {destination}"
+
+msgctxt "Paradev tool"
+msgid "Moving chat session"
+msgstr "Moviendo sesión de chat"
 
 msgid "Moving its terminals…"
 msgstr "Moviendo sus terminales…"
@@ -13291,6 +13442,9 @@ msgstr "Te necesita"
 
 msgid "Nerd Fonts"
 msgstr "Nerd Fonts"
+
+msgid "Nest under session"
+msgstr "Anidar bajo la sesión"
 
 msgid "Network"
 msgstr "Red"
@@ -13615,6 +13769,9 @@ msgstr "Sin adjuntos"
 msgid "No authors found."
 msgstr "No se encontraron autores."
 
+msgid "No automations linked to this project's repositories or sessions yet."
+msgstr "Aún no hay automatizaciones vinculadas a los repositorios o sesiones de este proyecto."
+
 msgid "No automations match"
 msgstr "Ninguna automatización coincide"
 
@@ -13754,6 +13911,9 @@ msgstr "No hay entornos vinculados a este proyecto."
 
 msgid "No environments yet."
 msgstr "Aún no hay entornos. Crea uno para iniciar un espacio de trabajo en la nube a partir de él."
+
+msgid "No events recorded for this run."
+msgstr "No hay eventos registrados para esta ejecución."
 
 msgid "No events yet"
 msgstr "Aún no hay eventos"
@@ -13920,6 +14080,9 @@ msgstr "No hay pull requests fusionadas."
 msgid "No messages yet"
 msgstr "Aún no hay mensajes"
 
+msgid "No messages yet. Open the lead and give it a goal."
+msgstr "Aún no hay mensajes. Abre el lead y asígnale un objetivo."
+
 msgid "No mobile simulator available here. This needs either an EAS simulator on a cloud sandbox or a local iOS/Android toolchain."
 msgstr "No hay ningún simulador móvil disponible aquí. Se necesita un simulador de EAS en un entorno aislado en la nube o una cadena de herramientas local de iOS/Android."
 
@@ -14014,6 +14177,9 @@ msgstr "Sin proyecto"
 msgid "No project available"
 msgstr "No hay ningún proyecto disponible"
 
+msgid "No project lead yet"
+msgstr "Este proyecto aún no tiene tech lead"
+
 msgid "No project selected"
 msgstr "Ningún proyecto seleccionado"
 
@@ -14065,11 +14231,20 @@ msgstr "No se encontraron pull requests."
 msgid "No release notes at {url}"
 msgstr "No hay notas de la versión en {url}"
 
+msgid "No repositories connected"
+msgstr "No hay repositorios conectados"
+
+msgid "No repositories connected."
+msgstr "No hay repositorios conectados."
+
 msgid "No repositories found."
 msgstr "No se encontraron repositorios."
 
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "No se encontraron repositorios. Comprueba que tu GitHub App tenga acceso a repositorios."
+
+msgid "No repositories in project"
+msgstr "No hay repositorios en el proyecto"
 
 msgid "No repositories yet."
 msgstr "Aún no hay repositorios."
@@ -14109,6 +14284,15 @@ msgstr "Aún no hay capturas"
 
 msgid "No sessions"
 msgstr "Sin sesiones"
+
+msgid "No sessions are waiting for your answer right now."
+msgstr "Ninguna sesión está esperando tu respuesta ahora."
+
+msgid "No sessions in this project yet"
+msgstr "Aún no hay sesiones en este proyecto"
+
+msgid "No sessions in this project yet."
+msgstr "Aún no hay sesiones en este proyecto."
 
 msgid "No sessions running"
 msgstr "No hay sesiones en marcha"
@@ -14214,6 +14398,9 @@ msgstr "Aún no hay versiones"
 
 msgid "No versions yet."
 msgstr "Aún no hay versiones."
+
+msgid "No workspace projects yet. Create a folder project to assign a lead."
+msgstr "Aún no hay proyectos. Crea un proyecto de carpeta para asignar un tech lead."
 
 msgid "No workspace run command configured"
 msgstr "No hay ningún comando de ejecución configurado para el espacio de trabajo"
@@ -14865,9 +15052,6 @@ msgstr "Abre una carpeta en la que ya trabajes. Puedes añadir más después."
 msgid "Open a multiline prompt composer for the active terminal"
 msgstr "Abrir un editor de prompts multilínea para la terminal activa"
 
-msgid "Open a new {label} chat?"
-msgstr "¿Abrir un nuevo chat de {label}?"
-
 msgid "Open a pull request that adds it to the Paradev repository. We review it and add it to the marketplace."
 msgstr "Abre un pull request que lo añada al repositorio de Paradev. Lo revisamos y lo añadimos al marketplace."
 
@@ -14913,6 +15097,9 @@ msgstr "Abrir cambios"
 msgid "Open Changes"
 msgstr "Abrir cambios"
 
+msgid "Open chat"
+msgstr "Abrir chat"
+
 msgid "Open Chat"
 msgstr "Abrir el chat"
 
@@ -14930,6 +15117,9 @@ msgstr "Abrir la paleta de comandos"
 
 msgid "Open comment on GitHub"
 msgstr "Abrir el comentario en GitHub"
+
+msgid "Open dashboard"
+msgstr "Abrir panel"
 
 msgid "Open DevTools"
 msgstr "Abrir DevTools"
@@ -15098,6 +15288,9 @@ msgstr "Abrir el issue en GitHub"
 msgid "Open issue in Linear"
 msgstr "Abrir issue en Linear"
 
+msgid "Open lead"
+msgstr "Abrir tech lead"
+
 msgid "Open leaderboard"
 msgstr "Abrir clasificación"
 
@@ -15122,6 +15315,9 @@ msgstr "Abrir el menú"
 
 msgid "Open navigation"
 msgstr "Abrir navegación"
+
+msgid "Open now"
+msgstr "Abierto ahora"
 
 msgid "Open on GitHub"
 msgstr "Abrir en GitHub"
@@ -15446,6 +15642,14 @@ msgstr "Organización: <0>{0}</0>"
 
 msgid "Organize your work into teams. Tasks and integrations can sync per-team."
 msgstr "Organiza tu trabajo en equipos. Las tareas y las integraciones se pueden sincronizar por equipo."
+
+msgctxt "Paradev tool"
+msgid "Organized chat session"
+msgstr "Sesión de chat organizada"
+
+msgctxt "Paradev tool"
+msgid "Organizing chat session"
+msgstr "Organizando sesión de chat"
 
 msgid "Originals"
 msgstr "Originales"
@@ -16219,6 +16423,9 @@ msgstr "Planificando la refactorización de los tooltips"
 msgid "Plans"
 msgstr "Planes"
 
+msgid "Plans across sessions, tracks tasks and reviews progress"
+msgstr "Planifica entre sesiones, sigue tareas y revisa el progreso"
+
 msgid "Plant Floor"
 msgstr "Planta"
 
@@ -16636,6 +16843,9 @@ msgstr "Proyecto: {0}"
 msgid "Project is already at that location"
 msgstr "El proyecto ya está en esa ubicación"
 
+msgid "Project lead"
+msgstr "Tech lead del proyecto"
+
 msgid "Project lifecycle scripts"
 msgstr "Scripts de ciclo de vida del proyecto"
 
@@ -16666,6 +16876,9 @@ msgstr "Proyecto listo: ábrelo desde la barra lateral."
 #. placeholder {0}: result.repoPath
 msgid "Project relocated to {0}"
 msgstr "Proyecto movido a {0}"
+
+msgid "Project repositories"
+msgstr "Repositorios del proyecto"
 
 #. placeholder {0}: result.repoPath
 msgid "Project set up at {0}"
@@ -16698,6 +16911,9 @@ msgstr "El host del proyecto no está accesible: no se puede cambiar el nombre a
 
 msgid "Projects"
 msgstr "Proyectos"
+
+msgid "Promote to root"
+msgstr "Subir a la raíz"
 
 msgid "Prompt"
 msgstr "Prompt"
@@ -16737,6 +16953,12 @@ msgstr "Propiedades"
 
 msgid "Provide either id or slug"
 msgstr "Proporciona id o slug"
+
+msgid "Provider changed: {fromLabel} → {toLabel}"
+msgstr "Proveedor cambiado: {fromLabel} → {toLabel}"
+
+msgid "Provider changed: Claude Code → Kimi Code"
+msgstr "Proveedor cambiado: Claude Code → Kimi Code"
 
 msgctxt "cloud workspace status"
 msgid "Provisioning"
@@ -17307,6 +17529,9 @@ msgstr "Facturas recientes"
 
 msgid "Recent prompts"
 msgstr "Prompts recientes"
+
+msgid "Recent sessions"
+msgstr "Sesiones recientes"
 
 msgid "Recently deleted"
 msgstr "Eliminados recientemente"
@@ -18128,6 +18353,9 @@ msgstr "Restaurar valores predeterminados"
 msgid "Restore defaults"
 msgstr "Restaurar valores predeterminados"
 
+msgid "Restore from archive"
+msgstr "Restaurar desde el archivo"
+
 msgid "Restore plan"
 msgstr "Restaurar el plan"
 
@@ -18241,6 +18469,9 @@ msgstr "Reanudar al restablecerse"
 msgid "Resume automation"
 msgstr "Reanudar la automatización"
 
+msgid "Resume chat"
+msgstr "Reanudar chat"
+
 msgctxt "Paradev tool"
 msgid "Resumed automation"
 msgstr "Automatización reanudada"
@@ -18266,6 +18497,9 @@ msgstr "Reanudando sesión de chat"
 
 msgid "Resuming in {resumeSeconds}s"
 msgstr "Se reanuda en {resumeSeconds} s"
+
+msgid "Resuming the agent…"
+msgstr "Reanudando el agente…"
 
 msgid "Retry"
 msgstr "Reintentar"
@@ -19527,6 +19761,9 @@ msgstr "Sesión finalizada"
 msgid "Session ended. Press Enter to start a new shell."
 msgstr "La sesión ha terminado. Pulsa Intro para abrir una nueva shell."
 
+msgid "Session history"
+msgstr "Historial de sesiones"
+
 msgctxt "cloud workspace boot"
 msgid "Session limit"
 msgstr "Límite de sesión"
@@ -19543,6 +19780,9 @@ msgstr "Notas y contexto de la sesión."
 msgid "Session renamed to {trimmed}"
 msgstr "Nombre de la sesión cambiado a {trimmed}"
 
+msgid "Session resumed ({fromLabel} → {toLabel})"
+msgstr "Sesión reanudada ({fromLabel} → {toLabel})"
+
 msgid "Session snapshots & revert"
 msgstr "Instantáneas de sesión y reversión"
 
@@ -19555,6 +19795,9 @@ msgstr "Sesiones"
 #. placeholder {0}: detail.sessions.length
 msgid "Sessions · top {0} by cost"
 msgstr "Sesiones · las {0} de mayor coste"
+
+msgid "Sessions waiting for input"
+msgstr "Sesiones esperando respuesta"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -19802,6 +20045,9 @@ msgstr "Mostrar"
 #. placeholder {0}: formatNumber(moreCount)
 msgid "Show {0} more"
 msgstr "Mostrar {0} más"
+
+msgid "Show 10 more · {remaining} left"
+msgstr "Mostrar 10 más · {remaining} restantes"
 
 msgid "Show a confirmation dialog when quitting the app"
 msgstr "Mostrar un diálogo de confirmación al salir de la app"
@@ -20893,6 +21139,9 @@ msgstr "Detener {label}"
 msgid "Stop {name}"
 msgstr "Detener {name}"
 
+msgid "Stop chat"
+msgstr "Detener chat"
+
 msgid "Stop dictation"
 msgstr "Detener el dictado"
 
@@ -20971,6 +21220,9 @@ msgstr "Progreso estructurado: cadena de razonamiento, tareas, planes"
 
 msgid "Subagent"
 msgstr "Subagente"
+
+msgid "Subagent runs"
+msgstr "Ejecuciones de subagentes"
 
 msgid "Subagents"
 msgstr "Subagentes"
@@ -21439,6 +21691,15 @@ msgstr "La limpieza fue terminada por la señal {signal}"
 msgid "Teardown timed out after {seconds}s"
 msgstr "La limpieza agotó el tiempo tras {seconds} s"
 
+msgid "Tech Lead report"
+msgstr "Informe del tech lead"
+
+msgid "Tech Leads"
+msgstr "Tech Leads"
+
+msgid "Technical agent and workflow runs inside this chat. Read-only; open one in a tab to inspect or continue it."
+msgstr "Ejecuciones técnicas de agentes y flujos de trabajo en este chat. Solo lectura; abre una en una pestaña para inspeccionarla o continuarla."
+
 msgid "Technical interview"
 msgstr "Entrevista técnica"
 
@@ -21692,6 +21953,9 @@ msgstr "El chat recibe un recordatorio entonces"
 msgid "The chat stays as it is. Files edited since this turn, by anyone, are left alone and listed."
 msgstr "El chat queda como está. Los archivos editados desde este turno, por quien sea, no se tocan y se listan."
 
+msgid "The chat will resume when you send your first message."
+msgstr "El chat se reanudará al enviar tu primer mensaje."
+
 msgid "the cloud"
 msgstr "la nube"
 
@@ -21929,6 +22193,10 @@ msgstr "El nombre aparece en la barra lateral."
 
 msgid "The network connection changed"
 msgstr "Cambió la conexión de red"
+
+#. placeholder {0}: pendingProviderSwitch.toLabel
+msgid "The next message will continue this chat in {0}."
+msgstr "El siguiente mensaje continuará este chat en {0}."
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "El espacio de trabajo de código abierto para Claude Code, Codex y cualquier agente. En local o en la nube."
@@ -22233,6 +22501,9 @@ msgstr "Esto no se puede deshacer."
 msgid "This channel is archived"
 msgstr "Este canal está archivado"
 
+msgid "This chat continued in a terminal. History is read-only here."
+msgstr "Este chat continuó en una terminal. El historial es de solo lectura aquí."
+
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "Este chat no se pudo trasladar aquí. Sigue en el espacio de trabajo del que venía."
 
@@ -22256,6 +22527,9 @@ msgstr "Este chat se detuvo porque la conversación continuó en una terminal."
 
 msgid "This chat was stopped."
 msgstr "Este chat se detuvo."
+
+msgid "This chat was stopped. You can read the full history."
+msgstr "Este chat se detuvo. Puedes leer el historial completo."
 
 msgid "This chat's rules"
 msgstr "Reglas de este chat"
@@ -22915,6 +23189,9 @@ msgstr "Coste total"
 msgid "Total due"
 msgstr "Total a pagar"
 
+msgid "Total sessions"
+msgstr "Total de sesiones"
+
 msgid "Total spend"
 msgstr "Gasto total"
 
@@ -23304,6 +23581,12 @@ msgstr "Ilimitado"
 msgid "Unlimited members"
 msgstr "Miembros ilimitados"
 
+msgid "Unlink"
+msgstr "Desvincular"
+
+msgid "Unlink lead"
+msgstr "Desvincular responsable"
+
 msgid "Unlink project"
 msgstr "Desvincular proyecto"
 
@@ -23375,6 +23658,9 @@ msgstr "Página sin título"
 
 msgid "Untitled script"
 msgstr "Script sin título"
+
+msgid "Untitled session"
+msgstr "Sesión sin título"
 
 msgid "Untitled workspace"
 msgstr "Espacio de trabajo sin título"
@@ -23518,6 +23804,10 @@ msgid "Updated just now from {0}."
 msgstr "Actualizado ahora mismo desde {0}."
 
 msgctxt "Paradev tool"
+msgid "Updated project repositories"
+msgstr "Repositorios del proyecto actualizados"
+
+msgctxt "Paradev tool"
 msgid "Updated task"
 msgstr "Tarea actualizada"
 
@@ -23535,6 +23825,10 @@ msgstr "Actualizando automatización"
 msgctxt "Paradev tool"
 msgid "Updating environment"
 msgstr "Actualizando entorno"
+
+msgctxt "Paradev tool"
+msgid "Updating project repositories"
+msgstr "Actualizando repositorios del proyecto"
 
 msgctxt "Paradev tool"
 msgid "Updating task"
@@ -23577,6 +23871,9 @@ msgstr "Mejora tu plan"
 
 msgid "Upload files"
 msgstr "Subir archivos"
+
+msgid "Upload image"
+msgstr "Subir imagen"
 
 msgid "Upload image…"
 msgstr "Subir imagen…"
@@ -23999,6 +24296,9 @@ msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Esperando al agente"
 
+msgid "Waiting for answer"
+msgstr "Esperando respuesta"
+
 msgid "Waiting for approval…"
 msgstr "Esperando aprobación…"
 
@@ -24007,6 +24307,9 @@ msgstr "Esperando las comprobaciones"
 
 msgid "Waiting for GitHub…"
 msgstr "Esperando a GitHub…"
+
+msgid "Waiting for input"
+msgstr "Esperando respuesta"
 
 msgid "Waiting for it to connect…"
 msgstr "Esperando a que se conecte…"
@@ -24454,6 +24757,9 @@ msgstr "Trabajó {0} min {1} s"
 msgid "Worked for {seconds}s"
 msgstr "Trabajó {seconds} s"
 
+msgid "Workflow"
+msgstr "Flujo de trabajo"
+
 msgid "Workflow run completed…"
 msgstr "Ejecución de workflow completada…"
 
@@ -24618,6 +24924,13 @@ msgstr "Escribe un comentario…"
 
 msgid "Write a message first"
 msgstr "Escribe un mensaje primero"
+
+#. placeholder {0}: pendingProviderSwitch.toLabel
+msgid "Write a message to continue in {0}…"
+msgstr "Escribe un mensaje para continuar en {0}…"
+
+msgid "Write a message to resume this chat…"
+msgstr "Escribe un mensaje para reanudar este chat…"
 
 msgid "Write a note and pick an agent. Your note arrives with the element's code and a cropped screenshot."
 msgstr "Escribe una nota y elige un agente. Tu nota llega con el código del elemento y una captura de pantalla recortada."

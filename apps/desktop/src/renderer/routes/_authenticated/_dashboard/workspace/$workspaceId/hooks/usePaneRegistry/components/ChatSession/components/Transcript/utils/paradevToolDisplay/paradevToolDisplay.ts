@@ -494,6 +494,57 @@ export const PARADEV_TOOL_LABELS: Record<string, ToolLabel> = {
 			context: "Paradev tool",
 		}),
 	},
+	sessions_move: {
+		running: msg({ message: "Moving chat session", context: "Paradev tool" }),
+		settled: msg({ message: "Moved chat session", context: "Paradev tool" }),
+	},
+	sessions_import_archive: {
+		running: msg({
+			message: "Importing chat archive",
+			context: "Paradev tool",
+		}),
+		settled: msg({ message: "Imported chat archive", context: "Paradev tool" }),
+	},
+	sessions_organize: {
+		running: msg({
+			message: "Organizing chat session",
+			context: "Paradev tool",
+		}),
+		settled: msg({
+			message: "Organized chat session",
+			context: "Paradev tool",
+		}),
+	},
+	session_projects_create: {
+		running: msg({
+			message: "Creating session project",
+			context: "Paradev tool",
+		}),
+		settled: msg({
+			message: "Created session project",
+			context: "Paradev tool",
+		}),
+	},
+	session_projects_list: {
+		running: msg({
+			message: "Listing session projects",
+			context: "Paradev tool",
+		}),
+		settled: msg({
+			message: "Listed session projects",
+			context: "Paradev tool",
+		}),
+	},
+	session_projects_set_repositories: {
+		running: msg({
+			message: "Updating project repositories",
+			context: "Paradev tool",
+		}),
+		settled: msg({
+			message: "Updated project repositories",
+			context: "Paradev tool",
+		}),
+	},
 	agents_explain: {
 		running: msg({
 			message: "Explaining agent state",

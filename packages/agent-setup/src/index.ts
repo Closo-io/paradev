@@ -90,6 +90,7 @@ export {
 	meetsMinVersion,
 	parseAgentVersion,
 	resolveAgentBinary,
+	wellKnownAgentBinDirs,
 } from "./agent-binary";
 export { getWrapperPath } from "./agent-wrappers-common";
 export {

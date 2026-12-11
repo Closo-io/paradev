@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { useLiveQuery } from "@tanstack/react-db";
-import { useQueries, useQueryClient } from "@tanstack/react-query";
+import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
 	useCallback,
 	useEffect,
@@ -212,7 +212,7 @@ export function useDashboardSidebarData() {
 		() => new Map(hostProjects.map((project) => [project.projectKey, project])),
 		[hostProjects],
 	);
-	const sidebarProjects = useMemo(
+	const hostSidebarProjects = useMemo(
 		() =>
 			orderedSidebarProjectRows.flatMap((row) => {
 				// A hidden project keeps its placement rows but renders nowhere;
@@ -233,10 +233,57 @@ export function useDashboardSidebarData() {
 						createdAt: new Date(project.createdAt),
 						updatedAt: new Date(project.updatedAt),
 						isCollapsed: row.isCollapsed,
+						children: [],
 					},
 				];
 			}),
 		[orderedSidebarProjectRows, hostProjectsByKey],
+	);
+	const sessionProjectsQuery = useQuery({
+		queryKey: ["session-projects", activeHostUrl],
+		queryFn: () => {
+			if (!activeHostUrl) throw new Error("No active host");
+			return getHostServiceClientByUrl(
+				activeHostUrl,
+			).sessionProjects.list.query();
+		},
+		enabled: Boolean(activeHostUrl),
+		staleTime: 5_000,
+	});
+	const sidebarPlacementByProjectId = useMemo(
+		() => new Map(orderedSidebarProjectRows.map((row) => [row.projectId, row])),
+		[orderedSidebarProjectRows],
+	);
+	const sidebarProjects = useMemo<DashboardSidebarProject[]>(
+		() => [
+			...hostSidebarProjects,
+			...(sessionProjectsQuery.data ?? [])
+				.filter(
+					(project) => !sidebarPlacementByProjectId.get(project.id)?.isHidden,
+				)
+				.map((project) => {
+					const placement = sidebarPlacementByProjectId.get(project.id);
+					return {
+						id: project.id,
+						name: project.name,
+						githubOwner: null,
+						githubRepoName: null,
+						iconUrl: project.iconUrl,
+						projectIcon: project.icon,
+						color: project.color,
+						createdAt: new Date(project.createdAt),
+						updatedAt: new Date(project.updatedAt),
+						isCollapsed: placement?.isCollapsed ?? false,
+						children: [],
+						kind: "folder" as const,
+					};
+				}),
+		],
+		[
+			hostSidebarProjects,
+			sessionProjectsQuery.data,
+			sidebarPlacementByProjectId,
+		],
 	);
 	// Cloud rows match against every project a host serves, visible first so
 	// sidebar order still breaks ties: a hidden project keeps its cloud rows
@@ -259,17 +306,30 @@ export function useDashboardSidebarData() {
 			orderedSidebarProjectRows.flatMap((row) => {
 				if (!row.isHidden) return [];
 				const project = hostProjectsByKey.get(row.projectId);
-				if (!project) return [];
+				if (project) {
+					return [
+						{
+							id: project.projectKey,
+							name: project.name,
+							iconUrl: resolveProjectIconUrl(project),
+							color: project.color,
+						},
+					];
+				}
+				const folderProject = sessionProjectsQuery.data?.find(
+					(item) => item.id === row.projectId,
+				);
+				if (!folderProject) return [];
 				return [
 					{
-						id: project.projectKey,
-						name: project.name,
-						iconUrl: resolveProjectIconUrl(project),
-						color: project.color,
+						id: folderProject.id,
+						name: folderProject.name,
+						iconUrl: null,
+						color: null,
 					},
 				];
 			}),
-		[orderedSidebarProjectRows, hostProjectsByKey],
+		[orderedSidebarProjectRows, hostProjectsByKey, sessionProjectsQuery.data],
 	);
 
 	const { data: storedSidebarSections = [] } = useLiveQuery(
@@ -798,11 +858,17 @@ export function useDashboardSidebarData() {
 				ensureProjectInSidebar(repoProject.id);
 			}
 		}
+		for (const folderProject of sessionProjectsQuery.data ?? []) {
+			if (!sidebarProjectRowsById.has(folderProject.id)) {
+				ensureProjectInSidebar(folderProject.id);
+			}
+		}
 	}, [
 		cloudLayout,
 		sidebarProjectRowsReady,
 		sidebarProjectRowsById,
 		ensureProjectInSidebar,
+		sessionProjectsQuery.data,
 	]);
 
 	const decoratedGroups = useMemo(

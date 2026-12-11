@@ -1154,6 +1154,102 @@ describe("chat commands", () => {
 		);
 		await runtime.dispose();
 	});
+
+	test("transitionSession glues history under one title and hides the handoff from the next prompt", async () => {
+		const adapters: FakeHarness[] = [];
+		const harnesses = new Map(
+			[FAKE_HARNESS, "kimi-acp"].map((harness) => [
+				harness,
+				() => {
+					const adapter = new FakeHarness({
+						start: [{ kind: "session", session: { status: "idle" } }],
+						turns: SCRIPT.turns,
+					});
+					adapters.push(adapter);
+					return adapter;
+				},
+			]),
+		);
+		const runtime = createTestRuntime({ harnesses });
+		const created = runtime.commands.createSession({
+			commandId: randomUUID(),
+			scopeId: "workspace-1",
+			cwd: "/tmp/workspace",
+			harness: FAKE_HARNESS,
+			title: "Keep my title",
+			projectId: "project-1",
+		});
+		const { sessionId } = created;
+		await waitFor(() => runtime.sessions.get(sessionId)?.status === "idle");
+		runtime.commands.prompt({
+			commandId: randomUUID(),
+			sessionId,
+			clientId: "client-1",
+			content: [{ type: "text", text: "first question" }],
+		});
+		await waitFor(() => runtime.sessions.get(sessionId)?.status === "idle");
+
+		const { chatSessionsLocal } = await import("../../db");
+		const { eq } = await import("drizzle-orm");
+		runtime.db
+			.update(chatSessionsLocal)
+			.set({ title: "Renamed in sidebar" })
+			.where(eq(chatSessionsLocal.sessionId, sessionId))
+			.run();
+		const switched = await runtime.commands.transitionSession({
+			commandId: randomUUID(),
+			scopeId: "workspace-1",
+			sessionId,
+			harness: "kimi-acp",
+			kind: "provider_switch",
+			notice: "Provider changed: Claude → Kimi",
+			context: "User: first question",
+			cwd: "/tmp/workspace",
+		});
+
+		expect(switched.sessionId).toBe(sessionId);
+		expect(switched.epoch).not.toBe(created.epoch);
+		expect(runtime.sessions.get(sessionId)).toMatchObject({
+			harness: "kimi-acp",
+			title: "Renamed in sidebar",
+			projectId: "project-1",
+		});
+		runtime.commands.prompt({
+			commandId: randomUUID(),
+			sessionId,
+			clientId: "client-2",
+			content: [{ type: "text", text: "next question" }],
+		});
+		await waitFor(() => adapters[1]?.prompted.length === 1);
+		expect(adapters[1]?.prompted[0]).toEqual([
+			{ type: "text", text: "next question" },
+			{ type: "text", text: wrapHiddenText("User: first question") },
+		]);
+
+		const snapshot = reduceMany(
+			emptySnapshot(),
+			journalEnvelopes(runtime, sessionId),
+		);
+		const userTexts = [...snapshot.items.values()]
+			.filter(({ item }) => item.kind === "user_message")
+			.map(({ item }) => item);
+		expect(userTexts).toHaveLength(2);
+		const notices = [...snapshot.items.values()].flatMap(({ item }) =>
+			item.kind === "notice" ? [item] : [],
+		);
+		expect(notices.at(-1)).toMatchObject({
+			text: "Provider changed: Claude → Kimi",
+			transition: {
+				kind: "provider_switch",
+				fromSessionId: sessionId,
+				toSessionId: sessionId,
+				fromHarness: FAKE_HARNESS,
+				toHarness: "kimi-acp",
+				context: "User: first question",
+			},
+		});
+		await runtime.dispose();
+	});
 });
 
 describe("setting a session option", () => {

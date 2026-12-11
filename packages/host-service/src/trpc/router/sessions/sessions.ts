@@ -2,9 +2,18 @@ import { presetForAcpHarness } from "@superset/chat/core";
 import { cursorSchema } from "@superset/chat/protocol";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
+import { resolveHostAgentConfig } from "../../../terminal-agents/agent-config";
 import { protectedProcedure, queryProcedure, router } from "../../index";
 import { chatLaunchTarget, storedChatConfig } from "../agents/agents";
 import { seedDefaultsIfEmpty } from "../settings/agent-configs";
+import { seedWorkspaceAgentTrust } from "../workspace-creation/shared/seed-agent-trust";
+import { importArchive } from "./import-archive";
+import { moveSession } from "./move-session";
+import {
+	listRuns,
+	listSessionsByProject,
+	organizeSession,
+} from "./organize-session";
 import {
 	conversationChat,
 	createChatSessionInWorkspace,
@@ -14,6 +23,7 @@ import {
 	requireSessionWorkspace,
 	restartStoppedChat,
 } from "./session-service";
+import { resolveSessionTitle } from "./session-title";
 import { sessionsClientId } from "./utils/sessionsClientId";
 
 const sessionInput = z.object({
@@ -22,6 +32,11 @@ const sessionInput = z.object({
 });
 
 export const sessionsRouter = router({
+	importArchive,
+	move: moveSession,
+	organize: organizeSession,
+	listByProject: listSessionsByProject,
+	listRuns,
 	closedMidTurn: queryProcedure.query(
 		({ ctx }) => ctx.runtime.closedMidTurn?.list() ?? [],
 	),
@@ -67,12 +82,18 @@ export const sessionsRouter = router({
 				.filter((session) => presetForAcpHarness(session.harness));
 		}),
 	get: protectedProcedure.input(sessionInput).query(({ ctx, input }) => {
-		const { chat: _chat, ...result } = requireChatSession(
+		const { chat, ...result } = requireChatSession(
 			ctx,
 			input.workspaceId,
 			input.sessionId,
 		);
-		return result;
+		return {
+			...result,
+			session: {
+				...result.session,
+				title: resolveSessionTitle(chat.db, result.session),
+			},
+		};
 	}),
 	read: protectedProcedure
 		.input(
@@ -120,6 +141,59 @@ export const sessionsRouter = router({
 				content: [{ type: "text", text: input.prompt }],
 			});
 		}),
+	transition: protectedProcedure
+		.input(
+			sessionInput.extend({
+				agent: z.string().min(1),
+				kind: z.enum(["provider_switch", "resume"]),
+				notice: z.string().min(1),
+				context: z.string().optional(),
+				model: z.string().min(1).optional(),
+				effort: z.string().min(1).optional(),
+				mode: z.string().min(1).optional(),
+				commandId: z.string().uuid().optional(),
+			}),
+		)
+		.mutation(async ({ ctx, input }) => {
+			const { chat, session } = requireChatSession(
+				ctx,
+				input.workspaceId,
+				input.sessionId,
+			);
+			const workspace = requireSessionWorkspace(ctx, input.workspaceId);
+			seedDefaultsIfEmpty(ctx.db);
+			const target = chatLaunchTarget(ctx.db, {
+				workspaceId: input.workspaceId,
+				agent: input.agent,
+				prompt: "",
+				surface: "chat",
+				...(input.model ? { model: input.model } : {}),
+			});
+			if (!target)
+				throw new TRPCError({
+					code: "BAD_REQUEST",
+					message: `Agent ${input.agent} cannot be used with ACP chat.`,
+				});
+			const config = target.agentConfigId
+				? resolveHostAgentConfig(ctx.db, target.agentConfigId)
+				: null;
+			if (config) await seedWorkspaceAgentTrust(ctx.db, workspace, config);
+			const result = await chat.commands.transitionSession({
+				commandId: input.commandId ?? crypto.randomUUID(),
+				scopeId: input.workspaceId,
+				sessionId: session.sessionId,
+				harness: target.harness,
+				kind: input.kind,
+				notice: input.notice,
+				...(input.context ? { context: input.context } : {}),
+				agentConfigId: target.agentConfigId ?? null,
+				...(input.model ? { modelId: input.model } : {}),
+				...(input.effort ? { effortId: input.effort } : {}),
+				...(input.mode ? { modeId: input.mode } : {}),
+				cwd: workspace.worktreePath,
+			});
+			return { kind: "chat" as const, ...result, label: target.label };
+		}),
 	close: protectedProcedure.input(sessionInput).mutation(({ ctx, input }) => {
 		const { chat } = requireChatSession(
 			ctx,
@@ -145,7 +219,10 @@ export const sessionsRouter = router({
 					code: "BAD_REQUEST",
 					message: "This provider does not support ACP chat.",
 				});
+			chat.sessions.markOpen(named.sessionId);
 			const session = conversationChat(chat, named);
+			if (session.sessionId !== named.sessionId)
+				chat.sessions.markOpen(session.sessionId);
 			const running = chat.live.get(session.sessionId);
 			if (running && running.state.status !== "dead")
 				return {

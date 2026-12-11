@@ -3,7 +3,7 @@ import { FEATURE_FLAGS } from "@superset/shared/constants";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 import type { ComponentType } from "react";
 import { PiChatsCircle, PiClockClockwise } from "react-icons/pi";
-import { TbGitPullRequest, TbNote, TbStack2 } from "react-icons/tb";
+import { TbGitPullRequest, TbNote, TbRobot, TbStack2 } from "react-icons/tb";
 import { VscExtensions } from "react-icons/vsc";
 import { env } from "renderer/env.renderer";
 import { useUnreadChatCount } from "renderer/routes/_authenticated/_dashboard/chats/hooks/useUnreadChatCount";
@@ -55,6 +55,13 @@ export function useRailDestinations(
 			icon: TbStack2,
 			isActive: navigation.isWorkspacesOpen,
 			onClick: navigation.openWorkspaces,
+		},
+		{
+			id: "techLeads",
+			label: t({ message: "Tech Leads" }),
+			icon: TbRobot,
+			isActive: navigation.isTechLeadsOpen,
+			onClick: navigation.openTechLeads,
 		},
 		{
 			id: "chat",

@@ -1,0 +1,1 @@
+ALTER TABLE `chat_sessions_local` ADD `session_kind` text DEFAULT 'dialog' NOT NULL;

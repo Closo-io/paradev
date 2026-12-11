@@ -10,6 +10,7 @@ import {
 	ContextMenuTrigger,
 } from "@superset/ui/context-menu";
 import {
+	LuChartColumn,
 	LuEye,
 	LuEyeOff,
 	LuFolderInput,
@@ -34,6 +35,7 @@ interface DashboardSidebarProjectContextMenuProps {
 	/** Null when the user cannot delete (not an organization owner). */
 	onDelete: (() => void) | null;
 	onRename: () => void;
+	onOpenDashboard?: () => void;
 	children: React.ReactNode;
 }
 
@@ -47,15 +49,25 @@ export function DashboardSidebarProjectContextMenu({
 	onHide,
 	onDelete,
 	onRename,
+	onOpenDashboard,
 	children,
 }: DashboardSidebarProjectContextMenuProps) {
 	const { preferences, setTagFolderHidden } = useUserPreferences();
 	const hiddenTags = preferences.hiddenTagFolders[projectId] ?? [];
-	const hasCheckout = kind !== "cloud-repo";
+	const hasCheckout = kind !== "cloud-repo" && kind !== "folder";
 	return (
 		<ContextMenu>
 			<ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
 			<ContextMenuContent onCloseAutoFocus={(event) => event.preventDefault()}>
+				{onOpenDashboard && (
+					<>
+						<ContextMenuItem onSelect={onOpenDashboard}>
+							<LuChartColumn className="size-4 mr-2" />
+							<Trans>Open dashboard</Trans>
+						</ContextMenuItem>
+						<ContextMenuSeparator />
+					</>
+				)}
 				{hasCheckout && (
 					<>
 						<ContextMenuItem onSelect={onRename}>

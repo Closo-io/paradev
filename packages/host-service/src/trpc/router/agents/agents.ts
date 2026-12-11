@@ -842,18 +842,18 @@ export function storedChatConfig(
 	return { stored, keeps };
 }
 
-function launchChatAgent(
+async function launchChatAgent(
 	ctx: Pick<HostServiceContext, "db" | "runtime">,
 	input: AgentRunInput,
 	cwd: string,
 	terminalId?: string,
-): AgentRunResult | null {
+): Promise<AgentRunResult | null> {
 	const target = chatLaunchTarget(ctx.db, input);
 	if (!target) return null;
 	const chat = ctx.runtime.chat?.();
 	if (!chat?.live.supports(target.harness)) return null;
 
-	const created = createChatSession(chat, target, input, cwd, terminalId);
+	const created = await createChatSession(chat, target, input, cwd, terminalId);
 	const chatAgentId = presetForAcpHarness(target.harness);
 	return {
 		kind: "terminal",
@@ -956,8 +956,12 @@ export async function runAgentInWorkspace(
 	const config = resolveHostAgentConfig(ctx.db, input.agent);
 	if (config) await seedWorkspaceAgentTrust(ctx.db, workspace, config);
 	return (
-		launchChatAgent(ctx, input, workspace.worktreePath, launch.terminalId) ??
-		runTerminalAgent(ctx, input, launch.terminalId)
+		(await launchChatAgent(
+			ctx,
+			input,
+			workspace.worktreePath,
+			launch.terminalId,
+		)) ?? runTerminalAgent(ctx, input, launch.terminalId)
 	);
 }
 

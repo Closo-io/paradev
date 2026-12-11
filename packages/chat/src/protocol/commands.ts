@@ -10,6 +10,35 @@ const commandBaseFields = {
 /** A start `modeId` asking for no harness default: the agent opens in its own mode. */
 export const AGENT_DEFAULT_MODE = "agent-default";
 
+export const sessionHierarchySchema = z.object({
+	parentSessionId: z.string().min(1).optional(),
+	relationType: z.enum([
+		"root",
+		"fork",
+		"subagent",
+		"workflow",
+		"continuation",
+		"archive",
+	]),
+	source: z.string().min(1),
+	sourceSessionId: z.string().min(1).optional(),
+	sourceAgentId: z.string().min(1).optional(),
+	importBatchId: z.string().min(1).optional(),
+	sourcePath: z.string().min(1).optional(),
+	contentHash: z.string().min(1).optional(),
+});
+export type SessionHierarchy = z.infer<typeof sessionHierarchySchema>;
+
+export const sessionContinuationInputSchema = z.object({
+	fromSessionId: z.string().min(1),
+	kind: z.enum(["provider_switch", "resume"]),
+	notice: z.string().min(1),
+	context: z.string().optional(),
+});
+export type SessionContinuationInput = z.infer<
+	typeof sessionContinuationInputSchema
+>;
+
 export const createSessionInputSchema = z.object({
 	commandId: z.uuid(),
 	workspaceId: z.string().min(1),
@@ -33,8 +62,32 @@ export const createSessionInputSchema = z.object({
 		})
 		.optional(),
 	terminalId: z.string().min(1).optional(),
+	hierarchy: sessionHierarchySchema.optional(),
+	projectId: z.string().min(1).nullable().optional(),
+	repositoryPaths: z.array(z.string().min(1)).optional(),
+	title: z.string().trim().min(1).optional(),
+	/** Links this session to an earlier segment and copies its transcript before the boundary notice. */
+	continuation: sessionContinuationInputSchema.optional(),
 });
 export type CreateSessionInput = z.infer<typeof createSessionInputSchema>;
+
+export const transitionSessionInputSchema = z.object({
+	commandId: z.uuid(),
+	sessionId: z.string().min(1),
+	harness: z.string().min(1),
+	kind: z.enum(["provider_switch", "resume"]),
+	notice: z.string().min(1),
+	/** Handed to the next agent as a hidden part of its first prompt. */
+	context: z.string().optional(),
+	agentConfigId: z.string().min(1).nullable().optional(),
+	modelId: z.string().optional(),
+	effortId: z.string().optional(),
+	modeId: z.string().optional(),
+	terminalId: z.string().min(1).optional(),
+});
+export type TransitionSessionInput = z.infer<
+	typeof transitionSessionInputSchema
+>;
 
 export const promptInputSchema = z.object({
 	...commandBaseFields,

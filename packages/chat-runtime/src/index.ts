@@ -88,6 +88,13 @@ export function createChatRuntime(options: ChatRuntimeOptions): ChatRuntime {
 		dedupe: new CommandDedupe(options.dedupeCapacity),
 		subagentItems,
 		selections: new SelectionMemory(db),
+		onReset: (sessionId, reason) =>
+			subscriptions.publish({
+				v: 1,
+				sessionId,
+				ts: Date.now(),
+				reset: { reason },
+			}),
 	});
 
 	return {

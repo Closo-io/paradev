@@ -94,33 +94,31 @@ const shown = (state: Layout) =>
 	);
 
 describe("reconcileAgentTabs", () => {
-	it("gives every open chat and terminal a tab, oldest first", () => {
+	it("does not auto-open background chats and opens terminals oldest first", () => {
 		const result = reconcile({
 			chats: [chat("new", { updatedAt: 300 }), chat("old", { updatedAt: 100 })],
 			terminals: [{ terminalId: "shell", createdAt: 200 }],
 		});
-		expect(shown(result.main)).toEqual([
-			"chat:old@terminal-old",
-			"terminal:shell",
-			"chat:new@terminal-new",
-		]);
+		expect(shown(result.main)).toEqual(["terminal:shell"]);
 	});
 
-	it("opens a finished chat, and one with no terminal under its session id", () => {
+	it("leaves finished and terminal-less chats closed until the user opens one", () => {
 		const result = reconcile({
 			chats: [
 				chat("finished", { live: false, terminalId: null }),
 				chat("mobile", { terminalId: null, updatedAt: 200 }),
 			],
 		});
-		expect(shown(result.main)).toEqual([
-			"chat:finished@finished",
-			"chat:mobile@mobile",
-		]);
+		expect(result.changed).toBe(false);
+		expect(shown(result.main)).toEqual([]);
 	});
 
-	it("gives a conversation one tab however many sessions its terminal ran", () => {
+	it("keeps an already open conversation to one tab across its sessions", () => {
 		const result = reconcile({
+			main: layout(
+				[chatPane("t", "rewound-from")],
+				[chatPane("t", "restarted")],
+			),
 			chats: [
 				chat("rewound-from", {
 					live: false,
@@ -137,10 +135,10 @@ describe("reconcileAgentTabs", () => {
 				}),
 			],
 		});
-		expect(shown(result.main)).toEqual(["chat:rewound-to@t"]);
+		expect(shown(result.main)).toHaveLength(1);
 	});
 
-	it("opens a stopped conversation on the terminal it launched under", () => {
+	it("does not reopen a stopped conversation", () => {
 		const result = reconcile({
 			chats: [
 				chat("stopped", {
@@ -150,7 +148,7 @@ describe("reconcileAgentTabs", () => {
 				}),
 			],
 		});
-		expect(shown(result.main)).toEqual(["chat:stopped@launch"]);
+		expect(result.changed).toBe(false);
 	});
 
 	it("leaves closed, unsupported and hidden conversations alone", () => {
@@ -272,24 +270,14 @@ describe("reconcileAgentTabs", () => {
 		expect(result.main.activeTabId).toBe(selected ?? null);
 	});
 
-	it("opens an empty workspace, or one with only setup terminals, on its newest chat", () => {
-		for (const main of [layout(), layout([terminalPane("setup")])]) {
-			const result = reconcile({
-				main,
-				openedEmpty: true,
-				chats: [
-					chat("old", { updatedAt: 1 }),
-					chat("newest", { updatedAt: 9 }),
-				],
-				terminals: [{ terminalId: "late", createdAt: 20 }],
-			});
-			const active = result.main.tabs.find(
-				(tab) => tab.id === result.main.activeTabId,
-			);
-			expect(shown({ ...result.main, tabs: active ? [active] : [] })).toEqual([
-				"chat:newest@terminal-newest",
-			]);
-		}
+	it("opens an empty workspace on its terminal without auto-opening chats", () => {
+		const result = reconcile({
+			main: layout(),
+			openedEmpty: true,
+			chats: [chat("old", { updatedAt: 1 }), chat("newest", { updatedAt: 9 })],
+			terminals: [{ terminalId: "late", createdAt: 20 }],
+		});
+		expect(shown(result.main)).toEqual(["terminal:late"]);
 	});
 
 	it("selects the oldest new tab when nothing was selected", () => {
@@ -310,10 +298,10 @@ describe("reconcileAgentTabs", () => {
 	it("never opens tabs in a linked area", () => {
 		const result = reconcile({
 			linked: [layout([filePane])],
-			chats: [chat("new")],
+			terminals: [{ terminalId: "new-terminal" }],
 		});
 		expect(result.linked[0]?.tabs).toHaveLength(1);
-		expect(shown(result.main)).toEqual(["chat:new@terminal-new"]);
+		expect(shown(result.main)).toEqual(["terminal:new-terminal"]);
 	});
 
 	it("shows a chat, not a plain terminal tab, when both claim one terminal", () => {
@@ -325,12 +313,6 @@ describe("reconcileAgentTabs", () => {
 			main: older(layout([terminalPane("t")], [chatPane("t", "s")])),
 		});
 		expect(shown(both.main)).toEqual(["chat:s@t"]);
-		const terminalFirst = reconcile({
-			main: layout([terminalPane("t")]),
-			chats: [chat("s", { terminalId: "t" })],
-			terminals: [{ terminalId: "t" }],
-		});
-		expect(shown(terminalFirst.main)).toEqual(["chat:s@t"]);
 	});
 
 	it("does not reopen a hidden conversation as a terminal tab", () => {
