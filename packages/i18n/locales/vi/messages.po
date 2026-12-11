@@ -5473,6 +5473,9 @@ msgstr "Giới thiệu công ty, tin tức mới nhất, tài nguyên thương h
 msgid "Company email"
 msgstr "Email công ty"
 
+msgid "Company SSO is not configured for this issuer on the server, or the browser could not open. Check the URL and try again."
+msgstr "Company SSO chưa được cấu hình trên máy chủ cho nhà phát hành này, hoặc không thể mở trình duyệt. Hãy kiểm tra URL và thử lại."
+
 msgid "Compare"
 msgstr "So sánh"
 
@@ -5909,6 +5912,9 @@ msgstr "Tiếp tục với agent khác"
 
 msgid "Continue with another agent…"
 msgstr "Tiếp tục với agent khác…"
+
+msgid "Continue with Company SSO"
+msgstr "Tiếp tục với Company SSO"
 
 msgid "Continue with GitHub"
 msgstr "Tiếp tục với GitHub"
@@ -8648,6 +8654,9 @@ msgstr "Nhập một URL vào thanh tìm kiếm phía trên."
 msgid "Enter a valid email address."
 msgstr "Hãy nhập địa chỉ email hợp lệ."
 
+msgid "Enter a valid HTTPS issuer URL, for example https://auth.closo.io"
+msgstr "Nhập URL nhà phát hành HTTPS hợp lệ, ví dụ https://auth.closo.io"
+
 msgid "Enter a valid recurrence rule."
 msgstr "Hãy nhập một quy tắc lặp hợp lệ."
 
@@ -8674,6 +8683,9 @@ msgstr "Nhập URL hoặc tìm kiếm..."
 
 msgid "Enter URL..."
 msgstr "Nhập URL..."
+
+msgid "Enter your organization's OpenID Connect issuer URL."
+msgstr "Nhập URL nhà phát hành OpenID Connect của tổ chức bạn."
 
 msgid "Enterprise"
 msgstr "Enterprise"
@@ -11521,6 +11533,9 @@ msgstr "URL của issue phải khớp với {repoMismatch}."
 
 msgid "Issue…"
 msgstr "Issue…"
+
+msgid "Issuer URL"
+msgstr "URL nhà phát hành"
 
 msgid "It can start workspaces and coding agents with your access, also when someone else asks it in a group."
 msgstr "Nó có thể khởi tạo workspace và agent lập trình bằng quyền truy cập của bạn, kể cả khi người khác yêu cầu nó trong nhóm."
@@ -20312,9 +20327,6 @@ msgstr "Hãy đăng nhập vào agent trong terminal rồi tiếp tục."
 msgid "Sign in to view this page"
 msgstr "Đăng nhập để xem trang này"
 
-msgid "Sign in with {browserProviderLabel}, then come back here."
-msgstr "Đăng nhập bằng {browserProviderLabel}, rồi quay lại đây."
-
 msgid "Sign in with another account"
 msgstr "Đăng nhập bằng tài khoản khác"
 
@@ -20327,6 +20339,12 @@ msgstr "Đăng nhập bằng ChatGPT"
 msgid "Sign in with Claude"
 msgstr "Đăng nhập bằng Claude"
 
+msgid "Sign in with Company SSO"
+msgstr "Đăng nhập bằng Company SSO"
+
+msgid "Sign in with Company SSO, then come back here."
+msgstr "Đăng nhập bằng Company SSO, rồi quay lại đây."
+
 msgid "Sign in with email"
 msgstr "Đăng nhập bằng email"
 
@@ -20336,8 +20354,14 @@ msgstr "Đăng nhập bằng email (dev)"
 msgid "Sign in with GitHub"
 msgstr "Đăng nhập bằng GitHub"
 
+msgid "Sign in with GitHub, then come back here."
+msgstr "Đăng nhập bằng GitHub, rồi quay lại đây."
+
 msgid "Sign in with Google"
 msgstr "Đăng nhập bằng Google"
+
+msgid "Sign in with Google, then come back here."
+msgstr "Đăng nhập bằng Google, rồi quay lại đây."
 
 msgid "Sign out"
 msgstr "Đăng xuất"

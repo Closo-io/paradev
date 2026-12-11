@@ -5473,6 +5473,9 @@ msgstr "Popis společnosti, novinky, materiály značky a kontakt pro média {pr
 msgid "Company email"
 msgstr "Firemní e-mail"
 
+msgid "Company SSO is not configured for this issuer on the server, or the browser could not open. Check the URL and try again."
+msgstr "Company SSO není na serveru pro tohoto vydavatele nakonfigurováno, nebo se nepodařilo otevřít prohlížeč. Zkontrolujte URL a zkuste to znovu."
+
 msgid "Compare"
 msgstr "Srovnání"
 
@@ -5909,6 +5912,9 @@ msgstr "Pokračovat s jiným agentem"
 
 msgid "Continue with another agent…"
 msgstr "Pokračovat s jiným agentem…"
+
+msgid "Continue with Company SSO"
+msgstr "Pokračovat s Company SSO"
 
 msgid "Continue with GitHub"
 msgstr "Pokračovat přes GitHub"
@@ -8648,6 +8654,9 @@ msgstr "Zadejte URL do vyhledávacího pole nahoře."
 msgid "Enter a valid email address."
 msgstr "Zadejte platnou e-mailovou adresu."
 
+msgid "Enter a valid HTTPS issuer URL, for example https://auth.closo.io"
+msgstr "Zadejte platnou HTTPS adresu URL vydavatele, například https://auth.closo.io"
+
 msgid "Enter a valid recurrence rule."
 msgstr "Zadejte platné pravidlo opakování."
 
@@ -8674,6 +8683,9 @@ msgstr "Zadejte URL nebo hledejte..."
 
 msgid "Enter URL..."
 msgstr "Zadejte URL..."
+
+msgid "Enter your organization's OpenID Connect issuer URL."
+msgstr "Zadejte URL vydavatele OpenID Connect vaší organizace."
 
 msgid "Enterprise"
 msgstr "Enterprise"
@@ -11521,6 +11533,9 @@ msgstr "URL issue musí odpovídat {repoMismatch}."
 
 msgid "Issue…"
 msgstr "Issue…"
+
+msgid "Issuer URL"
+msgstr "URL vydavatele"
 
 msgid "It can start workspaces and coding agents with your access, also when someone else asks it in a group."
 msgstr "Může spouštět pracovní prostory a kódovací agenty s vaším přístupem, i když ho o to ve skupině požádá někdo jiný."
@@ -20312,9 +20327,6 @@ msgstr "Přihlaste se k agentovi v terminálu a pak pokračujte."
 msgid "Sign in to view this page"
 msgstr "Přihlaste se, abyste zobrazili tuto stránku"
 
-msgid "Sign in with {browserProviderLabel}, then come back here."
-msgstr "Přihlaste se přes {browserProviderLabel} a pak se sem vraťte."
-
 msgid "Sign in with another account"
 msgstr "Přihlásit se jiným účtem"
 
@@ -20327,6 +20339,12 @@ msgstr "Přihlásit se přes ChatGPT"
 msgid "Sign in with Claude"
 msgstr "Přihlásit se přes Claude"
 
+msgid "Sign in with Company SSO"
+msgstr "Přihlásit se přes Company SSO"
+
+msgid "Sign in with Company SSO, then come back here."
+msgstr "Přihlaste se přes Company SSO a vraťte se sem."
+
 msgid "Sign in with email"
 msgstr "Přihlásit se e-mailem"
 
@@ -20336,8 +20354,14 @@ msgstr "Přihlásit se e-mailem (dev)"
 msgid "Sign in with GitHub"
 msgstr "Přihlásit se přes GitHub"
 
+msgid "Sign in with GitHub, then come back here."
+msgstr "Přihlaste se přes GitHub a vraťte se sem."
+
 msgid "Sign in with Google"
 msgstr "Přihlásit se přes Google"
+
+msgid "Sign in with Google, then come back here."
+msgstr "Přihlaste se přes Google a vraťte se sem."
 
 msgid "Sign out"
 msgstr "Odhlásit se"

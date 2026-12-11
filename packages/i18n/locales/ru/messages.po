@@ -5473,6 +5473,9 @@ msgstr "Описание компании, последние новости, м
 msgid "Company email"
 msgstr "Рабочий email"
 
+msgid "Company SSO is not configured for this issuer on the server, or the browser could not open. Check the URL and try again."
+msgstr "Company SSO не настроен на сервере для этого адреса или не удалось открыть браузер. Проверьте URL и попробуйте снова."
+
 msgid "Compare"
 msgstr "Сравнение"
 
@@ -5909,6 +5912,9 @@ msgstr "Продолжить с другим агентом"
 
 msgid "Continue with another agent…"
 msgstr "Продолжить с другим агентом…"
+
+msgid "Continue with Company SSO"
+msgstr "Продолжить с Company SSO"
 
 msgid "Continue with GitHub"
 msgstr "Продолжить с GitHub"
@@ -8648,6 +8654,9 @@ msgstr "Введите URL в строку поиска выше."
 msgid "Enter a valid email address."
 msgstr "Введите корректный адрес email."
 
+msgid "Enter a valid HTTPS issuer URL, for example https://auth.closo.io"
+msgstr "Введите корректный HTTPS-адрес издателя (issuer), например https://auth.closo.io"
+
 msgid "Enter a valid recurrence rule."
 msgstr "Введите корректное правило повторения."
 
@@ -8674,6 +8683,9 @@ msgstr "Введите URL или запрос..."
 
 msgid "Enter URL..."
 msgstr "Введите URL..."
+
+msgid "Enter your organization's OpenID Connect issuer URL."
+msgstr "Введите URL издателя OpenID Connect вашей организации."
 
 msgid "Enterprise"
 msgstr "Enterprise"
@@ -11521,6 +11533,9 @@ msgstr "URL задачи должен соответствовать {repoMismat
 
 msgid "Issue…"
 msgstr "Задача…"
+
+msgid "Issuer URL"
+msgstr "URL издателя (issuer)"
 
 msgid "It can start workspaces and coding agents with your access, also when someone else asks it in a group."
 msgstr "Он может запускать рабочие пространства и агентов для кода с вашим доступом, в том числе когда его просит кто-то другой в группе."
@@ -20312,9 +20327,6 @@ msgstr "Войдите в агент в терминале, затем прод�
 msgid "Sign in to view this page"
 msgstr "Войдите, чтобы открыть эту страницу"
 
-msgid "Sign in with {browserProviderLabel}, then come back here."
-msgstr "Войдите через {browserProviderLabel} и вернитесь сюда."
-
 msgid "Sign in with another account"
 msgstr "Войти с другой учётной записью"
 
@@ -20327,6 +20339,12 @@ msgstr "Войти через ChatGPT"
 msgid "Sign in with Claude"
 msgstr "Войти через Claude"
 
+msgid "Sign in with Company SSO"
+msgstr "Войти через Company SSO"
+
+msgid "Sign in with Company SSO, then come back here."
+msgstr "Войдите через Company SSO и вернитесь сюда."
+
 msgid "Sign in with email"
 msgstr "Войти по email"
 
@@ -20336,8 +20354,14 @@ msgstr "Войти по email (dev)"
 msgid "Sign in with GitHub"
 msgstr "Войти через GitHub"
 
+msgid "Sign in with GitHub, then come back here."
+msgstr "Войдите через GitHub и вернитесь сюда."
+
 msgid "Sign in with Google"
 msgstr "Войти через Google"
+
+msgid "Sign in with Google, then come back here."
+msgstr "Войдите через Google и вернитесь сюда."
 
 msgid "Sign out"
 msgstr "Выйти"

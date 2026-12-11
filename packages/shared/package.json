@@ -188,6 +188,14 @@
 			"types": "./src/constants.ts",
 			"default": "./src/constants.ts"
 		},
+		"./secret-box": {
+			"types": "./src/secret-box.ts",
+			"default": "./src/secret-box.ts"
+		},
+		"./sso-issuer": {
+			"types": "./src/sso-issuer.ts",
+			"default": "./src/sso-issuer.ts"
+		},
 		"./own-domains": {
 			"types": "./src/own-domains.ts",
 			"default": "./src/own-domains.ts"

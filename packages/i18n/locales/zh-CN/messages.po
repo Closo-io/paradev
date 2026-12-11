@@ -5473,6 +5473,9 @@ msgstr "{productName} 的公司简介、最新动态、品牌素材和媒体联�
 msgid "Company email"
 msgstr "公司邮箱"
 
+msgid "Company SSO is not configured for this issuer on the server, or the browser could not open. Check the URL and try again."
+msgstr "服务器未为此颁发者配置 Company SSO，或无法打开浏览器。请检查 URL 后重试。"
+
 msgid "Compare"
 msgstr "对比"
 
@@ -5909,6 +5912,9 @@ msgstr "换一个智能体继续"
 
 msgid "Continue with another agent…"
 msgstr "换一个智能体继续…"
+
+msgid "Continue with Company SSO"
+msgstr "使用 Company SSO 继续"
 
 msgid "Continue with GitHub"
 msgstr "使用GitHub继续"
@@ -8648,6 +8654,9 @@ msgstr "在上方的搜索栏中输入URL。"
 msgid "Enter a valid email address."
 msgstr "请输入有效的邮箱地址。"
 
+msgid "Enter a valid HTTPS issuer URL, for example https://auth.closo.io"
+msgstr "请输入有效的 HTTPS 颁发者 URL，例如 https://auth.closo.io"
+
 msgid "Enter a valid recurrence rule."
 msgstr "请输入有效的重复规则。"
 
@@ -8674,6 +8683,9 @@ msgstr "输入URL或搜索..."
 
 msgid "Enter URL..."
 msgstr "输入URL..."
+
+msgid "Enter your organization's OpenID Connect issuer URL."
+msgstr "请输入贵组织的 OpenID Connect 颁发者 URL。"
 
 msgid "Enterprise"
 msgstr "企业版"
@@ -11521,6 +11533,9 @@ msgstr "议题URL必须匹配{repoMismatch}。"
 
 msgid "Issue…"
 msgstr "议题…"
+
+msgid "Issuer URL"
+msgstr "颁发者 URL"
 
 msgid "It can start workspaces and coding agents with your access, also when someone else asks it in a group."
 msgstr "它可以使用你的访问权限启动工作区和编码智能体，即使是群组中的其他人提出请求。"
@@ -20312,9 +20327,6 @@ msgstr "在终端中登录智能体，然后继续。"
 msgid "Sign in to view this page"
 msgstr "登录以查看此页面"
 
-msgid "Sign in with {browserProviderLabel}, then come back here."
-msgstr "使用 {browserProviderLabel} 登录后，再回到这里。"
-
 msgid "Sign in with another account"
 msgstr "使用其他账号登录"
 
@@ -20327,6 +20339,12 @@ msgstr "使用 ChatGPT 登录"
 msgid "Sign in with Claude"
 msgstr "使用 Claude 登录"
 
+msgid "Sign in with Company SSO"
+msgstr "使用 Company SSO 登录"
+
+msgid "Sign in with Company SSO, then come back here."
+msgstr "使用 Company SSO 登录，然后回到这里。"
+
 msgid "Sign in with email"
 msgstr "使用邮箱登录"
 
@@ -20336,8 +20354,14 @@ msgstr "使用邮箱登录（开发）"
 msgid "Sign in with GitHub"
 msgstr "使用GitHub登录"
 
+msgid "Sign in with GitHub, then come back here."
+msgstr "使用 GitHub 登录，然后回到这里。"
+
 msgid "Sign in with Google"
 msgstr "使用Google登录"
+
+msgid "Sign in with Google, then come back here."
+msgstr "使用 Google 登录，然后回到这里。"
 
 msgid "Sign out"
 msgstr "退出登录"

@@ -41,6 +41,11 @@ export const env = createEnv({
 			.optional(),
 		// The API key the EventBridge API destination sends in its header.
 		AWS_MARKETPLACE_EVENTS_TOKEN: z.string().min(32).optional(),
+		CLOSO_SSO_ISSUER: z.string().url().optional(),
+		CLOSO_SSO_CLIENT_ID: z.string().min(1).optional(),
+		CLOSO_SSO_CLIENT_SECRET: z.string().min(1).optional(),
+		CLOSO_SSO_ORGANIZATION_ID: z.string().uuid().optional(),
+		SECRETS_ENCRYPTION_KEY: z.string().optional(),
 	},
 	clientPrefix: "NEXT_PUBLIC_",
 	client: {

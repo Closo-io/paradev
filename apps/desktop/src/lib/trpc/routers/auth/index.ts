@@ -19,6 +19,7 @@ import {
 	saveToken,
 	stateStore,
 } from "./utils/auth-functions";
+import { buildDesktopConnectUrl } from "./utils/connect-url";
 import { writeAuth } from "./utils/write-auth";
 
 export const createAuthRouter = () => {
@@ -87,7 +88,12 @@ export const createAuthRouter = () => {
 		 * or localhost callback on Linux (where deep links are unreliable).
 		 */
 		signIn: publicProcedure
-			.input(z.object({ provider: z.enum(AUTH_PROVIDERS) }))
+			.input(
+				z.object({
+					provider: z.enum(AUTH_PROVIDERS),
+					issuer: z.string().optional(),
+				}),
+			)
 			.mutation(async ({ input }) => {
 				try {
 					const state = crypto.randomBytes(32).toString("base64url");
@@ -99,20 +105,16 @@ export const createAuthRouter = () => {
 						if (ts < cutoff) stateStore.delete(s);
 					}
 
-					const connectUrl = new URL(
-						`${env.NEXT_PUBLIC_API_URL}/api/auth/desktop/connect`,
-					);
-					connectUrl.searchParams.set("provider", input.provider);
-					connectUrl.searchParams.set("state", state);
-					connectUrl.searchParams.set("protocol", PROTOCOL_SCHEME);
-					// Only send local_callback on Linux where deep links are unreliable
-					if (PLATFORM.IS_LINUX) {
-						connectUrl.searchParams.set(
-							"local_callback",
-							`http://127.0.0.1:${sharedEnv.DESKTOP_NOTIFICATIONS_PORT}/auth/callback`,
-						);
-					}
-					await shell.openExternal(connectUrl.toString());
+					const connectUrl = buildDesktopConnectUrl({
+						apiUrl: env.NEXT_PUBLIC_API_URL,
+						provider: input.provider,
+						issuer: input.issuer,
+						state,
+						protocol: PROTOCOL_SCHEME,
+						isLinux: PLATFORM.IS_LINUX,
+						localCallbackUrl: `http://127.0.0.1:${sharedEnv.DESKTOP_NOTIFICATIONS_PORT}/auth/callback`,
+					});
+					await shell.openExternal(connectUrl);
 					return { success: true };
 				} catch (err) {
 					return {

@@ -14,7 +14,12 @@ export const ANDROID_SIGNING_CERT_SHA256: readonly string[] = [
 ];
 
 // Auth
-export const AUTH_PROVIDERS = ["github", "google"] as const;
+export const COMPANY_SSO_PROVIDER_ID = "company-sso";
+export const AUTH_PROVIDERS = [
+	"github",
+	"google",
+	COMPANY_SSO_PROVIDER_ID,
+] as const;
 export type AuthProvider = (typeof AUTH_PROVIDERS)[number];
 
 export const ORGANIZATION_HEADER = "x-superset-organization-id";

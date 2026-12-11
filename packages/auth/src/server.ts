@@ -17,7 +17,7 @@ import { canInvite, type OrganizationRole } from "@superset/shared/auth";
 import { ACTIVE_SUBSCRIPTION_STATUSES } from "@superset/shared/billing";
 import { getBrowserApiUrl } from "@superset/shared/browser-api-url";
 import { getConnector } from "@superset/shared/connectors";
-import { COMPANY } from "@superset/shared/constants";
+import { COMPANY, COMPANY_SSO_PROVIDER_ID } from "@superset/shared/constants";
 import { parseOriginList } from "@superset/shared/origin-list";
 import { withOwnDomainTwins } from "@superset/shared/own-domains";
 import { getTrustedVercelPreviewOrigins } from "@superset/shared/vercel-preview-origins";
@@ -36,6 +36,7 @@ import {
 	oneTimeToken,
 	organization,
 } from "better-auth/plugins";
+import { genericOAuth } from "better-auth/plugins/generic-oauth";
 import { jwt } from "better-auth/plugins/jwt";
 import { and, asc, count, desc, eq, inArray, ne, sql } from "drizzle-orm";
 import { billingUsesAutumn } from "./autumn";
@@ -74,6 +75,15 @@ import {
 	resolveSessionOrganizationState,
 	type SessionOrganizationContext,
 } from "./lib/resolve-session-organization-state";
+import {
+	clearSsoLogin,
+	peekSsoLogin,
+	syncSsoMembership,
+} from "./lib/sso/membership";
+import {
+	resolveSsoCredentialsByIssuer,
+	ssoOAuthConfigs,
+} from "./lib/sso/providers";
 import { stripeClient, syncCustomerName } from "./stripe";
 import {
 	countBillableSeats,
@@ -109,6 +119,7 @@ const userOptions = {
 const PENDING_DELETION_ALLOWED_PATH_PREFIXES = [
 	"/sign-in",
 	"/callback",
+	"/oauth2/callback",
 	"/get-session",
 	"/sign-out",
 ];
@@ -226,6 +237,18 @@ export const auth = betterAuth({
 				throw new APIError("NOT_FOUND");
 			}
 			if (
+				ctx.path === `/oauth2/callback/${COMPANY_SSO_PROVIDER_ID}` &&
+				typeof ctx.query?.state === "string"
+			) {
+				const stored = await ctx.context.internalAdapter.findVerificationValue(
+					ctx.query.state,
+				);
+				const ssoIssuer = stored?.value
+					? (JSON.parse(stored.value) as { ssoIssuer?: string }).ssoIssuer
+					: undefined;
+				if (ssoIssuer) await resolveSsoCredentialsByIssuer(ssoIssuer);
+			}
+			if (
 				PENDING_DELETION_ALLOWED_PATH_PREFIXES.some((prefix) =>
 					ctx.path.startsWith(prefix),
 				)
@@ -322,8 +345,25 @@ export const auth = betterAuth({
 				after: async (user) => {
 					const domain = user.email.split("@")[1]?.toLowerCase();
 					let enrolledOrgId: string | null = null;
+					const ssoLogin = peekSsoLogin(user.email);
 
-					if (domain) {
+					if (ssoLogin) {
+						const ssoResult = await syncSsoMembership(
+							{
+								userId: user.id,
+								userEmail: user.email,
+								issuer: ssoLogin.issuer,
+								groups: ssoLogin.groups,
+							},
+							async (body) =>
+								withOrganizationMembersLock(body.organizationId, () =>
+									auth.api.addMember({ body }),
+								),
+						);
+						enrolledOrgId = ssoResult?.organizationId ?? null;
+					}
+
+					if (domain && !enrolledOrgId) {
 						const matchingOrgs = await db.query.organizations.findMany({
 							where: sql`${authSchema.organizations.allowedDomains} @> ARRAY[${domain}]::text[]`,
 						});
@@ -411,8 +451,44 @@ export const auth = betterAuth({
 				},
 			},
 		},
+		session: {
+			create: {
+				after: async (session) => {
+					const userRow = await db.query.users.findFirst({
+						where: eq(authSchema.users.id, session.userId),
+						columns: { email: true },
+					});
+					if (!userRow) return;
+					const ssoLogin = peekSsoLogin(userRow.email);
+					if (!ssoLogin) return;
+					try {
+						const result = await syncSsoMembership(
+							{
+								userId: session.userId,
+								userEmail: userRow.email,
+								issuer: ssoLogin.issuer,
+								groups: ssoLogin.groups,
+							},
+							async (body) =>
+								withOrganizationMembersLock(body.organizationId, () =>
+									auth.api.addMember({ body }),
+								),
+						);
+						if (result) {
+							await db
+								.update(authSchema.sessions)
+								.set({ activeOrganizationId: result.organizationId })
+								.where(eq(authSchema.sessions.id, session.id));
+						}
+					} finally {
+						clearSsoLogin(userRow.email);
+					}
+				},
+			},
+		},
 	},
 	plugins: [
+		genericOAuth({ config: ssoOAuthConfigs }),
 		apiKey({
 			enableMetadata: true,
 			enableSessionForAPIKeys: true,
@@ -1316,6 +1392,11 @@ export const auth = betterAuth({
 
 export type Session = typeof auth.$Infer.Session;
 export type User = typeof auth.$Infer.Session.user;
+
+export {
+	type ResolvedSsoProvider,
+	resolveSsoProviderByIssuer,
+} from "./lib/sso/providers";
 
 /** `auth.api.getSession` for a request, where a rejected API key means no session instead of a thrown error. */
 export function getRequestSession(headers: Headers) {
