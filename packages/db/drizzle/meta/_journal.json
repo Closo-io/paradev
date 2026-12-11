@@ -1583,6 +1583,13 @@
       "when": 1797023742189,
       "tag": "0225_organization_sso_providers",
       "breakpoints": true
+    },
+    {
+      "idx": 226,
+      "version": "7",
+      "when": 1797025621595,
+      "tag": "0226_organization_profiles",
+      "breakpoints": true
     }
   ]
 }
