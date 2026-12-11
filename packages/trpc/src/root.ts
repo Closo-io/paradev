@@ -34,6 +34,7 @@ import { hostManagementRouter, hostRouter } from "./router/host";
 import { integrationRouter } from "./router/integration";
 import { leaderboardRouter } from "./router/leaderboard";
 import { mentionRouter } from "./router/mention";
+import { openProjectRouter } from "./router/open-project";
 import { organizationRouter } from "./router/organization";
 import { organizationProfileRouter } from "./router/organization-profile";
 import { pageRouter } from "./router/page";
@@ -81,6 +82,7 @@ export const appRouter = createTRPCRouter({
 	leaderboard: leaderboardRouter,
 	organization: organizationRouter,
 	organizationProfile: organizationProfileRouter,
+	openProject: openProjectRouter,
 	page: pageRouter,
 	pageComment: pageCommentRouter,
 	plugins: pluginsRouter,

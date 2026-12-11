@@ -378,6 +378,10 @@ msgstr "{0, plural, one {Pindahkan # workspace terpilih ke grup} other {Pindahka
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Memindahkan chat…} other {Memindahkan chat…}}"
 
+#. placeholder {0}: items.length
+msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
+msgstr "{0, plural, other {tugas OpenProject}}"
+
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
 msgstr "{0, plural, other {# otomatisasi dijeda.}}"
@@ -1546,6 +1550,9 @@ msgstr "{subagentCount, plural, other {# subagen berjalan}}"
 
 msgid "{tallyText} open"
 msgstr "{tallyText} terbuka"
+
+msgid "{task}: {description} ({env})"
+msgstr "{task}: {description} ({env})"
 
 msgid "{teardownFailureCount, plural, one {Delete anyway skips the teardown script for the affected workspace.} other {Delete anyway skips the teardown script for the affected workspaces.}}"
 msgstr "{teardownFailureCount, plural, one {Tetap hapus akan melewati skrip teardown untuk workspace yang terdampak.} other {Tetap hapus akan melewati skrip teardown untuk workspace yang terdampak.}}"
@@ -2963,6 +2970,12 @@ msgstr "Worktree git terisolasi tempat agen berjalan tanpa menyentuh checkout ut
 msgid "An OpenAI API key."
 msgstr "Kunci API OpenAI."
 
+msgid "An OpenProject comment is required by your organization policy"
+msgstr "Kebijakan organisasi Anda mewajibkan komentar OpenProject"
+
+msgid "An organization owner can add the host URL and API token in Settings → Organization."
+msgstr "Pemilik organisasi dapat menambahkan URL host dan token API di Pengaturan → Organisasi."
+
 msgid "An update is ready to install."
 msgstr "Pembaruan siap dipasang."
 
@@ -3142,6 +3155,9 @@ msgstr "Penagihan API"
 msgid "API key"
 msgstr "Kunci API"
 
+msgid "API key (Basic)"
+msgstr "Kunci API (Basic)"
+
 msgid "API key generated"
 msgstr "Kunci API dibuat"
 
@@ -3153,6 +3169,9 @@ msgstr "Kunci API"
 
 msgid "API Keys"
 msgstr "Kunci API"
+
+msgid "API token"
+msgstr "Token API"
 
 msgid "API-equivalent"
 msgstr "Setara API"
@@ -3675,6 +3694,9 @@ msgstr "Tersedia"
 
 msgid "Available in cloud workspaces"
 msgstr "Tersedia di workspace cloud"
+
+msgid "Available placeholders: {task} (OP-123), {id} (123), {description}, {env}."
+msgstr "Placeholder tersedia: {task} (OP-123), {id} (123), {description}, {env}."
 
 msgid "Available plugins show on each role's Plugins page. Installed plugins are installed for everyone in the role, who can disable but not remove them."
 msgstr "Plugin yang tersedia muncul di halaman Plugin setiap peran. Plugin yang terpasang dipasang untuk semua orang dalam peran itu, yang bisa menonaktifkannya tetapi tidak bisa menghapusnya."
@@ -6350,6 +6372,9 @@ msgstr "Tidak bisa membuka Photos"
 msgid "Could not open this file"
 msgstr "Tidak dapat membuka file ini"
 
+msgid "Could not post OpenProject comment"
+msgstr "Tidak dapat memposting komentar OpenProject"
+
 #. placeholder {0}: params?.remote
 #. placeholder {1}: params?.branch
 #. placeholder {2}: params?.remote
@@ -8681,6 +8706,9 @@ msgstr "Masukkan jumlah dari {minimum} hingga {maximum}."
 msgid "Enter new value"
 msgstr "Masukkan nilai baru"
 
+msgid "Enter the OpenProject API token"
+msgstr "Masukkan token API OpenProject"
+
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Masukkan kode ini di halaman masuk ChatGPT:"
 
@@ -10138,6 +10166,9 @@ msgstr "Akses umum"
 msgid "Generate"
 msgstr "Buat"
 
+msgid "Generate a draft (not sent yet)"
+msgstr "Buat draf (belum dikirim)"
+
 msgid "Generate a key to use with MCP servers."
 msgstr "Buat kunci untuk dipakai dengan server MCP."
 
@@ -11137,6 +11168,9 @@ msgstr "Browser dalam aplikasi"
 msgid "In-app PR merge"
 msgstr "Merge PR di dalam aplikasi"
 
+msgid "Include closed"
+msgstr "Sertakan yang ditutup"
+
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "Sertakan id tiket Linear dari prompt di nama branch (mis. bin-344-fix-login). Beri prefix fix/ atau feat/ sesuai tugasnya."
 
@@ -11360,6 +11394,9 @@ msgstr "Memasang… Tidak ada lagi yang berubah di Mac Anda."
 
 msgid "Installs Paradev on a machine you can reach with ssh, signs Paradev in to your account, and keeps it running as a service."
 msgstr "Memasang Paradev di mesin yang bisa Anda jangkau dengan ssh, menghubungkan Paradev ke akun Anda, dan menjaga Paradev tetap berjalan sebagai layanan."
+
+msgid "Instance URL"
+msgstr "URL instance"
 
 msgid "Instructions"
 msgstr "Instruksi"
@@ -12142,6 +12179,15 @@ msgstr "Tautan"
 msgid "Link a GitHub repository on the project first to enable cloning."
 msgstr "Tautkan dulu repositori GitHub ke proyeknya agar bisa di-clone."
 
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the PR title or branch name"
+msgstr "Tautkan tugas OpenProject (OP-<id> atau #<id>) di judul PR atau nama cabang"
+
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the title or select one below."
+msgstr "Tautkan tugas OpenProject (OP-<id> atau #<id>) di judul atau pilih di bawah."
+
+msgid "Link an OpenProject task…"
+msgstr "Tautkan tugas OpenProject…"
+
 msgid "Link by Stripe"
 msgstr "Link by Stripe"
 
@@ -12505,6 +12551,9 @@ msgstr "Memuat lagi..."
 msgid "Loading more…"
 msgstr "Memuat lagi…"
 
+msgid "Loading OpenProject…"
+msgstr "Memuat OpenProject…"
+
 msgid "Loading plans"
 msgstr "Memuat paket"
 
@@ -12534,6 +12583,9 @@ msgstr "Memuat review..."
 
 msgid "Loading run…"
 msgstr "Memuat proses…"
+
+msgid "Loading tasks…"
+msgstr "Memuat tugas…"
 
 msgid "Loading terminal scripts..."
 msgstr "Memuat skrip terminal..."
@@ -14141,6 +14193,9 @@ msgstr "Tidak ada pull request terbuka."
 msgid "No open review comments."
 msgstr "Tidak ada komentar review yang terbuka."
 
+msgid "No OpenProject tasks found."
+msgstr "Tidak ada tugas OpenProject ditemukan."
+
 msgid "No organization selected"
 msgstr "Tidak ada organisasi yang dipilih"
 
@@ -14776,6 +14831,9 @@ msgstr "Mode offline / local-first"
 msgid "offline, seen {0}"
 msgstr "offline, terlihat {0}"
 
+msgid "OIDC access token (Bearer)"
+msgstr "Token akses OIDC (Bearer)"
+
 msgid "OK"
 msgstr "OK"
 
@@ -15297,6 +15355,9 @@ msgstr "Buka di tab baru"
 msgid "Open in New Tab"
 msgstr "Buka di Tab Baru"
 
+msgid "Open in OpenProject"
+msgstr "Buka di OpenProject"
+
 msgid "Open in Paradev"
 msgstr "Buka di Paradev"
 
@@ -15364,6 +15425,12 @@ msgstr "Sedang dibuka"
 
 msgid "Open on GitHub"
 msgstr "Buka di GitHub"
+
+msgid "Open only"
+msgstr "Hanya yang terbuka"
+
+msgid "Open OpenProject"
+msgstr "Buka OpenProject"
 
 msgid "Open page"
 msgstr "Buka halaman"
@@ -15571,6 +15638,34 @@ msgstr "Membuka halaman"
 msgctxt "Paradev tool"
 msgid "Opening terminal"
 msgstr "Sedang membuka terminal"
+
+msgid "OpenProject"
+msgstr "OpenProject"
+
+msgid "OpenProject #{activeOpTaskId}"
+msgstr "OpenProject #{activeOpTaskId}"
+
+msgid "OpenProject comment"
+msgstr "Komentar OpenProject"
+
+#. placeholder {0}: actions.activeOpTaskId
+msgid "OpenProject comment #{0}"
+msgstr "Komentar OpenProject #{0}"
+
+msgid "OpenProject comment posted"
+msgstr "Komentar OpenProject diposting"
+
+msgid "OpenProject connection"
+msgstr "Koneksi OpenProject"
+
+msgid "OpenProject is not configured for this organization"
+msgstr "OpenProject belum dikonfigurasi untuk organisasi ini"
+
+msgid "OpenProject is not connected for this organization."
+msgstr "OpenProject belum terhubung untuk organisasi ini."
+
+msgid "OpenProject settings saved"
+msgstr "Pengaturan OpenProject disimpan"
 
 msgid "Opens your browser. Uses your Claude plan."
 msgstr "Membuka browser Anda. Menggunakan paket Claude Anda."
@@ -16629,6 +16724,10 @@ msgstr "PR #{0} ({1})"
 msgid "PR #{0} created"
 msgstr "PR #{0} dibuat"
 
+#. placeholder {0}: created.number
+msgid "PR #{0} created, but the OpenProject comment failed"
+msgstr "PR #{0} dibuat, tetapi komentar OpenProject gagal"
+
 msgid "PR Closed"
 msgstr "PR Ditutup"
 
@@ -16649,6 +16748,13 @@ msgstr "Komentar review PR"
 
 msgid "PR review submitted…"
 msgstr "Review PR dikirim…"
+
+#. placeholder {0}: params?.template
+msgid "PR title must follow the organization template: {0}"
+msgstr "Judul PR harus mengikuti templat organisasi: {0}"
+
+msgid "PR title template"
+msgstr "Templat judul PR"
 
 msgid "PR URL"
 msgstr "URL PR"
@@ -17687,6 +17793,9 @@ msgstr "Segarkan issue Linear"
 msgid "Refresh metrics"
 msgstr "Segarkan metrik"
 
+msgid "Refresh OpenProject tasks"
+msgstr "Segarkan tugas OpenProject"
+
 msgid "Refresh pull request"
 msgstr "Segarkan pull request"
 
@@ -18189,6 +18298,12 @@ msgstr "meminta perubahan"
 msgid "Requested Changes"
 msgstr "Meminta Perubahan"
 
+msgid "Require an OpenProject comment when creating a pull request"
+msgstr "Wajibkan komentar OpenProject saat membuat pull request"
+
+msgid "Require an OpenProject task link in every pull request"
+msgstr "Wajibkan tautan tugas OpenProject di setiap pull request"
+
 msgid "required"
 msgstr "wajib"
 
@@ -18565,6 +18680,9 @@ msgstr "Coba lagi"
 msgid "Retry after the connection refreshes."
 msgstr "Coba lagi setelah koneksi disegarkan."
 
+msgid "Retry comment"
+msgstr "Coba lagi komentar"
+
 msgid "Retry dictation"
 msgstr "Coba dikte lagi"
 
@@ -18637,6 +18755,9 @@ msgstr "Tinjauan dimuat saat workspace bangun"
 
 msgid "Review message"
 msgstr "Pesan review"
+
+msgid "Review or generate a short summary to post on the work package after creating the PR."
+msgstr "Tinjau atau buat ringkasan singkat untuk diposting pada paket kerja setelah PR dibuat."
 
 msgid "Review our security"
 msgstr "Tinjau keamanan kami"
@@ -19013,6 +19134,9 @@ msgstr "Simpan environment"
 msgid "Save failed: {message}"
 msgstr "Gagal menyimpan: {message}"
 
+msgid "Save OpenProject settings"
+msgstr "Simpan pengaturan OpenProject"
+
 msgid "Save preferences"
 msgstr "Simpan preferensi"
 
@@ -19283,6 +19407,12 @@ msgstr "Cari server MCP…"
 
 msgid "Search models"
 msgstr "Cari model"
+
+msgid "Search OpenProject"
+msgstr "Cari OpenProject"
+
+msgid "Search OpenProject…"
+msgstr "Cari OpenProject…"
 
 msgid "Search pages"
 msgstr "Cari halaman"
@@ -19650,6 +19780,9 @@ msgstr "Tindakan pilihan"
 
 msgid "Self-hosted"
 msgstr "Hosting mandiri"
+
+msgid "Self-hosted OpenProject instance and pull request rules for this organization."
+msgstr "Instance OpenProject self-hosted dan aturan pull request untuk organisasi ini."
 
 msgid "Send"
 msgstr "Kirim"
@@ -21050,6 +21183,9 @@ msgstr "Mulai atau hentikan perintah run workspace"
 
 msgid "Start script"
 msgstr "Skrip mulai"
+
+msgid "Start session"
+msgstr "Mulai sesi"
 
 msgid "Start voice mode"
 msgstr "Mulai mode suara"
@@ -23154,6 +23290,9 @@ msgstr "Rincian token"
 msgid "Token budget indicator — hover the percentage"
 msgstr "Indikator anggaran token — arahkan kursor ke persentasenya"
 
+msgid "Token saved — leave blank to keep it"
+msgstr "Token tersimpan — biarkan kosong untuk menyimpannya"
+
 msgid "Token usage"
 msgstr "Penggunaan token"
 
@@ -24816,6 +24955,9 @@ msgstr "Kerja"
 msgid "Work from tickets"
 msgstr "Bekerja dari tiket"
 
+msgid "Work packages from your organization's OpenProject"
+msgstr "Paket kerja dari OpenProject organisasi Anda"
+
 msgid "Work the action items from a call"
 msgstr "Kerjakan tindak lanjut dari panggilan"
 
@@ -25016,6 +25158,9 @@ msgstr "Tulis balasan"
 
 msgid "Write a reply…"
 msgstr "Tulis balasan…"
+
+msgid "Write an OpenProject comment before creating the PR."
+msgstr "Tulis komentar OpenProject sebelum membuat PR."
 
 msgid "Write docs for the part everyone asks about…"
 msgstr "Tulis dokumentasi untuk bagian yang selalu ditanyakan…"

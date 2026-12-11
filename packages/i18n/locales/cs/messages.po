@@ -378,6 +378,10 @@ msgstr "{0, plural, one {Přesunout # vybraný pracovní prostor do skupiny} few
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Přesouvání chatu…} few {Přesouvání chatů…} many {Přesouvání chatů…} other {Přesouvání chatů…}}"
 
+#. placeholder {0}: items.length
+msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
+msgstr "{0, plural, one {úkol OpenProject} few {úkoly OpenProject} many {úkolů OpenProject} other {úkolů OpenProject}}"
+
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
 msgstr "{0, plural, one {Pozastavena # automatizace.} few {Pozastaveny # automatizace.} many {Pozastaveno # automatizace.} other {Pozastaveno # automatizací.}}"
@@ -1546,6 +1550,9 @@ msgstr "{subagentCount, plural, one {# subagent běží} few {# subagenti běž�
 
 msgid "{tallyText} open"
 msgstr "{tallyText} otevřených"
+
+msgid "{task}: {description} ({env})"
+msgstr "{task}: {description} ({env})"
 
 msgid "{teardownFailureCount, plural, one {Delete anyway skips the teardown script for the affected workspace.} other {Delete anyway skips the teardown script for the affected workspaces.}}"
 msgstr "{teardownFailureCount, plural, one {„Přesto smazat“ přeskočí teardown skript u dotčeného pracovního prostoru.} few {„Přesto smazat“ přeskočí teardown skript u dotčených pracovních prostorů.} many {„Přesto smazat“ přeskočí teardown skript u dotčených pracovních prostorů.} other {„Přesto smazat“ přeskočí teardown skript u dotčených pracovních prostorů.}}"
@@ -2963,6 +2970,12 @@ msgstr "Izolovaný git worktree, kde agent běží, aniž by sáhl na váš hlav
 msgid "An OpenAI API key."
 msgstr "Klíč API od OpenAI."
 
+msgid "An OpenProject comment is required by your organization policy"
+msgstr "Politika vaší organizace vyžaduje komentář v OpenProject"
+
+msgid "An organization owner can add the host URL and API token in Settings → Organization."
+msgstr "Vlastník organizace může přidat adresu URL hostitele a API token v Nastavení → Organizace."
+
 msgid "An update is ready to install."
 msgstr "Aktualizace je připravena k instalaci."
 
@@ -3142,6 +3155,9 @@ msgstr "Fakturace API"
 msgid "API key"
 msgstr "API klíč"
 
+msgid "API key (Basic)"
+msgstr "API klíč (Basic)"
+
 msgid "API key generated"
 msgstr "API klíč vygenerován"
 
@@ -3153,6 +3169,9 @@ msgstr "API klíče"
 
 msgid "API Keys"
 msgstr "API klíče"
+
+msgid "API token"
+msgstr "API token"
 
 msgid "API-equivalent"
 msgstr "ekvivalent API"
@@ -3675,6 +3694,9 @@ msgstr "Dostupné"
 
 msgid "Available in cloud workspaces"
 msgstr "Dostupné v cloudových pracovních prostorech"
+
+msgid "Available placeholders: {task} (OP-123), {id} (123), {description}, {env}."
+msgstr "Dostupné zástupné symboly: {task} (OP-123), {id} (123), {description}, {env}."
 
 msgid "Available plugins show on each role's Plugins page. Installed plugins are installed for everyone in the role, who can disable but not remove them."
 msgstr "Dostupné pluginy se zobrazí na stránce Pluginy dané role. Nainstalované pluginy se nainstalují všem v roli; mohou je zakázat, ale ne odebrat."
@@ -6350,6 +6372,9 @@ msgstr "Nepodařilo se otevřít Fotky"
 msgid "Could not open this file"
 msgstr "Tento soubor nelze otevřít"
 
+msgid "Could not post OpenProject comment"
+msgstr "Komentář do OpenProject se nepodařilo odeslat"
+
 #. placeholder {0}: params?.remote
 #. placeholder {1}: params?.branch
 #. placeholder {2}: params?.remote
@@ -8681,6 +8706,9 @@ msgstr "Zadejte částku od {minimum} do {maximum}."
 msgid "Enter new value"
 msgstr "Zadejte novou hodnotu"
 
+msgid "Enter the OpenProject API token"
+msgstr "Zadejte API token OpenProject"
+
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Zadejte tento kód na přihlašovací stránce ChatGPT:"
 
@@ -10138,6 +10166,9 @@ msgstr "Obecný přístup"
 msgid "Generate"
 msgstr "Vygenerovat"
 
+msgid "Generate a draft (not sent yet)"
+msgstr "Vygenerovat koncept (zatím neodesláno)"
+
 msgid "Generate a key to use with MCP servers."
 msgstr "Vygenerujte klíč pro použití s MCP servery."
 
@@ -11137,6 +11168,9 @@ msgstr "Prohlížeč v aplikaci"
 msgid "In-app PR merge"
 msgstr "Slučování PR přímo v aplikaci"
 
+msgid "Include closed"
+msgstr "Zahrnout uzavřené"
+
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "Zahrň do názvu větve id ticketu z Linearu uvedené v promptu (např. bin-344-fix-login). Podle úkolu předřaď větvi fix/ nebo feat/."
 
@@ -11360,6 +11394,9 @@ msgstr "Instaluji… Na vašem Macu se nic jiného nezmění."
 
 msgid "Installs Paradev on a machine you can reach with ssh, signs Paradev in to your account, and keeps it running as a service."
 msgstr "Nainstaluje Paradev na počítač dostupný přes ssh, přihlásí Paradev k vašemu účtu a udržuje Paradev spuštěný jako službu."
+
+msgid "Instance URL"
+msgstr "URL instance"
 
 msgid "Instructions"
 msgstr "Instrukce"
@@ -12142,6 +12179,15 @@ msgstr "Odkaz"
 msgid "Link a GitHub repository on the project first to enable cloning."
 msgstr "Klonování zapnete tím, že k projektu nejprve propojíte GitHub repozitář."
 
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the PR title or branch name"
+msgstr "Propojte úkol OpenProject (OP-<id> nebo #<id>) v názvu PR nebo názvu větve"
+
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the title or select one below."
+msgstr "Propojte úkol OpenProject (OP-<id> nebo #<id>) v názvu nebo jej vyberte níže."
+
+msgid "Link an OpenProject task…"
+msgstr "Propojit úkol OpenProject…"
+
 msgid "Link by Stripe"
 msgstr "Link by Stripe"
 
@@ -12505,6 +12551,9 @@ msgstr "Načítám další..."
 msgid "Loading more…"
 msgstr "Načítám další…"
 
+msgid "Loading OpenProject…"
+msgstr "Načítání OpenProject…"
+
 msgid "Loading plans"
 msgstr "Načítání tarifů"
 
@@ -12534,6 +12583,9 @@ msgstr "Načítám revizi..."
 
 msgid "Loading run…"
 msgstr "Načítání spuštění…"
+
+msgid "Loading tasks…"
+msgstr "Načítání úkolů…"
 
 msgid "Loading terminal scripts..."
 msgstr "Načítám terminálové skripty..."
@@ -14141,6 +14193,9 @@ msgstr "Žádné otevřené pull requesty."
 msgid "No open review comments."
 msgstr "Žádné otevřené komentáře z revize."
 
+msgid "No OpenProject tasks found."
+msgstr "Nebyly nalezeny žádné úkoly OpenProject."
+
 msgid "No organization selected"
 msgstr "Není vybraná žádná organizace"
 
@@ -14776,6 +14831,9 @@ msgstr "Offline / local-first režim"
 msgid "offline, seen {0}"
 msgstr "offline, naposledy {0}"
 
+msgid "OIDC access token (Bearer)"
+msgstr "Přístupový token OIDC (Bearer)"
+
 msgid "OK"
 msgstr "OK"
 
@@ -15297,6 +15355,9 @@ msgstr "Otevřít na nové kartě"
 msgid "Open in New Tab"
 msgstr "Otevřít na nové kartě"
 
+msgid "Open in OpenProject"
+msgstr "Otevřít v OpenProject"
+
 msgid "Open in Paradev"
 msgstr "Otevřít v Paradev"
 
@@ -15364,6 +15425,12 @@ msgstr "Nyní otevřeno"
 
 msgid "Open on GitHub"
 msgstr "Otevřít na GitHubu"
+
+msgid "Open only"
+msgstr "Pouze otevřené"
+
+msgid "Open OpenProject"
+msgstr "Otevřít OpenProject"
 
 msgid "Open page"
 msgstr "Otevřít stránku"
@@ -15571,6 +15638,34 @@ msgstr "Otevírání stránek"
 msgctxt "Paradev tool"
 msgid "Opening terminal"
 msgstr "Otevírám terminál"
+
+msgid "OpenProject"
+msgstr "OpenProject"
+
+msgid "OpenProject #{activeOpTaskId}"
+msgstr "OpenProject #{activeOpTaskId}"
+
+msgid "OpenProject comment"
+msgstr "Komentář v OpenProject"
+
+#. placeholder {0}: actions.activeOpTaskId
+msgid "OpenProject comment #{0}"
+msgstr "Komentář v OpenProject #{0}"
+
+msgid "OpenProject comment posted"
+msgstr "Komentář v OpenProject odeslán"
+
+msgid "OpenProject connection"
+msgstr "Připojení OpenProject"
+
+msgid "OpenProject is not configured for this organization"
+msgstr "OpenProject není pro tuto organizaci nakonfigurován"
+
+msgid "OpenProject is not connected for this organization."
+msgstr "OpenProject není pro tuto organizaci připojen."
+
+msgid "OpenProject settings saved"
+msgstr "Nastavení OpenProject uložena"
 
 msgid "Opens your browser. Uses your Claude plan."
 msgstr "Otevře prohlížeč. Použije váš tarif Claude."
@@ -16629,6 +16724,10 @@ msgstr "PR #{0} ({1})"
 msgid "PR #{0} created"
 msgstr "PR #{0} vytvořen"
 
+#. placeholder {0}: created.number
+msgid "PR #{0} created, but the OpenProject comment failed"
+msgstr "PR #{0} vytvořen, ale komentář v OpenProject selhal"
+
 msgid "PR Closed"
 msgstr "PR uzavřen"
 
@@ -16649,6 +16748,13 @@ msgstr "Komentář v revizi PR"
 
 msgid "PR review submitted…"
 msgstr "Odeslána revize PR…"
+
+#. placeholder {0}: params?.template
+msgid "PR title must follow the organization template: {0}"
+msgstr "Název PR musí odpovídat šabloně organizace: {0}"
+
+msgid "PR title template"
+msgstr "Šablona názvu PR"
 
 msgid "PR URL"
 msgstr "URL PR"
@@ -17687,6 +17793,9 @@ msgstr "Obnovit Linear issues"
 msgid "Refresh metrics"
 msgstr "Obnovit metriky"
 
+msgid "Refresh OpenProject tasks"
+msgstr "Obnovit úkoly OpenProject"
+
 msgid "Refresh pull request"
 msgstr "Obnovit pull request"
 
@@ -18189,6 +18298,12 @@ msgstr "požádal(a) o změny"
 msgid "Requested Changes"
 msgstr "Vyžádal změny"
 
+msgid "Require an OpenProject comment when creating a pull request"
+msgstr "Vyžadovat komentář v OpenProject při vytváření pull requestu"
+
+msgid "Require an OpenProject task link in every pull request"
+msgstr "Vyžadovat odkaz na úkol OpenProject v každém pull requestu"
+
 msgid "required"
 msgstr "povinné"
 
@@ -18565,6 +18680,9 @@ msgstr "Zkusit znovu"
 msgid "Retry after the connection refreshes."
 msgstr "Zkuste to znovu, až se připojení obnoví."
 
+msgid "Retry comment"
+msgstr "Zkusit komentář znovu"
+
 msgid "Retry dictation"
 msgstr "Zkusit diktování znovu"
 
@@ -18637,6 +18755,9 @@ msgstr "Kontrola se načte, až se pracovní prostor probudí"
 
 msgid "Review message"
 msgstr "Zpráva k revizi"
+
+msgid "Review or generate a short summary to post on the work package after creating the PR."
+msgstr "Zkontrolujte nebo vygenerujte krátké shrnutí, které se po vytvoření PR zveřejní v pracovním balíku."
 
 msgid "Review our security"
 msgstr "Projděte si naši bezpečnost"
@@ -19013,6 +19134,9 @@ msgstr "Uložit prostředí"
 msgid "Save failed: {message}"
 msgstr "Uložení selhalo: {message}"
 
+msgid "Save OpenProject settings"
+msgstr "Uložit nastavení OpenProject"
+
 msgid "Save preferences"
 msgstr "Uložit předvolby"
 
@@ -19283,6 +19407,12 @@ msgstr "Hledat MCP servery…"
 
 msgid "Search models"
 msgstr "Hledat modely"
+
+msgid "Search OpenProject"
+msgstr "Hledat v OpenProject"
+
+msgid "Search OpenProject…"
+msgstr "Hledat v OpenProject…"
 
 msgid "Search pages"
 msgstr "Hledat stránky"
@@ -19650,6 +19780,9 @@ msgstr "Akce s výběrem"
 
 msgid "Self-hosted"
 msgstr "Vlastní hosting"
+
+msgid "Self-hosted OpenProject instance and pull request rules for this organization."
+msgstr "Self-hosted instance OpenProject a pravidla pull requestů pro tuto organizaci."
 
 msgid "Send"
 msgstr "Odeslat"
@@ -21050,6 +21183,9 @@ msgstr "Spustit nebo zastavit spouštěcí příkaz pracovního prostoru"
 
 msgid "Start script"
 msgstr "Spouštěcí skript"
+
+msgid "Start session"
+msgstr "Spustit relaci"
 
 msgid "Start voice mode"
 msgstr "Spustit hlasový režim"
@@ -23154,6 +23290,9 @@ msgstr "Rozpad tokenů"
 msgid "Token budget indicator — hover the percentage"
 msgstr "Ukazatel rozpočtu tokenů — najeďte myší na procenta"
 
+msgid "Token saved — leave blank to keep it"
+msgstr "Token uložen — ponechte prázdné pro zachování"
+
 msgid "Token usage"
 msgstr "Využití tokenů"
 
@@ -24816,6 +24955,9 @@ msgstr "Práce"
 msgid "Work from tickets"
 msgstr "Práce z ticketů"
 
+msgid "Work packages from your organization's OpenProject"
+msgstr "Pracovní balíky z OpenProject vaší organizace"
+
 msgid "Work the action items from a call"
 msgstr "Plnění úkolů z hovoru"
 
@@ -25016,6 +25158,9 @@ msgstr "Napište odpověď"
 
 msgid "Write a reply…"
 msgstr "Napište odpověď…"
+
+msgid "Write an OpenProject comment before creating the PR."
+msgstr "Před vytvořením PR napište komentář do OpenProject."
 
 msgid "Write docs for the part everyone asks about…"
 msgstr "Napiš dokumentaci k části, na kterou se všichni ptají…"

@@ -378,6 +378,10 @@ msgstr "{0, plural, one {Chuyển # workspace đã chọn vào một nhóm} othe
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Đang di chuyển cuộc trò chuyện…} other {Đang di chuyển các cuộc trò chuyện…}}"
 
+#. placeholder {0}: items.length
+msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
+msgstr "{0, plural, other {tác vụ OpenProject}}"
+
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
 msgstr "{0, plural, other {Đã tạm dừng # tự động hóa.}}"
@@ -1546,6 +1550,9 @@ msgstr "{subagentCount, plural, other {# agent con đang chạy}}"
 
 msgid "{tallyText} open"
 msgstr "{tallyText} còn mở"
+
+msgid "{task}: {description} ({env})"
+msgstr "{task}: {description} ({env})"
 
 msgid "{teardownFailureCount, plural, one {Delete anyway skips the teardown script for the affected workspace.} other {Delete anyway skips the teardown script for the affected workspaces.}}"
 msgstr "{teardownFailureCount, plural, one {Vẫn xóa sẽ bỏ qua script teardown của workspace liên quan.} other {Vẫn xóa sẽ bỏ qua script teardown của các workspace liên quan.}}"
@@ -2963,6 +2970,12 @@ msgstr "Một git worktree riêng biệt nơi agent chạy mà không đụng t�
 msgid "An OpenAI API key."
 msgstr "Một khóa API OpenAI."
 
+msgid "An OpenProject comment is required by your organization policy"
+msgstr "Chính sách tổ chức yêu cầu bình luận trên OpenProject"
+
+msgid "An organization owner can add the host URL and API token in Settings → Organization."
+msgstr "Chủ sở hữu tổ chức có thể thêm URL máy chủ và mã thông báo API trong Cài đặt → Tổ chức."
+
 msgid "An update is ready to install."
 msgstr "Đã có bản cập nhật sẵn sàng để cài đặt."
 
@@ -3142,6 +3155,9 @@ msgstr "Thanh toán API"
 msgid "API key"
 msgstr "Khóa API"
 
+msgid "API key (Basic)"
+msgstr "Khóa API (Basic)"
+
 msgid "API key generated"
 msgstr "Đã tạo khóa API"
 
@@ -3153,6 +3169,9 @@ msgstr "Khóa API"
 
 msgid "API Keys"
 msgstr "Khóa API"
+
+msgid "API token"
+msgstr "Mã thông báo API"
 
 msgid "API-equivalent"
 msgstr "quy đổi theo API"
@@ -3675,6 +3694,9 @@ msgstr "Khả dụng"
 
 msgid "Available in cloud workspaces"
 msgstr "Có trong không gian làm việc đám mây"
+
+msgid "Available placeholders: {task} (OP-123), {id} (123), {description}, {env}."
+msgstr "Các trình giữ chỗ khả dụng: {task} (OP-123), {id} (123), {description}, {env}."
 
 msgid "Available plugins show on each role's Plugins page. Installed plugins are installed for everyone in the role, who can disable but not remove them."
 msgstr "Plugin khả dụng hiện trên trang Plugin của từng vai trò. Plugin đã cài được cài cho mọi người trong vai trò đó; họ có thể tắt nhưng không thể gỡ."
@@ -6350,6 +6372,9 @@ msgstr "Không thể mở Photos"
 msgid "Could not open this file"
 msgstr "Không thể mở tệp này"
 
+msgid "Could not post OpenProject comment"
+msgstr "Không thể đăng bình luận OpenProject"
+
 #. placeholder {0}: params?.remote
 #. placeholder {1}: params?.branch
 #. placeholder {2}: params?.remote
@@ -8681,6 +8706,9 @@ msgstr "Nhập số tiền từ {minimum} đến {maximum}."
 msgid "Enter new value"
 msgstr "Nhập giá trị mới"
 
+msgid "Enter the OpenProject API token"
+msgstr "Nhập mã thông báo API OpenProject"
+
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Nhập mã này trên trang đăng nhập ChatGPT:"
 
@@ -10138,6 +10166,9 @@ msgstr "Quyền truy cập chung"
 msgid "Generate"
 msgstr "Tạo"
 
+msgid "Generate a draft (not sent yet)"
+msgstr "Tạo bản nháp (chưa gửi)"
+
 msgid "Generate a key to use with MCP servers."
 msgstr "Tạo một khóa để dùng với các server MCP."
 
@@ -11137,6 +11168,9 @@ msgstr "Trình duyệt trong ứng dụng"
 msgid "In-app PR merge"
 msgstr "Merge PR ngay trong ứng dụng"
 
+msgid "Include closed"
+msgstr "Bao gồm đã đóng"
+
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "Đưa id ticket Linear từ prompt vào tên nhánh (ví dụ bin-344-fix-login). Thêm tiền tố fix/ hoặc feat/ cho nhánh tùy theo tác vụ."
 
@@ -11360,6 +11394,9 @@ msgstr "Đang cài đặt… Không có gì khác thay đổi trên máy Mac c�
 
 msgid "Installs Paradev on a machine you can reach with ssh, signs Paradev in to your account, and keeps it running as a service."
 msgstr "Cài Paradev lên một máy bạn truy cập được bằng ssh, đăng nhập Paradev vào tài khoản của bạn và giữ Paradev chạy như một dịch vụ."
+
+msgid "Instance URL"
+msgstr "URL phiên bản"
 
 msgid "Instructions"
 msgstr "Hướng dẫn"
@@ -12142,6 +12179,15 @@ msgstr "Liên kết"
 msgid "Link a GitHub repository on the project first to enable cloning."
 msgstr "Hãy liên kết một repository GitHub với dự án trước để có thể clone."
 
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the PR title or branch name"
+msgstr "Liên kết tác vụ OpenProject (OP-<id> hoặc #<id>) trong tiêu đề PR hoặc tên nhánh"
+
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the title or select one below."
+msgstr "Liên kết tác vụ OpenProject (OP-<id> hoặc #<id>) trong tiêu đề hoặc chọn bên dưới."
+
+msgid "Link an OpenProject task…"
+msgstr "Liên kết tác vụ OpenProject…"
+
 msgid "Link by Stripe"
 msgstr "Link by Stripe"
 
@@ -12505,6 +12551,9 @@ msgstr "Đang tải thêm..."
 msgid "Loading more…"
 msgstr "Đang tải thêm…"
 
+msgid "Loading OpenProject…"
+msgstr "Đang tải OpenProject…"
+
 msgid "Loading plans"
 msgstr "Đang tải các gói"
 
@@ -12534,6 +12583,9 @@ msgstr "Đang tải review..."
 
 msgid "Loading run…"
 msgstr "Đang tải lượt chạy…"
+
+msgid "Loading tasks…"
+msgstr "Đang tải tác vụ…"
 
 msgid "Loading terminal scripts..."
 msgstr "Đang tải script terminal..."
@@ -14141,6 +14193,9 @@ msgstr "Không có pull request nào đang mở."
 msgid "No open review comments."
 msgstr "Không có bình luận review nào đang mở."
 
+msgid "No OpenProject tasks found."
+msgstr "Không tìm thấy tác vụ OpenProject."
+
 msgid "No organization selected"
 msgstr "Chưa chọn tổ chức nào"
 
@@ -14776,6 +14831,9 @@ msgstr "Chế độ ngoại tuyến / ưu tiên cục bộ"
 msgid "offline, seen {0}"
 msgstr "ngoại tuyến, thấy lần cuối {0}"
 
+msgid "OIDC access token (Bearer)"
+msgstr "Mã thông báo truy cập OIDC (Bearer)"
+
 msgid "OK"
 msgstr "OK"
 
@@ -15297,6 +15355,9 @@ msgstr "Mở ở tab mới"
 msgid "Open in New Tab"
 msgstr "Mở ở tab mới"
 
+msgid "Open in OpenProject"
+msgstr "Mở trong OpenProject"
+
 msgid "Open in Paradev"
 msgstr "Mở trong Paradev"
 
@@ -15364,6 +15425,12 @@ msgstr "Đang mở"
 
 msgid "Open on GitHub"
 msgstr "Mở trên GitHub"
+
+msgid "Open only"
+msgstr "Chỉ mục đang mở"
+
+msgid "Open OpenProject"
+msgstr "Mở OpenProject"
 
 msgid "Open page"
 msgstr "Mở trang"
@@ -15571,6 +15638,34 @@ msgstr "Mở trang"
 msgctxt "Paradev tool"
 msgid "Opening terminal"
 msgstr "Đang mở terminal"
+
+msgid "OpenProject"
+msgstr "OpenProject"
+
+msgid "OpenProject #{activeOpTaskId}"
+msgstr "OpenProject #{activeOpTaskId}"
+
+msgid "OpenProject comment"
+msgstr "Bình luận OpenProject"
+
+#. placeholder {0}: actions.activeOpTaskId
+msgid "OpenProject comment #{0}"
+msgstr "Bình luận OpenProject #{0}"
+
+msgid "OpenProject comment posted"
+msgstr "Đã đăng bình luận OpenProject"
+
+msgid "OpenProject connection"
+msgstr "Kết nối OpenProject"
+
+msgid "OpenProject is not configured for this organization"
+msgstr "OpenProject chưa được cấu hình cho tổ chức này"
+
+msgid "OpenProject is not connected for this organization."
+msgstr "OpenProject chưa được kết nối cho tổ chức này."
+
+msgid "OpenProject settings saved"
+msgstr "Đã lưu cài đặt OpenProject"
 
 msgid "Opens your browser. Uses your Claude plan."
 msgstr "Mở trình duyệt. Dùng gói Claude của bạn."
@@ -16629,6 +16724,10 @@ msgstr "PR #{0} ({1})"
 msgid "PR #{0} created"
 msgstr "Đã tạo PR #{0}"
 
+#. placeholder {0}: created.number
+msgid "PR #{0} created, but the OpenProject comment failed"
+msgstr "Đã tạo PR #{0}, nhưng bình luận OpenProject thất bại"
+
 msgid "PR Closed"
 msgstr "PR đã đóng"
 
@@ -16649,6 +16748,13 @@ msgstr "Bình luận review PR"
 
 msgid "PR review submitted…"
 msgstr "Đã gửi review PR…"
+
+#. placeholder {0}: params?.template
+msgid "PR title must follow the organization template: {0}"
+msgstr "Tiêu đề PR phải tuân theo mẫu của tổ chức: {0}"
+
+msgid "PR title template"
+msgstr "Mẫu tiêu đề PR"
 
 msgid "PR URL"
 msgstr "URL của PR"
@@ -17687,6 +17793,9 @@ msgstr "Làm mới issue Linear"
 msgid "Refresh metrics"
 msgstr "Làm mới số liệu"
 
+msgid "Refresh OpenProject tasks"
+msgstr "Làm mới tác vụ OpenProject"
+
 msgid "Refresh pull request"
 msgstr "Làm mới pull request"
 
@@ -18189,6 +18298,12 @@ msgstr "đã yêu cầu thay đổi"
 msgid "Requested Changes"
 msgstr "Đã yêu cầu thay đổi"
 
+msgid "Require an OpenProject comment when creating a pull request"
+msgstr "Yêu cầu bình luận OpenProject khi tạo pull request"
+
+msgid "Require an OpenProject task link in every pull request"
+msgstr "Yêu cầu liên kết tác vụ OpenProject trong mọi pull request"
+
 msgid "required"
 msgstr "bắt buộc"
 
@@ -18565,6 +18680,9 @@ msgstr "Thử lại"
 msgid "Retry after the connection refreshes."
 msgstr "Thử lại sau khi kết nối được làm mới."
 
+msgid "Retry comment"
+msgstr "Thử lại bình luận"
+
 msgid "Retry dictation"
 msgstr "Thử đọc lại"
 
@@ -18637,6 +18755,9 @@ msgstr "Bản xem lại sẽ tải khi workspace thức dậy"
 
 msgid "Review message"
 msgstr "Nội dung review"
+
+msgid "Review or generate a short summary to post on the work package after creating the PR."
+msgstr "Xem lại hoặc tạo tóm tắt ngắn để đăng lên gói công việc sau khi tạo PR."
 
 msgid "Review our security"
 msgstr "Xem về bảo mật của chúng tôi"
@@ -19013,6 +19134,9 @@ msgstr "Lưu môi trường"
 msgid "Save failed: {message}"
 msgstr "Lưu thất bại: {message}"
 
+msgid "Save OpenProject settings"
+msgstr "Lưu cài đặt OpenProject"
+
 msgid "Save preferences"
 msgstr "Lưu tùy chọn"
 
@@ -19283,6 +19407,12 @@ msgstr "Tìm server MCP…"
 
 msgid "Search models"
 msgstr "Tìm mô hình"
+
+msgid "Search OpenProject"
+msgstr "Tìm kiếm OpenProject"
+
+msgid "Search OpenProject…"
+msgstr "Tìm kiếm OpenProject…"
 
 msgid "Search pages"
 msgstr "Tìm trang"
@@ -19650,6 +19780,9 @@ msgstr "Thao tác với vùng chọn"
 
 msgid "Self-hosted"
 msgstr "Tự lưu trữ"
+
+msgid "Self-hosted OpenProject instance and pull request rules for this organization."
+msgstr "Phiên bản OpenProject tự lưu trữ và quy tắc pull request cho tổ chức này."
 
 msgid "Send"
 msgstr "Gửi"
@@ -21050,6 +21183,9 @@ msgstr "Bắt đầu hoặc dừng lệnh chạy của workspace"
 
 msgid "Start script"
 msgstr "Script khởi động"
+
+msgid "Start session"
+msgstr "Bắt đầu phiên"
 
 msgid "Start voice mode"
 msgstr "Bắt đầu chế độ giọng nói"
@@ -23154,6 +23290,9 @@ msgstr "Phân tích token"
 msgid "Token budget indicator — hover the percentage"
 msgstr "Chỉ báo hạn mức token — di chuột lên phần trăm"
 
+msgid "Token saved — leave blank to keep it"
+msgstr "Đã lưu mã — để trống để giữ nguyên"
+
 msgid "Token usage"
 msgstr "Mức dùng token"
 
@@ -24816,6 +24955,9 @@ msgstr "Công việc"
 msgid "Work from tickets"
 msgstr "Làm việc từ ticket"
 
+msgid "Work packages from your organization's OpenProject"
+msgstr "Gói công việc từ OpenProject của tổ chức bạn"
+
 msgid "Work the action items from a call"
 msgstr "Xử lý các việc cần làm từ cuộc gọi"
 
@@ -25016,6 +25158,9 @@ msgstr "Viết câu trả lời"
 
 msgid "Write a reply…"
 msgstr "Viết trả lời…"
+
+msgid "Write an OpenProject comment before creating the PR."
+msgstr "Viết bình luận OpenProject trước khi tạo PR."
 
 msgid "Write docs for the part everyone asks about…"
 msgstr "Viết tài liệu cho phần ai cũng hỏi…"

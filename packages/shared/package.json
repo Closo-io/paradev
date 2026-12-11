@@ -655,6 +655,10 @@
 		"./organization-profile": {
 			"types": "./src/organization-profile/index.ts",
 			"default": "./src/organization-profile/index.ts"
+		},
+		"./open-project": {
+			"types": "./src/open-project/index.ts",
+			"default": "./src/open-project/index.ts"
 		}
 	},
 	"scripts": {

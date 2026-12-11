@@ -824,6 +824,32 @@ export const serverErrorMessages: Record<
 				message: "Cannot remove the last owner. Transfer ownership first.",
 			}),
 		),
+	"serverError.openProject.notConfigured": () =>
+		i18n._(
+			msg({
+				message: "OpenProject is not configured for this organization",
+			}),
+		),
+	"serverError.openProject.prPolicy.missing_comment": () =>
+		i18n._(
+			msg({
+				message:
+					"An OpenProject comment is required by your organization policy",
+			}),
+		),
+	"serverError.openProject.prPolicy.missing_task": () =>
+		i18n._(
+			msg({
+				message:
+					"Link an OpenProject task (OP-<id> or #<id>) in the PR title or branch name",
+			}),
+		),
+	"serverError.openProject.prPolicy.template_mismatch": (params) =>
+		i18n._(
+			msg({
+				message: `PR title must follow the organization template: ${params?.template}`,
+			}),
+		),
 	"serverError.organization.cannotRemoveYourself": () =>
 		i18n._(
 			msg({

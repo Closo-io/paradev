@@ -47,10 +47,12 @@ const AGENT_STORAGE_KEY = "lastSelectedV2TaskBatchAgent";
 const NONE = "none" as const;
 type SelectedAgent = string | typeof NONE;
 
-type RunnableTask = Pick<
-	TaskWithStatus,
-	"id" | "slug" | "title" | "description" | "branch"
->;
+type RunnableTask = Omit<
+	Pick<TaskWithStatus, "id" | "slug" | "title" | "description" | "branch">,
+	"id"
+> & {
+	id?: string | null;
+};
 
 interface RunInWorkspacePopoverV2Props {
 	tasks: RunnableTask[];
@@ -271,7 +273,7 @@ export function RunInWorkspacePopover({
 						organizationId,
 						environmentId: environment.id,
 						name: task.title,
-						taskIds: [task.id],
+						...(toCloudTask(task) ? { taskIds: [task.id as string] } : {}),
 						...(selectedAgent === NONE ? {} : { agent: selectedAgent, prompt }),
 					},
 					{ prompt },
@@ -353,7 +355,7 @@ export function RunInWorkspacePopover({
 						branch: task.branch,
 					}),
 					skipBranchPrefix: task.branch?.trim() ? true : undefined,
-					taskId: task.id,
+					...(task.id ? { taskId: task.id } : {}),
 					agents:
 						selectedAgent === NONE
 							? undefined
@@ -400,6 +402,9 @@ export function RunInWorkspacePopover({
 			error: (err) => errorMessage(err),
 		});
 	};
+
+	const toCloudTask = (task: RunnableTask) =>
+		task.id ? { taskId: task.id } : undefined;
 
 	return (
 		<Popover open={open} onOpenChange={setOpen}>

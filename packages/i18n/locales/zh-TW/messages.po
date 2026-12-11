@@ -378,6 +378,10 @@ msgstr "{0, plural, one {把選中的#個工作區移動到群組} other {把選
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {正在移動聊天…} other {正在移動聊天…}}"
 
+#. placeholder {0}: items.length
+msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
+msgstr "{0, plural, other {OpenProject 任務}}"
+
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
 msgstr "{0, plural, other {已暫停 # 個自動化。}}"
@@ -1546,6 +1550,9 @@ msgstr "{subagentCount, plural, other {# 個子代理程式執行中}}"
 
 msgid "{tallyText} open"
 msgstr "{tallyText}已開啟"
+
+msgid "{task}: {description} ({env})"
+msgstr "{task}: {description} ({env})"
 
 msgid "{teardownFailureCount, plural, one {Delete anyway skips the teardown script for the affected workspace.} other {Delete anyway skips the teardown script for the affected workspaces.}}"
 msgstr "{teardownFailureCount, plural, one {「仍然刪除」會跳過受影響工作區的清理指令碼。} other {「仍然刪除」會跳過受影響工作區的清理指令碼。}}"
@@ -2963,6 +2970,12 @@ msgstr "一個隔離的git worktree，代理程式在其中執行，不會動到
 msgid "An OpenAI API key."
 msgstr "OpenAI API 金鑰。"
 
+msgid "An OpenProject comment is required by your organization policy"
+msgstr "根據組織政策，必須填寫 OpenProject 評論"
+
+msgid "An organization owner can add the host URL and API token in Settings → Organization."
+msgstr "組織擁有者可在「設定 → 組織」中新增主機 URL 和 API 權杖。"
+
 msgid "An update is ready to install."
 msgstr "更新已準備好安裝。"
 
@@ -3142,6 +3155,9 @@ msgstr "API 計費"
 msgid "API key"
 msgstr "API金鑰"
 
+msgid "API key (Basic)"
+msgstr "API 金鑰 (Basic)"
+
 msgid "API key generated"
 msgstr "API金鑰已生成"
 
@@ -3153,6 +3169,9 @@ msgstr "API金鑰"
 
 msgid "API Keys"
 msgstr "API金鑰"
+
+msgid "API token"
+msgstr "API 權杖"
 
 msgid "API-equivalent"
 msgstr "按API價折算"
@@ -3675,6 +3694,9 @@ msgstr "可用"
 
 msgid "Available in cloud workspaces"
 msgstr "可在雲端工作區中使用"
+
+msgid "Available placeholders: {task} (OP-123), {id} (123), {description}, {env}."
+msgstr "可用預留位置：{task} (OP-123)、{id} (123)、{description}、{env}。"
 
 msgid "Available plugins show on each role's Plugins page. Installed plugins are installed for everyone in the role, who can disable but not remove them."
 msgstr "可用的外掛會顯示在各角色的外掛頁面上。已安裝的外掛會為該角色的所有人安裝，他們可以停用但不能移除。"
@@ -6350,6 +6372,9 @@ msgstr "無法開啟「照片」"
 msgid "Could not open this file"
 msgstr "無法開啟此檔案"
 
+msgid "Could not post OpenProject comment"
+msgstr "無法發佈 OpenProject 評論"
+
 #. placeholder {0}: params?.remote
 #. placeholder {1}: params?.branch
 #. placeholder {2}: params?.remote
@@ -8681,6 +8706,9 @@ msgstr "請輸入 {minimum} 至 {maximum} 之間的金額。"
 msgid "Enter new value"
 msgstr "輸入新值"
 
+msgid "Enter the OpenProject API token"
+msgstr "輸入 OpenProject API 權杖"
+
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "在 ChatGPT 登入頁面輸入此代碼："
 
@@ -10138,6 +10166,9 @@ msgstr "通用存取權限"
 msgid "Generate"
 msgstr "產生"
 
+msgid "Generate a draft (not sent yet)"
+msgstr "產生草稿（尚未傳送）"
+
 msgid "Generate a key to use with MCP servers."
 msgstr "生成一個金鑰，用於MCP伺服器。"
 
@@ -11137,6 +11168,9 @@ msgstr "應用程式內瀏覽器"
 msgid "In-app PR merge"
 msgstr "應用程式內合併PR"
 
+msgid "Include closed"
+msgstr "包含已關閉"
+
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "在分支名中包含提示詞裡的Linear工單ID（例如bin-344-fix-login）。根據任務為分支加上fix/或feat/字首。"
 
@@ -11360,6 +11394,9 @@ msgstr "正在安裝… Mac 上的其他內容不會改變。"
 
 msgid "Installs Paradev on a machine you can reach with ssh, signs Paradev in to your account, and keeps it running as a service."
 msgstr "在可透過 ssh 連線的機器上安裝 Paradev，將 Paradev 登入你的帳戶，並讓它以服務形式持續執行。"
+
+msgid "Instance URL"
+msgstr "執行個體 URL"
 
 msgid "Instructions"
 msgstr "說明"
@@ -12142,6 +12179,15 @@ msgstr "連結"
 msgid "Link a GitHub repository on the project first to enable cloning."
 msgstr "請先為專案關聯GitHub儲存庫才能克隆。"
 
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the PR title or branch name"
+msgstr "在 PR 標題或分支名稱中連結 OpenProject 任務 (OP-<id> 或 #<id>)"
+
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the title or select one below."
+msgstr "在標題中連結 OpenProject 任務 (OP-<id> 或 #<id>)，或從下方選取。"
+
+msgid "Link an OpenProject task…"
+msgstr "連結 OpenProject 任務…"
+
 msgid "Link by Stripe"
 msgstr "Link by Stripe"
 
@@ -12505,6 +12551,9 @@ msgstr "正在載入更多..."
 msgid "Loading more…"
 msgstr "正在載入更多…"
 
+msgid "Loading OpenProject…"
+msgstr "正在載入 OpenProject…"
+
 msgid "Loading plans"
 msgstr "正在載入方案"
 
@@ -12534,6 +12583,9 @@ msgstr "正在載入評審..."
 
 msgid "Loading run…"
 msgstr "正在載入執行…"
+
+msgid "Loading tasks…"
+msgstr "正在載入任務…"
 
 msgid "Loading terminal scripts..."
 msgstr "正在載入終端指令碼..."
@@ -14141,6 +14193,9 @@ msgstr "沒有開啟的拉取請求。"
 msgid "No open review comments."
 msgstr "沒有未解決的審查評論。"
 
+msgid "No OpenProject tasks found."
+msgstr "找不到 OpenProject 任務。"
+
 msgid "No organization selected"
 msgstr "未選擇組織"
 
@@ -14776,6 +14831,9 @@ msgstr "離線/本地優先模式"
 msgid "offline, seen {0}"
 msgstr "離線，上次上線 {0}"
 
+msgid "OIDC access token (Bearer)"
+msgstr "OIDC 存取權杖 (Bearer)"
+
 msgid "OK"
 msgstr "確定"
 
@@ -15297,6 +15355,9 @@ msgstr "在新分頁開啟"
 msgid "Open in New Tab"
 msgstr "在新分頁中開啟"
 
+msgid "Open in OpenProject"
+msgstr "在 OpenProject 中開啟"
+
 msgid "Open in Paradev"
 msgstr "在 Paradev 中開啟"
 
@@ -15364,6 +15425,12 @@ msgstr "目前已開啟"
 
 msgid "Open on GitHub"
 msgstr "在GitHub上開啟"
+
+msgid "Open only"
+msgstr "僅開啟的"
+
+msgid "Open OpenProject"
+msgstr "開啟 OpenProject"
 
 msgid "Open page"
 msgstr "開啟頁面"
@@ -15571,6 +15638,34 @@ msgstr "開啟頁面"
 msgctxt "Paradev tool"
 msgid "Opening terminal"
 msgstr "正在開啟終端"
+
+msgid "OpenProject"
+msgstr "OpenProject"
+
+msgid "OpenProject #{activeOpTaskId}"
+msgstr "OpenProject #{activeOpTaskId}"
+
+msgid "OpenProject comment"
+msgstr "OpenProject 評論"
+
+#. placeholder {0}: actions.activeOpTaskId
+msgid "OpenProject comment #{0}"
+msgstr "OpenProject 評論 #{0}"
+
+msgid "OpenProject comment posted"
+msgstr "OpenProject 評論已發佈"
+
+msgid "OpenProject connection"
+msgstr "OpenProject 連線"
+
+msgid "OpenProject is not configured for this organization"
+msgstr "此組織尚未設定 OpenProject"
+
+msgid "OpenProject is not connected for this organization."
+msgstr "此組織未連線 OpenProject。"
+
+msgid "OpenProject settings saved"
+msgstr "OpenProject 設定已儲存"
 
 msgid "Opens your browser. Uses your Claude plan."
 msgstr "將開啟瀏覽器。使用你的 Claude 方案。"
@@ -16629,6 +16724,10 @@ msgstr "PR #{0}（{1}）"
 msgid "PR #{0} created"
 msgstr "已建立PR #{0}"
 
+#. placeholder {0}: created.number
+msgid "PR #{0} created, but the OpenProject comment failed"
+msgstr "PR #{0} 已建立，但 OpenProject 評論傳送失敗"
+
 msgid "PR Closed"
 msgstr "PR已關閉"
 
@@ -16649,6 +16748,13 @@ msgstr "PR審查評論"
 
 msgid "PR review submitted…"
 msgstr "提交了PR審查…"
+
+#. placeholder {0}: params?.template
+msgid "PR title must follow the organization template: {0}"
+msgstr "PR 標題必須符合組織範本：{0}"
+
+msgid "PR title template"
+msgstr "PR 標題範本"
 
 msgid "PR URL"
 msgstr "PR連結"
@@ -17687,6 +17793,9 @@ msgstr "重新整理Linear議題"
 msgid "Refresh metrics"
 msgstr "重新整理指標"
 
+msgid "Refresh OpenProject tasks"
+msgstr "重新整理 OpenProject 任務"
+
 msgid "Refresh pull request"
 msgstr "重新整理拉取請求"
 
@@ -18189,6 +18298,12 @@ msgstr "要求變更"
 msgid "Requested Changes"
 msgstr "已要求修改"
 
+msgid "Require an OpenProject comment when creating a pull request"
+msgstr "建立 Pull Request 時需要 OpenProject 評論"
+
+msgid "Require an OpenProject task link in every pull request"
+msgstr "每個 Pull Request 都需要連結 OpenProject 任務"
+
 msgid "required"
 msgstr "必填"
 
@@ -18565,6 +18680,9 @@ msgstr "重試"
 msgid "Retry after the connection refreshes."
 msgstr "請在連線重新整理後重試。"
 
+msgid "Retry comment"
+msgstr "重試評論"
+
 msgid "Retry dictation"
 msgstr "重試語音輸入"
 
@@ -18637,6 +18755,9 @@ msgstr "工作區喚醒後將載入審查"
 
 msgid "Review message"
 msgstr "審查留言"
+
+msgid "Review or generate a short summary to post on the work package after creating the PR."
+msgstr "檢查或產生建立 PR 後將發佈至工作套件的簡短摘要。"
 
 msgid "Review our security"
 msgstr "檢視我們的安全說明"
@@ -19013,6 +19134,9 @@ msgstr "儲存環境"
 msgid "Save failed: {message}"
 msgstr "儲存失敗：{message}"
 
+msgid "Save OpenProject settings"
+msgstr "儲存 OpenProject 設定"
+
 msgid "Save preferences"
 msgstr "儲存偏好設定"
 
@@ -19283,6 +19407,12 @@ msgstr "搜尋MCP伺服器…"
 
 msgid "Search models"
 msgstr "搜尋模型"
+
+msgid "Search OpenProject"
+msgstr "搜尋 OpenProject"
+
+msgid "Search OpenProject…"
+msgstr "搜尋 OpenProject…"
 
 msgid "Search pages"
 msgstr "搜尋頁面"
@@ -19650,6 +19780,9 @@ msgstr "選取內容操作"
 
 msgid "Self-hosted"
 msgstr "自行託管"
+
+msgid "Self-hosted OpenProject instance and pull request rules for this organization."
+msgstr "此組織的自行託管 OpenProject 執行個體和 Pull Request 規則。"
 
 msgid "Send"
 msgstr "傳送"
@@ -21050,6 +21183,9 @@ msgstr "啟動或停止工作區執行命令"
 
 msgid "Start script"
 msgstr "啟動指令碼"
+
+msgid "Start session"
+msgstr "開始工作階段"
 
 msgid "Start voice mode"
 msgstr "開始語音模式"
@@ -23154,6 +23290,9 @@ msgstr "Token構成"
 msgid "Token budget indicator — hover the percentage"
 msgstr "token預算指示器——懸停檢視百分比"
 
+msgid "Token saved — leave blank to keep it"
+msgstr "權杖已儲存 — 留空以保留"
+
 msgid "Token usage"
 msgstr "Token用量"
 
@@ -24816,6 +24955,9 @@ msgstr "工作"
 msgid "Work from tickets"
 msgstr "從工單開始工作"
 
+msgid "Work packages from your organization's OpenProject"
+msgstr "來自您組織 OpenProject 的工作套件"
+
 msgid "Work the action items from a call"
 msgstr "處理通話中的待辦事項"
 
@@ -25016,6 +25158,9 @@ msgstr "撰寫回覆"
 
 msgid "Write a reply…"
 msgstr "寫一條回覆…"
+
+msgid "Write an OpenProject comment before creating the PR."
+msgstr "建立 PR 前請先撰寫 OpenProject 評論。"
 
 msgid "Write docs for the part everyone asks about…"
 msgstr "給大家最常問的那部分寫文件…"

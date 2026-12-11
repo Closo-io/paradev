@@ -1,0 +1,121 @@
+import { describe, expect, test } from "bun:test";
+import {
+	buildOpenProjectAuthorization,
+	createOpenProjectClient,
+	type OpenProjectFetch,
+} from "./client";
+
+function jsonResponse(body: unknown, status = 200): Response {
+	return new Response(JSON.stringify(body), {
+		status,
+		headers: { "Content-Type": "application/json" },
+	});
+}
+
+describe("OpenProject client", () => {
+	test("sends Basic auth for api_key and Bearer for oidc", () => {
+		expect(buildOpenProjectAuthorization("api_key", "secret")).toBe(
+			`Basic ${Buffer.from("apikey:secret").toString("base64")}`,
+		);
+		expect(buildOpenProjectAuthorization("oidc", "jwt-token")).toBe(
+			"Bearer jwt-token",
+		);
+	});
+
+	test("maps HAL work packages and posts comments", async () => {
+		const calls: Array<{ url: string; init?: RequestInit }> = [];
+		const fetchImpl: OpenProjectFetch = async (url, init) => {
+			calls.push({ url: String(url), init });
+			if (String(url).includes("/activities")) {
+				return jsonResponse({ id: 555 });
+			}
+			return jsonResponse({
+				total: 1,
+				count: 1,
+				_embedded: {
+					elements: [
+						{
+							id: 142,
+							subject: "Fix login redirect",
+							description: { raw: "Users land on /404" },
+							updatedAt: "2026-12-01T10:00:00Z",
+							_links: {
+								status: { id: 2, title: "In Progress" },
+								project: { id: 3, title: "Core" },
+							},
+						},
+					],
+				},
+			});
+		};
+		const client = createOpenProjectClient({
+			baseUrl: "https://op.closo.io/",
+			token: "tok",
+			authType: "api_key",
+			fetchImpl,
+		});
+		const result = await client.listWorkPackages({
+			projectId: 3,
+			query: "login",
+		});
+		expect(result.items).toEqual([
+			{
+				id: 142,
+				key: "OP-142",
+				subject: "Fix login redirect",
+				description: "Users land on /404",
+				status: { id: 2, name: "In Progress", isClosed: false },
+				project: { id: 3, name: "Core" },
+				assignee: null,
+				url: "https://op.closo.io/work_packages/142",
+				updatedAt: "2026-12-01T10:00:00Z",
+			},
+		]);
+		expect(result.hasMore).toBe(false);
+		expect(calls[0]?.url).toContain("filters=");
+		expect(calls[0]?.init?.headers).toMatchObject({
+			Authorization: buildOpenProjectAuthorization("api_key", "tok"),
+		});
+
+		const comment = await client.addWorkPackageComment(142, "PR opened");
+		expect(comment).toEqual({ id: 555 });
+		expect(JSON.parse(String(calls[1]?.init?.body))).toEqual({
+			comment: { raw: "PR opened" },
+		});
+	});
+
+	test("maps 401, 404, and network failures to clear TRPC errors", async () => {
+		const unauthorized = createOpenProjectClient({
+			baseUrl: "https://op.closo.io",
+			token: "bad",
+			authType: "api_key",
+			fetchImpl: async () => jsonResponse({}, 401),
+		});
+		await expect(unauthorized.listProjects()).rejects.toMatchObject({
+			code: "UNAUTHORIZED",
+		});
+
+		const missing = createOpenProjectClient({
+			baseUrl: "https://op.closo.io",
+			token: "tok",
+			authType: "oidc",
+			fetchImpl: async () => jsonResponse({}, 404),
+		});
+		await expect(missing.getWorkPackage(999)).rejects.toMatchObject({
+			code: "NOT_FOUND",
+		});
+
+		const offline = createOpenProjectClient({
+			baseUrl: "https://op.internal",
+			token: "tok",
+			authType: "api_key",
+			fetchImpl: async () => {
+				throw new TypeError("fetch failed");
+			},
+		});
+		await expect(offline.listProjects()).rejects.toMatchObject({
+			code: "BAD_GATEWAY",
+			message: expect.stringContaining("unreachable"),
+		});
+	});
+});

@@ -378,6 +378,10 @@ msgstr "{0, plural, one {Seçili # çalışma alanını bir gruba taşı} other 
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Sohbeti taşınıyor…} other {Sohbetleri taşınıyor…}}"
 
+#. placeholder {0}: items.length
+msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
+msgstr "{0, plural, one {OpenProject görevi} other {OpenProject görevleri}}"
+
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
 msgstr "{0, plural, one {# otomasyon duraklatıldı.} other {# otomasyon duraklatıldı.}}"
@@ -1546,6 +1550,9 @@ msgstr "{subagentCount, plural, one {# alt ajan çalışıyor} other {# alt ajan
 
 msgid "{tallyText} open"
 msgstr "{tallyText} açık"
+
+msgid "{task}: {description} ({env})"
+msgstr "{task}: {description} ({env})"
 
 msgid "{teardownFailureCount, plural, one {Delete anyway skips the teardown script for the affected workspace.} other {Delete anyway skips the teardown script for the affected workspaces.}}"
 msgstr "{teardownFailureCount, plural, one {Yine de sil, etkilenen çalışma alanı için kapatma betiğini atlar.} other {Yine de sil, etkilenen çalışma alanları için kapatma betiğini atlar.}}"
@@ -2963,6 +2970,12 @@ msgstr "Ajanın, ana checkout'unuza dokunmadan çalıştığı yalıtılmış bi
 msgid "An OpenAI API key."
 msgstr "Bir OpenAI API anahtarı."
 
+msgid "An OpenProject comment is required by your organization policy"
+msgstr "Kuruluş politikanız OpenProject yorumu gerektiriyor"
+
+msgid "An organization owner can add the host URL and API token in Settings → Organization."
+msgstr "Bir kuruluş sahibi, Ayarlar → Kuruluş bölümünden ana bilgisayar URL'sini ve API belirtecini ekleyebilir."
+
 msgid "An update is ready to install."
 msgstr "Yüklenmeye hazır bir güncelleme var."
 
@@ -3142,6 +3155,9 @@ msgstr "API faturalandırması"
 msgid "API key"
 msgstr "API anahtarı"
 
+msgid "API key (Basic)"
+msgstr "API anahtarı (Basic)"
+
 msgid "API key generated"
 msgstr "API anahtarı oluşturuldu"
 
@@ -3153,6 +3169,9 @@ msgstr "API anahtarları"
 
 msgid "API Keys"
 msgstr "API anahtarları"
+
+msgid "API token"
+msgstr "API belirteci"
 
 msgid "API-equivalent"
 msgstr "API eşdeğeri"
@@ -3675,6 +3694,9 @@ msgstr "Kullanılabilir"
 
 msgid "Available in cloud workspaces"
 msgstr "Bulut çalışma alanlarında kullanılabilir"
+
+msgid "Available placeholders: {task} (OP-123), {id} (123), {description}, {env}."
+msgstr "Kullanılabilir yer tutucular: {task} (OP-123), {id} (123), {description}, {env}."
 
 msgid "Available plugins show on each role's Plugins page. Installed plugins are installed for everyone in the role, who can disable but not remove them."
 msgstr "Kullanılabilir eklentiler her rolün Eklentiler sayfasında görünür. Yüklü eklentiler roldeki herkes için yüklenir; bu kişiler onları devre dışı bırakabilir ama kaldıramaz."
@@ -6350,6 +6372,9 @@ msgstr "Fotoğraflar açılamadı"
 msgid "Could not open this file"
 msgstr "Bu dosya açılamadı"
 
+msgid "Could not post OpenProject comment"
+msgstr "OpenProject yorumu gönderilemedi"
+
 #. placeholder {0}: params?.remote
 #. placeholder {1}: params?.branch
 #. placeholder {2}: params?.remote
@@ -8681,6 +8706,9 @@ msgstr "{minimum} ile {maximum} arasında bir tutar girin."
 msgid "Enter new value"
 msgstr "Yeni değer girin"
 
+msgid "Enter the OpenProject API token"
+msgstr "OpenProject API belirtecini girin"
+
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Bu kodu ChatGPT oturum açma sayfasına girin:"
 
@@ -10138,6 +10166,9 @@ msgstr "Genel erişim"
 msgid "Generate"
 msgstr "Oluştur"
 
+msgid "Generate a draft (not sent yet)"
+msgstr "Taslak oluştur (henüz gönderilmedi)"
+
 msgid "Generate a key to use with MCP servers."
 msgstr "MCP sunucularıyla kullanmak için bir anahtar oluşturun."
 
@@ -11137,6 +11168,9 @@ msgstr "Uygulama içi tarayıcı"
 msgid "In-app PR merge"
 msgstr "Uygulama içi PR birleştirme"
 
+msgid "Include closed"
+msgstr "Kapalıları dahil et"
+
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "Dal adına istemdeki Linear bilet kimliğini ekle (örn. bin-344-fix-login). Göreve göre dallara fix/ veya feat/ ön eki koy."
 
@@ -11360,6 +11394,9 @@ msgstr "Kuruluyor… Mac'inizde başka hiçbir şey değişmez."
 
 msgid "Installs Paradev on a machine you can reach with ssh, signs Paradev in to your account, and keeps it running as a service."
 msgstr "ssh ile erişebildiğin bir makineye Paradev'i kurar, Paradev'de hesabınla oturum açar ve Paradev'i bir hizmet olarak çalışır durumda tutar."
+
+msgid "Instance URL"
+msgstr "Örnek URL'si"
 
 msgid "Instructions"
 msgstr "Yönergeler"
@@ -12142,6 +12179,15 @@ msgstr "Bağlantı"
 msgid "Link a GitHub repository on the project first to enable cloning."
 msgstr "Klonlamayı etkinleştirmek için önce projeye bir GitHub deposu bağlayın."
 
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the PR title or branch name"
+msgstr "PR başlığına veya dal adına bir OpenProject görevi bağlayın (OP-<id> veya #<id>)"
+
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the title or select one below."
+msgstr "Başlığa bir OpenProject görevi bağlayın (OP-<id> veya #<id>) veya aşağıdan seçin."
+
+msgid "Link an OpenProject task…"
+msgstr "OpenProject görevi bağla…"
+
 msgid "Link by Stripe"
 msgstr "Link by Stripe"
 
@@ -12505,6 +12551,9 @@ msgstr "Daha fazlası yükleniyor..."
 msgid "Loading more…"
 msgstr "Daha fazlası yükleniyor…"
 
+msgid "Loading OpenProject…"
+msgstr "OpenProject yükleniyor…"
+
 msgid "Loading plans"
 msgstr "Planlar yükleniyor"
 
@@ -12534,6 +12583,9 @@ msgstr "İnceleme yükleniyor..."
 
 msgid "Loading run…"
 msgstr "Çalıştırma yükleniyor…"
+
+msgid "Loading tasks…"
+msgstr "Görevler yükleniyor…"
 
 msgid "Loading terminal scripts..."
 msgstr "Terminal betikleri yükleniyor..."
@@ -14141,6 +14193,9 @@ msgstr "Açık pull request yok."
 msgid "No open review comments."
 msgstr "Açık inceleme yorumu yok."
 
+msgid "No OpenProject tasks found."
+msgstr "OpenProject görevi bulunamadı."
+
 msgid "No organization selected"
 msgstr "Kuruluş seçilmedi"
 
@@ -14776,6 +14831,9 @@ msgstr "Çevrimdışı / yerel öncelikli mod"
 msgid "offline, seen {0}"
 msgstr "çevrimdışı, son görülme {0}"
 
+msgid "OIDC access token (Bearer)"
+msgstr "OIDC erişim belirteci (Bearer)"
+
 msgid "OK"
 msgstr "Tamam"
 
@@ -15297,6 +15355,9 @@ msgstr "Yeni sekmede aç"
 msgid "Open in New Tab"
 msgstr "Yeni sekmede aç"
 
+msgid "Open in OpenProject"
+msgstr "OpenProject'te aç"
+
 msgid "Open in Paradev"
 msgstr "Paradev'de aç"
 
@@ -15364,6 +15425,12 @@ msgstr "Şu an açık"
 
 msgid "Open on GitHub"
 msgstr "GitHub'da aç"
+
+msgid "Open only"
+msgstr "Yalnızca açık"
+
+msgid "Open OpenProject"
+msgstr "OpenProject'i aç"
 
 msgid "Open page"
 msgstr "Sayfayı aç"
@@ -15571,6 +15638,34 @@ msgstr "Sayfaları açma"
 msgctxt "Paradev tool"
 msgid "Opening terminal"
 msgstr "Terminal açılıyor"
+
+msgid "OpenProject"
+msgstr "OpenProject"
+
+msgid "OpenProject #{activeOpTaskId}"
+msgstr "OpenProject #{activeOpTaskId}"
+
+msgid "OpenProject comment"
+msgstr "OpenProject yorumu"
+
+#. placeholder {0}: actions.activeOpTaskId
+msgid "OpenProject comment #{0}"
+msgstr "OpenProject yorumu #{0}"
+
+msgid "OpenProject comment posted"
+msgstr "OpenProject yorumu gönderildi"
+
+msgid "OpenProject connection"
+msgstr "OpenProject bağlantısı"
+
+msgid "OpenProject is not configured for this organization"
+msgstr "OpenProject bu kuruluş için yapılandırılmadı"
+
+msgid "OpenProject is not connected for this organization."
+msgstr "OpenProject bu kuruluş için bağlı değil."
+
+msgid "OpenProject settings saved"
+msgstr "OpenProject ayarları kaydedildi"
 
 msgid "Opens your browser. Uses your Claude plan."
 msgstr "Tarayıcınızı açar. Claude planınızı kullanır."
@@ -16629,6 +16724,10 @@ msgstr "PR #{0} ({1})"
 msgid "PR #{0} created"
 msgstr "PR #{0} oluşturuldu"
 
+#. placeholder {0}: created.number
+msgid "PR #{0} created, but the OpenProject comment failed"
+msgstr "PR #{0} oluşturuldu, ancak OpenProject yorumu başarısız oldu"
+
 msgid "PR Closed"
 msgstr "PR kapatıldı"
 
@@ -16649,6 +16748,13 @@ msgstr "PR inceleme yorumu"
 
 msgid "PR review submitted…"
 msgstr "PR incelemesi gönderildi…"
+
+#. placeholder {0}: params?.template
+msgid "PR title must follow the organization template: {0}"
+msgstr "PR başlığı kuruluş şablonuna uymalıdır: {0}"
+
+msgid "PR title template"
+msgstr "PR başlığı şablonu"
 
 msgid "PR URL"
 msgstr "PR URL'si"
@@ -17687,6 +17793,9 @@ msgstr "Linear issue'larını yenile"
 msgid "Refresh metrics"
 msgstr "Metrikleri yenile"
 
+msgid "Refresh OpenProject tasks"
+msgstr "OpenProject görevlerini yenile"
+
 msgid "Refresh pull request"
 msgstr "Pull request'i yenile"
 
@@ -18189,6 +18298,12 @@ msgstr "değişiklik istedi"
 msgid "Requested Changes"
 msgstr "Değişiklik istedi"
 
+msgid "Require an OpenProject comment when creating a pull request"
+msgstr "Pull request oluştururken OpenProject yorumu gerektir"
+
+msgid "Require an OpenProject task link in every pull request"
+msgstr "Her pull request'te OpenProject görev bağlantısı gerektir"
+
 msgid "required"
 msgstr "gerekli"
 
@@ -18565,6 +18680,9 @@ msgstr "Yeniden dene"
 msgid "Retry after the connection refreshes."
 msgstr "Bağlantı yenilendikten sonra yeniden deneyin."
 
+msgid "Retry comment"
+msgstr "Yorumu yeniden dene"
+
 msgid "Retry dictation"
 msgstr "Sesle yazmayı yeniden dene"
 
@@ -18637,6 +18755,9 @@ msgstr "İnceleme, çalışma alanı uyandığında yüklenir"
 
 msgid "Review message"
 msgstr "İnceleme mesajı"
+
+msgid "Review or generate a short summary to post on the work package after creating the PR."
+msgstr "PR oluşturulduktan sonra iş paketinde yayınlanacak kısa bir özet gözden geçirin veya oluşturun."
 
 msgid "Review our security"
 msgstr "Güvenlik yaklaşımımızı inceleyin"
@@ -19013,6 +19134,9 @@ msgstr "Ortamı kaydet"
 msgid "Save failed: {message}"
 msgstr "Kaydedilemedi: {message}"
 
+msgid "Save OpenProject settings"
+msgstr "OpenProject ayarlarını kaydet"
+
 msgid "Save preferences"
 msgstr "Tercihleri kaydet"
 
@@ -19283,6 +19407,12 @@ msgstr "MCP sunucularında ara…"
 
 msgid "Search models"
 msgstr "Model ara"
+
+msgid "Search OpenProject"
+msgstr "OpenProject'te ara"
+
+msgid "Search OpenProject…"
+msgstr "OpenProject'te ara…"
 
 msgid "Search pages"
 msgstr "Sayfalarda ara"
@@ -19650,6 +19780,9 @@ msgstr "Seçim işlemleri"
 
 msgid "Self-hosted"
 msgstr "Kendi sunucunuzda"
+
+msgid "Self-hosted OpenProject instance and pull request rules for this organization."
+msgstr "Bu kuruluş için self-hosted OpenProject örneği ve pull request kuralları."
 
 msgid "Send"
 msgstr "Gönder"
@@ -21050,6 +21183,9 @@ msgstr "Çalışma alanı çalıştırma komutunu başlat veya durdur"
 
 msgid "Start script"
 msgstr "Başlangıç betiği"
+
+msgid "Start session"
+msgstr "Oturum başlat"
 
 msgid "Start voice mode"
 msgstr "Sesli modu başlat"
@@ -23154,6 +23290,9 @@ msgstr "Token dağılımı"
 msgid "Token budget indicator — hover the percentage"
 msgstr "Token bütçesi göstergesi — yüzdenin üzerine gelin"
 
+msgid "Token saved — leave blank to keep it"
+msgstr "Belirteç kaydedildi — korumak için boş bırakın"
+
 msgid "Token usage"
 msgstr "Token kullanımı"
 
@@ -24816,6 +24955,9 @@ msgstr "İş"
 msgid "Work from tickets"
 msgstr "Biletlerden çalışma"
 
+msgid "Work packages from your organization's OpenProject"
+msgstr "Kuruluşunuzun OpenProject'inden iş paketleri"
+
 msgid "Work the action items from a call"
 msgstr "Bir görüşmenin aksiyon maddelerini yürütün"
 
@@ -25016,6 +25158,9 @@ msgstr "Bir yanıt yazın"
 
 msgid "Write a reply…"
 msgstr "Bir yanıt yazın…"
+
+msgid "Write an OpenProject comment before creating the PR."
+msgstr "PR'ı oluşturmadan önce bir OpenProject yorumu yazın."
 
 msgid "Write docs for the part everyone asks about…"
 msgstr "Herkesin sorduğu bölüm için belge yaz…"

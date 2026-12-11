@@ -1,0 +1,297 @@
+import { db } from "@superset/db/client";
+import { organizationOpenProjectConfigs } from "@superset/db/schema";
+import { findOrgMembership } from "@superset/db/utils";
+import {
+	evaluateOpenProjectPrPolicy,
+	type OpenProjectPrPolicy,
+	organizationOpenProjectConfigUpdateSchema,
+} from "@superset/shared/open-project";
+import { open, seal } from "@superset/shared/secret-box";
+import { TRPCError, type TRPCRouterRecord } from "@trpc/server";
+import { eq } from "drizzle-orm";
+import { z } from "zod";
+import { userError } from "../../i18n-error";
+import { createTRPCRouter, personProcedure } from "../../trpc";
+import { verifyOrgAdmin } from "../integration/utils";
+import {
+	requireActiveOrgId,
+	requireActiveOrgMembership,
+} from "../utils/active-org";
+import { createOpenProjectClient, type OpenProjectClient } from "./client";
+import { draftOpenProjectComment } from "./draft";
+
+export function openProjectTokenAad(organizationId: string): string {
+	return `organization-openproject:${organizationId}`;
+}
+
+const EMPTY_POLICY: OpenProjectPrPolicy = {
+	requireTaskLink: false,
+	prTitleTemplate: null,
+	requireTaskComment: false,
+};
+
+async function clientForOrganization(
+	organizationId: string,
+	clientFactory: typeof createOpenProjectClient = createOpenProjectClient,
+): Promise<{ client: OpenProjectClient; policy: OpenProjectPrPolicy }> {
+	const row = await db.query.organizationOpenProjectConfigs.findFirst({
+		where: eq(organizationOpenProjectConfigs.organizationId, organizationId),
+	});
+	if (!row?.encryptedApiToken) {
+		throw userError({
+			code: "PRECONDITION_FAILED",
+			message: "OpenProject is not configured for this organization",
+			i18nKey: "serverError.openProject.notConfigured",
+		});
+	}
+	const token = open(
+		row.encryptedApiToken,
+		openProjectTokenAad(organizationId),
+	);
+	return {
+		client: clientFactory({
+			baseUrl: row.baseUrl,
+			token,
+			authType: row.authType,
+		}),
+		policy: {
+			requireTaskLink: row.requireTaskLink,
+			prTitleTemplate: row.prTitleTemplate,
+			requireTaskComment: row.requireTaskComment,
+		},
+	};
+}
+
+export function createOpenProjectRouter(
+	deps: { clientFactory?: typeof createOpenProjectClient } = {},
+) {
+	return createTRPCRouter({
+		getConfig: personProcedure.query(async ({ ctx }) => {
+			const organizationId = await requireActiveOrgMembership(ctx);
+			const [row, membership] = await Promise.all([
+				db.query.organizationOpenProjectConfigs.findFirst({
+					where: eq(
+						organizationOpenProjectConfigs.organizationId,
+						organizationId,
+					),
+				}),
+				findOrgMembership({
+					userId: ctx.session.user.id,
+					organizationId,
+				}),
+			]);
+			return {
+				config: row
+					? {
+							baseUrl: row.baseUrl,
+							authType: row.authType,
+							requireTaskLink: row.requireTaskLink,
+							prTitleTemplate: row.prTitleTemplate,
+							requireTaskComment: row.requireTaskComment,
+							hasToken: Boolean(row.encryptedApiToken),
+						}
+					: null,
+				canEdit: membership?.role === "owner" || membership?.role === "admin",
+			};
+		}),
+
+		updateConfig: personProcedure
+			.input(organizationOpenProjectConfigUpdateSchema)
+			.mutation(async ({ ctx, input }) => {
+				const organizationId = requireActiveOrgId(ctx);
+				await verifyOrgAdmin(ctx.session.user.id, organizationId);
+
+				const encryptedApiToken = input.apiToken
+					? seal(input.apiToken, openProjectTokenAad(organizationId))
+					: undefined;
+
+				const [row] = await db
+					.insert(organizationOpenProjectConfigs)
+					.values({
+						organizationId,
+						baseUrl: input.baseUrl,
+						authType: input.authType,
+						requireTaskLink: input.requireTaskLink,
+						prTitleTemplate: input.prTitleTemplate ?? null,
+						requireTaskComment: input.requireTaskComment,
+						...(encryptedApiToken ? { encryptedApiToken } : {}),
+						updatedByUserId: ctx.session.user.id,
+					})
+					.onConflictDoUpdate({
+						target: organizationOpenProjectConfigs.organizationId,
+						set: {
+							baseUrl: input.baseUrl,
+							authType: input.authType,
+							requireTaskLink: input.requireTaskLink,
+							prTitleTemplate: input.prTitleTemplate ?? null,
+							requireTaskComment: input.requireTaskComment,
+							...(encryptedApiToken ? { encryptedApiToken } : {}),
+							updatedByUserId: ctx.session.user.id,
+						},
+					})
+					.returning();
+
+				if (!row) {
+					throw new TRPCError({
+						code: "INTERNAL_SERVER_ERROR",
+						message: "Failed to save OpenProject configuration",
+					});
+				}
+				return {
+					baseUrl: row.baseUrl,
+					authType: row.authType,
+					requireTaskLink: row.requireTaskLink,
+					prTitleTemplate: row.prTitleTemplate,
+					requireTaskComment: row.requireTaskComment,
+					hasToken: Boolean(row.encryptedApiToken),
+				};
+			}),
+
+		listProjects: personProcedure.query(async ({ ctx }) => {
+			const organizationId = await requireActiveOrgMembership(ctx);
+			const { client } = await clientForOrganization(
+				organizationId,
+				deps.clientFactory,
+			);
+			return client.listProjects();
+		}),
+
+		listTasks: personProcedure
+			.input(
+				z
+					.object({
+						projectId: z.number().int().positive().optional(),
+						query: z.string().max(200).optional(),
+						status: z.string().max(50).optional(),
+						assignee: z.string().max(50).optional(),
+						page: z.number().int().positive().optional(),
+						pageSize: z.number().int().positive().max(200).optional(),
+					})
+					.optional(),
+			)
+			.query(async ({ ctx, input }) => {
+				const organizationId = await requireActiveOrgMembership(ctx);
+				const { client } = await clientForOrganization(
+					organizationId,
+					deps.clientFactory,
+				);
+				return client.listWorkPackages(input ?? {});
+			}),
+
+		getTask: personProcedure
+			.input(z.object({ id: z.number().int().positive() }))
+			.query(async ({ ctx, input }) => {
+				const organizationId = await requireActiveOrgMembership(ctx);
+				const { client } = await clientForOrganization(
+					organizationId,
+					deps.clientFactory,
+				);
+				return client.getWorkPackage(input.id);
+			}),
+
+		addComment: personProcedure
+			.input(
+				z.object({
+					id: z.number().int().positive(),
+					raw: z.string().trim().min(1).max(20_000),
+				}),
+			)
+			.mutation(async ({ ctx, input }) => {
+				const organizationId = await requireActiveOrgMembership(ctx);
+				const { client } = await clientForOrganization(
+					organizationId,
+					deps.clientFactory,
+				);
+				return client.addWorkPackageComment(input.id, input.raw);
+			}),
+
+		getPrPolicy: personProcedure.query(async ({ ctx }) => {
+			const organizationId = await requireActiveOrgMembership(ctx);
+			const row = await db.query.organizationOpenProjectConfigs.findFirst({
+				where: eq(
+					organizationOpenProjectConfigs.organizationId,
+					organizationId,
+				),
+			});
+			return {
+				requireTaskLink: row?.requireTaskLink ?? false,
+				prTitleTemplate: row?.prTitleTemplate ?? null,
+				requireTaskComment: row?.requireTaskComment ?? false,
+				baseUrl: row?.baseUrl ?? null,
+				hasToken: Boolean(row?.encryptedApiToken),
+			};
+		}),
+
+		validatePr: personProcedure
+			.input(
+				z.object({
+					title: z.string().min(1),
+					branch: z.string().optional(),
+					body: z.string().optional(),
+					openProjectComment: z.string().optional(),
+				}),
+			)
+			.mutation(async ({ ctx, input }) => {
+				const organizationId = await requireActiveOrgMembership(ctx);
+				const row = await db.query.organizationOpenProjectConfigs.findFirst({
+					where: eq(
+						organizationOpenProjectConfigs.organizationId,
+						organizationId,
+					),
+				});
+				const policy = row
+					? {
+							requireTaskLink: row.requireTaskLink,
+							prTitleTemplate: row.prTitleTemplate,
+							requireTaskComment: row.requireTaskComment,
+						}
+					: EMPTY_POLICY;
+				const result = evaluateOpenProjectPrPolicy(policy, input);
+				if (!result.ok) {
+					if (result.violation === "missing_task") {
+						throw userError({
+							code: "PRECONDITION_FAILED",
+							message:
+								"Link an OpenProject task (OP-<id> or #<id>) in the PR title or branch name",
+							i18nKey: "serverError.openProject.prPolicy.missing_task",
+						});
+					}
+					if (result.violation === "template_mismatch") {
+						throw userError({
+							code: "PRECONDITION_FAILED",
+							message: `PR title must follow the organization template: ${policy.prTitleTemplate}`,
+							i18nKey: "serverError.openProject.prPolicy.template_mismatch",
+							params: { template: policy.prTitleTemplate ?? "" },
+						});
+					}
+					throw userError({
+						code: "PRECONDITION_FAILED",
+						message:
+							"An OpenProject comment is required by your organization policy",
+						i18nKey: "serverError.openProject.prPolicy.missing_comment",
+					});
+				}
+				return { ok: true, taskId: result.taskId };
+			}),
+
+		draftComment: personProcedure
+			.input(
+				z.object({
+					taskId: z.number().int().positive(),
+					prTitle: z.string().min(1).max(500),
+					prUrl: z.string().max(2048).optional(),
+					branch: z.string().max(300).optional(),
+					baseBranch: z.string().max(300).optional(),
+					files: z.array(z.string().max(500)).max(200).optional(),
+					commits: z.array(z.string().max(500)).max(50).optional(),
+				}),
+			)
+			.query(async ({ ctx, input }) => {
+				await requireActiveOrgMembership(ctx);
+				return draftOpenProjectComment(input);
+			}),
+	});
+}
+
+export const openProjectRouter = createOpenProjectRouter();
+export type OpenProjectRouterRecord = TRPCRouterRecord;

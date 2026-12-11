@@ -38,9 +38,10 @@ export type TabValue =
 	| "started"
 	| "completed"
 	| "canceled";
-export type TaskSource = "tasks" | "linear" | "issues";
+export type TaskSource = "tasks" | "linear" | "openproject" | "issues";
 
 interface TasksTopBarProps {
+	taskTracker: "superset" | "linear" | "openproject";
 	currentTab: TabValue;
 	onTabChange: (tab: TabValue) => void;
 	searchQuery: string;
@@ -68,7 +69,7 @@ interface TasksTopBarProps {
 }
 
 const SOURCE_TABS: ReadonlyArray<{
-	value: Exclude<TaskSource, "linear">;
+	value: Exclude<TaskSource, "linear" | "openproject">;
 	Icon: IconType;
 }> = [
 	{ value: "tasks", Icon: HiOutlineClipboardDocumentList },
@@ -76,6 +77,7 @@ const SOURCE_TABS: ReadonlyArray<{
 ];
 
 export function TasksTopBar({
+	taskTracker,
 	currentTab,
 	onTabChange,
 	searchQuery,
@@ -103,14 +105,21 @@ export function TasksTopBar({
 }: TasksTopBarProps) {
 	const { t } = useLingui();
 	const navigate = useNavigate();
-	const sourceTabLabels: Record<Exclude<TaskSource, "linear">, string> = {
-		tasks: t({
-			message: "Tasks",
-		}),
+	const sourceTabLabels: Record<
+		Exclude<TaskSource, "linear" | "openproject">,
+		string
+	> = {
+		tasks:
+			taskTracker === "openproject"
+				? t({ message: "OpenProject" })
+				: t({
+						message: "Tasks",
+					}),
 		issues: t({
 			message: "GitHub issues",
 		}),
 	};
+	const showOpenProject = taskSource === "openproject";
 	const showTaskOnlyControls = taskSource === "tasks";
 	const showLinear = taskSource === "linear";
 	const showViewControls = showTaskOnlyControls || showLinear;
@@ -213,6 +222,12 @@ export function TasksTopBar({
 											onChange={onLinearAssigneeFilterChange}
 										/>
 									</>
+								) : showOpenProject ? (
+									<span className="text-xs text-muted-foreground">
+										<Trans>
+											Work packages from your organization's OpenProject
+										</Trans>
+									</span>
 								) : showTaskOnlyControls ? (
 									<>
 										<StatusFilter value={currentTab} onChange={onTabChange} />
@@ -330,9 +345,11 @@ export function TasksTopBar({
 										})
 									: showLinear
 										? t({ message: "Search Linear…" })
-										: t({
-												message: "Search tasks…",
-											})
+										: showOpenProject
+											? t({ message: "Search OpenProject…" })
+											: t({
+													message: "Search tasks…",
+												})
 							}
 							label={
 								showIssues
@@ -341,9 +358,11 @@ export function TasksTopBar({
 										})
 									: showLinear
 										? t({ message: "Search Linear" })
-										: t({
-												message: "Search tasks",
-											})
+										: showOpenProject
+											? t({ message: "Search OpenProject" })
+											: t({
+													message: "Search tasks",
+												})
 							}
 						/>
 					</div>

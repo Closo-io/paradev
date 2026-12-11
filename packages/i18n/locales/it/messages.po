@@ -378,6 +378,10 @@ msgstr "{0, plural, one {Sposta # workspace selezionato in un gruppo} other {Spo
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Spostamento della sua chat…} other {Spostamento delle sue chat…}}"
 
+#. placeholder {0}: items.length
+msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
+msgstr "{0, plural, one {attività OpenProject} other {attività OpenProject}}"
+
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
 msgstr "{0, plural, one {# automazione messa in pausa.} other {# automazioni messe in pausa.}}"
@@ -1546,6 +1550,9 @@ msgstr "{subagentCount, plural, one {# sottoagente in esecuzione} other {# sotto
 
 msgid "{tallyText} open"
 msgstr "{tallyText} aperti"
+
+msgid "{task}: {description} ({env})"
+msgstr "{task}: {description} ({env})"
 
 msgid "{teardownFailureCount, plural, one {Delete anyway skips the teardown script for the affected workspace.} other {Delete anyway skips the teardown script for the affected workspaces.}}"
 msgstr "{teardownFailureCount, plural, one {\"Elimina comunque\" salta lo script di teardown per il workspace interessato.} other {\"Elimina comunque\" salta lo script di teardown per i workspace interessati.}}"
@@ -2963,6 +2970,12 @@ msgstr "Un worktree git isolato in cui un agente lavora senza toccare il tuo che
 msgid "An OpenAI API key."
 msgstr "Una chiave API di OpenAI."
 
+msgid "An OpenProject comment is required by your organization policy"
+msgstr "La policy della tua organizzazione richiede un commento in OpenProject"
+
+msgid "An organization owner can add the host URL and API token in Settings → Organization."
+msgstr "Un proprietario dell'organizzazione può aggiungere URL host e token API in Impostazioni → Organizzazione."
+
 msgid "An update is ready to install."
 msgstr "Un aggiornamento è pronto per l'installazione."
 
@@ -3142,6 +3155,9 @@ msgstr "Fatturazione API"
 msgid "API key"
 msgstr "Chiave API"
 
+msgid "API key (Basic)"
+msgstr "Chiave API (Basic)"
+
 msgid "API key generated"
 msgstr "Chiave API generata"
 
@@ -3153,6 +3169,9 @@ msgstr "Chiavi API"
 
 msgid "API Keys"
 msgstr "Chiavi API"
+
+msgid "API token"
+msgstr "Token API"
 
 msgid "API-equivalent"
 msgstr "equivalente API"
@@ -3675,6 +3694,9 @@ msgstr "Disponibile"
 
 msgid "Available in cloud workspaces"
 msgstr "Disponibile negli spazi di lavoro cloud"
+
+msgid "Available placeholders: {task} (OP-123), {id} (123), {description}, {env}."
+msgstr "Segnaposto disponibili: {task} (OP-123), {id} (123), {description}, {env}."
 
 msgid "Available plugins show on each role's Plugins page. Installed plugins are installed for everyone in the role, who can disable but not remove them."
 msgstr "I plugin disponibili compaiono nella pagina Plugin di ogni ruolo. I plugin installati vengono installati per tutti nel ruolo, che possono disattivarli ma non rimuoverli."
@@ -6350,6 +6372,9 @@ msgstr "Impossibile aprire Foto"
 msgid "Could not open this file"
 msgstr "Impossibile aprire questo file"
 
+msgid "Could not post OpenProject comment"
+msgstr "Impossibile pubblicare il commento in OpenProject"
+
 #. placeholder {0}: params?.remote
 #. placeholder {1}: params?.branch
 #. placeholder {2}: params?.remote
@@ -8681,6 +8706,9 @@ msgstr "Inserisci un importo da {minimum} a {maximum}."
 msgid "Enter new value"
 msgstr "Inserisci un nuovo valore"
 
+msgid "Enter the OpenProject API token"
+msgstr "Inserisci il token API di OpenProject"
+
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Inserisci questo codice nella pagina di accesso di ChatGPT:"
 
@@ -10138,6 +10166,9 @@ msgstr "Accesso generale"
 msgid "Generate"
 msgstr "Genera"
 
+msgid "Generate a draft (not sent yet)"
+msgstr "Genera una bozza (non ancora inviata)"
+
 msgid "Generate a key to use with MCP servers."
 msgstr "Genera una chiave da usare con i server MCP."
 
@@ -11137,6 +11168,9 @@ msgstr "Browser integrato"
 msgid "In-app PR merge"
 msgstr "Merge delle PR nell'app"
 
+msgid "Include closed"
+msgstr "Includi chiuse"
+
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "Includi nel nome del branch l'id del ticket Linear presente nel prompt (es. bin-344-fix-login). Anteponi ai branch fix/ o feat/ in base al task."
 
@@ -11360,6 +11394,9 @@ msgstr "Installazione… Nient'altro cambia sul tuo Mac."
 
 msgid "Installs Paradev on a machine you can reach with ssh, signs Paradev in to your account, and keeps it running as a service."
 msgstr "Installa Paradev su una macchina raggiungibile via ssh, collega Paradev al tuo account e lo mantiene in esecuzione come servizio."
+
+msgid "Instance URL"
+msgstr "URL dell'istanza"
 
 msgid "Instructions"
 msgstr "Istruzioni"
@@ -12142,6 +12179,15 @@ msgstr "Link"
 msgid "Link a GitHub repository on the project first to enable cloning."
 msgstr "Collega prima un repository GitHub al progetto per abilitare la clonazione."
 
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the PR title or branch name"
+msgstr "Collega un'attività OpenProject (OP-<id> o #<id>) nel titolo della PR o nel nome del branch"
+
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the title or select one below."
+msgstr "Collega un'attività OpenProject (OP-<id> o #<id>) nel titolo o selezionane una qui sotto."
+
+msgid "Link an OpenProject task…"
+msgstr "Collega un'attività OpenProject…"
+
 msgid "Link by Stripe"
 msgstr "Link by Stripe"
 
@@ -12505,6 +12551,9 @@ msgstr "Caricamento di altri..."
 msgid "Loading more…"
 msgstr "Caricamento di altri…"
 
+msgid "Loading OpenProject…"
+msgstr "Caricamento di OpenProject…"
+
 msgid "Loading plans"
 msgstr "Caricamento dei piani"
 
@@ -12534,6 +12583,9 @@ msgstr "Caricamento della revisione..."
 
 msgid "Loading run…"
 msgstr "Caricamento esecuzione…"
+
+msgid "Loading tasks…"
+msgstr "Caricamento attività…"
 
 msgid "Loading terminal scripts..."
 msgstr "Caricamento degli script del terminale..."
@@ -14141,6 +14193,9 @@ msgstr "Nessuna pull request aperta."
 msgid "No open review comments."
 msgstr "Nessun commento di revisione aperto."
 
+msgid "No OpenProject tasks found."
+msgstr "Nessuna attività OpenProject trovata."
+
 msgid "No organization selected"
 msgstr "Nessuna organizzazione selezionata"
 
@@ -14776,6 +14831,9 @@ msgstr "Modalità offline / local-first"
 msgid "offline, seen {0}"
 msgstr "offline, visto {0}"
 
+msgid "OIDC access token (Bearer)"
+msgstr "Token di accesso OIDC (Bearer)"
+
 msgid "OK"
 msgstr "OK"
 
@@ -15297,6 +15355,9 @@ msgstr "Apri in una nuova scheda"
 msgid "Open in New Tab"
 msgstr "Apri in una nuova scheda"
 
+msgid "Open in OpenProject"
+msgstr "Apri in OpenProject"
+
 msgid "Open in Paradev"
 msgstr "Apri in Paradev"
 
@@ -15364,6 +15425,12 @@ msgstr "Aperto ora"
 
 msgid "Open on GitHub"
 msgstr "Apri su GitHub"
+
+msgid "Open only"
+msgstr "Solo aperte"
+
+msgid "Open OpenProject"
+msgstr "Apri OpenProject"
 
 msgid "Open page"
 msgstr "Apri pagina"
@@ -15571,6 +15638,34 @@ msgstr "Apertura delle pagine"
 msgctxt "Paradev tool"
 msgid "Opening terminal"
 msgstr "Apertura del terminale"
+
+msgid "OpenProject"
+msgstr "OpenProject"
+
+msgid "OpenProject #{activeOpTaskId}"
+msgstr "OpenProject #{activeOpTaskId}"
+
+msgid "OpenProject comment"
+msgstr "Commento in OpenProject"
+
+#. placeholder {0}: actions.activeOpTaskId
+msgid "OpenProject comment #{0}"
+msgstr "Commento in OpenProject #{0}"
+
+msgid "OpenProject comment posted"
+msgstr "Commento in OpenProject pubblicato"
+
+msgid "OpenProject connection"
+msgstr "Connessione a OpenProject"
+
+msgid "OpenProject is not configured for this organization"
+msgstr "OpenProject non è configurato per questa organizzazione"
+
+msgid "OpenProject is not connected for this organization."
+msgstr "OpenProject non è connesso per questa organizzazione."
+
+msgid "OpenProject settings saved"
+msgstr "Impostazioni di OpenProject salvate"
 
 msgid "Opens your browser. Uses your Claude plan."
 msgstr "Apre il browser. Usa il tuo piano Claude."
@@ -16629,6 +16724,10 @@ msgstr "PR #{0} ({1})"
 msgid "PR #{0} created"
 msgstr "PR #{0} creata"
 
+#. placeholder {0}: created.number
+msgid "PR #{0} created, but the OpenProject comment failed"
+msgstr "PR #{0} creata, ma il commento in OpenProject non è riuscito"
+
 msgid "PR Closed"
 msgstr "PR chiusa"
 
@@ -16649,6 +16748,13 @@ msgstr "Commento di revisione PR"
 
 msgid "PR review submitted…"
 msgstr "Revisione PR inviata…"
+
+#. placeholder {0}: params?.template
+msgid "PR title must follow the organization template: {0}"
+msgstr "Il titolo della PR deve seguire il modello dell'organizzazione: {0}"
+
+msgid "PR title template"
+msgstr "Modello del titolo della PR"
 
 msgid "PR URL"
 msgstr "URL della PR"
@@ -17687,6 +17793,9 @@ msgstr "Aggiorna le issue Linear"
 msgid "Refresh metrics"
 msgstr "Aggiorna le metriche"
 
+msgid "Refresh OpenProject tasks"
+msgstr "Aggiorna attività OpenProject"
+
 msgid "Refresh pull request"
 msgstr "Aggiorna la pull request"
 
@@ -18189,6 +18298,12 @@ msgstr "ha richiesto modifiche"
 msgid "Requested Changes"
 msgstr "Modifiche richieste"
 
+msgid "Require an OpenProject comment when creating a pull request"
+msgstr "Richiedi un commento in OpenProject alla creazione di una pull request"
+
+msgid "Require an OpenProject task link in every pull request"
+msgstr "Richiedi un link a un'attività OpenProject in ogni pull request"
+
 msgid "required"
 msgstr "obbligatorio"
 
@@ -18565,6 +18680,9 @@ msgstr "Riprova"
 msgid "Retry after the connection refreshes."
 msgstr "Riprova dopo che la connessione si è aggiornata."
 
+msgid "Retry comment"
+msgstr "Riprova commento"
+
 msgid "Retry dictation"
 msgstr "Riprova la dettatura"
 
@@ -18637,6 +18755,9 @@ msgstr "La revisione si carica quando il workspace si riattiva"
 
 msgid "Review message"
 msgstr "Messaggio della revisione"
+
+msgid "Review or generate a short summary to post on the work package after creating the PR."
+msgstr "Rivedi o genera un breve riepilogo da pubblicare sul pacchetto di lavoro dopo la creazione della PR."
 
 msgid "Review our security"
 msgstr "Consulta la nostra sicurezza"
@@ -19013,6 +19134,9 @@ msgstr "Salva ambiente"
 msgid "Save failed: {message}"
 msgstr "Salvataggio non riuscito: {message}"
 
+msgid "Save OpenProject settings"
+msgstr "Salva impostazioni OpenProject"
+
 msgid "Save preferences"
 msgstr "Salva le preferenze"
 
@@ -19283,6 +19407,12 @@ msgstr "Cerca server MCP…"
 
 msgid "Search models"
 msgstr "Cerca modelli"
+
+msgid "Search OpenProject"
+msgstr "Cerca in OpenProject"
+
+msgid "Search OpenProject…"
+msgstr "Cerca in OpenProject…"
 
 msgid "Search pages"
 msgstr "Cerca pagine"
@@ -19650,6 +19780,9 @@ msgstr "Azioni sulla selezione"
 
 msgid "Self-hosted"
 msgstr "Self-hosted"
+
+msgid "Self-hosted OpenProject instance and pull request rules for this organization."
+msgstr "Istanza OpenProject self-hosted e regole sulle pull request per questa organizzazione."
 
 msgid "Send"
 msgstr "Invia"
@@ -21050,6 +21183,9 @@ msgstr "Avvia o arresta il comando di esecuzione del workspace"
 
 msgid "Start script"
 msgstr "Script di avvio"
+
+msgid "Start session"
+msgstr "Avvia sessione"
 
 msgid "Start voice mode"
 msgstr "Avvia la modalità vocale"
@@ -23154,6 +23290,9 @@ msgstr "Ripartizione dei token"
 msgid "Token budget indicator — hover the percentage"
 msgstr "Indicatore del budget di token — passa il mouse sulla percentuale"
 
+msgid "Token saved — leave blank to keep it"
+msgstr "Token salvato — lascia vuoto per mantenerlo"
+
 msgid "Token usage"
 msgstr "Utilizzo dei token"
 
@@ -24816,6 +24955,9 @@ msgstr "Lavoro"
 msgid "Work from tickets"
 msgstr "Lavora dai ticket"
 
+msgid "Work packages from your organization's OpenProject"
+msgstr "Pacchetti di lavoro dal tuo OpenProject"
+
 msgid "Work the action items from a call"
 msgstr "Lavora sulle azioni emerse da una call"
 
@@ -25016,6 +25158,9 @@ msgstr "Scrivi una risposta"
 
 msgid "Write a reply…"
 msgstr "Scrivi una risposta…"
+
+msgid "Write an OpenProject comment before creating the PR."
+msgstr "Scrivi un commento in OpenProject prima di creare la PR."
 
 msgid "Write docs for the part everyone asks about…"
 msgstr "Scrivi la documentazione per la parte di cui tutti chiedono…"
