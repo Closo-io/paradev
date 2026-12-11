@@ -54,7 +54,7 @@ export const integrationProviderValues = [
 export const integrationProviderEnum = z.enum(integrationProviderValues);
 export type IntegrationProvider = z.infer<typeof integrationProviderEnum>;
 
-export const taskTrackerValues = ["superset", "linear"] as const;
+export const taskTrackerValues = ["superset", "linear", "openproject"] as const;
 export const taskTrackerEnum = z.enum(taskTrackerValues);
 export type TaskTracker = z.infer<typeof taskTrackerEnum>;
 
