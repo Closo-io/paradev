@@ -1,3 +1,4 @@
+import type { OrganizationRole } from "@superset/shared/auth";
 import { sql } from "drizzle-orm";
 import {
 	boolean,
@@ -164,6 +165,42 @@ export const members = authSchema.table(
 
 export type SelectMember = typeof members.$inferSelect;
 export type InsertMember = typeof members.$inferInsert;
+
+export const organizationSsoProviders = authSchema.table(
+	"organization_sso_providers",
+	{
+		id: uuid("id").primaryKey().defaultRandom(),
+		issuer: text("issuer").notNull().unique(),
+		clientId: text("client_id").notNull(),
+		encryptedClientSecret: text("encrypted_client_secret").notNull(),
+		organizationId: uuid("organization_id")
+			.notNull()
+			.references(() => organizations.id, { onDelete: "cascade" }),
+		roleMapping: jsonb("role_mapping")
+			.$type<Record<string, OrganizationRole>>()
+			.default({})
+			.notNull(),
+		defaultRole: text("default_role")
+			.$type<OrganizationRole>()
+			.default("member")
+			.notNull(),
+		createdAt: timestamp("created_at").defaultNow().notNull(),
+		updatedAt: timestamp("updated_at")
+			.defaultNow()
+			.$onUpdate(() => new Date())
+			.notNull(),
+	},
+	(table) => [
+		index("organization_sso_providers_organization_id_idx").on(
+			table.organizationId,
+		),
+	],
+);
+
+export type SelectOrganizationSsoProvider =
+	typeof organizationSsoProviders.$inferSelect;
+export type InsertOrganizationSsoProvider =
+	typeof organizationSsoProviders.$inferInsert;
 
 export const teams = authSchema.table(
 	"teams",
