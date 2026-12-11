@@ -2122,6 +2122,12 @@ msgstr "Дії"
 msgid "Actions for {0}"
 msgstr "Дії для {0}"
 
+msgid "Activate"
+msgstr "Активувати"
+
+msgid "Activated"
+msgstr "Активовано"
+
 msgid "Active"
 msgstr "Активний"
 
@@ -8600,6 +8606,9 @@ msgstr "Порожній проєкт"
 msgid "Emulator"
 msgstr "Емулятор"
 
+msgid "Enable"
+msgstr "Увімкнути"
+
 msgid "Enable relay access…"
 msgstr "Увімкнути доступ через релей…"
 
@@ -10327,6 +10336,12 @@ msgstr "Дайте ключу зрозумілу назву, щоб пам'ят�
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Додайте своїй організації власні плагіни з репозиторію GitHub. Ви вибираєте, хто отримає кожен із них."
 
+msgid "Global"
+msgstr "Глобально"
+
+msgid "Globally (all agents)"
+msgstr "Глобально (усі агенти)"
+
 msgid "Globe"
 msgstr "Глобус"
 
@@ -11302,6 +11317,10 @@ msgstr "Встановлено · увійдіть з обліковим зап�
 msgid "Installed · sign in with your Claude account"
 msgstr "Встановлено · увійдіть з обліковим записом Claude"
 
+#. placeholder {0}: result.installedSkills.length
+msgid "Installed {0} skill(s) into this project."
+msgstr "Встановлено навичок у цей проєкт: {0}."
+
 msgid "Installed by your organization"
 msgstr "Встановлено вашою організацією"
 
@@ -11398,6 +11417,9 @@ msgstr "Недійсний запит"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "Недійсний параметр state. Спробуйте ще раз."
+
+msgid "Invalid tab URL"
+msgstr "Некоректна URL-адреса вкладки"
 
 msgid "Investigate production logs and issues"
 msgstr "Досліджуйте логи й проблеми в продакшені"
@@ -14886,6 +14908,9 @@ msgstr "Лише власники хоста можуть змінити це р
 msgid "Only host owners or organization owners can delete this host"
 msgstr "Лише власники хоста або власники організації можуть видалити цей хост"
 
+msgid "Only http and https links can open in a tab."
+msgstr "У вкладці можна відкрити лише посилання http і https."
+
 msgid "Only images can be attached to a comment"
 msgstr "До коментаря можна прикріпити лише зображення"
 
@@ -14990,6 +15015,9 @@ msgstr "Лише плагіни нижче"
 
 msgid "Only the thread's author or the page's owner can delete it"
 msgstr "Видалити його може лише автор треду або власник сторінки"
+
+msgid "Only this project"
+msgstr "Лише цей проєкт"
 
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "Хочете лише прибрати це з бічної панелі? Краще приховайте. Інших це не стосується."
@@ -15636,11 +15664,17 @@ msgstr "Організацію не знайдено"
 msgid "Organization not found."
 msgstr "Організацію не знайдено."
 
+msgid "Organization pack"
+msgstr "Пакет організації"
+
 msgid "Organization plugins"
 msgstr "Плагіни організації"
 
 msgid "Organization slug"
 msgstr "Slug організації"
+
+msgid "Organization templates"
+msgstr "Шаблони організації"
 
 msgid "Organization URL updated!"
 msgstr "URL організації оновлено!"
@@ -16836,6 +16870,9 @@ msgstr "проєкт"
 msgid "Project"
 msgstr "Проєкт"
 
+msgid "Project activation failed"
+msgstr "Не вдалося активувати для проєкту"
+
 msgid "Project created."
 msgstr "Проєкт створено."
 
@@ -16898,6 +16935,9 @@ msgstr "Налаштування проєкту"
 
 msgid "Project settings in T3 Code, like worktree cleanup rules"
 msgstr "Налаштування проєкту в T3 Code, як-от правила очищення worktree"
+
+msgid "Project skills activated"
+msgstr "Навички проєкту активовано"
 
 msgid "Project worktree location reset"
 msgstr "Розташування worktree проєкту скинуто"
@@ -17556,6 +17596,9 @@ msgstr "Нещодавні"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "Контейнер Recharts і підказка з темою через токени --chart-1…5"
+
+msgid "Recommended by your organization"
+msgstr "Рекомендовано вашою організацією"
 
 msgid "Recommended size 256×256."
 msgstr "Рекомендований розмір 256×256."
@@ -21549,6 +21592,9 @@ msgstr "Вкладка"
 msgid "Tab {number}"
 msgstr "Вкладка {number}"
 
+msgid "Tab not found"
+msgstr "Вкладку не знайдено"
+
 msgid "Tab per command"
 msgstr "Вкладка для кожної команди"
 
@@ -22853,6 +22899,9 @@ msgstr "Цей субагент зупинено"
 
 msgid "This subscription is already linked to another organization."
 msgstr "Ця підписка вже прив’язана до іншої організації."
+
+msgid "This tab is not part of your organization profile."
+msgstr "Ця вкладка не входить до профілю вашої організації."
 
 msgid "This terminal has no output to hand over yet."
 msgstr "Цей термінал ще не має виводу, який можна передати."

@@ -35,6 +35,7 @@ import { integrationRouter } from "./router/integration";
 import { leaderboardRouter } from "./router/leaderboard";
 import { mentionRouter } from "./router/mention";
 import { organizationRouter } from "./router/organization";
+import { organizationProfileRouter } from "./router/organization-profile";
 import { pageRouter } from "./router/page";
 import { pageCommentRouter } from "./router/page-comment";
 import { pluginsRouter } from "./router/plugins";
@@ -79,6 +80,7 @@ export const appRouter = createTRPCRouter({
 	integration: integrationRouter,
 	leaderboard: leaderboardRouter,
 	organization: organizationRouter,
+	organizationProfile: organizationProfileRouter,
 	page: pageRouter,
 	pageComment: pageCommentRouter,
 	plugins: pluginsRouter,

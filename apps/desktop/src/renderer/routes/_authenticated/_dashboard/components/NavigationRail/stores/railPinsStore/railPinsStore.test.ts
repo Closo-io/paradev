@@ -1,6 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import {
+	isOrgRailTabId,
 	isRailDestinationPinned,
+	orgTabRailId,
+	pruneOrgRailTabs,
 	resolveRailOrder,
 	sanitizeRailPins,
 	withRailOrder,
@@ -76,5 +79,45 @@ describe("sanitizeRailPins", () => {
 		expect(pinOverrides).toEqual({ tasks: false });
 		expect(order.slice(0, 2)).toEqual(["tasks", "workspaces"]);
 		expect(new Set(order).size).toBe(order.length);
+	});
+});
+
+describe("organization rail tabs", () => {
+	const atlas = orgTabRailId("atlas");
+
+	test("org-tab ids are pinned by default and validate their slug", () => {
+		expect(isOrgRailTabId(atlas)).toBe(true);
+		expect(isOrgRailTabId("org-tab:")).toBe(false);
+		expect(isOrgRailTabId("org-tab:../bad")).toBe(false);
+		expect(isRailDestinationPinned({}, atlas)).toBe(true);
+		expect(withRailPin({}, atlas, false)).toEqual({ [atlas]: false });
+		expect(withRailPin({ [atlas]: false }, atlas, true)).toEqual({});
+	});
+
+	test("old persisted state without org tabs keeps its exact pins and order", () => {
+		const legacy = sanitizeRailPins({
+			pinOverrides: { tasks: false, chat: true },
+			order: ["tasks", "workspaces"],
+		});
+		expect(legacy.pinOverrides).toEqual({ tasks: false, chat: true });
+		expect(legacy.order.slice(0, 2)).toEqual(["tasks", "workspaces"]);
+		expect(resolveRailOrder(legacy.order, [atlas])).toEqual([
+			...legacy.order,
+			atlas,
+		]);
+	});
+
+	test("sanitize keeps org tabs and pruneOrgRailTabs drops removed ones", () => {
+		const saved = sanitizeRailPins({
+			pinOverrides: { [atlas]: false, "org-tab:bad/../id": false },
+			order: ["workspaces", atlas],
+		});
+		expect(saved.pinOverrides).toEqual({ [atlas]: false });
+		expect(saved.order.slice(0, 2)).toEqual(["workspaces", atlas]);
+
+		const pruned = pruneOrgRailTabs(saved.pinOverrides, saved.order, []);
+		expect(pruned.pinOverrides).toEqual({});
+		expect(pruned.order).not.toContain(atlas);
+		expect(pruned.order[0]).toBe("workspaces");
 	});
 });

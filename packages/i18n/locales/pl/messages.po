@@ -2128,6 +2128,12 @@ msgstr "Akcje"
 msgid "Actions for {0}"
 msgstr "Akcje dla {0}"
 
+msgid "Activate"
+msgstr "Aktywuj"
+
+msgid "Activated"
+msgstr "Aktywowano"
+
 msgid "Active"
 msgstr "Aktywna"
 
@@ -8606,6 +8612,9 @@ msgstr "Pusty projekt"
 msgid "Emulator"
 msgstr "Emulator"
 
+msgid "Enable"
+msgstr "Włącz"
+
 msgid "Enable relay access…"
 msgstr "Włącz dostęp przez przekaźnik…"
 
@@ -10333,6 +10342,12 @@ msgstr "Nadaj kluczowi opisową nazwę, aby pamiętać, gdzie jest używany."
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Daj swojej organizacji własne wtyczki z repozytorium GitHub. Ty wybierasz, kto dostaje każdą z nich."
 
+msgid "Global"
+msgstr "Globalnie"
+
+msgid "Globally (all agents)"
+msgstr "Globalnie (wszyscy agenci)"
+
 msgid "Globe"
 msgstr "Kula ziemska"
 
@@ -11308,6 +11323,10 @@ msgstr "Zainstalowano · zaloguj się kontem ChatGPT"
 msgid "Installed · sign in with your Claude account"
 msgstr "Zainstalowano · zaloguj się kontem Claude"
 
+#. placeholder {0}: result.installedSkills.length
+msgid "Installed {0} skill(s) into this project."
+msgstr "Zainstalowano {0} umiejętności w tym projekcie."
+
 msgid "Installed by your organization"
 msgstr "Zainstalowana przez Twoją organizację"
 
@@ -11404,6 +11423,9 @@ msgstr "Nieprawidłowe żądanie"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "Nieprawidłowy parametr state. Spróbuj ponownie."
+
+msgid "Invalid tab URL"
+msgstr "Nieprawidłowy adres URL karty"
 
 msgid "Investigate production logs and issues"
 msgstr "Badaj logi i problemy produkcyjne"
@@ -14892,6 +14914,9 @@ msgstr "Tylko właściciele hosta mogą zmienić tę lokalizację."
 msgid "Only host owners or organization owners can delete this host"
 msgstr "Tylko właściciele hosta lub właściciele organizacji mogą usunąć tego hosta"
 
+msgid "Only http and https links can open in a tab."
+msgstr "W karcie można otwierać tylko linki http i https."
+
 msgid "Only images can be attached to a comment"
 msgstr "Do komentarza można załączać tylko obrazy"
 
@@ -14996,6 +15021,9 @@ msgstr "Tylko poniższe wtyczki"
 
 msgid "Only the thread's author or the page's owner can delete it"
 msgstr "Tylko autor wątku lub właściciel strony może go usunąć"
+
+msgid "Only this project"
+msgstr "Tylko ten projekt"
 
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "Chcesz tylko usunąć go z paska bocznego? Ukryj go. Nikogo innego to nie dotyczy."
@@ -15642,11 +15670,17 @@ msgstr "Nie znaleziono organizacji"
 msgid "Organization not found."
 msgstr "Nie znaleziono organizacji."
 
+msgid "Organization pack"
+msgstr "Pakiet organizacji"
+
 msgid "Organization plugins"
 msgstr "Wtyczki organizacji"
 
 msgid "Organization slug"
 msgstr "Slug organizacji"
+
+msgid "Organization templates"
+msgstr "Szablony organizacji"
 
 msgid "Organization URL updated!"
 msgstr "Zaktualizowano adres URL organizacji!"
@@ -16842,6 +16876,9 @@ msgstr "projekt"
 msgid "Project"
 msgstr "Projekt"
 
+msgid "Project activation failed"
+msgstr "Aktywacja projektu nie powiodła się"
+
 msgid "Project created."
 msgstr "Projekt utworzony."
 
@@ -16904,6 +16941,9 @@ msgstr "Ustawienia projektu"
 
 msgid "Project settings in T3 Code, like worktree cleanup rules"
 msgstr "Ustawienia projektu w T3 Code, takie jak reguły sprzątania worktree"
+
+msgid "Project skills activated"
+msgstr "Umiejętności projektu aktywowane"
 
 msgid "Project worktree location reset"
 msgstr "Zresetowano lokalizację worktree projektu"
@@ -17562,6 +17602,9 @@ msgstr "Ostatnie"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "Kontener Recharts i podpowiedź stylowane tokenami --chart-1…5"
+
+msgid "Recommended by your organization"
+msgstr "Polecane przez Twoją organizację"
 
 msgid "Recommended size 256×256."
 msgstr "Zalecany rozmiar 256×256."
@@ -21555,6 +21598,9 @@ msgstr "Karta"
 msgid "Tab {number}"
 msgstr "Karta {number}"
 
+msgid "Tab not found"
+msgstr "Nie znaleziono karty"
+
 msgid "Tab per command"
 msgstr "Karta na polecenie"
 
@@ -22859,6 +22905,9 @@ msgstr "Ten subagent został zatrzymany"
 
 msgid "This subscription is already linked to another organization."
 msgstr "Ta subskrypcja jest już połączona z inną organizacją."
+
+msgid "This tab is not part of your organization profile."
+msgstr "Ta karta nie jest częścią profilu Twojej organizacji."
 
 msgid "This terminal has no output to hand over yet."
 msgstr "Ten terminal nie ma jeszcze danych do przekazania."

@@ -2128,6 +2128,12 @@ msgstr "Acciones"
 msgid "Actions for {0}"
 msgstr "Acciones para {0}"
 
+msgid "Activate"
+msgstr "Activar"
+
+msgid "Activated"
+msgstr "Activado"
+
 msgid "Active"
 msgstr "Activo"
 
@@ -8606,6 +8612,9 @@ msgstr "Proyecto vacío"
 msgid "Emulator"
 msgstr "Emulador"
 
+msgid "Enable"
+msgstr "Habilitar"
+
 msgid "Enable relay access…"
 msgstr "Habilitar el acceso por relay…"
 
@@ -10333,6 +10342,12 @@ msgstr "Ponle un nombre descriptivo a tu clave para recordar dónde se usa."
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Dale a tu organización sus propios plugins desde un repositorio de GitHub. Tú eliges quién recibe cada uno."
 
+msgid "Global"
+msgstr "Global"
+
+msgid "Globally (all agents)"
+msgstr "Global (todos los agentes)"
+
 msgid "Globe"
 msgstr "Globo"
 
@@ -11308,6 +11323,10 @@ msgstr "Instalado · inicia sesión con tu cuenta de ChatGPT"
 msgid "Installed · sign in with your Claude account"
 msgstr "Instalado · inicia sesión con tu cuenta de Claude"
 
+#. placeholder {0}: result.installedSkills.length
+msgid "Installed {0} skill(s) into this project."
+msgstr "Se instalaron {0} habilidades en este proyecto."
+
 msgid "Installed by your organization"
 msgstr "Instalado por tu organización"
 
@@ -11404,6 +11423,9 @@ msgstr "Solicitud no válida"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "Parámetro de estado no válido. Inténtalo de nuevo."
+
+msgid "Invalid tab URL"
+msgstr "URL de pestaña no válida"
 
 msgid "Investigate production logs and issues"
 msgstr "Investiga logs e incidencias de producción"
@@ -14892,6 +14914,9 @@ msgstr "Solo los propietarios del host pueden cambiar esta ubicación."
 msgid "Only host owners or organization owners can delete this host"
 msgstr "Solo los propietarios del host o los propietarios de la organización pueden eliminar este host"
 
+msgid "Only http and https links can open in a tab."
+msgstr "Solo los enlaces http y https pueden abrirse en una pestaña."
+
 msgid "Only images can be attached to a comment"
 msgstr "Solo se pueden adjuntar imágenes a un comentario"
 
@@ -14996,6 +15021,9 @@ msgstr "Solo los plugins de abajo"
 
 msgid "Only the thread's author or the page's owner can delete it"
 msgstr "Solo el autor del hilo o el propietario de la página pueden eliminarlo"
+
+msgid "Only this project"
+msgstr "Solo este proyecto"
 
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "¿Solo quieres quitarlo de tu barra lateral? Ocúltalo. No afecta a nadie más."
@@ -15642,11 +15670,17 @@ msgstr "Organización no encontrada"
 msgid "Organization not found."
 msgstr "Organización no encontrada."
 
+msgid "Organization pack"
+msgstr "Paquete de la organización"
+
 msgid "Organization plugins"
 msgstr "Plugins de la organización"
 
 msgid "Organization slug"
 msgstr "Slug de la organización"
+
+msgid "Organization templates"
+msgstr "Plantillas de la organización"
 
 msgid "Organization URL updated!"
 msgstr "¡URL de la organización actualizada!"
@@ -16842,6 +16876,9 @@ msgstr "proyecto"
 msgid "Project"
 msgstr "Proyecto"
 
+msgid "Project activation failed"
+msgstr "Error al activar en el proyecto"
+
 msgid "Project created."
 msgstr "Proyecto creado."
 
@@ -16904,6 +16941,9 @@ msgstr "Configuración del proyecto"
 
 msgid "Project settings in T3 Code, like worktree cleanup rules"
 msgstr "Ajustes de proyecto en T3 Code, como las reglas de limpieza de worktrees"
+
+msgid "Project skills activated"
+msgstr "Habilidades del proyecto activadas"
 
 msgid "Project worktree location reset"
 msgstr "Ubicación de los worktrees del proyecto restablecida"
@@ -17562,6 +17602,9 @@ msgstr "Recientes"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "Contenedor de Recharts y tooltip con tema mediante los tokens --chart-1…5"
+
+msgid "Recommended by your organization"
+msgstr "Recomendado por tu organización"
 
 msgid "Recommended size 256×256."
 msgstr "Tamaño recomendado: 256×256."
@@ -21555,6 +21598,9 @@ msgstr "Pestaña"
 msgid "Tab {number}"
 msgstr "Pestaña {number}"
 
+msgid "Tab not found"
+msgstr "Pestaña no encontrada"
+
 msgid "Tab per command"
 msgstr "Una pestaña por comando"
 
@@ -22859,6 +22905,9 @@ msgstr "Este subagente se detuvo"
 
 msgid "This subscription is already linked to another organization."
 msgstr "Esta suscripción ya está vinculada a otra organización."
+
+msgid "This tab is not part of your organization profile."
+msgstr "Esta pestaña no forma parte del perfil de tu organización."
 
 msgid "This terminal has no output to hand over yet."
 msgstr "Este terminal aún no tiene salida que transferir."

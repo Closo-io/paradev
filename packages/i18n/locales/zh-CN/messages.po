@@ -2128,6 +2128,12 @@ msgstr "操作"
 msgid "Actions for {0}"
 msgstr "{0}的操作"
 
+msgid "Activate"
+msgstr "启用"
+
+msgid "Activated"
+msgstr "已启用"
+
 msgid "Active"
 msgstr "启用中"
 
@@ -8606,6 +8612,9 @@ msgstr "空项目"
 msgid "Emulator"
 msgstr "模拟器"
 
+msgid "Enable"
+msgstr "开启"
+
 msgid "Enable relay access…"
 msgstr "启用中继访问…"
 
@@ -10333,6 +10342,12 @@ msgstr "给密钥起一个描述性的名称，方便记住它用在哪里。"
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "从 GitHub 仓库为你的组织添加专属插件。由你决定每个插件提供给谁。"
 
+msgid "Global"
+msgstr "全局"
+
+msgid "Globally (all agents)"
+msgstr "全局（所有智能体）"
+
 msgid "Globe"
 msgstr "地球"
 
@@ -11308,6 +11323,10 @@ msgstr "已安装 · 使用你的 ChatGPT 账号登录"
 msgid "Installed · sign in with your Claude account"
 msgstr "已安装 · 使用你的 Claude 账号登录"
 
+#. placeholder {0}: result.installedSkills.length
+msgid "Installed {0} skill(s) into this project."
+msgstr "已在此项目中安装 {0} 个技能。"
+
 msgid "Installed by your organization"
 msgstr "由你的组织安装"
 
@@ -11404,6 +11423,9 @@ msgstr "无效请求"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "state参数无效。请重试。"
+
+msgid "Invalid tab URL"
+msgstr "标签页 URL 无效"
 
 msgid "Investigate production logs and issues"
 msgstr "调查生产环境日志和问题"
@@ -14892,6 +14914,9 @@ msgstr "只有主机所有者可以更改此位置。"
 msgid "Only host owners or organization owners can delete this host"
 msgstr "只有主机所有者或组织所有者才能删除此主机"
 
+msgid "Only http and https links can open in a tab."
+msgstr "标签页中只能打开 http 和 https 链接。"
+
 msgid "Only images can be attached to a comment"
 msgstr "评论只能附加图片"
 
@@ -14996,6 +15021,9 @@ msgstr "仅以下插件"
 
 msgid "Only the thread's author or the page's owner can delete it"
 msgstr "只有讨论串的作者或页面所有者才能删除它"
+
+msgid "Only this project"
+msgstr "仅限此项目"
 
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "只是想把它从侧边栏移走？请改为隐藏。不会影响其他人。"
@@ -15642,11 +15670,17 @@ msgstr "未找到组织"
 msgid "Organization not found."
 msgstr "找不到该组织。"
 
+msgid "Organization pack"
+msgstr "组织套件"
+
 msgid "Organization plugins"
 msgstr "组织插件"
 
 msgid "Organization slug"
 msgstr "组织slug"
+
+msgid "Organization templates"
+msgstr "组织模板"
 
 msgid "Organization URL updated!"
 msgstr "组织URL已更新！"
@@ -16842,6 +16876,9 @@ msgstr "项目"
 msgid "Project"
 msgstr "项目"
 
+msgid "Project activation failed"
+msgstr "项目启用失败"
+
 msgid "Project created."
 msgstr "项目已创建。"
 
@@ -16904,6 +16941,9 @@ msgstr "项目设置"
 
 msgid "Project settings in T3 Code, like worktree cleanup rules"
 msgstr "T3 Code 中的项目设置，例如 worktree 清理规则"
+
+msgid "Project skills activated"
+msgstr "项目技能已启用"
 
 msgid "Project worktree location reset"
 msgstr "已重置项目worktree位置"
@@ -17562,6 +17602,9 @@ msgstr "最近"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "通过 --chart-1…5 令牌设置主题的 Recharts 容器和提示框"
+
+msgid "Recommended by your organization"
+msgstr "由您的组织推荐"
 
 msgid "Recommended size 256×256."
 msgstr "推荐尺寸256×256。"
@@ -21555,6 +21598,9 @@ msgstr "标签页"
 msgid "Tab {number}"
 msgstr "标签页 {number}"
 
+msgid "Tab not found"
+msgstr "未找到标签页"
+
 msgid "Tab per command"
 msgstr "每条命令一个标签页"
 
@@ -22859,6 +22905,9 @@ msgstr "此子智能体已停止"
 
 msgid "This subscription is already linked to another organization."
 msgstr "此订阅已关联到另一个组织。"
+
+msgid "This tab is not part of your organization profile."
+msgstr "此标签页不属于您的组织配置。"
 
 msgid "This terminal has no output to hand over yet."
 msgstr "该终端还没有可交接的输出。"

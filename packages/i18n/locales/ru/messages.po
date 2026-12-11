@@ -2128,6 +2128,12 @@ msgstr "Действия"
 msgid "Actions for {0}"
 msgstr "Действия для {0}"
 
+msgid "Activate"
+msgstr "Активировать"
+
+msgid "Activated"
+msgstr "Активировано"
+
 msgid "Active"
 msgstr "Активна"
 
@@ -8606,6 +8612,9 @@ msgstr "Пустой проект"
 msgid "Emulator"
 msgstr "Эмулятор"
 
+msgid "Enable"
+msgstr "Включить"
+
 msgid "Enable relay access…"
 msgstr "Включить доступ через реле…"
 
@@ -10333,6 +10342,12 @@ msgstr "Дайте ключу понятное название, чтобы по
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Добавьте своей организации собственные плагины из репозитория GitHub. Вы выбираете, кто получит каждый из них."
 
+msgid "Global"
+msgstr "Глобально"
+
+msgid "Globally (all agents)"
+msgstr "Глобально (все агенты)"
+
 msgid "Globe"
 msgstr "Глобус"
 
@@ -11308,6 +11323,10 @@ msgstr "Установлено · войдите с аккаунтом ChatGPT"
 msgid "Installed · sign in with your Claude account"
 msgstr "Установлено · войдите с аккаунтом Claude"
 
+#. placeholder {0}: result.installedSkills.length
+msgid "Installed {0} skill(s) into this project."
+msgstr "В проект установлено скиллов: {0}."
+
 msgid "Installed by your organization"
 msgstr "Установлено вашей организацией"
 
@@ -11404,6 +11423,9 @@ msgstr "Некорректный запрос"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "Некорректный параметр state. Попробуйте ещё раз."
+
+msgid "Invalid tab URL"
+msgstr "Некорректный URL вкладки"
 
 msgid "Investigate production logs and issues"
 msgstr "Исследуйте логи и проблемы в продакшене"
@@ -14892,6 +14914,9 @@ msgstr "Изменять это расположение могут только
 msgid "Only host owners or organization owners can delete this host"
 msgstr "Удалить этот хост могут только владельцы хоста или владельцы организации"
 
+msgid "Only http and https links can open in a tab."
+msgstr "Во вкладке можно открыть только ссылки http и https."
+
 msgid "Only images can be attached to a comment"
 msgstr "К комментарию можно прикреплять только изображения"
 
@@ -14996,6 +15021,9 @@ msgstr "Только плагины ниже"
 
 msgid "Only the thread's author or the page's owner can delete it"
 msgstr "Удалить может только автор ветки или владелец страницы"
+
+msgid "Only this project"
+msgstr "Только этот проект"
 
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "Хотите просто убрать его из боковой панели? Скройте его. Это никого больше не затронет."
@@ -15642,11 +15670,17 @@ msgstr "Организация не найдена"
 msgid "Organization not found."
 msgstr "Организация не найдена."
 
+msgid "Organization pack"
+msgstr "Пакет организации"
+
 msgid "Organization plugins"
 msgstr "Плагины организации"
 
 msgid "Organization slug"
 msgstr "Slug организации"
+
+msgid "Organization templates"
+msgstr "Шаблоны организации"
 
 msgid "Organization URL updated!"
 msgstr "URL организации обновлён!"
@@ -16842,6 +16876,9 @@ msgstr "проект"
 msgid "Project"
 msgstr "Проект"
 
+msgid "Project activation failed"
+msgstr "Не удалось активировать для проекта"
+
 msgid "Project created."
 msgstr "Проект создан."
 
@@ -16904,6 +16941,9 @@ msgstr "Настройки проекта"
 
 msgid "Project settings in T3 Code, like worktree cleanup rules"
 msgstr "Настройки проекта в T3 Code, например правила очистки worktree"
+
+msgid "Project skills activated"
+msgstr "Скиллы проекта активированы"
 
 msgid "Project worktree location reset"
 msgstr "Расположение worktree проекта сброшено"
@@ -17562,6 +17602,9 @@ msgstr "Недавние"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "Контейнер Recharts и подсказка с темой через токены --chart-1…5"
+
+msgid "Recommended by your organization"
+msgstr "Рекомендовано вашей организацией"
 
 msgid "Recommended size 256×256."
 msgstr "Рекомендуемый размер 256×256."
@@ -21555,6 +21598,9 @@ msgstr "Вкладка"
 msgid "Tab {number}"
 msgstr "Вкладка {number}"
 
+msgid "Tab not found"
+msgstr "Вкладка не найдена"
+
 msgid "Tab per command"
 msgstr "Вкладка на команду"
 
@@ -22859,6 +22905,9 @@ msgstr "Этот субагент остановлен"
 
 msgid "This subscription is already linked to another organization."
 msgstr "Эта подписка уже привязана к другой организации."
+
+msgid "This tab is not part of your organization profile."
+msgstr "Эта вкладка не входит в профиль вашей организации."
 
 msgid "This terminal has no output to hand over yet."
 msgstr "В этом терминале пока нет вывода, который можно передать."

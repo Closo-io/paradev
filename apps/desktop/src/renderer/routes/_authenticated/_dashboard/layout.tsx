@@ -28,6 +28,7 @@ import { ContentBoundary } from "../components/ContentBoundary";
 import { AddRepositoryModals } from "./components/AddRepositoryModals";
 import { ContentCard } from "./components/ContentCard";
 import { NavigationRail } from "./components/NavigationRail";
+import { OrganizationThemeSync } from "./components/OrganizationThemeSync";
 import { RemotePortForwarder } from "./components/RemotePortForwarder";
 import { RestoreCloudWorkspaceMount } from "./components/RestoreCloudWorkspaceMount";
 import { SaveAsEnvironmentMount } from "./components/SaveAsEnvironmentMount";
@@ -181,6 +182,7 @@ function DashboardLayout() {
 			}
 		>
 			<PortForwardsProvider>
+				<OrganizationThemeSync />
 				<RemotePortForwarder />
 				{isParadevShell ? (
 					<>

@@ -651,6 +651,10 @@
 		"./automation-group": {
 			"types": "./src/automation-group.ts",
 			"default": "./src/automation-group.ts"
+		},
+		"./organization-profile": {
+			"types": "./src/organization-profile/index.ts",
+			"default": "./src/organization-profile/index.ts"
 		}
 	},
 	"scripts": {

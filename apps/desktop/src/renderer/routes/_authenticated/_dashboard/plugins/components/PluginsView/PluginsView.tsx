@@ -12,6 +12,7 @@ import {
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { usePluginMutations } from "renderer/routes/_authenticated/_dashboard/hooks/usePluginMutations";
+import { OrganizationPackSection } from "./components/OrganizationPackSection";
 import { OrganizationPluginsSection } from "./components/OrganizationPluginsSection";
 import { PluginCard } from "./components/PluginCard";
 import { SkillsList } from "./components/SkillsList";
@@ -150,6 +151,8 @@ export function PluginsView() {
 					</div>
 
 					{isCatalogLoading && skeletonCards}
+
+					{query === "" && <OrganizationPackSection catalog={catalog} />}
 
 					<OrganizationPluginsSection
 						plugins={organization}

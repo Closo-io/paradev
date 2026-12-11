@@ -2128,6 +2128,12 @@ msgstr "Akce"
 msgid "Actions for {0}"
 msgstr "Akce pro {0}"
 
+msgid "Activate"
+msgstr "Aktivovat"
+
+msgid "Activated"
+msgstr "Aktivováno"
+
 msgid "Active"
 msgstr "Aktivní"
 
@@ -8606,6 +8612,9 @@ msgstr "Prázdný projekt"
 msgid "Emulator"
 msgstr "Emulátor"
 
+msgid "Enable"
+msgstr "Povolit"
+
 msgid "Enable relay access…"
 msgstr "Povolit přístup přes relay…"
 
@@ -10333,6 +10342,12 @@ msgstr "Pojmenujte klíč popisně, ať víte, kde se používá."
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Dejte své organizaci vlastní pluginy z repozitáře na GitHubu. U každého určíte, kdo ho dostane."
 
+msgid "Global"
+msgstr "Globálně"
+
+msgid "Globally (all agents)"
+msgstr "Globálně (všichni agenti)"
+
 msgid "Globe"
 msgstr "Zeměkoule"
 
@@ -11308,6 +11323,10 @@ msgstr "Nainstalováno · přihlaste se účtem ChatGPT"
 msgid "Installed · sign in with your Claude account"
 msgstr "Nainstalováno · přihlaste se účtem Claude"
 
+#. placeholder {0}: result.installedSkills.length
+msgid "Installed {0} skill(s) into this project."
+msgstr "Do tohoto projektu bylo nainstalováno {0} dovedností."
+
 msgid "Installed by your organization"
 msgstr "Nainstalováno vaší organizací"
 
@@ -11404,6 +11423,9 @@ msgstr "Neplatný požadavek"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "Neplatný parametr state. Zkuste to prosím znovu."
+
+msgid "Invalid tab URL"
+msgstr "Neplatná adresa URL karty"
 
 msgid "Investigate production logs and issues"
 msgstr "Prošetřujte produkční logy a problémy"
@@ -14892,6 +14914,9 @@ msgstr "Toto umístění mohou měnit jen vlastníci hosta."
 msgid "Only host owners or organization owners can delete this host"
 msgstr "Tohoto hosta mohou smazat jen jeho vlastníci nebo vlastníci organizace"
 
+msgid "Only http and https links can open in a tab."
+msgstr "Na kartě lze otevřít pouze odkazy http a https."
+
 msgid "Only images can be attached to a comment"
 msgstr "Ke komentáři lze připojit pouze obrázky"
 
@@ -14996,6 +15021,9 @@ msgstr "Jen pluginy níže"
 
 msgid "Only the thread's author or the page's owner can delete it"
 msgstr "Smazat ho může jen autor vlákna nebo vlastník stránky"
+
+msgid "Only this project"
+msgstr "Pouze tento projekt"
 
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "Chcete ho jen odebrat z postranního panelu? Skryjte ho. Nikoho jiného se to nedotkne."
@@ -15642,11 +15670,17 @@ msgstr "Organizace nenalezena"
 msgid "Organization not found."
 msgstr "Organizace nenalezena."
 
+msgid "Organization pack"
+msgstr "Balíček organizace"
+
 msgid "Organization plugins"
 msgstr "Pluginy organizace"
 
 msgid "Organization slug"
 msgstr "Slug organizace"
+
+msgid "Organization templates"
+msgstr "Šablony organizace"
 
 msgid "Organization URL updated!"
 msgstr "URL organizace změněna!"
@@ -16842,6 +16876,9 @@ msgstr "projekt"
 msgid "Project"
 msgstr "Projekt"
 
+msgid "Project activation failed"
+msgstr "Aktivace projektu se nezdařila"
+
 msgid "Project created."
 msgstr "Projekt vytvořen."
 
@@ -16904,6 +16941,9 @@ msgstr "Nastavení projektu"
 
 msgid "Project settings in T3 Code, like worktree cleanup rules"
 msgstr "Nastavení projektu v T3 Code, například pravidla úklidu worktree"
+
+msgid "Project skills activated"
+msgstr "Dovednosti projektu aktivovány"
 
 msgid "Project worktree location reset"
 msgstr "Umístění worktree projektu obnoveno"
@@ -17562,6 +17602,9 @@ msgstr "Nedávné"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "Kontejner Recharts a nápověda se stylem z tokenů --chart-1…5"
+
+msgid "Recommended by your organization"
+msgstr "Doporučeno vaší organizací"
 
 msgid "Recommended size 256×256."
 msgstr "Doporučená velikost 256×256."
@@ -21555,6 +21598,9 @@ msgstr "Karta"
 msgid "Tab {number}"
 msgstr "Karta {number}"
 
+msgid "Tab not found"
+msgstr "Karta nebyla nalezena"
+
 msgid "Tab per command"
 msgstr "Karta na příkaz"
 
@@ -22859,6 +22905,9 @@ msgstr "Tento subagent byl zastaven"
 
 msgid "This subscription is already linked to another organization."
 msgstr "Toto předplatné je už propojeno s jinou organizací."
+
+msgid "This tab is not part of your organization profile."
+msgstr "Tato karta není součástí profilu vaší organizace."
 
 msgid "This terminal has no output to hand over yet."
 msgstr "Tento terminál zatím nemá žádný výstup k předání."

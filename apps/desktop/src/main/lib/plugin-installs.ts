@@ -4,14 +4,17 @@ import { msg } from "@lingui/core/macro";
 import {
 	createManagedSkills,
 	ensureDefaultMarketplace,
+	findAvailablePlugin,
 	findInstalled,
 	forgetOrganizationPlugins as forgetOrganizationPluginsOnMachine,
 	installedPluginsFilePath,
 	installOrganizationPlugin as installOrganizationPluginOnMachine,
 	installPlugin as installPluginOnMachine,
+	PluginError,
 	readInstalledPluginIcons,
 	readInstalledPlugins,
 	readInstalledVersions,
+	readKnownMarketplaces,
 	reconcileOrganizationPlugins,
 	removePlugin,
 	resolveDisabledSkillIds,
@@ -32,11 +35,19 @@ import {
 	organizationIdOfMarketplace,
 	SUPERSET_MANAGED_SKILLS,
 } from "@superset/shared/plugins";
+import {
+	pluginBundleHash,
+	unpackPluginBundle,
+} from "@superset/shared/plugins/bundle";
 import log from "electron-log/main";
 import { loadToken } from "lib/trpc/routers/auth/utils/auth-functions";
 import { adoptDesktopInstallList } from "main/lib/adopt-desktop-install-list";
 import { createCloudApiClient } from "main/lib/cloud-api-client";
 import { localDb } from "main/lib/local-db";
+import {
+	hasProjectPluginSkills,
+	installProjectPluginSkills as writeProjectPluginSkills,
+} from "main/lib/project-plugin-skills";
 import { runPluginChange } from "main/lib/run-plugin-change";
 
 /**
@@ -155,6 +166,71 @@ export function installOrganizationPlugin(
 }
 
 /** The version of each organization plugin on this machine, which only the ledger knows. */
+export async function installProjectPluginSkills(
+	repoPath: string,
+	name: string,
+	marketplace?: string,
+): Promise<{ installedSkills: string[]; targetDir: string }> {
+	return serializePluginChange(async () => {
+		if (marketplace && isOrganizationMarketplace(marketplace)) {
+			const api = await signedInApi(organizationIdOfMarketplace(marketplace));
+			const download = await api.plugins.organization.bundle.query({ name });
+			const bundle = Buffer.from(download.bundle, "base64");
+			if (pluginBundleHash(bundle) !== download.contentHash) {
+				throw new PluginError(
+					`The download of "${name}" does not match what your organization synced. Try again.`,
+				);
+			}
+			const { files } = unpackPluginBundle(bundle);
+			return writeProjectPluginSkills({ repoPath, pluginName: name, files });
+		}
+
+		const found = await findAvailablePlugin(name, marketplace);
+		const root = readKnownMarketplaces()[found.marketplace]?.installLocation;
+		if (!root) {
+			throw new PluginError(
+				`Marketplace "${found.marketplace}" is not installed.`,
+			);
+		}
+		const sourceDir = path.resolve(root, found.entry.source);
+		if (
+			sourceDir === path.resolve(root) ||
+			!sourceDir.startsWith(`${path.resolve(root)}${path.sep}`)
+		) {
+			throw new PluginError(
+				`Plugin "${name}" resolves outside its marketplace.`,
+			);
+		}
+		const files = new Map<string, Uint8Array>();
+		const collect = (dir: string, prefix: string) => {
+			if (!fs.existsSync(dir)) return;
+			for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+				if (entry.isSymbolicLink()) {
+					throw new PluginError(
+						`Refusing to copy "${path.join(dir, entry.name)}": a plugin cannot ship a symlink.`,
+					);
+				}
+				const full = path.join(dir, entry.name);
+				if (entry.isDirectory()) collect(full, `${prefix}/${entry.name}`);
+				else if (entry.isFile()) {
+					files.set(`${prefix}/${entry.name}`, fs.readFileSync(full));
+				}
+			}
+		};
+		collect(path.join(sourceDir, "skills"), "skills");
+		return writeProjectPluginSkills({ repoPath, pluginName: name, files });
+	});
+}
+
+export function projectPluginSkillsStatus(
+	repoPath: string,
+	names: readonly string[],
+): Record<string, boolean> {
+	return Object.fromEntries(
+		names.map((name) => [name, hasProjectPluginSkills(repoPath, name)]),
+	);
+}
+
 export function organizationPluginVersions(): {
 	marketplace: string;
 	name: string;

@@ -9,7 +9,9 @@ import {
 	installedPluginIcons,
 	installOrganizationPlugin,
 	installPlugin,
+	installProjectPluginSkills,
 	organizationPluginVersions,
+	projectPluginSkillsStatus,
 	setOrganizationPluginEnabled,
 	setPluginEnabled,
 	setSkillEnabled,
@@ -129,6 +131,32 @@ export const createPluginsRouter = () => {
 		organizationVersions: publicProcedure.query(() =>
 			organizationPluginVersions(),
 		),
+
+		installProjectSkills: publicProcedure
+			.input(pluginRef.extend({ repoPath: z.string().min(1) }))
+			.mutation(async ({ input }) => {
+				try {
+					return await installProjectPluginSkills(
+						input.repoPath,
+						input.name,
+						input.marketplace,
+					);
+				} catch (error) {
+					rethrowCloudUnreachable(error);
+					throw error;
+				}
+			}),
+
+		projectSkillsStatus: publicProcedure
+			.input(
+				z.object({
+					repoPath: z.string().min(1),
+					names: z.array(z.string().min(1)).max(50),
+				}),
+			)
+			.query(({ input }) =>
+				projectPluginSkillsStatus(input.repoPath, input.names),
+			),
 
 		sync: publicProcedure
 			.input(

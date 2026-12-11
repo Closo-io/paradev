@@ -2128,6 +2128,12 @@ msgstr "アクション"
 msgid "Actions for {0}"
 msgstr "{0}の操作"
 
+msgid "Activate"
+msgstr "有効化"
+
+msgid "Activated"
+msgstr "有効化済み"
+
 msgid "Active"
 msgstr "有効"
 
@@ -8606,6 +8612,9 @@ msgstr "空のプロジェクト"
 msgid "Emulator"
 msgstr "エミュレータ"
 
+msgid "Enable"
+msgstr "有効にする"
+
 msgid "Enable relay access…"
 msgstr "リレーアクセスを有効にする…"
 
@@ -10333,6 +10342,12 @@ msgstr "どこで使うキーか分かる名前を付けてください。"
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "GitHub リポジトリから組織独自のプラグインを追加できます。各プラグインを誰に提供するかを選べます。"
 
+msgid "Global"
+msgstr "グローバル"
+
+msgid "Globally (all agents)"
+msgstr "グローバル（すべてのエージェント）"
+
 msgid "Globe"
 msgstr "地球"
 
@@ -11308,6 +11323,10 @@ msgstr "インストール済み · ChatGPT アカウントでサインイン"
 msgid "Installed · sign in with your Claude account"
 msgstr "インストール済み · Claude アカウントでサインイン"
 
+#. placeholder {0}: result.installedSkills.length
+msgid "Installed {0} skill(s) into this project."
+msgstr "このプロジェクトに {0} 個のスキルをインストールしました。"
+
 msgid "Installed by your organization"
 msgstr "組織がインストール済み"
 
@@ -11404,6 +11423,9 @@ msgstr "無効なリクエスト"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "stateパラメーターが無効です。もう一度お試しください。"
+
+msgid "Invalid tab URL"
+msgstr "タブの URL が無効です"
 
 msgid "Investigate production logs and issues"
 msgstr "本番環境のログと問題を調査"
@@ -14892,6 +14914,9 @@ msgstr "この場所を変更できるのはホストのオーナーのみです
 msgid "Only host owners or organization owners can delete this host"
 msgstr "このホストを削除できるのはホストのオーナーまたは組織のオーナーのみです"
 
+msgid "Only http and https links can open in a tab."
+msgstr "タブで開けるのは http と https のリンクのみです。"
+
 msgid "Only images can be attached to a comment"
 msgstr "コメントに添付できるのは画像のみです"
 
@@ -14996,6 +15021,9 @@ msgstr "以下のプラグインのみ"
 
 msgid "Only the thread's author or the page's owner can delete it"
 msgstr "スレッドを削除できるのはスレッドの投稿者かページのオーナーのみです"
+
+msgid "Only this project"
+msgstr "このプロジェクトのみ"
 
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "サイドバーから外したいだけですか？代わりに非表示にしてください。他のユーザーには影響しません。"
@@ -15642,11 +15670,17 @@ msgstr "組織が見つかりません"
 msgid "Organization not found."
 msgstr "組織が見つかりません。"
 
+msgid "Organization pack"
+msgstr "組織パック"
+
 msgid "Organization plugins"
 msgstr "組織のプラグイン"
 
 msgid "Organization slug"
 msgstr "組織スラッグ"
+
+msgid "Organization templates"
+msgstr "組織テンプレート"
 
 msgid "Organization URL updated!"
 msgstr "組織のURLを更新しました!"
@@ -16842,6 +16876,9 @@ msgstr "プロジェクト"
 msgid "Project"
 msgstr "プロジェクト"
 
+msgid "Project activation failed"
+msgstr "プロジェクトの有効化に失敗しました"
+
 msgid "Project created."
 msgstr "プロジェクトを作成しました。"
 
@@ -16904,6 +16941,9 @@ msgstr "プロジェクト設定"
 
 msgid "Project settings in T3 Code, like worktree cleanup rules"
 msgstr "T3 Code のプロジェクト設定（ワークツリーのクリーンアップルールなど）"
+
+msgid "Project skills activated"
+msgstr "プロジェクトのスキルを有効化しました"
 
 msgid "Project worktree location reset"
 msgstr "プロジェクトのワークツリーの場所をリセットしました"
@@ -17562,6 +17602,9 @@ msgstr "最近"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "--chart-1…5 トークンでテーマ設定された Recharts コンテナーとツールチップ"
+
+msgid "Recommended by your organization"
+msgstr "組織からのおすすめ"
 
 msgid "Recommended size 256×256."
 msgstr "推奨サイズは256×256です。"
@@ -21555,6 +21598,9 @@ msgstr "タブ"
 msgid "Tab {number}"
 msgstr "タブ {number}"
 
+msgid "Tab not found"
+msgstr "タブが見つかりません"
+
 msgid "Tab per command"
 msgstr "コマンドごとにタブ"
 
@@ -22859,6 +22905,9 @@ msgstr "このサブエージェントは停止しました"
 
 msgid "This subscription is already linked to another organization."
 msgstr "このサブスクリプションはすでに別の組織にリンクされています。"
+
+msgid "This tab is not part of your organization profile."
+msgstr "このタブは組織プロファイルに含まれていません。"
 
 msgid "This terminal has no output to hand over yet."
 msgstr "このターミナルには引き継げる出力がまだありません。"
