@@ -9,6 +9,7 @@ export * from "./enums";
 export * from "./github";
 export * from "./ingest";
 export * from "./leaderboard";
+export * from "./organization-openproject";
 export * from "./organization-profile";
 export * from "./plugins";
 export * from "./profiles";
