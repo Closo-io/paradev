@@ -5473,6 +5473,9 @@ msgstr "Profil perusahaan, berita terbaru, aset merek, dan kontak pers {productN
 msgid "Company email"
 msgstr "Email perusahaan"
 
+msgid "Company SSO is not configured for this issuer on the server, or the browser could not open. Check the URL and try again."
+msgstr "Company SSO belum dikonfigurasi di server untuk penerbit ini, atau browser tidak dapat dibuka. Periksa URL dan coba lagi."
+
 msgid "Compare"
 msgstr "Bandingkan"
 
@@ -5909,6 +5912,9 @@ msgstr "Lanjutkan dengan agen lain"
 
 msgid "Continue with another agent…"
 msgstr "Lanjutkan dengan agen lain…"
+
+msgid "Continue with Company SSO"
+msgstr "Lanjutkan dengan Company SSO"
 
 msgid "Continue with GitHub"
 msgstr "Lanjutkan dengan GitHub"
@@ -8648,6 +8654,9 @@ msgstr "Masukkan URL ke bilah pencarian di atas."
 msgid "Enter a valid email address."
 msgstr "Masukkan alamat email yang valid."
 
+msgid "Enter a valid HTTPS issuer URL, for example https://auth.closo.io"
+msgstr "Masukkan URL penerbit HTTPS yang valid, misalnya https://auth.closo.io"
+
 msgid "Enter a valid recurrence rule."
 msgstr "Masukkan aturan pengulangan yang valid."
 
@@ -8674,6 +8683,9 @@ msgstr "Masukkan URL atau cari..."
 
 msgid "Enter URL..."
 msgstr "Masukkan URL..."
+
+msgid "Enter your organization's OpenID Connect issuer URL."
+msgstr "Masukkan URL penerbit OpenID Connect organisasi Anda."
 
 msgid "Enterprise"
 msgstr "Enterprise"
@@ -11521,6 +11533,9 @@ msgstr "URL issue harus cocok dengan {repoMismatch}."
 
 msgid "Issue…"
 msgstr "Issue…"
+
+msgid "Issuer URL"
+msgstr "URL penerbit"
 
 msgid "It can start workspaces and coding agents with your access, also when someone else asks it in a group."
 msgstr "Ia dapat memulai workspace dan agen coding dengan akses Anda, juga saat orang lain memintanya di grup."
@@ -20312,9 +20327,6 @@ msgstr "Masuk ke agen di terminal, lalu lanjutkan."
 msgid "Sign in to view this page"
 msgstr "Masuk untuk melihat halaman ini"
 
-msgid "Sign in with {browserProviderLabel}, then come back here."
-msgstr "Masuk dengan {browserProviderLabel}, lalu kembali ke sini."
-
 msgid "Sign in with another account"
 msgstr "Masuk dengan akun lain"
 
@@ -20327,6 +20339,12 @@ msgstr "Masuk dengan ChatGPT"
 msgid "Sign in with Claude"
 msgstr "Masuk dengan Claude"
 
+msgid "Sign in with Company SSO"
+msgstr "Masuk dengan Company SSO"
+
+msgid "Sign in with Company SSO, then come back here."
+msgstr "Masuk dengan Company SSO, lalu kembali ke sini."
+
 msgid "Sign in with email"
 msgstr "Masuk dengan email"
 
@@ -20336,8 +20354,14 @@ msgstr "Masuk dengan email (dev)"
 msgid "Sign in with GitHub"
 msgstr "Masuk dengan GitHub"
 
+msgid "Sign in with GitHub, then come back here."
+msgstr "Masuk dengan GitHub, lalu kembali ke sini."
+
 msgid "Sign in with Google"
 msgstr "Masuk dengan Google"
+
+msgid "Sign in with Google, then come back here."
+msgstr "Masuk dengan Google, lalu kembali ke sini."
 
 msgid "Sign out"
 msgstr "Keluar"

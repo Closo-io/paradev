@@ -5473,6 +5473,9 @@ msgstr "Descrição da empresa, últimas notícias, materiais da marca e contato
 msgid "Company email"
 msgstr "E-mail corporativo"
 
+msgid "Company SSO is not configured for this issuer on the server, or the browser could not open. Check the URL and try again."
+msgstr "O Company SSO não está configurado no servidor para este emissor, ou o navegador não pôde ser aberto. Verifique a URL e tente novamente."
+
 msgid "Compare"
 msgstr "Comparar"
 
@@ -5909,6 +5912,9 @@ msgstr "Continuar com outro agente"
 
 msgid "Continue with another agent…"
 msgstr "Continuar com outro agente…"
+
+msgid "Continue with Company SSO"
+msgstr "Continuar com Company SSO"
 
 msgid "Continue with GitHub"
 msgstr "Continuar com o GitHub"
@@ -8648,6 +8654,9 @@ msgstr "Digite uma URL na barra de busca acima."
 msgid "Enter a valid email address."
 msgstr "Digite um endereço de e-mail válido."
 
+msgid "Enter a valid HTTPS issuer URL, for example https://auth.closo.io"
+msgstr "Digite uma URL HTTPS válida do emissor, por exemplo https://auth.closo.io"
+
 msgid "Enter a valid recurrence rule."
 msgstr "Digite uma regra de recorrência válida."
 
@@ -8674,6 +8683,9 @@ msgstr "Digite uma URL ou busque..."
 
 msgid "Enter URL..."
 msgstr "Digite a URL..."
+
+msgid "Enter your organization's OpenID Connect issuer URL."
+msgstr "Digite a URL do emissor OpenID Connect da sua organização."
 
 msgid "Enterprise"
 msgstr "Enterprise"
@@ -11521,6 +11533,9 @@ msgstr "A URL da issue precisa corresponder a {repoMismatch}."
 
 msgid "Issue…"
 msgstr "Issue…"
+
+msgid "Issuer URL"
+msgstr "URL do emissor"
 
 msgid "It can start workspaces and coding agents with your access, also when someone else asks it in a group."
 msgstr "Ele pode iniciar workspaces e agentes de código com o seu acesso, inclusive quando outra pessoa pedir em um grupo."
@@ -20312,9 +20327,6 @@ msgstr "Entre no agente por um terminal e depois continue."
 msgid "Sign in to view this page"
 msgstr "Entre para ver esta página"
 
-msgid "Sign in with {browserProviderLabel}, then come back here."
-msgstr "Entre com {browserProviderLabel} e depois volte aqui."
-
 msgid "Sign in with another account"
 msgstr "Entrar com outra conta"
 
@@ -20327,6 +20339,12 @@ msgstr "Entrar com ChatGPT"
 msgid "Sign in with Claude"
 msgstr "Entrar com Claude"
 
+msgid "Sign in with Company SSO"
+msgstr "Entrar com Company SSO"
+
+msgid "Sign in with Company SSO, then come back here."
+msgstr "Entre com Company SSO e volte aqui."
+
 msgid "Sign in with email"
 msgstr "Entrar com e-mail"
 
@@ -20336,8 +20354,14 @@ msgstr "Entrar com e-mail (dev)"
 msgid "Sign in with GitHub"
 msgstr "Entrar com o GitHub"
 
+msgid "Sign in with GitHub, then come back here."
+msgstr "Entre com GitHub e volte aqui."
+
 msgid "Sign in with Google"
 msgstr "Entrar com o Google"
+
+msgid "Sign in with Google, then come back here."
+msgstr "Entre com Google e volte aqui."
 
 msgid "Sign out"
 msgstr "Sair"

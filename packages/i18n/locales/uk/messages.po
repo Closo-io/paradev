@@ -5467,6 +5467,9 @@ msgstr "Опис компанії, останні новини, матеріал
 msgid "Company email"
 msgstr "Робоча електронна пошта"
 
+msgid "Company SSO is not configured for this issuer on the server, or the browser could not open. Check the URL and try again."
+msgstr "Company SSO не налаштовано на сервері для цієї адреси або не вдалося відкрити браузер. Перевірте URL і спробуйте ще раз."
+
 msgid "Compare"
 msgstr "Порівняти"
 
@@ -5903,6 +5906,9 @@ msgstr "Продовжити з іншим агентом"
 
 msgid "Continue with another agent…"
 msgstr "Продовжити з іншим агентом…"
+
+msgid "Continue with Company SSO"
+msgstr "Продовжити з Company SSO"
 
 msgid "Continue with GitHub"
 msgstr "Продовжити через GitHub"
@@ -8642,6 +8648,9 @@ msgstr "Введіть URL у рядок пошуку вище."
 msgid "Enter a valid email address."
 msgstr "Введіть дійсну адресу електронної пошти."
 
+msgid "Enter a valid HTTPS issuer URL, for example https://auth.closo.io"
+msgstr "Введіть коректну HTTPS-адресу issuer, наприклад https://auth.closo.io"
+
 msgid "Enter a valid recurrence rule."
 msgstr "Введіть дійсне правило повторення."
 
@@ -8668,6 +8677,9 @@ msgstr "Введіть URL або запит..."
 
 msgid "Enter URL..."
 msgstr "Введіть URL..."
+
+msgid "Enter your organization's OpenID Connect issuer URL."
+msgstr "Введіть URL issuer OpenID Connect вашої організації."
 
 msgid "Enterprise"
 msgstr "Enterprise"
@@ -11515,6 +11527,9 @@ msgstr "URL issue має відповідати {repoMismatch}."
 
 msgid "Issue…"
 msgstr "Issue…"
+
+msgid "Issuer URL"
+msgstr "URL issuer"
 
 msgid "It can start workspaces and coding agents with your access, also when someone else asks it in a group."
 msgstr "Він може запускати робочі простори та агентів для коду з вашим доступом, зокрема коли його просить хтось інший у групі."
@@ -20306,9 +20321,6 @@ msgstr "Увійдіть в обліковий запис агента в тер
 msgid "Sign in to view this page"
 msgstr "Увійдіть, щоб переглянути цю сторінку"
 
-msgid "Sign in with {browserProviderLabel}, then come back here."
-msgstr "Увійдіть через {browserProviderLabel} і поверніться сюди."
-
 msgid "Sign in with another account"
 msgstr "Увійти з іншим обліковим записом"
 
@@ -20321,6 +20333,12 @@ msgstr "Увійти через ChatGPT"
 msgid "Sign in with Claude"
 msgstr "Увійти через Claude"
 
+msgid "Sign in with Company SSO"
+msgstr "Увійти через Company SSO"
+
+msgid "Sign in with Company SSO, then come back here."
+msgstr "Увійдіть через Company SSO і поверніться сюди."
+
 msgid "Sign in with email"
 msgstr "Увійти через email"
 
@@ -20330,8 +20348,14 @@ msgstr "Увійти через email (dev)"
 msgid "Sign in with GitHub"
 msgstr "Увійти через GitHub"
 
+msgid "Sign in with GitHub, then come back here."
+msgstr "Увійдіть через GitHub і поверніться сюди."
+
 msgid "Sign in with Google"
 msgstr "Увійти через Google"
+
+msgid "Sign in with Google, then come back here."
+msgstr "Увійдіть через Google і поверніться сюди."
 
 msgid "Sign out"
 msgstr "Вийти"

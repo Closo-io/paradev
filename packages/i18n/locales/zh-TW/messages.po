@@ -5473,6 +5473,9 @@ msgstr "{productName} 的公司簡介、最新消息、品牌素材與媒體聯�
 msgid "Company email"
 msgstr "公司電子郵件"
 
+msgid "Company SSO is not configured for this issuer on the server, or the browser could not open. Check the URL and try again."
+msgstr "伺服器未為此發行者設定 Company SSO，或無法開啟瀏覽器。請檢查 URL 後再試一次。"
+
 msgid "Compare"
 msgstr "對比"
 
@@ -5909,6 +5912,9 @@ msgstr "換一個代理程式繼續"
 
 msgid "Continue with another agent…"
 msgstr "換一個代理程式繼續…"
+
+msgid "Continue with Company SSO"
+msgstr "使用 Company SSO 繼續"
 
 msgid "Continue with GitHub"
 msgstr "使用GitHub繼續"
@@ -8648,6 +8654,9 @@ msgstr "在上方的搜尋欄中輸入URL。"
 msgid "Enter a valid email address."
 msgstr "請輸入有效的電子郵件地址。"
 
+msgid "Enter a valid HTTPS issuer URL, for example https://auth.closo.io"
+msgstr "請輸入有效的 HTTPS 發行者 URL，例如 https://auth.closo.io"
+
 msgid "Enter a valid recurrence rule."
 msgstr "請輸入有效的重複規則。"
 
@@ -8674,6 +8683,9 @@ msgstr "輸入URL或搜尋..."
 
 msgid "Enter URL..."
 msgstr "輸入URL..."
+
+msgid "Enter your organization's OpenID Connect issuer URL."
+msgstr "請輸入貴組織的 OpenID Connect 發行者 URL。"
 
 msgid "Enterprise"
 msgstr "企業版"
@@ -11521,6 +11533,9 @@ msgstr "議題URL必須匹配{repoMismatch}。"
 
 msgid "Issue…"
 msgstr "議題…"
+
+msgid "Issuer URL"
+msgstr "發行者 URL"
 
 msgid "It can start workspaces and coding agents with your access, also when someone else asks it in a group."
 msgstr "它可以使用你的存取權限啟動工作區和程式碼代理程式，即使是群組中的其他人提出要求。"
@@ -20312,9 +20327,6 @@ msgstr "在終端機中登入代理，然後繼續。"
 msgid "Sign in to view this page"
 msgstr "登入以檢視此頁面"
 
-msgid "Sign in with {browserProviderLabel}, then come back here."
-msgstr "使用 {browserProviderLabel} 登入後，再回到這裡。"
-
 msgid "Sign in with another account"
 msgstr "使用其他帳號登入"
 
@@ -20327,6 +20339,12 @@ msgstr "使用 ChatGPT 登入"
 msgid "Sign in with Claude"
 msgstr "使用 Claude 登入"
 
+msgid "Sign in with Company SSO"
+msgstr "使用 Company SSO 登入"
+
+msgid "Sign in with Company SSO, then come back here."
+msgstr "使用 Company SSO 登入，然後回到這裡。"
+
 msgid "Sign in with email"
 msgstr "使用電子郵件登入"
 
@@ -20336,8 +20354,14 @@ msgstr "使用電子郵件登入（開發）"
 msgid "Sign in with GitHub"
 msgstr "使用GitHub登入"
 
+msgid "Sign in with GitHub, then come back here."
+msgstr "使用 GitHub 登入，然後回到這裡。"
+
 msgid "Sign in with Google"
 msgstr "使用Google登入"
+
+msgid "Sign in with Google, then come back here."
+msgstr "使用 Google 登入，然後回到這裡。"
 
 msgid "Sign out"
 msgstr "登出"

@@ -5473,6 +5473,9 @@ msgstr "{productName} の会社概要、最新ニュース、ブランドアセ�
 msgid "Company email"
 msgstr "会社のメールアドレス"
 
+msgid "Company SSO is not configured for this issuer on the server, or the browser could not open. Check the URL and try again."
+msgstr "この発行者に対してサーバーでCompany SSOが設定されていないか、ブラウザを開けませんでした。URLを確認してもう一度お試しください。"
+
 msgid "Compare"
 msgstr "比較"
 
@@ -5909,6 +5912,9 @@ msgstr "別のエージェントで続ける"
 
 msgid "Continue with another agent…"
 msgstr "別のエージェントで続ける…"
+
+msgid "Continue with Company SSO"
+msgstr "Company SSOで続行"
 
 msgid "Continue with GitHub"
 msgstr "GitHubで続行"
@@ -8648,6 +8654,9 @@ msgstr "上の検索バーにURLを入力してください。"
 msgid "Enter a valid email address."
 msgstr "有効なメールアドレスを入力してください。"
 
+msgid "Enter a valid HTTPS issuer URL, for example https://auth.closo.io"
+msgstr "有効なHTTPSの発行者URLを入力してください（例: https://auth.closo.io）"
+
 msgid "Enter a valid recurrence rule."
 msgstr "有効な繰り返しルールを入力してください。"
 
@@ -8674,6 +8683,9 @@ msgstr "URLを入力または検索..."
 
 msgid "Enter URL..."
 msgstr "URLを入力..."
+
+msgid "Enter your organization's OpenID Connect issuer URL."
+msgstr "組織のOpenID Connect発行者URLを入力してください。"
 
 msgid "Enterprise"
 msgstr "エンタープライズ"
@@ -11521,6 +11533,9 @@ msgstr "IssueのURLは{repoMismatch}と一致する必要があります。"
 
 msgid "Issue…"
 msgstr "Issue…"
+
+msgid "Issuer URL"
+msgstr "発行者URL"
 
 msgid "It can start workspaces and coding agents with your access, also when someone else asks it in a group."
 msgstr "グループで他の人に頼まれた場合も含め、あなたのアクセス権でワークスペースやコーディングエージェントを開始できます。"
@@ -20312,9 +20327,6 @@ msgstr "ターミナルでエージェントにサインインしてから続行
 msgid "Sign in to view this page"
 msgstr "サインインしてこのページを表示"
 
-msgid "Sign in with {browserProviderLabel}, then come back here."
-msgstr "{browserProviderLabel} でサインインしてから、ここに戻ってください。"
-
 msgid "Sign in with another account"
 msgstr "別のアカウントでサインイン"
 
@@ -20327,6 +20339,12 @@ msgstr "ChatGPT でサインイン"
 msgid "Sign in with Claude"
 msgstr "Claude でサインイン"
 
+msgid "Sign in with Company SSO"
+msgstr "Company SSOでサインイン"
+
+msgid "Sign in with Company SSO, then come back here."
+msgstr "Company SSOでサインインしてから、ここに戻ってください。"
+
 msgid "Sign in with email"
 msgstr "メールでサインイン"
 
@@ -20336,8 +20354,14 @@ msgstr "メールでサインイン(開発用)"
 msgid "Sign in with GitHub"
 msgstr "GitHubでサインイン"
 
+msgid "Sign in with GitHub, then come back here."
+msgstr "GitHubでサインインしてから、ここに戻ってください。"
+
 msgid "Sign in with Google"
 msgstr "Googleでサインイン"
+
+msgid "Sign in with Google, then come back here."
+msgstr "Googleでサインインしてから、ここに戻ってください。"
 
 msgid "Sign out"
 msgstr "サインアウト"

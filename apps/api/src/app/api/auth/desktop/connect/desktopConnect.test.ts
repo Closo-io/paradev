@@ -12,6 +12,13 @@ const options = () => ({
 			{ headers: { "set-cookie": "old-state=issued; Secure" } },
 		),
 	),
+	resolveSsoProvider: mock(async (_issuer: string) => null),
+	signInOAuth2: mock(async (_input: unknown) =>
+		Response.json(
+			{ url: "https://auth.closo.io/api/oidc/authorization?client_id=paradev" },
+			{ headers: { "set-cookie": "sso-state=issued; Secure" } },
+		),
+	),
 });
 
 test("validation errors happen before routing or OAuth", async () => {
@@ -112,4 +119,77 @@ test("final, stage, preview and non-GET requests retain existing OAuth path", as
 		dependencies,
 	);
 	expect(dependencies.lookup).not.toHaveBeenCalled();
+});
+
+const finalBase = "https://api.paradev.com/api/auth/desktop/connect";
+
+test("company-sso validates the issuer before starting OAuth", async () => {
+	for (const query of [
+		"?provider=company-sso&state=x",
+		"?provider=company-sso&state=x&issuer=http%3A%2F%2Fauth.closo.io",
+	]) {
+		const dependencies = options();
+		const response = await desktopConnect(
+			new Request(finalBase + query),
+			dependencies,
+		);
+		expect(response.status).toBe(400);
+		expect(await response.text()).toBe("Invalid SSO issuer");
+		expect(dependencies.resolveSsoProvider).not.toHaveBeenCalled();
+		expect(dependencies.signInOAuth2).not.toHaveBeenCalled();
+	}
+});
+
+test("company-sso returns a clear error when the issuer is not configured", async () => {
+	const dependencies = options();
+	const response = await desktopConnect(
+		new Request(
+			`${finalBase}?provider=company-sso&state=x&issuer=https%3A%2F%2Fauth.closo.io%2F`,
+		),
+		dependencies,
+	);
+	expect(response.status).toBe(400);
+	expect(await response.text()).toContain("not configured");
+	expect(dependencies.resolveSsoProvider).toHaveBeenCalledWith(
+		"https://auth.closo.io/",
+	);
+	expect(dependencies.signInOAuth2).not.toHaveBeenCalled();
+});
+
+test("company-sso starts genericOAuth with PKCE provider id and desktop callback", async () => {
+	const dependencies = {
+		...options(),
+		resolveSsoProvider: mock(async () => ({
+			issuer: "https://auth.closo.io",
+			organizationId: "org-1",
+			roleMapping: {},
+			defaultRole: "member" as const,
+		})),
+	};
+	const response = await desktopConnect(
+		new Request(
+			`${finalBase}?provider=company-sso&state=abc&protocol=paradev&issuer=https%3A%2F%2Fauth.closo.io%2F`,
+		),
+		dependencies,
+	);
+	expect(response.status).toBe(307);
+	expect(response.headers.get("location")).toBe(
+		"https://auth.closo.io/api/oidc/authorization?client_id=paradev",
+	);
+	expect(response.headers.getSetCookie()).toEqual(["sso-state=issued; Secure"]);
+	expect(dependencies.signInSocial).not.toHaveBeenCalled();
+	const input = dependencies.signInOAuth2.mock.calls[0]?.[0] as {
+		body: {
+			providerId: string;
+			callbackURL: string;
+			additionalData: { ssoIssuer: string };
+		};
+	};
+	expect(input.body.providerId).toBe("company-sso");
+	expect(input.body.additionalData).toEqual({
+		ssoIssuer: "https://auth.closo.io",
+	});
+	const callback = new URL(input.body.callbackURL);
+	expect(callback.searchParams.get("desktop_state")).toBe("abc");
+	expect(callback.searchParams.get("desktop_protocol")).toBe("paradev");
 });

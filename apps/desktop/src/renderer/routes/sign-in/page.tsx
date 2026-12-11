@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react/macro";
-import { type AuthProvider, COMPANY } from "@superset/shared/constants";
+import { COMPANY } from "@superset/shared/constants";
 import {
 	DEV_EMAIL,
 	DEV_NAME,
@@ -12,6 +12,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { FaGithub } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
+import { LuBuilding2 } from "react-icons/lu";
 import { Redirect } from "renderer/components/Redirect";
 import { SupersetLogo } from "renderer/components/SupersetLogo";
 import { env } from "renderer/env.renderer";
@@ -20,25 +21,23 @@ import { useSessionRecovery } from "renderer/hooks/useSessionRecovery";
 import { track } from "renderer/lib/analytics";
 import { setAuthToken } from "renderer/lib/auth-client";
 import { electronTrpc } from "renderer/lib/electron-trpc";
+import { SsoSignInDialog } from "./components/SsoSignInDialog";
+import {
+	type AuthMethod,
+	LAST_USED_METHOD_KEY,
+	lastUsedSsoIssuer,
+	readLastUsedMethod,
+	type SocialAuthProvider,
+	serializeLastUsedMethod,
+} from "./utils/last-used-method";
 
 export const Route = createFileRoute("/sign-in/")({
 	component: SignInPage,
 });
 
-const LAST_USED_METHOD_KEY = "superset-last-auth-method";
-
 const workspaceRedirect = <Redirect to="/new-workspace" replace />;
 
 const SESSION_PENDING_TIMEOUT_MS = 15_000;
-
-type AuthMethod = AuthProvider | "dev";
-
-function readLastUsedMethod(): AuthMethod | null {
-	const stored = window.localStorage.getItem(LAST_USED_METHOD_KEY);
-	return stored === "github" || stored === "google" || stored === "dev"
-		? stored
-		: null;
-}
 
 function SignInPage() {
 	const signInMutation = electronTrpc.auth.signIn.useMutation();
@@ -46,10 +45,13 @@ function SignInPage() {
 	const navigate = useNavigate();
 	const [isLoadingDev, setIsLoadingDev] = useState(false);
 	const [devError, setDevError] = useState<string | null>(null);
-	const [lastUsedMethod, setLastUsedMethod] = useState(readLastUsedMethod);
-	const [browserProvider, setBrowserProvider] = useState<AuthProvider | null>(
-		null,
+	const [lastUsedMethod, setLastUsedMethod] = useState<AuthMethod | null>(() =>
+		readLastUsedMethod(window.localStorage.getItem(LAST_USED_METHOD_KEY)),
 	);
+	const [browserProvider, setBrowserProvider] =
+		useState<SocialAuthProvider | null>(null);
+	const [activeSsoIssuer, setActiveSsoIssuer] = useState<string | null>(null);
+	const [isSsoDialogOpen, setIsSsoDialogOpen] = useState(false);
 	const { hasLocalToken, isPending, isRecovering, session } =
 		useSessionRecovery();
 	// A session fetch that never settles must not trap the user on a spinner —
@@ -80,15 +82,27 @@ function SignInPage() {
 	}
 
 	const rememberLastUsedMethod = (method: AuthMethod) => {
-		window.localStorage.setItem(LAST_USED_METHOD_KEY, method);
+		window.localStorage.setItem(
+			LAST_USED_METHOD_KEY,
+			serializeLastUsedMethod(method),
+		);
 		setLastUsedMethod(method);
 	};
 
-	const signIn = (provider: AuthProvider) => {
+	const signIn = (provider: SocialAuthProvider) => {
 		track("auth_started", { provider });
 		rememberLastUsedMethod(provider);
 		setBrowserProvider(provider);
+		setActiveSsoIssuer(null);
 		signInMutation.mutate({ provider });
+	};
+
+	const signInWithSso = (issuer: string) => {
+		track("auth_started", { provider: "company-sso" });
+		rememberLastUsedMethod({ provider: "company-sso", issuer });
+		setBrowserProvider(null);
+		setActiveSsoIssuer(issuer);
+		signInMutation.mutate({ provider: "company-sso", issuer });
 	};
 
 	const signInAsDev = async () => {
@@ -168,9 +182,20 @@ function SignInPage() {
 
 	const browserOpenFailed =
 		signInMutation.isError || signInMutation.data?.success === false;
-	const isWaitingForBrowser = browserProvider !== null && !browserOpenFailed;
-	const browserProviderLabel =
-		browserProvider === "google" ? "Google" : "GitHub";
+	const isWaitingForBrowser =
+		(browserProvider !== null || activeSsoIssuer !== null) &&
+		!browserOpenFailed;
+	const lastUsedIssuer = lastUsedSsoIssuer(lastUsedMethod);
+	const ssoErrorMessage = browserOpenFailed ? (
+		activeSsoIssuer ? (
+			<Trans>
+				Company SSO is not configured for this issuer on the server, or the
+				browser could not open. Check the URL and try again.
+			</Trans>
+		) : (
+			<Trans>Couldn't open your browser. Try again.</Trans>
+		)
+	) : null;
 
 	return (
 		<div className="flex h-full w-full flex-col bg-background">
@@ -191,15 +216,25 @@ function SignInPage() {
 								<Trans>Continue in your browser</Trans>
 							</p>
 							<p className="mt-1 mb-6 text-balance text-center text-sm text-muted-foreground">
-								<Trans>
-									Sign in with {browserProviderLabel}, then come back here.
-								</Trans>
+								{browserProvider ? (
+									browserProvider === "google" ? (
+										<Trans>Sign in with Google, then come back here.</Trans>
+									) : (
+										<Trans>Sign in with GitHub, then come back here.</Trans>
+									)
+								) : (
+									<Trans>Sign in with Company SSO, then come back here.</Trans>
+								)}
 							</p>
 							<div className="flex w-full flex-col gap-2">
 								<Button
 									variant="outline"
 									className="w-full"
-									onClick={() => browserProvider && signIn(browserProvider)}
+									onClick={() =>
+										browserProvider
+											? signIn(browserProvider)
+											: activeSsoIssuer && signInWithSso(activeSsoIssuer)
+									}
 									disabled={signInMutation.isPending}
 								>
 									<Trans>Open browser again</Trans>
@@ -207,7 +242,10 @@ function SignInPage() {
 								<Button
 									variant="ghost"
 									className="w-full text-muted-foreground"
-									onClick={() => setBrowserProvider(null)}
+									onClick={() => {
+										setBrowserProvider(null);
+										setActiveSsoIssuer(null);
+									}}
 								>
 									<Trans>Back</Trans>
 								</Button>
@@ -245,10 +283,29 @@ function SignInPage() {
 										)}
 									</div>
 								))}
+								<div className="relative">
+									<Button
+										variant="outline"
+										onClick={() => setIsSsoDialogOpen(true)}
+										className="w-full"
+										disabled={signInMutation.isPending}
+									>
+										<LuBuilding2 />
+										<Trans>Continue with Company SSO</Trans>
+									</Button>
+									{lastUsedIssuer && (
+										<Badge
+											variant="outline"
+											className="pointer-events-none absolute -top-2 -right-2 border-link/40 bg-[color-mix(in_oklab,var(--link)_15%,var(--background))] px-1.5 py-0 text-[10px] text-link"
+										>
+											<Trans>Last used</Trans>
+										</Badge>
+									)}
+								</div>
 							</div>
-							{browserOpenFailed && (
+							{ssoErrorMessage && (
 								<p className="mt-3 text-xs text-destructive">
-									<Trans>Couldn't open your browser. Try again.</Trans>
+									{ssoErrorMessage}
 								</p>
 							)}
 
@@ -299,6 +356,17 @@ function SignInPage() {
 					</a>
 				</Trans>
 			</p>
+
+			<SsoSignInDialog
+				open={isSsoDialogOpen}
+				onOpenChange={setIsSsoDialogOpen}
+				onSubmit={(issuer) => {
+					setIsSsoDialogOpen(false);
+					signInWithSso(issuer);
+				}}
+				isPending={signInMutation.isPending}
+				error={ssoErrorMessage}
+			/>
 		</div>
 	);
 }

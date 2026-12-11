@@ -107,6 +107,24 @@ or the value arrives empty.
 
 `SUPERSET_SANDBOX_AGENT_SESSION_ID` is an internal first-boot variable. The creating client may choose it, the API passes it with the launch, and host-service creates the launch's chat session under it when the id is free, so the client can open that chat by the exact id. It is not a deployment secret: do not add it to `.env` templates, the API env schema, or deploy workflows.
 
+## Company SSO (OpenID Connect / Authelia)
+
+`CLOSO_SSO_ISSUER`, `CLOSO_SSO_CLIENT_ID`, and `CLOSO_SSO_CLIENT_SECRET` are
+optional seed credentials read by `@superset/auth` for the `company-sso`
+`genericOAuth` provider. Leave them unset in environments without Company SSO:
+the desktop sign-in screen then reports that the issuer is not configured on
+the server. `CLOSO_SSO_ORGANIZATION_ID` optionally pins the organization the
+seeded provider enrolls members into; when omitted, the API matches the user's
+email domain against `organizations.allowed_domains` or falls back to the
+oldest organization, and persists the encrypted provider into
+`auth.organization_sso_providers` once a user signs in (requires
+`SECRETS_ENCRYPTION_KEY`).
+
+In Authelia, register an OIDC client with redirect URI
+`<API>/api/auth/oauth2/callback/company-sso`, PKCE enabled, and scopes
+`openid profile email groups` (the `groups` claim maps group names to
+`owner`, `admin`, or `member` via `role_mapping` on the provider row).
+
 ## Browser OAuth origin
 
 `BROWSER_API_URL` is an optional server setting in API, auth, and tRPC. It falls

@@ -5473,6 +5473,9 @@ msgstr "Company boilerplate, latest news, brand assets, and press contact for {p
 msgid "Company email"
 msgstr "Company email"
 
+msgid "Company SSO is not configured for this issuer on the server, or the browser could not open. Check the URL and try again."
+msgstr "Company SSO is not configured for this issuer on the server, or the browser could not open. Check the URL and try again."
+
 msgid "Compare"
 msgstr "Compare"
 
@@ -5909,6 +5912,9 @@ msgstr "Continue with another agent"
 
 msgid "Continue with another agent…"
 msgstr "Continue with another agent…"
+
+msgid "Continue with Company SSO"
+msgstr "Continue with Company SSO"
 
 msgid "Continue with GitHub"
 msgstr "Continue with GitHub"
@@ -8648,6 +8654,9 @@ msgstr "Enter a URL into the search bar above."
 msgid "Enter a valid email address."
 msgstr "Enter a valid email address."
 
+msgid "Enter a valid HTTPS issuer URL, for example https://auth.closo.io"
+msgstr "Enter a valid HTTPS issuer URL, for example https://auth.closo.io"
+
 msgid "Enter a valid recurrence rule."
 msgstr "Enter a valid recurrence rule."
 
@@ -8674,6 +8683,9 @@ msgstr "Enter URL or search..."
 
 msgid "Enter URL..."
 msgstr "Enter URL..."
+
+msgid "Enter your organization's OpenID Connect issuer URL."
+msgstr "Enter your organization's OpenID Connect issuer URL."
 
 msgid "Enterprise"
 msgstr "Enterprise"
@@ -11521,6 +11533,9 @@ msgstr "Issue URL must match {repoMismatch}."
 
 msgid "Issue…"
 msgstr "Issue…"
+
+msgid "Issuer URL"
+msgstr "Issuer URL"
 
 msgid "It can start workspaces and coding agents with your access, also when someone else asks it in a group."
 msgstr "It can start workspaces and coding agents with your access, also when someone else asks it in a group."
@@ -20312,9 +20327,6 @@ msgstr "Sign in to the agent in a terminal, then continue."
 msgid "Sign in to view this page"
 msgstr "Sign in to view this page"
 
-msgid "Sign in with {browserProviderLabel}, then come back here."
-msgstr "Sign in with {browserProviderLabel}, then come back here."
-
 msgid "Sign in with another account"
 msgstr "Sign in with another account"
 
@@ -20327,6 +20339,12 @@ msgstr "Sign in with ChatGPT"
 msgid "Sign in with Claude"
 msgstr "Sign in with Claude"
 
+msgid "Sign in with Company SSO"
+msgstr "Sign in with Company SSO"
+
+msgid "Sign in with Company SSO, then come back here."
+msgstr "Sign in with Company SSO, then come back here."
+
 msgid "Sign in with email"
 msgstr "Sign in with email"
 
@@ -20336,8 +20354,14 @@ msgstr "Sign in with email (dev)"
 msgid "Sign in with GitHub"
 msgstr "Sign in with GitHub"
 
+msgid "Sign in with GitHub, then come back here."
+msgstr "Sign in with GitHub, then come back here."
+
 msgid "Sign in with Google"
 msgstr "Sign in with Google"
+
+msgid "Sign in with Google, then come back here."
+msgstr "Sign in with Google, then come back here."
 
 msgid "Sign out"
 msgstr "Sign out"

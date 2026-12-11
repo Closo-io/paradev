@@ -1,4 +1,7 @@
+import type { ResolvedSsoProvider } from "@superset/auth/server";
+import { COMPANY_SSO_PROVIDER_ID } from "@superset/shared/constants";
 import { withDomainMove } from "@superset/shared/domain-move";
+import { normalizeSsoIssuer } from "@superset/shared/sso-issuer";
 import { NextResponse } from "next/server";
 import { isDesktopProtocol } from "./desktopProtocol";
 
@@ -8,11 +11,21 @@ export async function desktopConnect(
 		webUrl: string;
 		enabled?: string;
 		lookup: Parameters<typeof withDomainMove>[0]["lookup"];
+		resolveSsoProvider: (issuer: string) => Promise<ResolvedSsoProvider | null>;
 		signInSocial: (input: {
 			body: {
 				provider: "google" | "github";
 				callbackURL: string;
 				errorCallbackURL: string;
+			};
+			asResponse: true;
+		}) => Promise<Response>;
+		signInOAuth2: (input: {
+			body: {
+				providerId: string;
+				callbackURL: string;
+				errorCallbackURL: string;
+				additionalData: { ssoIssuer: string };
 			};
 			asResponse: true;
 		}) => Promise<Response>;
@@ -23,12 +36,18 @@ export async function desktopConnect(
 	const state = url.searchParams.get("state");
 	const protocol = url.searchParams.get("protocol");
 	const localCallback = url.searchParams.get("local_callback");
+	const ssoIssuer = url.searchParams.get("issuer");
 
 	if (!provider || !state) {
 		return new Response("Missing provider or state", { status: 400 });
 	}
 
-	if (provider !== "google" && provider !== "github") {
+	const isCompanySso = provider === COMPANY_SSO_PROVIDER_ID;
+	if (isCompanySso) {
+		if (!ssoIssuer || !normalizeSsoIssuer(ssoIssuer)) {
+			return new Response("Invalid SSO issuer", { status: 400 });
+		}
+	} else if (provider !== "google" && provider !== "github") {
 		return new Response("Invalid provider", { status: 400 });
 	}
 
@@ -65,14 +84,39 @@ export async function desktopConnect(
 		surface: "desktop",
 		lookup: options.lookup,
 		fallback: async () => {
-			const result = await options.signInSocial({
-				body: {
-					provider,
-					callbackURL: successUrl.toString(),
-					errorCallbackURL: `${options.webUrl}/auth/desktop/success`,
-				},
-				asResponse: true,
-			});
+			const errorCallbackURL = `${options.webUrl}/auth/desktop/success`;
+			const result =
+				isCompanySso && ssoIssuer
+					? await (async () => {
+							const ssoProvider = await options.resolveSsoProvider(ssoIssuer);
+							if (!ssoProvider) {
+								return new Response(
+									"Company SSO is not configured for this issuer on the server",
+									{ status: 400 },
+								);
+							}
+							return options.signInOAuth2({
+								body: {
+									providerId: COMPANY_SSO_PROVIDER_ID,
+									callbackURL: successUrl.toString(),
+									errorCallbackURL,
+									additionalData: { ssoIssuer: ssoProvider.issuer },
+								},
+								asResponse: true,
+							});
+						})()
+					: await options.signInSocial({
+							body: {
+								provider: provider as "google" | "github",
+								callbackURL: successUrl.toString(),
+								errorCallbackURL,
+							},
+							asResponse: true,
+						});
+
+			if (!result.ok) {
+				return result;
+			}
 
 			const cookies = result.headers.getSetCookie();
 			const body = (await result.json()) as {

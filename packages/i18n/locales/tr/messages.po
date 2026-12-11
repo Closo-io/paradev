@@ -5473,6 +5473,9 @@ msgstr "{productName}'in şirket tanıtımı, son haberleri, marka varlıkları 
 msgid "Company email"
 msgstr "Şirket e-postası"
 
+msgid "Company SSO is not configured for this issuer on the server, or the browser could not open. Check the URL and try again."
+msgstr "Sunucuda bu veren için Company SSO yapılandırılmamış veya tarayıcı açılamadı. URL'yi kontrol edip tekrar deneyin."
+
 msgid "Compare"
 msgstr "Karşılaştır"
 
@@ -5909,6 +5912,9 @@ msgstr "Başka bir ajanla devam et"
 
 msgid "Continue with another agent…"
 msgstr "Başka bir ajanla devam et…"
+
+msgid "Continue with Company SSO"
+msgstr "Company SSO ile devam et"
 
 msgid "Continue with GitHub"
 msgstr "GitHub ile devam et"
@@ -8648,6 +8654,9 @@ msgstr "Yukarıdaki arama çubuğuna bir URL girin."
 msgid "Enter a valid email address."
 msgstr "Geçerli bir e-posta adresi girin."
 
+msgid "Enter a valid HTTPS issuer URL, for example https://auth.closo.io"
+msgstr "Geçerli bir HTTPS veren URL'si girin, örneğin https://auth.closo.io"
+
 msgid "Enter a valid recurrence rule."
 msgstr "Geçerli bir yineleme kuralı girin."
 
@@ -8674,6 +8683,9 @@ msgstr "URL girin veya arayın..."
 
 msgid "Enter URL..."
 msgstr "URL girin..."
+
+msgid "Enter your organization's OpenID Connect issuer URL."
+msgstr "Kuruluşunuzun OpenID Connect veren URL'sini girin."
 
 msgid "Enterprise"
 msgstr "Kurumsal"
@@ -11521,6 +11533,9 @@ msgstr "Issue URL'si {repoMismatch} ile eşleşmeli."
 
 msgid "Issue…"
 msgstr "Issue…"
+
+msgid "Issuer URL"
+msgstr "Veren URL'si"
 
 msgid "It can start workspaces and coding agents with your access, also when someone else asks it in a group."
 msgstr "Bir grupta başka biri istediğinde de, sizin erişiminizle çalışma alanları ve kodlama ajanları başlatabilir."
@@ -20312,9 +20327,6 @@ msgstr "Bir terminalde ajana oturum açın, ardından devam edin."
 msgid "Sign in to view this page"
 msgstr "Bu sayfayı görmek için oturum açın"
 
-msgid "Sign in with {browserProviderLabel}, then come back here."
-msgstr "{browserProviderLabel} ile giriş yapın, ardından buraya dönün."
-
 msgid "Sign in with another account"
 msgstr "Başka bir hesapla oturum açın"
 
@@ -20327,6 +20339,12 @@ msgstr "ChatGPT ile oturum aç"
 msgid "Sign in with Claude"
 msgstr "Claude ile oturum aç"
 
+msgid "Sign in with Company SSO"
+msgstr "Company SSO ile oturum aç"
+
+msgid "Sign in with Company SSO, then come back here."
+msgstr "Company SSO ile oturum açın, ardından buraya dönün."
+
 msgid "Sign in with email"
 msgstr "E-posta ile oturum aç"
 
@@ -20336,8 +20354,14 @@ msgstr "E-posta ile oturum aç (dev)"
 msgid "Sign in with GitHub"
 msgstr "GitHub ile oturum aç"
 
+msgid "Sign in with GitHub, then come back here."
+msgstr "GitHub ile oturum açın, ardından buraya dönün."
+
 msgid "Sign in with Google"
 msgstr "Google ile oturum aç"
+
+msgid "Sign in with Google, then come back here."
+msgstr "Google ile oturum açın, ardından buraya dönün."
 
 msgid "Sign out"
 msgstr "Oturumu kapat"
