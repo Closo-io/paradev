@@ -77,6 +77,7 @@ import {
 } from "renderer/routes/_authenticated/_dashboard/components/SortableHeader";
 import { useCreateAutomation } from "renderer/routes/_authenticated/_dashboard/hooks/useCreateAutomation";
 import { useFailedAutomations } from "renderer/routes/_authenticated/_dashboard/hooks/useFailedAutomations";
+import { useOrganizationProfile } from "renderer/routes/_authenticated/_dashboard/hooks/useOrganizationProfile";
 import { useIsOrganizationOwner } from "renderer/routes/_authenticated/hooks/useIsOrganizationOwner";
 import { AutomationBulkBar } from "./components/AutomationBulkBar";
 import { AutomationDragPreview } from "./components/AutomationDragPreview";
@@ -85,6 +86,7 @@ import { AutomationRow } from "./components/AutomationRow";
 import { AutomationStatCards } from "./components/AutomationStatCards";
 import { AutomationsEmptyState } from "./components/AutomationsEmptyState";
 import { HostOfflineRunDialog } from "./components/HostOfflineRunDialog";
+import { OrganizationAutomationTemplates } from "./components/OrganizationAutomationTemplates";
 import { useArchiveAutomations } from "./hooks/useArchiveAutomations";
 import { useRowSelection } from "./hooks/useRowSelection";
 import { useSetAutomationGroup } from "./hooks/useSetAutomationGroup";
@@ -311,6 +313,7 @@ function AutomationsPage() {
 		undefined,
 		{},
 	);
+	const { profile: organizationProfile } = useOrganizationProfile();
 	const { lastRunById } = useFailedAutomations();
 	const now = useNow(30_000);
 
@@ -1114,6 +1117,12 @@ function AutomationsPage() {
 							</div>
 						)}
 					</div>
+
+					{scope !== "archived" && (
+						<OrganizationAutomationTemplates
+							templates={organizationProfile?.automationTemplates ?? []}
+						/>
+					)}
 
 					{!cliHintDismissed && !showAutomationLoading && !tabEmpty && (
 						<div className="relative mt-4 flex items-center gap-2.5 rounded-lg border border-border/60 px-3 py-2 pr-9">

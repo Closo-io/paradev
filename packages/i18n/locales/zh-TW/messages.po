@@ -2128,6 +2128,12 @@ msgstr "操作"
 msgid "Actions for {0}"
 msgstr "{0}的操作"
 
+msgid "Activate"
+msgstr "啟用"
+
+msgid "Activated"
+msgstr "已啟用"
+
 msgid "Active"
 msgstr "啟用中"
 
@@ -8606,6 +8612,9 @@ msgstr "空白專案"
 msgid "Emulator"
 msgstr "模擬器"
 
+msgid "Enable"
+msgstr "開啟"
+
 msgid "Enable relay access…"
 msgstr "啟用中繼存取…"
 
@@ -10333,6 +10342,12 @@ msgstr "給金鑰起一個描述性的名稱，方便記住它用在哪裡。"
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "從 GitHub 儲存庫為你的組織加入專屬外掛。由你決定每個外掛提供給誰。"
 
+msgid "Global"
+msgstr "全域"
+
+msgid "Globally (all agents)"
+msgstr "全域（所有代理）"
+
 msgid "Globe"
 msgstr "地球"
 
@@ -11308,6 +11323,10 @@ msgstr "已安裝 · 使用你的 ChatGPT 帳號登入"
 msgid "Installed · sign in with your Claude account"
 msgstr "已安裝 · 使用你的 Claude 帳號登入"
 
+#. placeholder {0}: result.installedSkills.length
+msgid "Installed {0} skill(s) into this project."
+msgstr "已在此專案中安裝 {0} 個技能。"
+
 msgid "Installed by your organization"
 msgstr "由你的組織安裝"
 
@@ -11404,6 +11423,9 @@ msgstr "無效請求"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "state引數無效。請重試。"
+
+msgid "Invalid tab URL"
+msgstr "分頁 URL 無效"
 
 msgid "Investigate production logs and issues"
 msgstr "調查正式環境日誌與問題"
@@ -14892,6 +14914,9 @@ msgstr "只有主機擁有者可以更改此位置。"
 msgid "Only host owners or organization owners can delete this host"
 msgstr "只有主機擁有者或組織擁有者才能刪除此主機"
 
+msgid "Only http and https links can open in a tab."
+msgstr "分頁中只能開啟 http 和 https 連結。"
+
 msgid "Only images can be attached to a comment"
 msgstr "評論只能附加圖片"
 
@@ -14996,6 +15021,9 @@ msgstr "僅限以下外掛"
 
 msgid "Only the thread's author or the page's owner can delete it"
 msgstr "只有討論串的作者或頁面擁有者才能刪除它"
+
+msgid "Only this project"
+msgstr "僅限此專案"
 
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "只是想把它從側邊欄移除？請改為隱藏。不會影響其他人。"
@@ -15642,11 +15670,17 @@ msgstr "未找到組織"
 msgid "Organization not found."
 msgstr "找不到該組織。"
 
+msgid "Organization pack"
+msgstr "組織套件"
+
 msgid "Organization plugins"
 msgstr "組織外掛"
 
 msgid "Organization slug"
 msgstr "組織slug"
+
+msgid "Organization templates"
+msgstr "組織範本"
 
 msgid "Organization URL updated!"
 msgstr "組織URL已更新！"
@@ -16842,6 +16876,9 @@ msgstr "專案"
 msgid "Project"
 msgstr "專案"
 
+msgid "Project activation failed"
+msgstr "專案啟用失敗"
+
 msgid "Project created."
 msgstr "專案已建立。"
 
@@ -16904,6 +16941,9 @@ msgstr "專案設定"
 
 msgid "Project settings in T3 Code, like worktree cleanup rules"
 msgstr "T3 Code 中的專案設定，例如 worktree 清理規則"
+
+msgid "Project skills activated"
+msgstr "專案技能已啟用"
 
 msgid "Project worktree location reset"
 msgstr "已重置專案worktree位置"
@@ -17562,6 +17602,9 @@ msgstr "最近"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "透過 --chart-1…5 權杖設定主題的 Recharts 容器與提示框"
+
+msgid "Recommended by your organization"
+msgstr "由您的組織推薦"
 
 msgid "Recommended size 256×256."
 msgstr "推薦尺寸256×256。"
@@ -21555,6 +21598,9 @@ msgstr "分頁"
 msgid "Tab {number}"
 msgstr "分頁 {number}"
 
+msgid "Tab not found"
+msgstr "找不到分頁"
+
 msgid "Tab per command"
 msgstr "每條命令一個分頁"
 
@@ -22859,6 +22905,9 @@ msgstr "此子代理程式已停止"
 
 msgid "This subscription is already linked to another organization."
 msgstr "此訂閱已連結到另一個組織。"
+
+msgid "This tab is not part of your organization profile."
+msgstr "此分頁不屬於您的組織設定檔。"
 
 msgid "This terminal has no output to hand over yet."
 msgstr "這個終端還沒有可交接的輸出。"

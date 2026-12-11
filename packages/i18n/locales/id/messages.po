@@ -2128,6 +2128,12 @@ msgstr "Aksi"
 msgid "Actions for {0}"
 msgstr "Aksi untuk {0}"
 
+msgid "Activate"
+msgstr "Aktifkan"
+
+msgid "Activated"
+msgstr "Diaktifkan"
+
 msgid "Active"
 msgstr "Aktif"
 
@@ -8606,6 +8612,9 @@ msgstr "Proyek kosong"
 msgid "Emulator"
 msgstr "Emulator"
 
+msgid "Enable"
+msgstr "Aktifkan"
+
 msgid "Enable relay access…"
 msgstr "Aktifkan akses relay…"
 
@@ -10333,6 +10342,12 @@ msgstr "Beri nama deskriptif agar Anda ingat kunci ini dipakai di mana."
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Berikan organisasi Anda plugin sendiri dari repositori GitHub. Anda memilih siapa yang mendapatkan masing-masing."
 
+msgid "Global"
+msgstr "Global"
+
+msgid "Globally (all agents)"
+msgstr "Global (semua agen)"
+
 msgid "Globe"
 msgstr "Globe"
 
@@ -11308,6 +11323,10 @@ msgstr "Terpasang · masuk dengan akun ChatGPT Anda"
 msgid "Installed · sign in with your Claude account"
 msgstr "Terpasang · masuk dengan akun Claude Anda"
 
+#. placeholder {0}: result.installedSkills.length
+msgid "Installed {0} skill(s) into this project."
+msgstr "{0} skill dipasang ke proyek ini."
+
 msgid "Installed by your organization"
 msgstr "Dipasang oleh organisasi Anda"
 
@@ -11404,6 +11423,9 @@ msgstr "Permintaan Tidak Valid"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "Parameter state tidak valid. Silakan coba lagi."
+
+msgid "Invalid tab URL"
+msgstr "URL tab tidak valid"
 
 msgid "Investigate production logs and issues"
 msgstr "Selidiki log dan masalah produksi"
@@ -14892,6 +14914,9 @@ msgstr "Hanya pemilik host yang bisa mengubah lokasi ini."
 msgid "Only host owners or organization owners can delete this host"
 msgstr "Hanya pemilik host atau pemilik organisasi yang bisa menghapus host ini"
 
+msgid "Only http and https links can open in a tab."
+msgstr "Hanya tautan http dan https yang dapat dibuka di tab."
+
 msgid "Only images can be attached to a comment"
 msgstr "Hanya gambar yang dapat dilampirkan ke komentar"
 
@@ -14996,6 +15021,9 @@ msgstr "Hanya plugin di bawah"
 
 msgid "Only the thread's author or the page's owner can delete it"
 msgstr "Hanya penulis thread atau pemilik halaman yang bisa menghapusnya"
+
+msgid "Only this project"
+msgstr "Hanya proyek ini"
 
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "Hanya ingin menghapusnya dari sidebar Anda? Sembunyikan saja. Tidak ada orang lain yang terpengaruh."
@@ -15642,11 +15670,17 @@ msgstr "Organisasi tidak ditemukan"
 msgid "Organization not found."
 msgstr "Organisasi tidak ditemukan."
 
+msgid "Organization pack"
+msgstr "Paket organisasi"
+
 msgid "Organization plugins"
 msgstr "Plugin organisasi"
 
 msgid "Organization slug"
 msgstr "Slug organisasi"
+
+msgid "Organization templates"
+msgstr "Templat organisasi"
 
 msgid "Organization URL updated!"
 msgstr "URL organisasi diperbarui!"
@@ -16842,6 +16876,9 @@ msgstr "proyek"
 msgid "Project"
 msgstr "Proyek"
 
+msgid "Project activation failed"
+msgstr "Aktivasi proyek gagal"
+
 msgid "Project created."
 msgstr "Proyek dibuat."
 
@@ -16904,6 +16941,9 @@ msgstr "Pengaturan Proyek"
 
 msgid "Project settings in T3 Code, like worktree cleanup rules"
 msgstr "Pengaturan proyek di T3 Code, seperti aturan pembersihan worktree"
+
+msgid "Project skills activated"
+msgstr "Skill proyek diaktifkan"
 
 msgid "Project worktree location reset"
 msgstr "Lokasi worktree proyek direset"
@@ -17562,6 +17602,9 @@ msgstr "Terbaru"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "Kontainer Recharts dan tooltip bertema melalui token --chart-1…5"
+
+msgid "Recommended by your organization"
+msgstr "Direkomendasikan oleh organisasi Anda"
 
 msgid "Recommended size 256×256."
 msgstr "Ukuran yang disarankan 256×256."
@@ -21555,6 +21598,9 @@ msgstr "Tab"
 msgid "Tab {number}"
 msgstr "Tab {number}"
 
+msgid "Tab not found"
+msgstr "Tab tidak ditemukan"
+
 msgid "Tab per command"
 msgstr "Satu tab per perintah"
 
@@ -22859,6 +22905,9 @@ msgstr "Subagen ini dihentikan"
 
 msgid "This subscription is already linked to another organization."
 msgstr "Langganan ini sudah terhubung ke organisasi lain."
+
+msgid "This tab is not part of your organization profile."
+msgstr "Tab ini bukan bagian dari profil organisasi Anda."
 
 msgid "This terminal has no output to hand over yet."
 msgstr "Terminal ini belum punya keluaran untuk diserahkan."

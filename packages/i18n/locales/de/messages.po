@@ -2128,6 +2128,12 @@ msgstr "Aktionen"
 msgid "Actions for {0}"
 msgstr "Aktionen für {0}"
 
+msgid "Activate"
+msgstr "Aktivieren"
+
+msgid "Activated"
+msgstr "Aktiviert"
+
 msgid "Active"
 msgstr "Aktiv"
 
@@ -8606,6 +8612,9 @@ msgstr "Leeres Projekt"
 msgid "Emulator"
 msgstr "Emulator"
 
+msgid "Enable"
+msgstr "Aktivieren"
+
 msgid "Enable relay access…"
 msgstr "Relay-Zugriff aktivieren…"
 
@@ -10333,6 +10342,12 @@ msgstr "Gib deinem Schlüssel einen sprechenden Namen, damit du weißt, wo er ge
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Geben Sie Ihrer Organisation eigene Plugins aus einem GitHub-Repository. Sie legen fest, wer welches erhält."
 
+msgid "Global"
+msgstr "Global"
+
+msgid "Globally (all agents)"
+msgstr "Global (alle Agenten)"
+
 msgid "Globe"
 msgstr "Globus"
 
@@ -11308,6 +11323,10 @@ msgstr "Installiert · melde dich mit deinem ChatGPT-Konto an"
 msgid "Installed · sign in with your Claude account"
 msgstr "Installiert · melde dich mit deinem Claude-Konto an"
 
+#. placeholder {0}: result.installedSkills.length
+msgid "Installed {0} skill(s) into this project."
+msgstr "{0} Skill(s) in dieses Projekt installiert."
+
 msgid "Installed by your organization"
 msgstr "Von Ihrer Organisation installiert"
 
@@ -11404,6 +11423,9 @@ msgstr "Ungültige Anfrage"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "Ungültiger state-Parameter. Bitte versuche es erneut."
+
+msgid "Invalid tab URL"
+msgstr "Ungültige Tab-URL"
 
 msgid "Investigate production logs and issues"
 msgstr "Produktionslogs und Issues untersuchen"
@@ -14892,6 +14914,9 @@ msgstr "Nur Host-Eigentümer können diesen Speicherort ändern."
 msgid "Only host owners or organization owners can delete this host"
 msgstr "Nur Host-Inhaber oder Organisations-Inhaber können diesen Host löschen"
 
+msgid "Only http and https links can open in a tab."
+msgstr "Nur http- und https-Links können in einem Tab geöffnet werden."
+
 msgid "Only images can be attached to a comment"
 msgstr "An einen Kommentar können nur Bilder angehängt werden"
 
@@ -14996,6 +15021,9 @@ msgstr "Nur die folgenden Plugins"
 
 msgid "Only the thread's author or the page's owner can delete it"
 msgstr "Nur der Autor des Threads oder der Inhaber der Seite kann ihn löschen"
+
+msgid "Only this project"
+msgstr "Nur dieses Projekt"
 
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "Möchtest du es nur aus deiner Seitenleiste entfernen? Blende es stattdessen aus. Niemand sonst ist betroffen."
@@ -15642,11 +15670,17 @@ msgstr "Organisation nicht gefunden"
 msgid "Organization not found."
 msgstr "Organisation nicht gefunden."
 
+msgid "Organization pack"
+msgstr "Organisationspaket"
+
 msgid "Organization plugins"
 msgstr "Plugins der Organisation"
 
 msgid "Organization slug"
 msgstr "Organisations-Slug"
+
+msgid "Organization templates"
+msgstr "Organisationsvorlagen"
 
 msgid "Organization URL updated!"
 msgstr "URL der Organisation aktualisiert!"
@@ -16842,6 +16876,9 @@ msgstr "Projekt"
 msgid "Project"
 msgstr "Projekt"
 
+msgid "Project activation failed"
+msgstr "Projektaktivierung fehlgeschlagen"
+
 msgid "Project created."
 msgstr "Projekt erstellt."
 
@@ -16904,6 +16941,9 @@ msgstr "Projekteinstellungen"
 
 msgid "Project settings in T3 Code, like worktree cleanup rules"
 msgstr "Projekteinstellungen in T3 Code, etwa Regeln zum Aufräumen von Worktrees"
+
+msgid "Project skills activated"
+msgstr "Projekt-Skills aktiviert"
 
 msgid "Project worktree location reset"
 msgstr "Worktree-Speicherort des Projekts zurückgesetzt"
@@ -17562,6 +17602,9 @@ msgstr "Zuletzt verwendet"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "Recharts-Container und Tooltip, gestaltet über die Tokens --chart-1…5"
+
+msgid "Recommended by your organization"
+msgstr "Von Ihrer Organisation empfohlen"
 
 msgid "Recommended size 256×256."
 msgstr "Empfohlene Größe 256×256."
@@ -21555,6 +21598,9 @@ msgstr "Tab"
 msgid "Tab {number}"
 msgstr "Tab {number}"
 
+msgid "Tab not found"
+msgstr "Tab nicht gefunden"
+
 msgid "Tab per command"
 msgstr "Ein Tab pro Befehl"
 
@@ -22859,6 +22905,9 @@ msgstr "Dieser Subagent wurde gestoppt"
 
 msgid "This subscription is already linked to another organization."
 msgstr "Dieses Abonnement ist bereits mit einer anderen Organisation verknüpft."
+
+msgid "This tab is not part of your organization profile."
+msgstr "Dieser Tab ist nicht Teil Ihres Organisationsprofils."
 
 msgid "This terminal has no output to hand over yet."
 msgstr "Dieses Terminal hat noch keine Ausgabe zum Übergeben."

@@ -125,6 +125,14 @@ In Authelia, register an OIDC client with redirect URI
 `openid profile email groups` (the `groups` claim maps group names to
 `owner`, `admin`, or `member` via `role_mapping` on the provider row).
 
+## Organization profile seed
+
+`ORGANIZATION_PROFILE_SEED_JSON` is an optional JSON string in `packages/trpc`.
+When an organization has no `organization_profiles` row yet and its slug is not
+`closo` (which uses the built-in Closo profile), `organizationProfile.get`
+validates and returns this seed instead of `null`. Leave it unset unless a
+deployment needs a custom default white-label profile.
+
 ## Browser OAuth origin
 
 `BROWSER_API_URL` is an optional server setting in API, auth, and tRPC. It falls

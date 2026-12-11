@@ -1,17 +1,26 @@
 import { useLingui } from "@lingui/react/macro";
 import { FEATURE_FLAGS } from "@superset/shared/constants";
 import { useFeatureFlagEnabled } from "posthog-js/react";
-import type { ComponentType } from "react";
+import { type ComponentType, useEffect, useMemo } from "react";
 import { PiChatsCircle, PiClockClockwise } from "react-icons/pi";
-import { TbGitPullRequest, TbNote, TbRobot, TbStack2 } from "react-icons/tb";
+import {
+	TbGitPullRequest,
+	TbMap,
+	TbNote,
+	TbRobot,
+	TbStack2,
+} from "react-icons/tb";
 import { VscExtensions } from "react-icons/vsc";
 import { env } from "renderer/env.renderer";
 import { useUnreadChatCount } from "renderer/routes/_authenticated/_dashboard/chats/hooks/useUnreadChatCount";
 import type { useDashboardNavigation } from "renderer/routes/_authenticated/_dashboard/hooks/useDashboardNavigation";
 import { useFailedAutomations } from "renderer/routes/_authenticated/_dashboard/hooks/useFailedAutomations";
+import { useOrganizationProfile } from "renderer/routes/_authenticated/_dashboard/hooks/useOrganizationProfile";
+import { useProjectIcons } from "renderer/routes/_authenticated/_dashboard/hooks/useProjectIcons";
 import { SolarCheckCircleIcon } from "../../components/SolarCheckCircleIcon";
 import {
 	isRailDestinationPinned,
+	orgTabRailId,
 	type RailDestinationId,
 	resolveRailOrder,
 	useRailPinsStore,
@@ -34,7 +43,22 @@ export function useRailDestinations(
 ): RailDestination[] {
 	const { t } = useLingui();
 	const pinOverrides = useRailPinsStore((state) => state.pinOverrides);
-	const railOrder = resolveRailOrder(useRailPinsStore((state) => state.order));
+	const savedOrder = useRailPinsStore((state) => state.order);
+	const reconcileOrgTabs = useRailPinsStore((state) => state.reconcileOrgTabs);
+	const { profile } = useOrganizationProfile();
+	const projectIcons = useProjectIcons();
+	const orgTabs = profile?.tabs;
+	const orgTabIds = useMemo(
+		() => (orgTabs ?? []).map((tab) => orgTabRailId(tab.id)),
+		[orgTabs],
+	);
+	useEffect(() => {
+		if (orgTabs) reconcileOrgTabs(orgTabIds);
+	}, [orgTabs, orgTabIds, reconcileOrgTabs]);
+	const railOrder = useMemo(
+		() => resolveRailOrder(savedOrder, orgTabIds),
+		[savedOrder, orgTabIds],
+	);
 	const isChannelsEnabled =
 		useFeatureFlagEnabled(FEATURE_FLAGS.CHANNELS) === true;
 	// `?? false`: the hook returns undefined until PostHog flags resolve.
@@ -123,6 +147,19 @@ export function useRailDestinations(
 			onClick: navigation.openPullRequests,
 		},
 	];
+
+	for (const tab of orgTabs ?? []) {
+		const iconKey = tab.icon === "map" ? "map-trifold" : tab.icon;
+		const OrgIcon = (iconKey ? projectIcons?.[iconKey] : undefined) ?? TbMap;
+		destinations.push({
+			id: orgTabRailId(tab.id),
+			label: tab.title,
+			icon: OrgIcon,
+			isIconFilled: Boolean(iconKey && projectIcons?.[iconKey]),
+			isActive: navigation.isOrgTabOpen(tab.id),
+			onClick: () => navigation.openOrgTab(tab.id),
+		});
+	}
 
 	return destinations
 		.filter(({ isAvailable = true }) => isAvailable)

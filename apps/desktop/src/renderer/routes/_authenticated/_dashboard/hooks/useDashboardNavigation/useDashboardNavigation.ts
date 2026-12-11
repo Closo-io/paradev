@@ -104,5 +104,10 @@ export function useDashboardNavigation() {
 
 		isTechLeadsOpen: !!matchRoute({ to: "/tech-leads", fuzzy: true }),
 		openTechLeads: () => navigate({ to: "/tech-leads" }),
+
+		isOrgTabOpen: (tabId: string) =>
+			!!matchRoute({ to: "/org-tabs/$tabId", params: { tabId } }),
+		openOrgTab: (tabId: string) =>
+			navigate({ to: "/org-tabs/$tabId", params: { tabId } }),
 	};
 }

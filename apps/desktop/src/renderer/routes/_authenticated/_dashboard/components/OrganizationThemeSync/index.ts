@@ -1,0 +1,1 @@
+export { OrganizationThemeSync } from "./OrganizationThemeSync";

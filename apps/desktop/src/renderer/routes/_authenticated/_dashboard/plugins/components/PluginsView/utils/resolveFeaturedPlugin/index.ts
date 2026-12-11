@@ -1,0 +1,1 @@
+export { findOrganizationCatalogPlugin } from "./resolveFeaturedPlugin";

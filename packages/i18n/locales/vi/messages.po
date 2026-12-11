@@ -2128,6 +2128,12 @@ msgstr "Hành động"
 msgid "Actions for {0}"
 msgstr "Hành động cho {0}"
 
+msgid "Activate"
+msgstr "Kích hoạt"
+
+msgid "Activated"
+msgstr "Đã kích hoạt"
+
 msgid "Active"
 msgstr "Đang hoạt động"
 
@@ -8606,6 +8612,9 @@ msgstr "Dự án trống"
 msgid "Emulator"
 msgstr "Trình giả lập"
 
+msgid "Enable"
+msgstr "Bật"
+
 msgid "Enable relay access…"
 msgstr "Bật truy cập relay…"
 
@@ -10333,6 +10342,12 @@ msgstr "Đặt tên gợi nhớ để biết khóa này dùng ở đâu."
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Cung cấp cho tổ chức của bạn các plugin riêng từ một kho GitHub. Bạn chọn ai nhận từng plugin."
 
+msgid "Global"
+msgstr "Toàn cục"
+
+msgid "Globally (all agents)"
+msgstr "Toàn cục (mọi agent)"
+
 msgid "Globe"
 msgstr "Quả địa cầu"
 
@@ -11308,6 +11323,10 @@ msgstr "Đã cài đặt · đăng nhập bằng tài khoản ChatGPT"
 msgid "Installed · sign in with your Claude account"
 msgstr "Đã cài đặt · đăng nhập bằng tài khoản Claude"
 
+#. placeholder {0}: result.installedSkills.length
+msgid "Installed {0} skill(s) into this project."
+msgstr "Đã cài {0} kỹ năng vào dự án này."
+
 msgid "Installed by your organization"
 msgstr "Do tổ chức của bạn cài"
 
@@ -11404,6 +11423,9 @@ msgstr "Yêu cầu không hợp lệ"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "Tham số state không hợp lệ. Vui lòng thử lại."
+
+msgid "Invalid tab URL"
+msgstr "URL thẻ không hợp lệ"
 
 msgid "Investigate production logs and issues"
 msgstr "Điều tra log và sự cố production"
@@ -14892,6 +14914,9 @@ msgstr "Chỉ chủ sở hữu host mới đổi được vị trí này."
 msgid "Only host owners or organization owners can delete this host"
 msgstr "Chỉ chủ sở hữu host hoặc chủ sở hữu tổ chức mới xóa được host này"
 
+msgid "Only http and https links can open in a tab."
+msgstr "Chỉ các liên kết http và https mới có thể mở trong thẻ."
+
 msgid "Only images can be attached to a comment"
 msgstr "Chỉ có thể đính kèm hình ảnh vào bình luận"
 
@@ -14996,6 +15021,9 @@ msgstr "Chỉ các plugin bên dưới"
 
 msgid "Only the thread's author or the page's owner can delete it"
 msgstr "Chỉ tác giả của luồng hoặc chủ sở hữu trang mới xóa được"
+
+msgid "Only this project"
+msgstr "Chỉ dự án này"
 
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "Chỉ muốn bỏ nó khỏi thanh bên của bạn? Hãy ẩn nó. Không ảnh hưởng đến ai khác."
@@ -15642,11 +15670,17 @@ msgstr "Không tìm thấy tổ chức"
 msgid "Organization not found."
 msgstr "Không tìm thấy tổ chức."
 
+msgid "Organization pack"
+msgstr "Gói tổ chức"
+
 msgid "Organization plugins"
 msgstr "Plugin của tổ chức"
 
 msgid "Organization slug"
 msgstr "Slug tổ chức"
+
+msgid "Organization templates"
+msgstr "Mẫu tổ chức"
 
 msgid "Organization URL updated!"
 msgstr "Đã cập nhật URL tổ chức!"
@@ -16842,6 +16876,9 @@ msgstr "dự án"
 msgid "Project"
 msgstr "Dự án"
 
+msgid "Project activation failed"
+msgstr "Kích hoạt dự án thất bại"
+
 msgid "Project created."
 msgstr "Đã tạo dự án."
 
@@ -16904,6 +16941,9 @@ msgstr "Cài đặt dự án"
 
 msgid "Project settings in T3 Code, like worktree cleanup rules"
 msgstr "Cài đặt dự án trong T3 Code, như quy tắc dọn dẹp worktree"
+
+msgid "Project skills activated"
+msgstr "Đã kích hoạt kỹ năng dự án"
 
 msgid "Project worktree location reset"
 msgstr "Đã đặt lại vị trí worktree của dự án"
@@ -17562,6 +17602,9 @@ msgstr "Gần đây"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "Vùng chứa Recharts và chú giải có giao diện theo token --chart-1…5"
+
+msgid "Recommended by your organization"
+msgstr "Được tổ chức của bạn đề xuất"
 
 msgid "Recommended size 256×256."
 msgstr "Kích thước khuyến nghị 256×256."
@@ -21555,6 +21598,9 @@ msgstr "Tab"
 msgid "Tab {number}"
 msgstr "Tab {number}"
 
+msgid "Tab not found"
+msgstr "Không tìm thấy thẻ"
+
 msgid "Tab per command"
 msgstr "Mỗi lệnh một tab"
 
@@ -22859,6 +22905,9 @@ msgstr "Agent con này đã dừng"
 
 msgid "This subscription is already linked to another organization."
 msgstr "Gói đăng ký này đã được liên kết với một tổ chức khác."
+
+msgid "This tab is not part of your organization profile."
+msgstr "Thẻ này không thuộc hồ sơ tổ chức của bạn."
 
 msgid "This terminal has no output to hand over yet."
 msgstr "Terminal này chưa có kết quả nào để bàn giao."

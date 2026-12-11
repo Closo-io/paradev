@@ -7,6 +7,7 @@ export const REALTIME_NUDGE_KINDS = [
 	"automation_runs",
 	"pull_requests",
 	"plugins",
+	"organization_profile",
 ] as const;
 
 export type RealtimeNudgeKind = (typeof REALTIME_NUDGE_KINDS)[number];

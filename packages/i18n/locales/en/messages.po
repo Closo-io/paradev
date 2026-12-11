@@ -2128,6 +2128,12 @@ msgstr "Actions"
 msgid "Actions for {0}"
 msgstr "Actions for {0}"
 
+msgid "Activate"
+msgstr "Activate"
+
+msgid "Activated"
+msgstr "Activated"
+
 msgid "Active"
 msgstr "Active"
 
@@ -8606,6 +8612,9 @@ msgstr "Empty project"
 msgid "Emulator"
 msgstr "Emulator"
 
+msgid "Enable"
+msgstr "Enable"
+
 msgid "Enable relay access…"
 msgstr "Enable relay access…"
 
@@ -10333,6 +10342,12 @@ msgstr "Give your key a descriptive name to remember where it's used."
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 
+msgid "Global"
+msgstr "Global"
+
+msgid "Globally (all agents)"
+msgstr "Globally (all agents)"
+
 msgid "Globe"
 msgstr "Globe"
 
@@ -11308,6 +11323,10 @@ msgstr "Installed · sign in with your ChatGPT account"
 msgid "Installed · sign in with your Claude account"
 msgstr "Installed · sign in with your Claude account"
 
+#. placeholder {0}: result.installedSkills.length
+msgid "Installed {0} skill(s) into this project."
+msgstr "Installed {0} skill(s) into this project."
+
 msgid "Installed by your organization"
 msgstr "Installed by your organization"
 
@@ -11404,6 +11423,9 @@ msgstr "Invalid Request"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "Invalid state parameter. Please try again."
+
+msgid "Invalid tab URL"
+msgstr "Invalid tab URL"
 
 msgid "Investigate production logs and issues"
 msgstr "Investigate production logs and issues"
@@ -14892,6 +14914,9 @@ msgstr "Only host owners can change this location."
 msgid "Only host owners or organization owners can delete this host"
 msgstr "Only host owners or organization owners can delete this host"
 
+msgid "Only http and https links can open in a tab."
+msgstr "Only http and https links can open in a tab."
+
 msgid "Only images can be attached to a comment"
 msgstr "Only images can be attached to a comment"
 
@@ -14996,6 +15021,9 @@ msgstr "Only the plugins below"
 
 msgid "Only the thread's author or the page's owner can delete it"
 msgstr "Only the thread's author or the page's owner can delete it"
+
+msgid "Only this project"
+msgstr "Only this project"
 
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
@@ -15642,11 +15670,17 @@ msgstr "Organization not found"
 msgid "Organization not found."
 msgstr "Organization not found."
 
+msgid "Organization pack"
+msgstr "Organization pack"
+
 msgid "Organization plugins"
 msgstr "Organization plugins"
 
 msgid "Organization slug"
 msgstr "Organization slug"
+
+msgid "Organization templates"
+msgstr "Organization templates"
 
 msgid "Organization URL updated!"
 msgstr "Organization URL updated!"
@@ -16842,6 +16876,9 @@ msgstr "project"
 msgid "Project"
 msgstr "Project"
 
+msgid "Project activation failed"
+msgstr "Project activation failed"
+
 msgid "Project created."
 msgstr "Project created."
 
@@ -16904,6 +16941,9 @@ msgstr "Project Settings"
 
 msgid "Project settings in T3 Code, like worktree cleanup rules"
 msgstr "Project settings in T3 Code, like worktree cleanup rules"
+
+msgid "Project skills activated"
+msgstr "Project skills activated"
 
 msgid "Project worktree location reset"
 msgstr "Project worktree location reset"
@@ -17562,6 +17602,9 @@ msgstr "Recents"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "Recharts container + tooltip themed via --chart-1…5 tokens"
+
+msgid "Recommended by your organization"
+msgstr "Recommended by your organization"
 
 msgid "Recommended size 256×256."
 msgstr "Recommended size 256×256."
@@ -21555,6 +21598,9 @@ msgstr "Tab"
 msgid "Tab {number}"
 msgstr "Tab {number}"
 
+msgid "Tab not found"
+msgstr "Tab not found"
+
 msgid "Tab per command"
 msgstr "Tab per command"
 
@@ -22859,6 +22905,9 @@ msgstr "This subagent stopped"
 
 msgid "This subscription is already linked to another organization."
 msgstr "This subscription is already linked to another organization."
+
+msgid "This tab is not part of your organization profile."
+msgstr "This tab is not part of your organization profile."
 
 msgid "This terminal has no output to hand over yet."
 msgstr "This terminal has no output to hand over yet."

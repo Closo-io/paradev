@@ -2128,6 +2128,12 @@ msgstr "Eylemler"
 msgid "Actions for {0}"
 msgstr "{0} için eylemler"
 
+msgid "Activate"
+msgstr "Etkinleştir"
+
+msgid "Activated"
+msgstr "Etkinleştirildi"
+
 msgid "Active"
 msgstr "Etkin"
 
@@ -8606,6 +8612,9 @@ msgstr "Boş proje"
 msgid "Emulator"
 msgstr "Emülatör"
 
+msgid "Enable"
+msgstr "Aç"
+
 msgid "Enable relay access…"
 msgstr "Röle erişimini etkinleştir…"
 
@@ -10333,6 +10342,12 @@ msgstr "Nerede kullanıldığını hatırlamak için anahtarınıza açıklayıc
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Kuruluşunuza bir GitHub deposundan kendi eklentilerini verin. Her birini kimin alacağını siz seçersiniz."
 
+msgid "Global"
+msgstr "Genel"
+
+msgid "Globally (all agents)"
+msgstr "Genel (tüm ajanlar)"
+
 msgid "Globe"
 msgstr "Küre"
 
@@ -11308,6 +11323,10 @@ msgstr "Kurulu · ChatGPT hesabınızla oturum açın"
 msgid "Installed · sign in with your Claude account"
 msgstr "Kurulu · Claude hesabınızla oturum açın"
 
+#. placeholder {0}: result.installedSkills.length
+msgid "Installed {0} skill(s) into this project."
+msgstr "Bu projeye {0} beceri kuruldu."
+
 msgid "Installed by your organization"
 msgstr "Kuruluşunuz tarafından yüklendi"
 
@@ -11404,6 +11423,9 @@ msgstr "Geçersiz istek"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "Geçersiz state parametresi. Lütfen yeniden deneyin."
+
+msgid "Invalid tab URL"
+msgstr "Geçersiz sekme URL'si"
 
 msgid "Investigate production logs and issues"
 msgstr "Canlı ortam loglarını ve sorunlarını inceleyin"
@@ -14892,6 +14914,9 @@ msgstr "Bu konumu yalnızca host sahipleri değiştirebilir."
 msgid "Only host owners or organization owners can delete this host"
 msgstr "Bu host'u yalnızca host sahipleri veya kuruluş sahipleri silebilir"
 
+msgid "Only http and https links can open in a tab."
+msgstr "Bir sekmede yalnızca http ve https bağlantıları açılabilir."
+
 msgid "Only images can be attached to a comment"
 msgstr "Bir yoruma yalnızca görsel eklenebilir"
 
@@ -14996,6 +15021,9 @@ msgstr "Yalnızca aşağıdaki eklentiler"
 
 msgid "Only the thread's author or the page's owner can delete it"
 msgstr "Konuyu yalnızca yazarı veya sayfanın sahibi silebilir"
+
+msgid "Only this project"
+msgstr "Yalnızca bu proje"
 
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "Sadece kenar çubuğundan mı kaldırmak istiyorsun? Bunun yerine gizle. Başka kimse etkilenmez."
@@ -15642,11 +15670,17 @@ msgstr "Kuruluş bulunamadı"
 msgid "Organization not found."
 msgstr "Kuruluş bulunamadı."
 
+msgid "Organization pack"
+msgstr "Kuruluş paketi"
+
 msgid "Organization plugins"
 msgstr "Kuruluş eklentileri"
 
 msgid "Organization slug"
 msgstr "Kuruluş slug'ı"
+
+msgid "Organization templates"
+msgstr "Kuruluş şablonları"
 
 msgid "Organization URL updated!"
 msgstr "Kuruluş URL'si güncellendi!"
@@ -16842,6 +16876,9 @@ msgstr "proje"
 msgid "Project"
 msgstr "Proje"
 
+msgid "Project activation failed"
+msgstr "Proje etkinleştirilemedi"
+
 msgid "Project created."
 msgstr "Proje oluşturuldu."
 
@@ -16904,6 +16941,9 @@ msgstr "Proje ayarları"
 
 msgid "Project settings in T3 Code, like worktree cleanup rules"
 msgstr "T3 Code'daki proje ayarları, örneğin worktree temizleme kuralları"
+
+msgid "Project skills activated"
+msgstr "Proje becerileri etkinleştirildi"
 
 msgid "Project worktree location reset"
 msgstr "Proje worktree konumu sıfırlandı"
@@ -17562,6 +17602,9 @@ msgstr "Son kullanılanlar"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "--chart-1…5 belirteçleriyle temalandırılmış Recharts kapsayıcısı ve ipucu"
+
+msgid "Recommended by your organization"
+msgstr "Kuruluşunuz tarafından önerildi"
 
 msgid "Recommended size 256×256."
 msgstr "Önerilen boyut 256×256."
@@ -21555,6 +21598,9 @@ msgstr "Sekme"
 msgid "Tab {number}"
 msgstr "Sekme {number}"
 
+msgid "Tab not found"
+msgstr "Sekme bulunamadı"
+
 msgid "Tab per command"
 msgstr "Komut başına sekme"
 
@@ -22859,6 +22905,9 @@ msgstr "Bu alt ajan durduruldu"
 
 msgid "This subscription is already linked to another organization."
 msgstr "Bu abonelik zaten başka bir kuruluşa bağlı."
+
+msgid "This tab is not part of your organization profile."
+msgstr "Bu sekme kuruluş profilinizin bir parçası değil."
 
 msgid "This terminal has no output to hand over yet."
 msgstr "Bu terminalde henüz devredilecek çıktı yok."
