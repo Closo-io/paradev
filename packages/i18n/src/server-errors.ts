@@ -824,6 +824,24 @@ export const serverErrorMessages: Record<
 				message: "Cannot remove the last owner. Transfer ownership first.",
 			}),
 		),
+	"serverError.credentialProfiles.notAssigned": () =>
+		i18n._(
+			msg({
+				message: "This shared profile is not assigned to this organization",
+			}),
+		),
+	"serverError.credentialProfiles.notFound": () =>
+		i18n._(
+			msg({
+				message: "Credential profile not found for this harness",
+			}),
+		),
+	"serverError.credentialProfiles.personalForbidden": () =>
+		i18n._(
+			msg({
+				message: "This personal credential profile belongs to another user",
+			}),
+		),
 	"serverError.openProject.notConfigured": () =>
 		i18n._(
 			msg({

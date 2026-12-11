@@ -53,6 +53,20 @@ describe("organizationThemes", () => {
 		expect(useThemeStore.getState().customThemes).toBe(first);
 	});
 
+	test("resets system preferences when switching to an unbranded organization", () => {
+		syncOrganizationThemes(useThemeStore, ORG, CLOSO_DEFAULT_PROFILE.themes);
+		expect(useThemeStore.getState().systemLightThemeId).toContain(`org:${ORG}`);
+		syncOrganizationThemes(
+			useThemeStore,
+			"22222222-0000-4000-8000-000000000000",
+			{},
+		);
+		const state = useThemeStore.getState();
+		expect(state.systemLightThemeId).toBe("light");
+		expect(state.systemDarkThemeId).toBe("dark");
+		expect(state.activeThemeId).toBe("system");
+	});
+
 	test("keeps a manually chosen non-org theme instead of overriding it", () => {
 		useThemeStore.setState({ activeThemeId: "custom-editorial" });
 		syncOrganizationThemes(useThemeStore, ORG, CLOSO_DEFAULT_PROFILE.themes);

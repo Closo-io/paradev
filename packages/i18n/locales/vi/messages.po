@@ -555,6 +555,10 @@ msgstr "{0} đang làm việc này"
 msgid "{0} more. Refine your search"
 msgstr "còn {0} nữa. Hãy thu hẹp tìm kiếm"
 
+#. placeholder {0}: badge.needsInput
+msgid "{0} needs input"
+msgstr "{0} cần nhập"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -593,6 +597,10 @@ msgstr "Tùy chọn {0}"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0} dự án"
+
+#. placeholder {0}: badge.running
+msgid "{0} running"
+msgstr "{0} đang chạy"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -637,6 +645,10 @@ msgstr "Đã cập nhật {0}"
 #. placeholder {1}: right.name
 msgid "{0} vs {1}"
 msgstr "{0} đấu {1}"
+
+#. placeholder {0}: badge.needsInput
+msgid "{0} waiting"
+msgstr "{0} đang chờ"
 
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
@@ -2292,6 +2304,9 @@ msgstr "Thêm bình luận"
 msgid "Add custom audio"
 msgstr "Thêm âm thanh riêng"
 
+msgid "Add default companies"
+msgstr "Thêm công ty mặc định"
+
 msgid "Add description..."
 msgstr "Thêm mô tả..."
 
@@ -2349,6 +2364,9 @@ msgstr "Thêm plugin"
 
 msgid "Add port"
 msgstr "Thêm cổng"
+
+msgid "Add profile"
+msgstr "Thêm hồ sơ"
 
 msgid "Add project"
 msgstr "Thêm dự án"
@@ -2528,6 +2546,9 @@ msgstr "So với main"
 msgid "Agent"
 msgstr "Agent"
 
+msgid "Agent CLI"
+msgstr "CLI agent"
+
 msgid "Agent Configs"
 msgstr "Cấu hình agent"
 
@@ -2660,6 +2681,9 @@ msgstr "AI · Trạng thái"
 
 msgid "AI assistants"
 msgstr "Trợ lý AI"
+
+msgid "AI subscriptions & API keys"
+msgstr "Gói AI & khóa API"
 
 msgid "Alert"
 msgstr "Alert"
@@ -3610,6 +3634,9 @@ msgstr "Tự động"
 msgid "Auto (system)"
 msgstr "Tự động (theo hệ thống)"
 
+msgid "Auto / local"
+msgstr "Tự động / cục bộ"
+
 msgid "Auto Save"
 msgstr "Tự động lưu"
 
@@ -3817,6 +3844,9 @@ msgstr "Thư mục gốc cho workspace worktree mới trên host này."
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Thư mục gốc cho worktree mới trên {selectedHostName}."
+
+msgid "Base URL (optional)"
+msgstr "URL cơ sở (tùy chọn)"
 
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
@@ -5488,6 +5518,9 @@ msgstr "Cộng đồng"
 
 msgid "Compact now"
 msgstr "Nén ngay"
+
+msgid "Companies"
+msgstr "Công ty"
 
 msgid "Company"
 msgstr "Công ty"
@@ -7291,6 +7324,15 @@ msgstr "Người tạo"
 msgid "Creator is {0}"
 msgstr "Người tạo: {0}"
 
+msgid "Credential profile not found for this harness"
+msgstr "Không tìm thấy hồ sơ thông tin xác thực cho CLI này"
+
+msgid "Credential profile saved"
+msgstr "Đã lưu hồ sơ thông tin xác thực"
+
+msgid "Credential type"
+msgstr "Loại thông tin xác thực"
+
 msgid "Credentials stay on the server"
 msgstr "Thông tin xác thực được giữ trên máy chủ"
 
@@ -7353,6 +7395,9 @@ msgstr "Component tùy chỉnh ngoài bộ shadcn"
 
 msgid "Custom contracts"
 msgstr "Hợp đồng tùy chỉnh"
+
+msgid "Custom endpoint"
+msgstr "Endpoint tùy chỉnh"
 
 msgid "Custom image"
 msgstr "Ảnh tùy chỉnh"
@@ -7484,6 +7529,9 @@ msgstr "default · secondary · outline · ghost · link · destructive"
 msgid "Default branch"
 msgstr "Nhánh mặc định"
 
+msgid "Default companies are ready"
+msgstr "Các công ty mặc định đã sẵn sàng"
+
 msgid "Default effort"
 msgstr "Mức nỗ lực mặc định"
 
@@ -7492,6 +7540,9 @@ msgstr "Vị trí mặc định cho workspace worktree mới trên host này."
 
 msgid "Default model"
 msgstr "Mô hình mặc định"
+
+msgid "Default profile per company and agent"
+msgstr "Hồ sơ mặc định theo công ty và agent"
 
 msgid "Default team for new tasks"
 msgstr "Nhóm mặc định cho tác vụ mới"
@@ -7606,6 +7657,9 @@ msgstr "Xóa trang"
 
 msgid "Delete permanently"
 msgstr "Xóa vĩnh viễn"
+
+msgid "Delete profile"
+msgstr "Xóa hồ sơ"
 
 msgid "Delete project"
 msgstr "Xóa dự án"
@@ -8660,6 +8714,9 @@ msgstr "Đã kết thúc"
 
 msgid "Ending the call"
 msgstr "Đang kết thúc cuộc gọi"
+
+msgid "Endpoint only"
+msgstr "Chỉ endpoint"
 
 msgid "Ensure no regression"
 msgstr "Đảm bảo không có hồi quy"
@@ -13949,6 +14006,9 @@ msgstr "Chưa có so sánh nào."
 msgid "No contributors found."
 msgstr "Không tìm thấy người đóng góp nào."
 
+msgid "No credential profiles yet. The agent CLI's local sign-in is used."
+msgstr "Chưa có hồ sơ nào. Đang dùng đăng nhập cục bộ của CLI agent."
+
 msgid "No credit card required."
 msgstr "Không cần thẻ tín dụng."
 
@@ -16411,8 +16471,14 @@ msgstr "Người"
 msgid "Personal"
 msgstr "Cá nhân"
 
+msgid "Personal (only me)"
+msgstr "Cá nhân (chỉ tôi)"
+
 msgid "Personal account"
 msgstr "Tài khoản cá nhân"
+
+msgid "Personal keys stay private to you. Shared profiles can be assigned to one or more companies and bound to an agent CLI."
+msgstr "Khóa cá nhân luôn riêng tư. Hồ sơ chia sẻ có thể gán cho một hoặc nhiều công ty và liên kết với CLI agent."
 
 msgid "Personal to you"
 msgstr "Riêng cho bạn"
@@ -16962,6 +17028,9 @@ msgstr "Năng suất"
 
 msgid "Products"
 msgstr "Sản phẩm"
+
+msgid "Profile name"
+msgstr "Tên hồ sơ"
 
 msgid "Programmatic control"
 msgstr "Điều khiển bằng lập trình"
@@ -19171,6 +19240,9 @@ msgstr "Đã lưu {name}"
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "Đã lưu {name}, nhưng không thể khởi động workspace thiết lập: {reason}"
 
+msgid "Saved encrypted; never shown again"
+msgstr "Lưu mã hóa; không bao giờ hiển thị lại"
+
 msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "Đã lưu môi trường"
@@ -19539,6 +19611,9 @@ msgstr "Đang tìm plugin"
 
 msgid "Secondary"
 msgstr "Secondary"
+
+msgid "Secret"
+msgstr "Khóa bí mật"
 
 msgid "Secret Shift Lead"
 msgstr "Trưởng ca bí mật"
@@ -20185,6 +20260,9 @@ msgstr "Các tệp JSON chủ đề được chia sẻ, bạn có thể nhập v
 
 msgid "Shared version"
 msgstr "Phiên bản được chia sẻ"
+
+msgid "Shared with companies"
+msgstr "Chia sẻ với công ty"
 
 msgid "Shared with everyone"
 msgstr "Đã chia sẻ với mọi người"
@@ -21466,6 +21544,9 @@ msgstr "Đăng ký trên YouTube"
 msgid "Subscription"
 msgstr "Gói đăng ký"
 
+msgid "Subscription / OAuth token"
+msgstr "Gói đăng ký / mã OAuth"
+
 msgid "Success"
 msgstr "Thành công"
 
@@ -21547,6 +21628,9 @@ msgstr "Duy trì · số ngày hoạt động trong 30 ngày"
 
 msgid "Switch account"
 msgstr "Chuyển tài khoản"
+
+msgid "Switch company"
+msgstr "Chuyển công ty"
 
 msgid "Switch from Orca to {companyName}"
 msgstr "Chuyển từ Orca sang {companyName}"
@@ -22949,6 +23033,9 @@ msgstr "Đường dẫn này là một thư mục"
 msgid "This permanently removes the saved environment for everyone with access to it. Workspaces already running from it stay available."
 msgstr "Thao tác này xóa vĩnh viễn môi trường đã lưu đối với mọi người có quyền truy cập. Các workspace đang chạy từ môi trường này vẫn dùng được."
 
+msgid "This personal credential profile belongs to another user"
+msgstr "Hồ sơ cá nhân này thuộc về một tài khoản khác"
+
 msgid "This plan allows up to {limit} members and your organization has {members}. Remove members or choose Team."
 msgstr "Gói này cho phép tối đa {limit} thành viên và tổ chức của bạn có {members} thành viên. Xóa bớt thành viên hoặc chọn Team."
 
@@ -23011,6 +23098,9 @@ msgstr "Lịch này không hợp lệ."
 
 msgid "This screen doesn't exist"
 msgstr "Màn hình này không tồn tại"
+
+msgid "This shared profile is not assigned to this organization"
+msgstr "Hồ sơ chia sẻ này chưa được gán cho tổ chức này"
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Workspace Slack này đã được {owner} kết nối. Hãy nhờ họ ngắt kết nối trước."
@@ -24451,6 +24541,9 @@ msgstr "Đang xem agent con {name}"
 msgid "Violence or harassment"
 msgstr "Bạo lực hoặc quấy rối"
 
+msgid "Visibility"
+msgstr "Phạm vi hiển thị"
+
 msgid "Visible to"
 msgstr "Hiển thị với"
 
@@ -24957,6 +25050,9 @@ msgstr "Làm việc từ ticket"
 
 msgid "Work packages from your organization's OpenProject"
 msgstr "Gói công việc từ OpenProject của tổ chức bạn"
+
+msgid "Work subscription"
+msgstr "Gói công việc"
 
 msgid "Work the action items from a call"
 msgstr "Xử lý các việc cần làm từ cuộc gọi"

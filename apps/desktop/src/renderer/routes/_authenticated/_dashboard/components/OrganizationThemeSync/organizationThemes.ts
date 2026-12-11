@@ -51,7 +51,23 @@ export function syncOrganizationThemes(
 	themes: OrganizationProfileThemes,
 ): boolean {
 	const incoming = buildOrganizationThemes(organizationId, themes);
-	if (incoming.length === 0) return false;
+	if (incoming.length === 0) {
+		const state = store.getState();
+		const staleOrgPref =
+			state.systemLightThemeId.startsWith("org:") ||
+			state.systemDarkThemeId.startsWith("org:");
+		if (!staleOrgPref || !shouldApplyOrganizationPair(state)) return false;
+		if (state.systemLightThemeId !== "light") {
+			state.setSystemThemePreference("light", "light");
+		}
+		if (state.systemDarkThemeId !== "dark") {
+			state.setSystemThemePreference("dark", "dark");
+		}
+		if (state.activeThemeId.startsWith("org:")) {
+			state.setTheme(SYSTEM_THEME_ID);
+		}
+		return true;
+	}
 
 	const state = store.getState();
 	const byId = new Map(state.customThemes.map((theme) => [theme.id, theme]));

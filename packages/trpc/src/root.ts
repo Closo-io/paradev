@@ -28,6 +28,7 @@ import { chatsRouter } from "./router/chats";
 import { cloudRouter } from "./router/cloud";
 import { cloudWorkspaceRouter } from "./router/cloud-workspace";
 import { connectorsRouter } from "./router/connectors";
+import { credentialProfilesRouter } from "./router/credential-profiles";
 import { environmentRouter } from "./router/environment";
 import { githubUserRouter } from "./router/github-user";
 import { hostManagementRouter, hostRouter } from "./router/host";
@@ -78,6 +79,7 @@ export const appRouter = createTRPCRouter({
 	environment: environmentRouter,
 	host: { ...hostRouter, ...hostManagementRouter },
 	connectors: connectorsRouter,
+	credentialProfiles: credentialProfilesRouter,
 	integration: integrationRouter,
 	leaderboard: leaderboardRouter,
 	organization: organizationRouter,

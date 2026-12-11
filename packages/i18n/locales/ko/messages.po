@@ -555,6 +555,10 @@ msgstr "{0}이(가) 작업 중입니다"
 msgid "{0} more. Refine your search"
 msgstr "{0}개 더 있습니다. 검색어를 좁혀 보세요"
 
+#. placeholder {0}: badge.needsInput
+msgid "{0} needs input"
+msgstr "{0}개 입력 필요"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -593,6 +597,10 @@ msgstr "{0} 옵션"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "프로젝트 {0}개"
+
+#. placeholder {0}: badge.running
+msgid "{0} running"
+msgstr "{0}개 실행 중"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -637,6 +645,10 @@ msgstr "{0} 업데이트됨"
 #. placeholder {1}: right.name
 msgid "{0} vs {1}"
 msgstr "{0} 대 {1}"
+
+#. placeholder {0}: badge.needsInput
+msgid "{0} waiting"
+msgstr "{0}개 대기 중"
 
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
@@ -2292,6 +2304,9 @@ msgstr "코멘트 추가"
 msgid "Add custom audio"
 msgstr "사용자 지정 오디오 추가"
 
+msgid "Add default companies"
+msgstr "기본 회사 추가"
+
 msgid "Add description..."
 msgstr "설명 추가..."
 
@@ -2349,6 +2364,9 @@ msgstr "플러그인 추가"
 
 msgid "Add port"
 msgstr "포트 추가"
+
+msgid "Add profile"
+msgstr "프로필 추가"
 
 msgid "Add project"
 msgstr "프로젝트 추가"
@@ -2528,6 +2546,9 @@ msgstr "main 기준"
 msgid "Agent"
 msgstr "에이전트"
 
+msgid "Agent CLI"
+msgstr "에이전트 CLI"
+
 msgid "Agent Configs"
 msgstr "에이전트 설정"
 
@@ -2660,6 +2681,9 @@ msgstr "AI · 상태"
 
 msgid "AI assistants"
 msgstr "AI 어시스턴트"
+
+msgid "AI subscriptions & API keys"
+msgstr "AI 구독 및 API 키"
 
 msgid "Alert"
 msgstr "경고"
@@ -3610,6 +3634,9 @@ msgstr "자동"
 msgid "Auto (system)"
 msgstr "자동(시스템)"
 
+msgid "Auto / local"
+msgstr "자동 / 로컬"
+
 msgid "Auto Save"
 msgstr "자동 저장"
 
@@ -3817,6 +3844,9 @@ msgstr "이 호스트에서 새 worktree 워크스페이스가 만들어질 기�
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "{selectedHostName}에서 새 worktree를 만들 기본 디렉터리입니다."
+
+msgid "Base URL (optional)"
+msgstr "기본 URL(선택 사항)"
 
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
@@ -5488,6 +5518,9 @@ msgstr "커뮤니티"
 
 msgid "Compact now"
 msgstr "지금 압축"
+
+msgid "Companies"
+msgstr "회사"
 
 msgid "Company"
 msgstr "회사"
@@ -7291,6 +7324,15 @@ msgstr "작성자"
 msgid "Creator is {0}"
 msgstr "작성자: {0}"
 
+msgid "Credential profile not found for this harness"
+msgstr "이 CLI에 대한 자격 증명 프로필을 찾을 수 없습니다"
+
+msgid "Credential profile saved"
+msgstr "자격 증명 프로필이 저장됨"
+
+msgid "Credential type"
+msgstr "자격 증명 유형"
+
 msgid "Credentials stay on the server"
 msgstr "자격 증명은 서버에 보관됩니다"
 
@@ -7353,6 +7395,9 @@ msgstr "shadcn 세트를 넘어선 커스텀 컴포넌트"
 
 msgid "Custom contracts"
 msgstr "맞춤 계약"
+
+msgid "Custom endpoint"
+msgstr "사용자 지정 엔드포인트"
 
 msgid "Custom image"
 msgstr "사용자 지정 이미지"
@@ -7484,6 +7529,9 @@ msgstr "default · secondary · outline · ghost · link · destructive"
 msgid "Default branch"
 msgstr "기본 브랜치"
 
+msgid "Default companies are ready"
+msgstr "기본 회사가 준비되었습니다"
+
 msgid "Default effort"
 msgstr "기본 강도"
 
@@ -7492,6 +7540,9 @@ msgstr "이 호스트에서 새 worktree 워크스페이스의 기본 위치입�
 
 msgid "Default model"
 msgstr "기본 모델"
+
+msgid "Default profile per company and agent"
+msgstr "회사 및 에이전트별 기본 프로필"
 
 msgid "Default team for new tasks"
 msgstr "새 작업의 기본 팀"
@@ -7606,6 +7657,9 @@ msgstr "페이지 삭제"
 
 msgid "Delete permanently"
 msgstr "영구 삭제"
+
+msgid "Delete profile"
+msgstr "프로필 삭제"
 
 msgid "Delete project"
 msgstr "프로젝트 삭제"
@@ -8660,6 +8714,9 @@ msgstr "종료됨"
 
 msgid "Ending the call"
 msgstr "통화 종료 중"
+
+msgid "Endpoint only"
+msgstr "엔드포인트만"
 
 msgid "Ensure no regression"
 msgstr "회귀가 없는지 확인해 주세요"
@@ -13949,6 +14006,9 @@ msgstr "아직 비교가 없습니다."
 msgid "No contributors found."
 msgstr "기여자를 찾을 수 없습니다."
 
+msgid "No credential profiles yet. The agent CLI's local sign-in is used."
+msgstr "아직 자격 증명 프로필이 없습니다. 에이전트 CLI의 로컬 로그인이 사용됩니다."
+
 msgid "No credit card required."
 msgstr "신용카드가 필요 없습니다."
 
@@ -16411,8 +16471,14 @@ msgstr "사람"
 msgid "Personal"
 msgstr "개인"
 
+msgid "Personal (only me)"
+msgstr "개인(나만)"
+
 msgid "Personal account"
 msgstr "개인 계정"
+
+msgid "Personal keys stay private to you. Shared profiles can be assigned to one or more companies and bound to an agent CLI."
+msgstr "개인 키는 비공개로 유지됩니다. 공유 프로필은 하나 이상의 회사에 할당하고 에이전트 CLI에 바인딩할 수 있습니다."
 
 msgid "Personal to you"
 msgstr "나만 사용"
@@ -16962,6 +17028,9 @@ msgstr "생산성"
 
 msgid "Products"
 msgstr "제품"
+
+msgid "Profile name"
+msgstr "프로필 이름"
 
 msgid "Programmatic control"
 msgstr "프로그래밍 방식 제어"
@@ -19171,6 +19240,9 @@ msgstr "{name} 저장됨"
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "{name}을(를) 저장했지만 설정용 워크스페이스를 시작할 수 없습니다: {reason}"
 
+msgid "Saved encrypted; never shown again"
+msgstr "암호화되어 저장되며 다시 표시되지 않습니다"
+
 msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "환경 저장 완료"
@@ -19539,6 +19611,9 @@ msgstr "플러그인 검색 중"
 
 msgid "Secondary"
 msgstr "보조"
+
+msgid "Secret"
+msgstr "비밀 키"
 
 msgid "Secret Shift Lead"
 msgstr "비밀의 교대조장"
@@ -20185,6 +20260,9 @@ msgstr "Paradev로 가져올 수 있는 공유 테마 JSON 파일입니다."
 
 msgid "Shared version"
 msgstr "공유 버전"
+
+msgid "Shared with companies"
+msgstr "회사와 공유"
 
 msgid "Shared with everyone"
 msgstr "전체 공개로 공유됨"
@@ -21466,6 +21544,9 @@ msgstr "YouTube에서 구독하기"
 msgid "Subscription"
 msgstr "구독"
 
+msgid "Subscription / OAuth token"
+msgstr "구독 / OAuth 토큰"
+
 msgid "Success"
 msgstr "성공"
 
@@ -21547,6 +21628,9 @@ msgstr "지속성 · 30일 중 활동 일수"
 
 msgid "Switch account"
 msgstr "계정 전환"
+
+msgid "Switch company"
+msgstr "회사 전환"
 
 msgid "Switch from Orca to {companyName}"
 msgstr "Orca에서 {companyName}(으)로 전환"
@@ -22949,6 +23033,9 @@ msgstr "이 경로는 디렉터리입니다"
 msgid "This permanently removes the saved environment for everyone with access to it. Workspaces already running from it stay available."
 msgstr "저장된 환경이 접근 권한이 있는 모든 사용자에게서 영구적으로 제거됩니다. 이 환경에서 이미 실행 중인 워크스페이스는 계속 사용할 수 있습니다."
 
+msgid "This personal credential profile belongs to another user"
+msgstr "이 개인 자격 증명 프로필은 다른 사용자에게 속해 있습니다"
+
 msgid "This plan allows up to {limit} members and your organization has {members}. Remove members or choose Team."
 msgstr "이 플랜은 멤버를 {limit}명까지 허용하지만 조직에는 멤버가 {members}명 있습니다. 멤버를 제거하거나 Team을 선택하세요."
 
@@ -23011,6 +23098,9 @@ msgstr "이 일정은 유효하지 않습니다."
 
 msgid "This screen doesn't exist"
 msgstr "이 화면은 존재하지 않습니다"
+
+msgid "This shared profile is not assigned to this organization"
+msgstr "이 공유 프로필은 이 조직에 할당되지 않았습니다"
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "이 Slack 워크스페이스는 이미 {owner}이(가) 연결했습니다. 먼저 연결을 해제해 달라고 요청하세요."
@@ -24451,6 +24541,9 @@ msgstr "서브 에이전트 {name} 보는 중"
 msgid "Violence or harassment"
 msgstr "폭력 또는 괴롭힘"
 
+msgid "Visibility"
+msgstr "공개 범위"
+
 msgid "Visible to"
 msgstr "공개 대상"
 
@@ -24957,6 +25050,9 @@ msgstr "티켓에서 바로 작업"
 
 msgid "Work packages from your organization's OpenProject"
 msgstr "조직의 OpenProject 작업 패키지"
+
+msgid "Work subscription"
+msgstr "업무 구독"
 
 msgid "Work the action items from a call"
 msgstr "통화의 액션 아이템 처리"

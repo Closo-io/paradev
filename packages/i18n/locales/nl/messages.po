@@ -555,6 +555,10 @@ msgstr "{0} werkt eraan"
 msgid "{0} more. Refine your search"
 msgstr "Nog {0}. Verfijn je zoekopdracht"
 
+#. placeholder {0}: badge.needsInput
+msgid "{0} needs input"
+msgstr "{0} wacht op invoer"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -593,6 +597,10 @@ msgstr "Opties voor {0}"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0} projecten"
+
+#. placeholder {0}: badge.running
+msgid "{0} running"
+msgstr "{0} actief"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -637,6 +645,10 @@ msgstr "{0} bijgewerkt"
 #. placeholder {1}: right.name
 msgid "{0} vs {1}"
 msgstr "{0} tegen {1}"
+
+#. placeholder {0}: badge.needsInput
+msgid "{0} waiting"
+msgstr "{0} wachtend"
 
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
@@ -2292,6 +2304,9 @@ msgstr "Opmerking toevoegen"
 msgid "Add custom audio"
 msgstr "Eigen audio toevoegen"
 
+msgid "Add default companies"
+msgstr "Standaardbedrijven toevoegen"
+
 msgid "Add description..."
 msgstr "Beschrijving toevoegen..."
 
@@ -2349,6 +2364,9 @@ msgstr "Plugins toevoegen"
 
 msgid "Add port"
 msgstr "Poort toevoegen"
+
+msgid "Add profile"
+msgstr "Profiel toevoegen"
 
 msgid "Add project"
 msgstr "Project toevoegen"
@@ -2528,6 +2546,9 @@ msgstr "Ten opzichte van main"
 msgid "Agent"
 msgstr "Agent"
 
+msgid "Agent CLI"
+msgstr "Agent-CLI"
+
 msgid "Agent Configs"
 msgstr "Agentconfiguraties"
 
@@ -2660,6 +2681,9 @@ msgstr "AI · Status"
 
 msgid "AI assistants"
 msgstr "AI-assistenten"
+
+msgid "AI subscriptions & API keys"
+msgstr "AI-abonnementen en API-sleutels"
 
 msgid "Alert"
 msgstr "Alert"
@@ -3610,6 +3634,9 @@ msgstr "Automatisch"
 msgid "Auto (system)"
 msgstr "Automatisch (systeem)"
 
+msgid "Auto / local"
+msgstr "Auto / lokaal"
+
 msgid "Auto Save"
 msgstr "Automatisch opslaan"
 
@@ -3817,6 +3844,9 @@ msgstr "Basismap voor nieuwe worktree-werkruimtes op deze host."
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Basismap voor nieuwe worktrees op {selectedHostName}."
+
+msgid "Base URL (optional)"
+msgstr "Basis-URL (optioneel)"
 
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
@@ -5488,6 +5518,9 @@ msgstr "Community"
 
 msgid "Compact now"
 msgstr "Nu comprimeren"
+
+msgid "Companies"
+msgstr "Bedrijven"
 
 msgid "Company"
 msgstr "Bedrijf"
@@ -7291,6 +7324,15 @@ msgstr "Maker"
 msgid "Creator is {0}"
 msgstr "Maker: {0}"
 
+msgid "Credential profile not found for this harness"
+msgstr "Inlogprofiel niet gevonden voor deze CLI"
+
+msgid "Credential profile saved"
+msgstr "Inlogprofiel opgeslagen"
+
+msgid "Credential type"
+msgstr "Type inloggegevens"
+
 msgid "Credentials stay on the server"
 msgstr "Inloggegevens blijven op de server"
 
@@ -7353,6 +7395,9 @@ msgstr "Eigen componenten buiten de shadcn-set"
 
 msgid "Custom contracts"
 msgstr "Maatwerkcontracten"
+
+msgid "Custom endpoint"
+msgstr "Aangepast endpoint"
 
 msgid "Custom image"
 msgstr "Eigen afbeelding"
@@ -7484,6 +7529,9 @@ msgstr "default · secondary · outline · ghost · link · destructive"
 msgid "Default branch"
 msgstr "Standaardbranch"
 
+msgid "Default companies are ready"
+msgstr "Standaardbedrijven zijn klaar"
+
 msgid "Default effort"
 msgstr "Standaard-effort"
 
@@ -7492,6 +7540,9 @@ msgstr "Standaardlocatie voor nieuwe worktree-werkruimtes op deze host."
 
 msgid "Default model"
 msgstr "Standaardmodel"
+
+msgid "Default profile per company and agent"
+msgstr "Standaardprofiel per bedrijf en agent"
 
 msgid "Default team for new tasks"
 msgstr "Standaardteam voor nieuwe taken"
@@ -7606,6 +7657,9 @@ msgstr "Pagina verwijderen"
 
 msgid "Delete permanently"
 msgstr "Definitief verwijderen"
+
+msgid "Delete profile"
+msgstr "Profiel verwijderen"
 
 msgid "Delete project"
 msgstr "Project verwijderen"
@@ -8660,6 +8714,9 @@ msgstr "Beëindigd"
 
 msgid "Ending the call"
 msgstr "Gesprek wordt beëindigd"
+
+msgid "Endpoint only"
+msgstr "Alleen endpoint"
 
 msgid "Ensure no regression"
 msgstr "Zorg dat er geen regressie is"
@@ -13949,6 +14006,9 @@ msgstr "Nog geen vergelijkingen."
 msgid "No contributors found."
 msgstr "Geen contributors gevonden."
 
+msgid "No credential profiles yet. The agent CLI's local sign-in is used."
+msgstr "Nog geen inlogprofielen. De lokale aanmelding van de agent-CLI wordt gebruikt."
+
 msgid "No credit card required."
 msgstr "Geen creditcard nodig."
 
@@ -16411,8 +16471,14 @@ msgstr "Persoon"
 msgid "Personal"
 msgstr "Persoonlijk"
 
+msgid "Personal (only me)"
+msgstr "Persoonlijk (alleen ik)"
+
 msgid "Personal account"
 msgstr "Persoonlijk account"
+
+msgid "Personal keys stay private to you. Shared profiles can be assigned to one or more companies and bound to an agent CLI."
+msgstr "Persoonlijke sleutels blijven privé. Gedeelde profielen kunnen aan een of meer bedrijven worden toegewezen en aan een agent-CLI worden gekoppeld."
 
 msgid "Personal to you"
 msgstr "Alleen voor jou"
@@ -16962,6 +17028,9 @@ msgstr "Productiviteit"
 
 msgid "Products"
 msgstr "Producten"
+
+msgid "Profile name"
+msgstr "Profielnaam"
 
 msgid "Programmatic control"
 msgstr "Programmatische besturing"
@@ -19171,6 +19240,9 @@ msgstr "{name} opgeslagen"
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "{name} opgeslagen, maar de setup-workspace kon niet starten: {reason}"
 
+msgid "Saved encrypted; never shown again"
+msgstr "Versleuteld opgeslagen; nooit meer weergegeven"
+
 msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "Omgeving opgeslagen"
@@ -19539,6 +19611,9 @@ msgstr "Plug-ins doorzoeken"
 
 msgid "Secondary"
 msgstr "Secundair"
+
+msgid "Secret"
+msgstr "Geheim"
 
 msgid "Secret Shift Lead"
 msgstr "Geheime Ploegleider"
@@ -20185,6 +20260,9 @@ msgstr "Gedeelde thema-JSON-bestanden die je in Paradev kunt importeren."
 
 msgid "Shared version"
 msgstr "Gedeelde versie"
+
+msgid "Shared with companies"
+msgstr "Gedeeld met bedrijven"
 
 msgid "Shared with everyone"
 msgstr "Gedeeld met iedereen"
@@ -21466,6 +21544,9 @@ msgstr "Abonneer op YouTube"
 msgid "Subscription"
 msgstr "Abonnement"
 
+msgid "Subscription / OAuth token"
+msgstr "Abonnement / OAuth-token"
+
 msgid "Success"
 msgstr "Geslaagd"
 
@@ -21547,6 +21628,9 @@ msgstr "Continuïteit · actieve dagen van 30"
 
 msgid "Switch account"
 msgstr "Van account wisselen"
+
+msgid "Switch company"
+msgstr "Wissel van bedrijf"
 
 msgid "Switch from Orca to {companyName}"
 msgstr "Stap over van Orca naar {companyName}"
@@ -22949,6 +23033,9 @@ msgstr "Dit pad is een map"
 msgid "This permanently removes the saved environment for everyone with access to it. Workspaces already running from it stay available."
 msgstr "De opgeslagen omgeving wordt definitief verwijderd voor iedereen met toegang. Werkruimten die er al vanaf draaien, blijven beschikbaar."
 
+msgid "This personal credential profile belongs to another user"
+msgstr "Dit persoonlijke inlogprofiel behoort toe aan een andere gebruiker"
+
 msgid "This plan allows up to {limit} members and your organization has {members}. Remove members or choose Team."
 msgstr "Dit abonnement staat maximaal {limit} leden toe en je organisatie heeft er {members}. Verwijder leden of kies Team."
 
@@ -23011,6 +23098,9 @@ msgstr "Dit schema is niet geldig."
 
 msgid "This screen doesn't exist"
 msgstr "Dit scherm bestaat niet"
+
+msgid "This shared profile is not assigned to this organization"
+msgstr "Dit gedeelde profiel is niet toegewezen aan deze organisatie"
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Deze Slack-werkruimte is al gekoppeld door {owner}. Vraag hen om eerst los te koppelen."
@@ -24451,6 +24541,9 @@ msgstr "Je bekijkt subagent {name}"
 msgid "Violence or harassment"
 msgstr "Geweld of intimidatie"
 
+msgid "Visibility"
+msgstr "Zichtbaarheid"
+
 msgid "Visible to"
 msgstr "Zichtbaar voor"
 
@@ -24957,6 +25050,9 @@ msgstr "Werken vanuit tickets"
 
 msgid "Work packages from your organization's OpenProject"
 msgstr "Werkitems uit het OpenProject van je organisatie"
+
+msgid "Work subscription"
+msgstr "Werkabonnement"
 
 msgid "Work the action items from a call"
 msgstr "Werk de actiepunten uit een gesprek af"

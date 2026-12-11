@@ -3,6 +3,7 @@ import { dirname, join } from "node:path";
 import { presetForAcpHarness } from "@superset/chat/core";
 import type { HarnessFactory } from "@superset/chat-runtime";
 import type { HostDb } from "../db";
+import type { ApiClient } from "../types";
 import { ACP_HARNESSES } from "./acpCatalogue";
 import { resolveAgentCli } from "./agentCli";
 import { buildChatAgentEnv } from "./agentEnv";
@@ -26,6 +27,7 @@ export async function resolveAcpLaunch(
 	options: Parameters<HarnessFactory>[0],
 	projectId?: string,
 	signal?: AbortSignal,
+	api?: ApiClient,
 ) {
 	const entry = ACP_HARNESSES[options.harness];
 	if (!entry) throw new Error("Unsupported ACP harness");
@@ -44,6 +46,7 @@ export async function resolveAcpLaunch(
 				terminalId: options.terminalId,
 				agentConfigId: options.agentConfigId,
 				presetId: presetForAcpHarness(options.harness) ?? entry.binary,
+				api,
 			}),
 	});
 	const env = withEnvDefaults(cli.env, entry.envDefaults);

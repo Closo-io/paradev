@@ -4,7 +4,9 @@ import { syncCustomerName } from "@superset/auth/stripe";
 import { db } from "@superset/db/client";
 import { taskTrackerEnum } from "@superset/db/enums";
 import {
+	chatSessions,
 	members,
+	organizationProfiles,
 	organizations,
 	taskSequences,
 	teamMembers,
@@ -22,8 +24,14 @@ import {
 	findOrgMembership,
 } from "@superset/db/utils";
 import { canRemoveMember, type OrganizationRole } from "@superset/shared/auth";
+import {
+	computeOrgActivityBadge,
+	DEFAULT_COMPANY_SEEDS,
+	grayThemeCss,
+} from "@superset/shared/company-workspaces";
+import { CLOSO_DEFAULT_PROFILE } from "@superset/shared/organization-profile";
 import { TRPCError, type TRPCRouterRecord } from "@trpc/server";
-import { and, desc, eq, isNull, ne, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, ne, sql } from "drizzle-orm";
 import { z } from "zod";
 import { withAuthUserErrors } from "../../lib/auth-user-error";
 import { isMember, organizationOrFirst } from "../../lib/cloud-guards";
@@ -746,6 +754,136 @@ export const organizationRouter = {
 				cleanup: countEffects(cleanup),
 			};
 		}),
+
+	activitySummary: personProcedure.query(async ({ ctx }) => {
+		const userId = ctx.session.user.id;
+		const memberships = await db
+			.select({ organizationId: members.organizationId })
+			.from(members)
+			.where(eq(members.userId, userId));
+		if (memberships.length === 0) return { summaries: {} };
+
+		const rows = await db
+			.select({
+				organizationId: chatSessions.organizationId,
+				id: chatSessions.id,
+				status: chatSessions.status,
+			})
+			.from(chatSessions)
+			.where(
+				and(
+					eq(chatSessions.createdBy, userId),
+					inArray(
+						chatSessions.organizationId,
+						memberships.map((row) => row.organizationId),
+					),
+				),
+			);
+
+		const byOrg = new Map<
+			string,
+			Array<{ sessionId: string; status: string }>
+		>();
+		for (const row of rows) {
+			const list = byOrg.get(row.organizationId) ?? [];
+			list.push({ sessionId: row.id, status: row.status ?? "idle" });
+			byOrg.set(row.organizationId, list);
+		}
+		const summaries: Record<
+			string,
+			ReturnType<typeof computeOrgActivityBadge>
+		> = {};
+		for (const { organizationId } of memberships) {
+			summaries[organizationId] = computeOrgActivityBadge(
+				byOrg.get(organizationId) ?? [],
+			);
+		}
+		return { summaries };
+	}),
+
+	seedDefaults: personProcedure.mutation(async ({ ctx }) => {
+		const userId = ctx.session.user.id;
+		const existingMemberships = await db
+			.select({
+				organizationId: members.organizationId,
+				slug: organizations.slug,
+			})
+			.from(members)
+			.innerJoin(organizations, eq(organizations.id, members.organizationId))
+			.where(eq(members.userId, userId));
+		const existingSlugs = new Set(existingMemberships.map((row) => row.slug));
+
+		for (const seed of DEFAULT_COMPANY_SEEDS) {
+			if (existingSlugs.has(seed.slug)) continue;
+			const taken = await db.query.organizations.findFirst({
+				where: eq(organizations.slug, seed.slug),
+				columns: { id: true },
+			});
+			if (taken) continue;
+			const [created] = await db
+				.insert(organizations)
+				.values({
+					name: seed.name,
+					slug: seed.slug,
+					taskTracker: seed.taskTracker,
+				})
+				.returning({ id: organizations.id });
+			if (!created) continue;
+			await db.insert(members).values({
+				organizationId: created.id,
+				userId,
+				role: "owner",
+			});
+			if (seed.useClosoTheme) {
+				await db.insert(organizationProfiles).values({
+					organizationId: created.id,
+					...CLOSO_DEFAULT_PROFILE,
+					updatedByUserId: userId,
+				});
+			} else if (
+				seed.grayTheme &&
+				CLOSO_DEFAULT_PROFILE.themes.light &&
+				CLOSO_DEFAULT_PROFILE.themes.dark
+			) {
+				const grayCss = grayThemeCss();
+				const { light: closoLight, dark: closoDark } =
+					CLOSO_DEFAULT_PROFILE.themes;
+				await db.insert(organizationProfiles).values({
+					organizationId: created.id,
+					themes: {
+						light: {
+							id: "personal-gray-light",
+							name: "Personal Gray Light",
+							type: "light",
+							ui: {
+								...closoLight.ui,
+								primary: "#6b7280",
+								ring: "#9ca3af",
+								sidebarPrimary: "#6b7280",
+								accent: "#f3f4f6",
+							},
+							css: grayCss,
+						},
+						dark: {
+							id: "personal-gray-dark",
+							name: "Personal Gray Dark",
+							type: "dark",
+							ui: {
+								...closoDark.ui,
+								primary: "#9ca3af",
+								ring: "#6b7280",
+								sidebarPrimary: "#9ca3af",
+								accent: "#27272a",
+							},
+							css: grayCss,
+						},
+					},
+					updatedByUserId: userId,
+				});
+			}
+		}
+		return { seeded: true };
+	}),
 
 	updateMemberRole: personProcedure
 		.input(

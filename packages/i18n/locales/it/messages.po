@@ -555,6 +555,10 @@ msgstr "{0} ci sta lavorando"
 msgid "{0} more. Refine your search"
 msgstr "Altri {0}. Affina la ricerca"
 
+#. placeholder {0}: badge.needsInput
+msgid "{0} needs input"
+msgstr "{0} in attesa di input"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -593,6 +597,10 @@ msgstr "Opzioni di {0}"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0} progetti"
+
+#. placeholder {0}: badge.running
+msgid "{0} running"
+msgstr "{0} in esecuzione"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -637,6 +645,10 @@ msgstr "{0} aggiornato"
 #. placeholder {1}: right.name
 msgid "{0} vs {1}"
 msgstr "{0} contro {1}"
+
+#. placeholder {0}: badge.needsInput
+msgid "{0} waiting"
+msgstr "{0} in attesa"
 
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
@@ -2292,6 +2304,9 @@ msgstr "Aggiungi un commento"
 msgid "Add custom audio"
 msgstr "Aggiungi un audio personalizzato"
 
+msgid "Add default companies"
+msgstr "Aggiungi aziende predefinite"
+
 msgid "Add description..."
 msgstr "Aggiungi una descrizione..."
 
@@ -2349,6 +2364,9 @@ msgstr "Aggiungi plugin"
 
 msgid "Add port"
 msgstr "Aggiungi porta"
+
+msgid "Add profile"
+msgstr "Aggiungi profilo"
 
 msgid "Add project"
 msgstr "Aggiungi progetto"
@@ -2528,6 +2546,9 @@ msgstr "Rispetto a main"
 msgid "Agent"
 msgstr "Agente"
 
+msgid "Agent CLI"
+msgstr "CLI dell'agente"
+
 msgid "Agent Configs"
 msgstr "Configurazioni degli agenti"
 
@@ -2660,6 +2681,9 @@ msgstr "AI · Stato"
 
 msgid "AI assistants"
 msgstr "Assistenti IA"
+
+msgid "AI subscriptions & API keys"
+msgstr "Abbonamenti AI e chiavi API"
 
 msgid "Alert"
 msgstr "Alert"
@@ -3610,6 +3634,9 @@ msgstr "Auto"
 msgid "Auto (system)"
 msgstr "Auto (sistema)"
 
+msgid "Auto / local"
+msgstr "Auto / locale"
+
 msgid "Auto Save"
 msgstr "Salvataggio automatico"
 
@@ -3817,6 +3844,9 @@ msgstr "Directory di base per i nuovi workspace worktree su questo host."
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Directory di base per i nuovi worktree su {selectedHostName}."
+
+msgid "Base URL (optional)"
+msgstr "URL di base (opzionale)"
 
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
@@ -5488,6 +5518,9 @@ msgstr "Community"
 
 msgid "Compact now"
 msgstr "Compatta ora"
+
+msgid "Companies"
+msgstr "Aziende"
 
 msgid "Company"
 msgstr "Azienda"
@@ -7291,6 +7324,15 @@ msgstr "Creatore"
 msgid "Creator is {0}"
 msgstr "Creatore: {0}"
 
+msgid "Credential profile not found for this harness"
+msgstr "Profilo credenziali non trovato per questa CLI"
+
+msgid "Credential profile saved"
+msgstr "Profilo credenziali salvato"
+
+msgid "Credential type"
+msgstr "Tipo di credenziali"
+
 msgid "Credentials stay on the server"
 msgstr "Le credenziali restano sul server"
 
@@ -7353,6 +7395,9 @@ msgstr "Componenti personalizzati oltre al set shadcn"
 
 msgid "Custom contracts"
 msgstr "Contratti personalizzati"
+
+msgid "Custom endpoint"
+msgstr "Endpoint personalizzato"
 
 msgid "Custom image"
 msgstr "Immagine personalizzata"
@@ -7484,6 +7529,9 @@ msgstr "default · secondary · outline · ghost · link · destructive"
 msgid "Default branch"
 msgstr "Branch predefinito"
 
+msgid "Default companies are ready"
+msgstr "Le aziende predefinite sono pronte"
+
 msgid "Default effort"
 msgstr "Effort predefinito"
 
@@ -7492,6 +7540,9 @@ msgstr "Posizione predefinita per i nuovi workspace worktree su questo host."
 
 msgid "Default model"
 msgstr "Modello predefinito"
+
+msgid "Default profile per company and agent"
+msgstr "Profilo predefinito per azienda e agente"
 
 msgid "Default team for new tasks"
 msgstr "Team predefinito per i nuovi task"
@@ -7606,6 +7657,9 @@ msgstr "Elimina la pagina"
 
 msgid "Delete permanently"
 msgstr "Elimina definitivamente"
+
+msgid "Delete profile"
+msgstr "Elimina profilo"
 
 msgid "Delete project"
 msgstr "Elimina il progetto"
@@ -8660,6 +8714,9 @@ msgstr "Terminata"
 
 msgid "Ending the call"
 msgstr "Chiusura della chiamata"
+
+msgid "Endpoint only"
+msgstr "Solo endpoint"
 
 msgid "Ensure no regression"
 msgstr "Assicurati che non ci siano regressioni"
@@ -13949,6 +14006,9 @@ msgstr "Ancora nessun confronto."
 msgid "No contributors found."
 msgstr "Nessun contributore trovato."
 
+msgid "No credential profiles yet. The agent CLI's local sign-in is used."
+msgstr "Nessun profilo credenziali. Viene usato l'accesso locale della CLI dell'agente."
+
 msgid "No credit card required."
 msgstr "Nessuna carta di credito richiesta."
 
@@ -16411,8 +16471,14 @@ msgstr "Persona"
 msgid "Personal"
 msgstr "Personale"
 
+msgid "Personal (only me)"
+msgstr "Personale (solo io)"
+
 msgid "Personal account"
 msgstr "Account personale"
+
+msgid "Personal keys stay private to you. Shared profiles can be assigned to one or more companies and bound to an agent CLI."
+msgstr "Le chiavi personali restano private. I profili condivisi possono essere assegnati a una o più aziende e collegati a una CLI di agente."
 
 msgid "Personal to you"
 msgstr "Solo per te"
@@ -16962,6 +17028,9 @@ msgstr "Produttività"
 
 msgid "Products"
 msgstr "Prodotti"
+
+msgid "Profile name"
+msgstr "Nome del profilo"
 
 msgid "Programmatic control"
 msgstr "Controllo programmatico"
@@ -19171,6 +19240,9 @@ msgstr "{name} salvato"
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "{name} salvato, ma non è stato possibile avviare il workspace di configurazione: {reason}"
 
+msgid "Saved encrypted; never shown again"
+msgstr "Salvato crittografato; non viene mai più mostrato"
+
 msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "Ambiente salvato"
@@ -19539,6 +19611,9 @@ msgstr "Ricerca dei plugin"
 
 msgid "Secondary"
 msgstr "Secondario"
+
+msgid "Secret"
+msgstr "Segreto"
 
 msgid "Secret Shift Lead"
 msgstr "Caposquadra Segreto"
@@ -20185,6 +20260,9 @@ msgstr "File JSON di temi condivisi che puoi importare in Paradev."
 
 msgid "Shared version"
 msgstr "Versione condivisa"
+
+msgid "Shared with companies"
+msgstr "Condiviso con aziende"
 
 msgid "Shared with everyone"
 msgstr "Condivisa con tutti"
@@ -21466,6 +21544,9 @@ msgstr "Iscriviti su YouTube"
 msgid "Subscription"
 msgstr "Abbonamento"
 
+msgid "Subscription / OAuth token"
+msgstr "Abbonamento / token OAuth"
+
 msgid "Success"
 msgstr "Riuscito"
 
@@ -21547,6 +21628,9 @@ msgstr "Costanza · giorni attivi su 30"
 
 msgid "Switch account"
 msgstr "Cambia account"
+
+msgid "Switch company"
+msgstr "Cambia azienda"
 
 msgid "Switch from Orca to {companyName}"
 msgstr "Passa da Orca a {companyName}"
@@ -22949,6 +23033,9 @@ msgstr "Questo percorso è una directory"
 msgid "This permanently removes the saved environment for everyone with access to it. Workspaces already running from it stay available."
 msgstr "L’ambiente salvato verrà rimosso definitivamente per tutti coloro che vi hanno accesso. I workspace già in esecuzione da esso restano disponibili."
 
+msgid "This personal credential profile belongs to another user"
+msgstr "Questo profilo credenziali personale appartiene a un altro utente"
+
 msgid "This plan allows up to {limit} members and your organization has {members}. Remove members or choose Team."
 msgstr "Questo piano consente fino a {limit} membri e la tua organizzazione ne ha {members}. Rimuovi dei membri o scegli Team."
 
@@ -23011,6 +23098,9 @@ msgstr "Questa pianificazione non è valida."
 
 msgid "This screen doesn't exist"
 msgstr "Questa schermata non esiste"
+
+msgid "This shared profile is not assigned to this organization"
+msgstr "Questo profilo condiviso non è assegnato a questa organizzazione"
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Questo workspace Slack è già collegato da {owner}. Chiedi di scollegarlo prima."
@@ -24451,6 +24541,9 @@ msgstr "Stai visualizzando il sottoagente {name}"
 msgid "Violence or harassment"
 msgstr "Violenza o molestie"
 
+msgid "Visibility"
+msgstr "Visibilità"
+
 msgid "Visible to"
 msgstr "Visibile a"
 
@@ -24957,6 +25050,9 @@ msgstr "Lavora dai ticket"
 
 msgid "Work packages from your organization's OpenProject"
 msgstr "Pacchetti di lavoro dal tuo OpenProject"
+
+msgid "Work subscription"
+msgstr "Abbonamento di lavoro"
 
 msgid "Work the action items from a call"
 msgstr "Lavora sulle azioni emerse da una call"

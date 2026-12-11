@@ -555,6 +555,10 @@ msgstr "{0} sedang mengerjakannya"
 msgid "{0} more. Refine your search"
 msgstr "{0} lagi. Persempit pencarian Anda"
 
+#. placeholder {0}: badge.needsInput
+msgid "{0} needs input"
+msgstr "{0} butuh input"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -593,6 +597,10 @@ msgstr "Opsi {0}"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0} proyek"
+
+#. placeholder {0}: badge.running
+msgid "{0} running"
+msgstr "{0} berjalan"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -637,6 +645,10 @@ msgstr "{0} diperbarui"
 #. placeholder {1}: right.name
 msgid "{0} vs {1}"
 msgstr "{0} melawan {1}"
+
+#. placeholder {0}: badge.needsInput
+msgid "{0} waiting"
+msgstr "{0} menunggu"
 
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
@@ -2292,6 +2304,9 @@ msgstr "Tambah komentar"
 msgid "Add custom audio"
 msgstr "Tambah audio kustom"
 
+msgid "Add default companies"
+msgstr "Tambah perusahaan default"
+
 msgid "Add description..."
 msgstr "Tambah deskripsi..."
 
@@ -2349,6 +2364,9 @@ msgstr "Tambahkan plugin"
 
 msgid "Add port"
 msgstr "Tambah port"
+
+msgid "Add profile"
+msgstr "Tambah profil"
 
 msgid "Add project"
 msgstr "Tambah proyek"
@@ -2528,6 +2546,9 @@ msgstr "Terhadap Main"
 msgid "Agent"
 msgstr "Agen"
 
+msgid "Agent CLI"
+msgstr "CLI agen"
+
 msgid "Agent Configs"
 msgstr "Konfigurasi Agen"
 
@@ -2660,6 +2681,9 @@ msgstr "AI · Status"
 
 msgid "AI assistants"
 msgstr "Asisten AI"
+
+msgid "AI subscriptions & API keys"
+msgstr "Langganan AI & kunci API"
 
 msgid "Alert"
 msgstr "Alert"
@@ -3610,6 +3634,9 @@ msgstr "Otomatis"
 msgid "Auto (system)"
 msgstr "Otomatis (sistem)"
 
+msgid "Auto / local"
+msgstr "Otomatis / lokal"
+
 msgid "Auto Save"
 msgstr "Simpan Otomatis"
 
@@ -3817,6 +3844,9 @@ msgstr "Direktori dasar untuk workspace worktree baru di host ini."
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Direktori dasar untuk worktree baru di {selectedHostName}."
+
+msgid "Base URL (optional)"
+msgstr "URL dasar (opsional)"
 
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
@@ -5488,6 +5518,9 @@ msgstr "Komunitas"
 
 msgid "Compact now"
 msgstr "Padatkan sekarang"
+
+msgid "Companies"
+msgstr "Perusahaan"
 
 msgid "Company"
 msgstr "Perusahaan"
@@ -7291,6 +7324,15 @@ msgstr "Pembuat"
 msgid "Creator is {0}"
 msgstr "Pembuat: {0}"
 
+msgid "Credential profile not found for this harness"
+msgstr "Profil kredensial tidak ditemukan untuk CLI ini"
+
+msgid "Credential profile saved"
+msgstr "Profil kredensial disimpan"
+
+msgid "Credential type"
+msgstr "Jenis kredensial"
+
 msgid "Credentials stay on the server"
 msgstr "Kredensial tetap di server"
 
@@ -7353,6 +7395,9 @@ msgstr "Komponen kustom di luar set shadcn"
 
 msgid "Custom contracts"
 msgstr "Kontrak khusus"
+
+msgid "Custom endpoint"
+msgstr "Endpoint kustom"
 
 msgid "Custom image"
 msgstr "Gambar kustom"
@@ -7484,6 +7529,9 @@ msgstr "default · secondary · outline · ghost · link · destructive"
 msgid "Default branch"
 msgstr "Branch default"
 
+msgid "Default companies are ready"
+msgstr "Perusahaan default siap"
+
 msgid "Default effort"
 msgstr "Effort bawaan"
 
@@ -7492,6 +7540,9 @@ msgstr "Lokasi bawaan untuk workspace worktree baru di host ini."
 
 msgid "Default model"
 msgstr "Model bawaan"
+
+msgid "Default profile per company and agent"
+msgstr "Profil default per perusahaan dan agen"
 
 msgid "Default team for new tasks"
 msgstr "Tim bawaan untuk tugas baru"
@@ -7606,6 +7657,9 @@ msgstr "Hapus halaman"
 
 msgid "Delete permanently"
 msgstr "Hapus permanen"
+
+msgid "Delete profile"
+msgstr "Hapus profil"
 
 msgid "Delete project"
 msgstr "Hapus proyek"
@@ -8660,6 +8714,9 @@ msgstr "Berakhir"
 
 msgid "Ending the call"
 msgstr "Mengakhiri panggilan"
+
+msgid "Endpoint only"
+msgstr "Hanya endpoint"
 
 msgid "Ensure no regression"
 msgstr "Pastikan tidak ada regresi"
@@ -13949,6 +14006,9 @@ msgstr "Belum ada perbandingan."
 msgid "No contributors found."
 msgstr "Tidak ada kontributor ditemukan."
 
+msgid "No credential profiles yet. The agent CLI's local sign-in is used."
+msgstr "Belum ada profil kredensial. Login lokal CLI agen digunakan."
+
 msgid "No credit card required."
 msgstr "Tanpa kartu kredit."
 
@@ -16411,8 +16471,14 @@ msgstr "Orang"
 msgid "Personal"
 msgstr "Pribadi"
 
+msgid "Personal (only me)"
+msgstr "Pribadi (hanya saya)"
+
 msgid "Personal account"
 msgstr "Akun pribadi"
+
+msgid "Personal keys stay private to you. Shared profiles can be assigned to one or more companies and bound to an agent CLI."
+msgstr "Kunci pribadi tetap privat. Profil bersama dapat ditetapkan ke satu atau lebih perusahaan dan diikat ke CLI agen."
 
 msgid "Personal to you"
 msgstr "Khusus untuk Anda"
@@ -16962,6 +17028,9 @@ msgstr "Produktivitas"
 
 msgid "Products"
 msgstr "Produk"
+
+msgid "Profile name"
+msgstr "Nama profil"
 
 msgid "Programmatic control"
 msgstr "Kontrol terprogram"
@@ -19171,6 +19240,9 @@ msgstr "{name} disimpan"
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "{name} disimpan, tetapi workspace penyiapannya tidak dapat dimulai: {reason}"
 
+msgid "Saved encrypted; never shown again"
+msgstr "Disimpan terenkripsi; tidak pernah ditampilkan lagi"
+
 msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "Environment disimpan"
@@ -19539,6 +19611,9 @@ msgstr "Mencari plugin"
 
 msgid "Secondary"
 msgstr "Secondary"
+
+msgid "Secret"
+msgstr "Rahasia"
 
 msgid "Secret Shift Lead"
 msgstr "Ketua Shift Rahasia"
@@ -20185,6 +20260,9 @@ msgstr "File JSON tema bersama yang bisa Anda impor ke Paradev."
 
 msgid "Shared version"
 msgstr "Versi yang dibagikan"
+
+msgid "Shared with companies"
+msgstr "Dibagikan dengan perusahaan"
 
 msgid "Shared with everyone"
 msgstr "Dibagikan ke semua orang"
@@ -21466,6 +21544,9 @@ msgstr "Berlangganan di YouTube"
 msgid "Subscription"
 msgstr "Langganan"
 
+msgid "Subscription / OAuth token"
+msgstr "Langganan / token OAuth"
+
 msgid "Success"
 msgstr "Berhasil"
 
@@ -21547,6 +21628,9 @@ msgstr "Konsistensi · hari aktif dari 30"
 
 msgid "Switch account"
 msgstr "Ganti akun"
+
+msgid "Switch company"
+msgstr "Ganti perusahaan"
 
 msgid "Switch from Orca to {companyName}"
 msgstr "Beralih dari Orca ke {companyName}"
@@ -22949,6 +23033,9 @@ msgstr "Path ini adalah direktori"
 msgid "This permanently removes the saved environment for everyone with access to it. Workspaces already running from it stay available."
 msgstr "Ini menghapus environment tersimpan secara permanen untuk semua orang yang memiliki akses. Workspace yang sudah berjalan darinya tetap tersedia."
 
+msgid "This personal credential profile belongs to another user"
+msgstr "Profil kredensial pribadi ini milik pengguna lain"
+
 msgid "This plan allows up to {limit} members and your organization has {members}. Remove members or choose Team."
 msgstr "Paket ini mengizinkan hingga {limit} anggota dan organisasi Anda memiliki {members} anggota. Hapus anggota atau pilih Team."
 
@@ -23011,6 +23098,9 @@ msgstr "Jadwal ini tidak valid."
 
 msgid "This screen doesn't exist"
 msgstr "Layar ini tidak ada"
+
+msgid "This shared profile is not assigned to this organization"
+msgstr "Profil bersama ini tidak ditetapkan ke organisasi ini"
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Workspace Slack ini sudah terhubung oleh {owner}. Minta mereka memutuskannya dulu."
@@ -24451,6 +24541,9 @@ msgstr "Melihat subagen {name}"
 msgid "Violence or harassment"
 msgstr "Kekerasan atau pelecehan"
 
+msgid "Visibility"
+msgstr "Visibilitas"
+
 msgid "Visible to"
 msgstr "Terlihat oleh"
 
@@ -24957,6 +25050,9 @@ msgstr "Bekerja dari tiket"
 
 msgid "Work packages from your organization's OpenProject"
 msgstr "Paket kerja dari OpenProject organisasi Anda"
+
+msgid "Work subscription"
+msgstr "Langganan kerja"
 
 msgid "Work the action items from a call"
 msgstr "Kerjakan tindak lanjut dari panggilan"

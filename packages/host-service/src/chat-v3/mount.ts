@@ -75,6 +75,7 @@ function harnessRegistry(
 	db: HostDb,
 	agents: ChatAgentBridge | undefined,
 	resolveAttachment: ResolveAttachment,
+	api?: ApiClient,
 ): HarnessRegistry {
 	const entries: [string, HarnessFactory][] = [
 		[
@@ -94,6 +95,7 @@ function harnessRegistry(
 									terminalId: options.terminalId,
 									agentConfigId: options.agentConfigId,
 									presetId: "claude",
+									api,
 								}),
 						});
 						return {
@@ -121,13 +123,14 @@ function harnessRegistry(
 									terminalId: options.terminalId,
 									agentConfigId: options.agentConfigId,
 									presetId: "codex",
+									api,
 								}),
 						});
 						return { command: cli.command, env: cli.env };
 					},
 				}),
 		],
-		...acpHarnessEntries(db, resolveAttachment, agents),
+		...acpHarnessEntries(db, resolveAttachment, agents, api),
 	];
 	return new Map(entries);
 }
@@ -220,6 +223,7 @@ export function createChatV3Mount(options: {
 					importCloud: (fileIds) => importCloudAttachments(options, fileIds),
 					report: reportAttachmentResolveFailure,
 				}),
+				options.api,
 			),
 			observer,
 			checkpoints: createGitCheckpoints(),
