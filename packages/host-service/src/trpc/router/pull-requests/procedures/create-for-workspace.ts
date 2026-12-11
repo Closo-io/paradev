@@ -9,12 +9,17 @@ import { protectedProcedure } from "../../../index";
 import { resolveWorktreePath } from "../../git/utils/resolve-worktree";
 import { actionRejectionError } from "../../github/github";
 import { resolveGithubRepo } from "../../workspace-creation/shared/project-helpers";
+import {
+	enforceOpenProjectPrPolicy,
+	postOpenProjectPrComment,
+} from "../utils/openproject-policy";
 
 const createInputSchema = z.object({
 	workspaceId: z.string(),
 	title: z.string().trim().min(1),
 	body: z.string().optional(),
 	draft: z.boolean().default(false),
+	openProjectComment: z.string().trim().min(1).optional(),
 });
 
 /**
@@ -68,6 +73,15 @@ export const createForWorkspace = protectedProcedure
 			});
 		}
 
+		const { taskId } = await enforceOpenProjectPrPolicy(ctx.api, {
+			title: input.title,
+			branch: head,
+			...(input.body ? { body: input.body } : {}),
+			...(input.openProjectComment
+				? { openProjectComment: input.openProjectComment }
+				: {}),
+		});
+
 		const repo = await resolveGithubRepo(ctx, workspace.projectId);
 		const octokit = await ctx.github();
 		let created: { number: number; html_url: string };
@@ -101,5 +115,14 @@ export const createForWorkspace = protectedProcedure
 				{ workspaceId: input.workspaceId, prNumber: created.number, error },
 			);
 		}
-		return { number: created.number, url: created.html_url };
+		const openProjectComment = await postOpenProjectPrComment(
+			ctx.api,
+			taskId,
+			input.openProjectComment,
+		);
+		return {
+			number: created.number,
+			url: created.html_url,
+			openProjectComment,
+		};
 	});

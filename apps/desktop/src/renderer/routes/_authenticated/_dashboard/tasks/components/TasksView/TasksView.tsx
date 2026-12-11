@@ -22,6 +22,7 @@ import {
 	type SelectedIssue,
 } from "./components/GitHubIssuesContent";
 import { LinearIssuesContent } from "./components/LinearIssuesContent";
+import { OpenProjectTasksContent } from "./components/OpenProjectTasksContent";
 import { TableContent } from "./components/TableContent";
 import {
 	type TabValue,
@@ -245,7 +246,7 @@ export function TasksView({
 		});
 	};
 
-	const navigateToType = (type: TaskSource, resetSearch: boolean) => {
+	const navigateToType = (type: TypeTab, resetSearch: boolean) => {
 		const nextSearch = resetSearch ? "" : searchQuery;
 		storeSetTypeTab(type);
 		cancelPendingSearchNavigation();
@@ -261,7 +262,7 @@ export function TasksView({
 	};
 
 	const handleTaskSourceChange = (source: TaskSource) => {
-		navigateToType(source, true);
+		navigateToType(source === "issues" ? "issues" : "tasks", true);
 	};
 
 	const handleProjectFiltersChange = (projects: string[]) => {
@@ -335,9 +336,12 @@ export function TasksView({
 		? "issues"
 		: taskTracker === "linear"
 			? "linear"
-			: "tasks";
+			: taskTracker === "openproject"
+				? "openproject"
+				: "tasks";
 	const showTasks = taskSource === "tasks";
 	const showLinear = taskSource === "linear";
+	const showOpenProject = taskSource === "openproject";
 
 	if (!showIssues && !taskTracker) {
 		return <div className="flex-1" />;
@@ -346,6 +350,7 @@ export function TasksView({
 	return (
 		<div className="flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden">
 			<TasksTopBar
+				taskTracker={taskTracker ?? "superset"}
 				currentTab={currentTab}
 				onTabChange={handleTabChange}
 				searchQuery={searchQuery}
@@ -403,6 +408,9 @@ export function TasksView({
 						viewMode={viewMode}
 						onOpen={handleLinearIssueOpen}
 					/>
+				)}
+				{showOpenProject && (
+					<OpenProjectTasksContent search={deferredSearchQuery} />
 				)}
 				{showIssues && (
 					<GitHubIssuesContent

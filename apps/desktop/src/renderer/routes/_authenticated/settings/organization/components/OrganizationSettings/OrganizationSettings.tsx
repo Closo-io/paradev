@@ -69,6 +69,7 @@ import {
 	SETTING_ITEM_ID,
 	type SettingItemId,
 } from "../../../utils/settings-search";
+import { OpenProjectSettings } from "./components/OpenProjectSettings";
 import { OrganizationLogo } from "./components/OrganizationLogo";
 import { SlugDialog } from "./components/SlugDialog";
 
@@ -560,9 +561,16 @@ export function OrganizationSettings({
 												<SelectItem value="linear">
 													<Trans>Linear</Trans>
 												</SelectItem>
+												<SelectItem value="openproject">
+													<Trans>OpenProject</Trans>
+												</SelectItem>
 											</SelectContent>
 										</Select>
 									</SettingsRow>
+								)}
+
+								{organization.taskTracker === "openproject" && (
+									<OpenProjectSettings />
 								)}
 
 								{showId && (

@@ -378,6 +378,10 @@ msgstr "{0, plural, one {選択した#件のワークスペースをグループ
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {チャットを移動しています…} other {チャットを移動しています…}}"
 
+#. placeholder {0}: items.length
+msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
+msgstr "{0, plural, one {OpenProject タスク} other {OpenProject タスク}}"
+
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
 msgstr "{0, plural, other {オートメーション # 件を一時停止しました。}}"
@@ -1546,6 +1550,9 @@ msgstr "{subagentCount, plural, other {# 件のサブエージェントが実行
 
 msgid "{tallyText} open"
 msgstr "{tallyText}が通過"
+
+msgid "{task}: {description} ({env})"
+msgstr "{task}: {description} ({env})"
 
 msgid "{teardownFailureCount, plural, one {Delete anyway skips the teardown script for the affected workspace.} other {Delete anyway skips the teardown script for the affected workspaces.}}"
 msgstr "{teardownFailureCount, plural, one {「それでも削除」は該当ワークスペースのティアダウンスクリプトをスキップします。} other {「それでも削除」は該当ワークスペースのティアダウンスクリプトをスキップします。}}"
@@ -2963,6 +2970,12 @@ msgstr "メインのチェックアウトに触れずにエージェントを動
 msgid "An OpenAI API key."
 msgstr "OpenAIのAPIキー。"
 
+msgid "An OpenProject comment is required by your organization policy"
+msgstr "組織のポリシーにより OpenProject へのコメントが必須です"
+
+msgid "An organization owner can add the host URL and API token in Settings → Organization."
+msgstr "組織のオーナーは、設定 → 組織でホスト URL と API トークンを追加できます。"
+
 msgid "An update is ready to install."
 msgstr "アップデートをインストールする準備ができました。"
 
@@ -3142,6 +3155,9 @@ msgstr "API 課金"
 msgid "API key"
 msgstr "APIキー"
 
+msgid "API key (Basic)"
+msgstr "API キー (Basic)"
+
 msgid "API key generated"
 msgstr "APIキーを生成しました"
 
@@ -3153,6 +3169,9 @@ msgstr "APIキー"
 
 msgid "API Keys"
 msgstr "APIキー"
+
+msgid "API token"
+msgstr "API トークン"
 
 msgid "API-equivalent"
 msgstr "API換算"
@@ -3675,6 +3694,9 @@ msgstr "利用可能"
 
 msgid "Available in cloud workspaces"
 msgstr "クラウドワークスペースで利用可能"
+
+msgid "Available placeholders: {task} (OP-123), {id} (123), {description}, {env}."
+msgstr "使用可能なプレースホルダー: {task} (OP-123), {id} (123), {description}, {env}."
 
 msgid "Available plugins show on each role's Plugins page. Installed plugins are installed for everyone in the role, who can disable but not remove them."
 msgstr "利用可能なプラグインは各ロールのプラグインページに表示されます。インストール済みのプラグインはそのロールの全員にインストールされ、無効にはできますが削除はできません。"
@@ -6350,6 +6372,9 @@ msgstr "「写真」を開けませんでした"
 msgid "Could not open this file"
 msgstr "このファイルを開けませんでした"
 
+msgid "Could not post OpenProject comment"
+msgstr "OpenProject コメントを投稿できませんでした"
+
 #. placeholder {0}: params?.remote
 #. placeholder {1}: params?.branch
 #. placeholder {2}: params?.remote
@@ -8681,6 +8706,9 @@ msgstr "{minimum}〜{maximum} の金額を入力してください。"
 msgid "Enter new value"
 msgstr "新しい値を入力"
 
+msgid "Enter the OpenProject API token"
+msgstr "OpenProject の API トークンを入力"
+
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "ChatGPT のサインインページでこのコードを入力してください:"
 
@@ -10138,6 +10166,9 @@ msgstr "一般的なアクセス"
 msgid "Generate"
 msgstr "生成"
 
+msgid "Generate a draft (not sent yet)"
+msgstr "下書きを生成 (未送信)"
+
 msgid "Generate a key to use with MCP servers."
 msgstr "MCPサーバーで使用するキーを生成します。"
 
@@ -11137,6 +11168,9 @@ msgstr "アプリ内ブラウザ"
 msgid "In-app PR merge"
 msgstr "アプリ内でのPRマージ"
 
+msgid "Include closed"
+msgstr "クローズ済みを含む"
+
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "プロンプトのLinearチケットIDをブランチ名に含める(例: bin-344-fix-login)。タスクに応じてブランチにfix/またはfeat/を付ける。"
 
@@ -11360,6 +11394,9 @@ msgstr "インストール中… Mac のほかの部分は変わりません。"
 
 msgid "Installs Paradev on a machine you can reach with ssh, signs Paradev in to your account, and keeps it running as a service."
 msgstr "ssh で接続できるマシンに Paradev をインストールし、Paradev をあなたのアカウントにサインインさせ、サービスとして実行し続けます。"
+
+msgid "Instance URL"
+msgstr "インスタンス URL"
 
 msgid "Instructions"
 msgstr "指示"
@@ -12142,6 +12179,15 @@ msgstr "リンク"
 msgid "Link a GitHub repository on the project first to enable cloning."
 msgstr "クローンを有効にするには、先にプロジェクトにGitHubリポジトリをリンクしてください。"
 
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the PR title or branch name"
+msgstr "PR タイトルまたはブランチ名に OpenProject タスク (OP-<id> または #<id>) をリンクしてください"
+
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the title or select one below."
+msgstr "タイトルに OpenProject タスク (OP-<id> または #<id>) をリンクするか、以下から選択してください。"
+
+msgid "Link an OpenProject task…"
+msgstr "OpenProject タスクをリンク…"
+
 msgid "Link by Stripe"
 msgstr "Link by Stripe"
 
@@ -12505,6 +12551,9 @@ msgstr "さらに読み込み中..."
 msgid "Loading more…"
 msgstr "さらに読み込み中…"
 
+msgid "Loading OpenProject…"
+msgstr "OpenProject を読み込み中…"
+
 msgid "Loading plans"
 msgstr "プランを読み込み中"
 
@@ -12534,6 +12583,9 @@ msgstr "レビューを読み込み中..."
 
 msgid "Loading run…"
 msgstr "実行を読み込み中…"
+
+msgid "Loading tasks…"
+msgstr "タスクを読み込み中…"
 
 msgid "Loading terminal scripts..."
 msgstr "ターミナルスクリプトを読み込み中..."
@@ -14141,6 +14193,9 @@ msgstr "オープンなプルリクエストはありません。"
 msgid "No open review comments."
 msgstr "未解決のレビューコメントはありません。"
 
+msgid "No OpenProject tasks found."
+msgstr "OpenProject タスクが見つかりません。"
+
 msgid "No organization selected"
 msgstr "組織が選択されていません"
 
@@ -14776,6 +14831,9 @@ msgstr "オフライン/ローカルファーストモード"
 msgid "offline, seen {0}"
 msgstr "オフライン、最終確認 {0}"
 
+msgid "OIDC access token (Bearer)"
+msgstr "OIDC アクセストークン (Bearer)"
+
 msgid "OK"
 msgstr "OK"
 
@@ -15297,6 +15355,9 @@ msgstr "新しいタブで開く"
 msgid "Open in New Tab"
 msgstr "新しいタブで開く"
 
+msgid "Open in OpenProject"
+msgstr "OpenProject で開く"
+
 msgid "Open in Paradev"
 msgstr "Paradevで開く"
 
@@ -15364,6 +15425,12 @@ msgstr "開いています"
 
 msgid "Open on GitHub"
 msgstr "GitHubで開く"
+
+msgid "Open only"
+msgstr "オープンのみ"
+
+msgid "Open OpenProject"
+msgstr "OpenProject を開く"
 
 msgid "Open page"
 msgstr "ページを開く"
@@ -15571,6 +15638,34 @@ msgstr "ページを開く"
 msgctxt "Paradev tool"
 msgid "Opening terminal"
 msgstr "ターミナルを起動中"
+
+msgid "OpenProject"
+msgstr "OpenProject"
+
+msgid "OpenProject #{activeOpTaskId}"
+msgstr "OpenProject #{activeOpTaskId}"
+
+msgid "OpenProject comment"
+msgstr "OpenProject コメント"
+
+#. placeholder {0}: actions.activeOpTaskId
+msgid "OpenProject comment #{0}"
+msgstr "OpenProject コメント #{0}"
+
+msgid "OpenProject comment posted"
+msgstr "OpenProject コメントを投稿しました"
+
+msgid "OpenProject connection"
+msgstr "OpenProject 接続"
+
+msgid "OpenProject is not configured for this organization"
+msgstr "この組織では OpenProject が設定されていません"
+
+msgid "OpenProject is not connected for this organization."
+msgstr "この組織では OpenProject が接続されていません。"
+
+msgid "OpenProject settings saved"
+msgstr "OpenProject の設定を保存しました"
 
 msgid "Opens your browser. Uses your Claude plan."
 msgstr "ブラウザが開きます。Claude のプランを使用します。"
@@ -16629,6 +16724,10 @@ msgstr "PR #{0} ({1})"
 msgid "PR #{0} created"
 msgstr "PR #{0} を作成しました"
 
+#. placeholder {0}: created.number
+msgid "PR #{0} created, but the OpenProject comment failed"
+msgstr "PR #{0} を作成しましたが、OpenProject コメントに失敗しました"
+
 msgid "PR Closed"
 msgstr "PRはクローズ済み"
 
@@ -16649,6 +16748,13 @@ msgstr "PRレビューコメント"
 
 msgid "PR review submitted…"
 msgstr "PRレビュー送信…"
+
+#. placeholder {0}: params?.template
+msgid "PR title must follow the organization template: {0}"
+msgstr "PR タイトルは組織のテンプレートに従う必要があります: {0}"
+
+msgid "PR title template"
+msgstr "PR タイトルテンプレート"
 
 msgid "PR URL"
 msgstr "PRのURL"
@@ -17687,6 +17793,9 @@ msgstr "Linear issueを更新"
 msgid "Refresh metrics"
 msgstr "メトリクスを更新"
 
+msgid "Refresh OpenProject tasks"
+msgstr "OpenProject タスクを更新"
+
 msgid "Refresh pull request"
 msgstr "プルリクエストを更新"
 
@@ -18189,6 +18298,12 @@ msgstr "が変更をリクエストしました"
 msgid "Requested Changes"
 msgstr "変更をリクエスト"
 
+msgid "Require an OpenProject comment when creating a pull request"
+msgstr "プルリクエスト作成時に OpenProject コメントを必須にする"
+
+msgid "Require an OpenProject task link in every pull request"
+msgstr "すべてのプルリクエストに OpenProject タスクリンクを必須にする"
+
 msgid "required"
 msgstr "必須"
 
@@ -18565,6 +18680,9 @@ msgstr "再試行"
 msgid "Retry after the connection refreshes."
 msgstr "接続が更新されてから再試行してください。"
 
+msgid "Retry comment"
+msgstr "コメントを再送"
+
 msgid "Retry dictation"
 msgstr "音声入力を再試行"
 
@@ -18637,6 +18755,9 @@ msgstr "ワークスペースが起動するとレビューが読み込まれま
 
 msgid "Review message"
 msgstr "レビューのメッセージ"
+
+msgid "Review or generate a short summary to post on the work package after creating the PR."
+msgstr "PR 作成後に作業パッケージへ投稿する短い要約を確認または生成します。"
 
 msgid "Review our security"
 msgstr "セキュリティを確認する"
@@ -19013,6 +19134,9 @@ msgstr "環境を保存"
 msgid "Save failed: {message}"
 msgstr "保存に失敗しました: {message}"
 
+msgid "Save OpenProject settings"
+msgstr "OpenProject の設定を保存"
+
 msgid "Save preferences"
 msgstr "設定を保存"
 
@@ -19283,6 +19407,12 @@ msgstr "MCPサーバーを検索…"
 
 msgid "Search models"
 msgstr "モデルを検索"
+
+msgid "Search OpenProject"
+msgstr "OpenProject を検索"
+
+msgid "Search OpenProject…"
+msgstr "OpenProject を検索…"
 
 msgid "Search pages"
 msgstr "ページを検索"
@@ -19650,6 +19780,9 @@ msgstr "選択範囲の操作"
 
 msgid "Self-hosted"
 msgstr "セルフホスト"
+
+msgid "Self-hosted OpenProject instance and pull request rules for this organization."
+msgstr "この組織のセルフホスト OpenProject インスタンスとプルリクエストルール。"
 
 msgid "Send"
 msgstr "送信"
@@ -21050,6 +21183,9 @@ msgstr "ワークスペースの実行コマンドを開始または停止する
 
 msgid "Start script"
 msgstr "起動スクリプト"
+
+msgid "Start session"
+msgstr "セッションを開始"
 
 msgid "Start voice mode"
 msgstr "音声モードを開始"
@@ -23154,6 +23290,9 @@ msgstr "トークンの内訳"
 msgid "Token budget indicator — hover the percentage"
 msgstr "トークン残量インジケーター — パーセンテージにホバー"
 
+msgid "Token saved — leave blank to keep it"
+msgstr "トークンは保存済みです — 変更しない場合は空欄のままにしてください"
+
 msgid "Token usage"
 msgstr "トークン使用量"
 
@@ -24816,6 +24955,9 @@ msgstr "仕事"
 msgid "Work from tickets"
 msgstr "チケットから作業を始める"
 
+msgid "Work packages from your organization's OpenProject"
+msgstr "組織の OpenProject の作業パッケージ"
+
 msgid "Work the action items from a call"
 msgstr "通話のアクションアイテムを処理"
 
@@ -25016,6 +25158,9 @@ msgstr "返信を書く"
 
 msgid "Write a reply…"
 msgstr "返信を入力…"
+
+msgid "Write an OpenProject comment before creating the PR."
+msgstr "PR を作成する前に OpenProject コメントを記入してください。"
 
 msgid "Write docs for the part everyone asks about…"
 msgstr "よく質問される部分のドキュメントを書く…"

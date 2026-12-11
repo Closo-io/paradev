@@ -1,8 +1,15 @@
 import { useLingui } from "@lingui/react/macro";
+import { errorMessage } from "@superset/i18n/errors";
+import {
+	applyPrTitleTemplate,
+	extractOpenProjectTaskRef,
+} from "@superset/shared/open-project";
 import { toast } from "@superset/ui/sonner";
 import { workspaceTrpc } from "@superset/workspace-client";
 import { useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { apiTrpcClient } from "renderer/lib/api-trpc-client";
+import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { pullRequestRefFromUrl } from "renderer/lib/github/pullRequestRef";
 import { navigateToWorkspace } from "renderer/routes/_authenticated/_dashboard/utils/workspace-navigation";
 import { useWorkspace } from "renderer/routes/_authenticated/_dashboard/workspace/providers/WorkspaceProvider";
@@ -38,14 +45,21 @@ export function useShipActions({
 	const [prTitle, setPrTitle] = useState("");
 	const [prBody, setPrBody] = useState("");
 	const [prDraft, setPrDraft] = useState(false);
+	const [opComment, setOpComment] = useState("");
+	const [selectedOpTaskId, setSelectedOpTaskId] = useState<number | null>(null);
+	const [isDraftingOpComment, setIsDraftingOpComment] = useState(false);
 
-	// The branch's commits ahead of its base: prefills the PR title from the
-	// latest subject, and gates Create PR — GitHub rejects a PR with no
-	// commits between base and head, so the action disables instead of
-	// surfacing that as a failure toast. Counted against the configured
-	// branch.<name>.base (the base createForWorkspace actually opens
-	// against) — measuring against the repo default gets stacked branches
-	// exactly backwards.
+	const opPolicy = cloudTrpc.openProject.getPrPolicy.useQuery(undefined, {
+		enabled,
+		staleTime: 5 * 60_000,
+	});
+	const branchTaskId = useMemo(
+		() => extractOpenProjectTaskRef(workspace.branch)?.id ?? null,
+		[workspace.branch],
+	);
+	const titleTaskId = extractOpenProjectTaskRef(prTitle)?.id ?? null;
+	const activeOpTaskId = selectedOpTaskId ?? titleTaskId ?? branchTaskId;
+
 	const baseBranchQuery = workspaceTrpc.git.getBaseBranch.useQuery(
 		{ workspaceId },
 		{ enabled: enabled && canCreatePr, staleTime: Number.POSITIVE_INFINITY },
@@ -62,7 +76,6 @@ export function useShipActions({
 			staleTime: 10_000,
 		},
 	);
-	// Optimistic while loading so the action doesn't flash disabled.
 	const hasCommitsAhead =
 		commitsQuery.data == null || commitsQuery.data.commits.length > 0;
 	const latestSubject = commitsQuery.data?.commits[0]?.message ?? "";
@@ -72,8 +85,6 @@ export function useShipActions({
 			toast.success(t({ message: "Committed" }));
 			onCommitted();
 			setCommitMessage("");
-			// The 10s poll is too slow here: Create PR must not sit disabled
-			// on pre-commit data.
 			void commitsQuery.refetch();
 			onRefresh();
 		},
@@ -100,22 +111,36 @@ export function useShipActions({
 		},
 	});
 
-	// A second push mutation with no global toasts: the create-PR flow runs
-	// its own labeled toast sequence, and reusing `pushMutation` there popped
-	// a stray "Pushed" toast mid-flow (and a duplicate, mislabeled error).
 	const flowPushMutation = workspaceTrpc.git.push.useMutation({
 		onSuccess: () => onRefresh(),
 	});
 	const createPrMutation =
 		workspaceTrpc.pullRequests.createForWorkspace.useMutation();
 
-	// Seed the title from the latest commit subject when the PR form opens. A
-	// render-time `prTitle || latestSubject` fallback made the field
-	// uneditable: clearing it snapped the prefill straight back. The effect
-	// covers the form opening before listCommits resolves, but never writes
-	// over the user's own typing (or deliberate clearing).
+	const requireTaskLink = opPolicy.data?.requireTaskLink ?? false;
+	const prTitleTemplate = opPolicy.data?.prTitleTemplate ?? null;
+	const baseBranch = baseBranchQuery.data?.baseBranch ?? "main";
+	const computeSeedTitle = useCallback(() => {
+		const taskId =
+			branchTaskId ?? extractOpenProjectTaskRef(latestSubject)?.id ?? null;
+		if (requireTaskLink && prTitleTemplate && taskId) {
+			return applyPrTitleTemplate(prTitleTemplate, {
+				taskId,
+				description: latestSubject,
+				env: baseBranch,
+			});
+		}
+		return latestSubject;
+	}, [
+		branchTaskId,
+		latestSubject,
+		requireTaskLink,
+		prTitleTemplate,
+		baseBranch,
+	]);
+
 	const prTitleTouchedRef = useRef(false);
-	const seedPrTitle = () => setPrTitle((prev) => prev || latestSubject);
+	const seedPrTitle = () => setPrTitle((prev) => prev || computeSeedTitle());
 	const editPrTitle = (value: string) => {
 		prTitleTouchedRef.current = true;
 		setPrTitle(value);
@@ -127,9 +152,9 @@ export function useShipActions({
 			prTitle === "" &&
 			latestSubject
 		) {
-			setPrTitle(latestSubject);
+			setPrTitle(computeSeedTitle());
 		}
-	}, [isPrFormOpen, prTitle, latestSubject]);
+	}, [isPrFormOpen, prTitle, latestSubject, computeSeedTitle]);
 
 	const isShipping =
 		pushMutation.isPending ||
@@ -141,8 +166,6 @@ export function useShipActions({
 		if (!data) return [];
 		return [...new Set([...data.staged, ...data.unstaged].map((f) => f.path))];
 	}, [status.data]);
-	// Fallback when the message box is left empty. Deliberately not
-	// translated: commit messages live in git history, not the UI.
 	const defaultCommitMessage =
 		changedPaths.length === 1
 			? `Update ${changedPaths[0]?.split("/").pop()}`
@@ -158,14 +181,64 @@ export function useShipActions({
 
 	const push = () => pushMutation.mutate({ workspaceId });
 
+	const draftOpComment = async () => {
+		if (!activeOpTaskId || isDraftingOpComment) return;
+		setIsDraftingOpComment(true);
+		try {
+			const draft = await apiTrpcClient.openProject.draftComment.query({
+				taskId: activeOpTaskId,
+				prTitle: prTitle.trim() || latestSubject || `OP-${activeOpTaskId}`,
+				branch: workspace.branch,
+				baseBranch: baseBranchQuery.data?.baseBranch ?? undefined,
+				files: changedPaths,
+				commits: commitsQuery.data?.commits.map((entry) => entry.message),
+			});
+			setOpComment(draft.text);
+		} catch (error) {
+			toast.error(errorMessage(error));
+		} finally {
+			setIsDraftingOpComment(false);
+		}
+	};
+
+	const postOpComment = async (taskId: number, raw: string) => {
+		await apiTrpcClient.openProject.addComment.mutate({ id: taskId, raw });
+	};
+
+	const retryOpComment = async (taskId: number, raw: string) => {
+		try {
+			await postOpComment(taskId, raw);
+			setOpComment("");
+			toast.success(t({ message: "OpenProject comment posted" }));
+		} catch (error) {
+			toast.error(t({ message: "Could not post OpenProject comment" }), {
+				description: errorMessage(error),
+			});
+		}
+	};
+
 	const createPr = async () => {
 		const title = prTitle.trim();
 		if (!title || !hasCommitsAhead) return;
+		if (opPolicy.data?.requireTaskLink && !activeOpTaskId) {
+			toast.error(
+				t({
+					message:
+						"Link an OpenProject task (OP-<id> or #<id>) in the title or select one below.",
+				}),
+			);
+			return;
+		}
+		const comment = opComment.trim();
+		if (opPolicy.data?.requireTaskComment && !comment) {
+			toast.error(
+				t({
+					message: "Write an OpenProject comment before creating the PR.",
+				}),
+			);
+			return;
+		}
 		const toastId = toast.loading(t({ message: "Pushing..." }));
-		// Always push first rather than trusting `needsPush`: the sync
-		// snapshot can be up to 10s stale right after a commit, and skipping
-		// the push then would open the PR at the old remote tip. Pushing an
-		// already-synced branch is a cheap no-op.
 		try {
 			await flowPushMutation.mutateAsync({ workspaceId });
 		} catch (error) {
@@ -189,52 +262,98 @@ export function useShipActions({
 				title,
 				body: prBody.trim() || undefined,
 				draft: prDraft,
+				...(activeOpTaskId && comment ? { openProjectComment: comment } : {}),
 			});
-			toast.success(
-				t({
-					message: `PR #${created.number} created`,
-				}),
-				{
-					id: toastId,
-					description: (
-						<a
-							href={created.url}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="underline underline-offset-2 transition-colors hover:text-foreground"
-						>
-							{t({
-								message: "PR URL",
-							})}
-						</a>
-					),
-					action: {
-						label: t({
-							message: "Open",
-						}),
-						// The toast outlives this page: the user may have switched
-						// workspaces by the time they click. A workspace-scoped intent
-						// plus navigation lands the pane in the right store either way.
-						onClick: () => {
-							const ref = pullRequestRefFromUrl(created.url);
-							if (!ref) {
-								window.open(created.url, "_blank");
-								return;
-							}
-							usePullRequestPaneIntent.getState().request({
-								workspaceId,
-								...ref,
-							});
-							void navigateToWorkspace(workspaceId, navigate);
+			const commentFailed =
+				created.openProjectComment?.status === "failed" ||
+				(activeOpTaskId != null &&
+					Boolean(comment) &&
+					created.openProjectComment == null &&
+					(await postOpComment(activeOpTaskId, comment).then(
+						() => false,
+						() => true,
+					)));
+			const opTaskUrl =
+				activeOpTaskId && opPolicy.data?.baseUrl
+					? `${opPolicy.data.baseUrl}/work_packages/${activeOpTaskId}`
+					: null;
+
+			if (commentFailed && activeOpTaskId) {
+				toast.warning(
+					t({
+						message: `PR #${created.number} created, but the OpenProject comment failed`,
+					}),
+					{
+						id: toastId,
+						action: {
+							label: t({ message: "Retry comment" }),
+							onClick: () => void retryOpComment(activeOpTaskId, comment),
 						},
 					},
-				},
-			);
+				);
+			} else {
+				toast.success(
+					t({
+						message: `PR #${created.number} created`,
+					}),
+					{
+						id: toastId,
+						description: opTaskUrl ? (
+							<div className="flex gap-3">
+								<a
+									href={created.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="underline underline-offset-2 transition-colors hover:text-foreground"
+								>
+									{t({ message: "PR URL" })}
+								</a>
+								<a
+									href={opTaskUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="underline underline-offset-2 transition-colors hover:text-foreground"
+								>
+									{t({ message: `OpenProject #${activeOpTaskId}` })}
+								</a>
+							</div>
+						) : (
+							<a
+								href={created.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="underline underline-offset-2 transition-colors hover:text-foreground"
+							>
+								{t({ message: "PR URL" })}
+							</a>
+						),
+						action: {
+							label: t({
+								message: "Open",
+							}),
+							onClick: () => {
+								const ref = pullRequestRefFromUrl(created.url);
+								if (!ref) {
+									window.open(created.url, "_blank");
+									return;
+								}
+								usePullRequestPaneIntent.getState().request({
+									workspaceId,
+									...ref,
+								});
+								void navigateToWorkspace(workspaceId, navigate);
+							},
+						},
+					},
+				);
+			}
 			onPrCreated();
 			setPrTitle("");
 			prTitleTouchedRef.current = false;
 			setPrBody("");
 			setPrDraft(false);
+			setOpComment("");
+			setSelectedOpTaskId(null);
 			onRefresh();
 		} catch (error) {
 			toast.error(
@@ -266,5 +385,13 @@ export function useShipActions({
 		isPushing: pushMutation.isPending,
 		createPr,
 		isShipping,
+		opPolicy: opPolicy.data ?? null,
+		workspaceBranch: workspace.branch,
+		activeOpTaskId,
+		setSelectedOpTaskId,
+		opComment,
+		setOpComment,
+		draftOpComment,
+		isDraftingOpComment,
 	};
 }

@@ -372,6 +372,10 @@ msgstr "{0, plural, one {Перемістити # вибраний робочи�
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Переміщення чату…} few {Переміщення чатів…} many {Переміщення чатів…} other {Переміщення чатів…}}"
 
+#. placeholder {0}: items.length
+msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
+msgstr "{0, plural, one {задача OpenProject} few {задачі OpenProject} many {задач OpenProject} other {задачі OpenProject}}"
+
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
 msgstr "{0, plural, one {Призупинено # автоматизацію.} few {Призупинено # автоматизації.} many {Призупинено # автоматизацій.} other {Призупинено # автоматизації.}}"
@@ -1540,6 +1544,9 @@ msgstr "{subagentCount, plural, one {Працює # субагент} few {Пр�
 
 msgid "{tallyText} open"
 msgstr "Відкрито: {tallyText}"
+
+msgid "{task}: {description} ({env})"
+msgstr "{task}: {description} ({env})"
 
 msgid "{teardownFailureCount, plural, one {Delete anyway skips the teardown script for the affected workspace.} other {Delete anyway skips the teardown script for the affected workspaces.}}"
 msgstr "{teardownFailureCount, plural, =1 {«Усе одно видалити» пропустить скрипт очищення для цього робочого простору.} one {«Усе одно видалити» пропустить скрипт очищення для цих робочих просторів.} few {«Усе одно видалити» пропустить скрипт очищення для цих робочих просторів.} many {«Усе одно видалити» пропустить скрипт очищення для цих робочих просторів.} other {«Усе одно видалити» пропустить скрипт очищення для цих робочих просторів.}}"
@@ -2957,6 +2964,12 @@ msgstr "Ізольований git worktree, де агент працює, не 
 msgid "An OpenAI API key."
 msgstr "Ключ API OpenAI."
 
+msgid "An OpenProject comment is required by your organization policy"
+msgstr "Коментар у OpenProject обов'язковий за політикою вашої організації"
+
+msgid "An organization owner can add the host URL and API token in Settings → Organization."
+msgstr "Власник організації може додати URL хоста та API-токен у розділі Налаштування → Організація."
+
 msgid "An update is ready to install."
 msgstr "Оновлення готове до встановлення."
 
@@ -3136,6 +3149,9 @@ msgstr "Оплата API"
 msgid "API key"
 msgstr "Ключ API"
 
+msgid "API key (Basic)"
+msgstr "API-ключ (Basic)"
+
 msgid "API key generated"
 msgstr "Ключ API створено"
 
@@ -3147,6 +3163,9 @@ msgstr "Ключі API"
 
 msgid "API Keys"
 msgstr "Ключі API"
+
+msgid "API token"
+msgstr "API-токен"
 
 msgid "API-equivalent"
 msgstr "в еквіваленті API"
@@ -3669,6 +3688,9 @@ msgstr "Доступний"
 
 msgid "Available in cloud workspaces"
 msgstr "Доступно в хмарних робочих просторах"
+
+msgid "Available placeholders: {task} (OP-123), {id} (123), {description}, {env}."
+msgstr "Доступні плейсхолдери: {task} (OP-123), {id} (123), {description}, {env}."
 
 msgid "Available plugins show on each role's Plugins page. Installed plugins are installed for everyone in the role, who can disable but not remove them."
 msgstr "Доступні плагіни показуються на сторінці «Плагіни» кожної ролі. Встановлені плагіни встановлюються для всіх у ролі: їх можна вимкнути, але не видалити."
@@ -6344,6 +6366,9 @@ msgstr "Не вдалося відкрити «Фото»"
 msgid "Could not open this file"
 msgstr "Не вдалося відкрити цей файл"
 
+msgid "Could not post OpenProject comment"
+msgstr "Не вдалося надіслати коментар у OpenProject"
+
 #. placeholder {0}: params?.remote
 #. placeholder {1}: params?.branch
 #. placeholder {2}: params?.remote
@@ -8675,6 +8700,9 @@ msgstr "Введіть суму від {minimum} до {maximum}."
 msgid "Enter new value"
 msgstr "Введіть нове значення"
 
+msgid "Enter the OpenProject API token"
+msgstr "Введіть API-токен OpenProject"
+
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Введіть цей код на сторінці входу ChatGPT:"
 
@@ -10132,6 +10160,9 @@ msgstr "Загальний доступ"
 msgid "Generate"
 msgstr "Згенерувати"
 
+msgid "Generate a draft (not sent yet)"
+msgstr "Згенерувати чернетку (ще не надіслано)"
+
 msgid "Generate a key to use with MCP servers."
 msgstr "Згенеруйте ключ для використання із серверами MCP."
 
@@ -11131,6 +11162,9 @@ msgstr "Вбудований браузер"
 msgid "In-app PR merge"
 msgstr "Злиття PR у застосунку"
 
+msgid "Include closed"
+msgstr "Включити закриті"
+
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "Додавайте ID тікета Linear із промпту до назви гілки (наприклад, bin-344-fix-login). Додавайте до назви гілки префікс fix/ або feat/ залежно від завдання."
 
@@ -11354,6 +11388,9 @@ msgstr "Встановлення… Більше нічого на вашому 
 
 msgid "Installs Paradev on a machine you can reach with ssh, signs Paradev in to your account, and keeps it running as a service."
 msgstr "Встановлює Paradev на машину, до якої ви маєте доступ через ssh, входить у Paradev під вашим обліковим записом і запускає його як службу."
+
+msgid "Instance URL"
+msgstr "URL інстанса"
 
 msgid "Instructions"
 msgstr "Інструкції"
@@ -12136,6 +12173,15 @@ msgstr "Посилання"
 msgid "Link a GitHub repository on the project first to enable cloning."
 msgstr "Спершу прив'яжіть до проєкту репозиторій GitHub, щоб увімкнути клонування."
 
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the PR title or branch name"
+msgstr "Вкажіть задачу OpenProject (OP-<id> або #<id>) у заголовку PR або назві гілки"
+
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the title or select one below."
+msgstr "Вкажіть задачу OpenProject (OP-<id> або #<id>) у заголовку або виберіть її нижче."
+
+msgid "Link an OpenProject task…"
+msgstr "Прив'язати задачу OpenProject…"
+
 msgid "Link by Stripe"
 msgstr "Link від Stripe"
 
@@ -12499,6 +12545,9 @@ msgstr "Завантажуємо ще..."
 msgid "Loading more…"
 msgstr "Завантажуємо ще…"
 
+msgid "Loading OpenProject…"
+msgstr "Завантаження OpenProject…"
+
 msgid "Loading plans"
 msgstr "Завантаження тарифів"
 
@@ -12528,6 +12577,9 @@ msgstr "Завантаження рев'ю..."
 
 msgid "Loading run…"
 msgstr "Завантаження запуску…"
+
+msgid "Loading tasks…"
+msgstr "Завантаження задач…"
 
 msgid "Loading terminal scripts..."
 msgstr "Завантаження скриптів термінала..."
@@ -14135,6 +14187,9 @@ msgstr "Немає відкритих пул-реквестів."
 msgid "No open review comments."
 msgstr "Немає відкритих коментарів рев'ю."
 
+msgid "No OpenProject tasks found."
+msgstr "Задач OpenProject не знайдено."
+
 msgid "No organization selected"
 msgstr "Організацію не вибрано"
 
@@ -14770,6 +14825,9 @@ msgstr "Офлайн / режим local-first"
 msgid "offline, seen {0}"
 msgstr "не в мережі, був {0}"
 
+msgid "OIDC access token (Bearer)"
+msgstr "Токен доступу OIDC (Bearer)"
+
 msgid "OK"
 msgstr "OK"
 
@@ -15291,6 +15349,9 @@ msgstr "Відкрити в новій вкладці"
 msgid "Open in New Tab"
 msgstr "Відкрити в новій вкладці"
 
+msgid "Open in OpenProject"
+msgstr "Відкрити в OpenProject"
+
 msgid "Open in Paradev"
 msgstr "Відкрити в Paradev"
 
@@ -15358,6 +15419,12 @@ msgstr "Відкрито зараз"
 
 msgid "Open on GitHub"
 msgstr "Відкрити на GitHub"
+
+msgid "Open only"
+msgstr "Лише відкриті"
+
+msgid "Open OpenProject"
+msgstr "Відкрити OpenProject"
 
 msgid "Open page"
 msgstr "Відкрити сторінку"
@@ -15565,6 +15632,34 @@ msgstr "Відкриття сторінок"
 msgctxt "Paradev tool"
 msgid "Opening terminal"
 msgstr "Відкриття термінала"
+
+msgid "OpenProject"
+msgstr "OpenProject"
+
+msgid "OpenProject #{activeOpTaskId}"
+msgstr "OpenProject #{activeOpTaskId}"
+
+msgid "OpenProject comment"
+msgstr "Коментар у OpenProject"
+
+#. placeholder {0}: actions.activeOpTaskId
+msgid "OpenProject comment #{0}"
+msgstr "Коментар у OpenProject #{0}"
+
+msgid "OpenProject comment posted"
+msgstr "Коментар у OpenProject надіслано"
+
+msgid "OpenProject connection"
+msgstr "Підключення OpenProject"
+
+msgid "OpenProject is not configured for this organization"
+msgstr "OpenProject не налаштовано для цієї організації"
+
+msgid "OpenProject is not connected for this organization."
+msgstr "OpenProject не підключено для цієї організації."
+
+msgid "OpenProject settings saved"
+msgstr "Налаштування OpenProject збережено"
 
 msgid "Opens your browser. Uses your Claude plan."
 msgstr "Відкриє браузер. Використовує ваш тариф Claude."
@@ -16623,6 +16718,10 @@ msgstr "PR #{0} ({1})"
 msgid "PR #{0} created"
 msgstr "PR #{0} створено"
 
+#. placeholder {0}: created.number
+msgid "PR #{0} created, but the OpenProject comment failed"
+msgstr "PR #{0} створено, але коментар у OpenProject не надіслано"
+
 msgid "PR Closed"
 msgstr "PR закрито"
 
@@ -16643,6 +16742,13 @@ msgstr "Коментар рев'ю PR"
 
 msgid "PR review submitted…"
 msgstr "Рев'ю PR надіслано…"
+
+#. placeholder {0}: params?.template
+msgid "PR title must follow the organization template: {0}"
+msgstr "Заголовок PR має відповідати шаблону організації: {0}"
+
+msgid "PR title template"
+msgstr "Шаблон заголовка PR"
 
 msgid "PR URL"
 msgstr "URL PR"
@@ -17681,6 +17787,9 @@ msgstr "Оновити issues Linear"
 msgid "Refresh metrics"
 msgstr "Оновити метрики"
 
+msgid "Refresh OpenProject tasks"
+msgstr "Оновити задачі OpenProject"
+
 msgid "Refresh pull request"
 msgstr "Оновити пул-реквест"
 
@@ -18183,6 +18292,12 @@ msgstr "запросив(-ла) зміни"
 msgid "Requested Changes"
 msgstr "Запитано зміни"
 
+msgid "Require an OpenProject comment when creating a pull request"
+msgstr "Вимагати коментар у OpenProject під час створення PR"
+
+msgid "Require an OpenProject task link in every pull request"
+msgstr "Вимагати посилання на задачу OpenProject у кожному PR"
+
 msgid "required"
 msgstr "обов'язково"
 
@@ -18559,6 +18674,9 @@ msgstr "Повторити"
 msgid "Retry after the connection refreshes."
 msgstr "Повторіть спробу після оновлення з'єднання."
 
+msgid "Retry comment"
+msgstr "Повторити коментар"
+
 msgid "Retry dictation"
 msgstr "Повторити диктування"
 
@@ -18631,6 +18749,9 @@ msgstr "Перевірка завантажиться, коли робочий �
 
 msgid "Review message"
 msgstr "Повідомлення рев'ю"
+
+msgid "Review or generate a short summary to post on the work package after creating the PR."
+msgstr "Перевірте або згенеруйте коротке резюме, яке буде опубліковано в задачі після створення PR."
 
 msgid "Review our security"
 msgstr "Ознайомитися з нашою безпекою"
@@ -19007,6 +19128,9 @@ msgstr "Зберегти середовище"
 msgid "Save failed: {message}"
 msgstr "Не вдалося зберегти: {message}"
 
+msgid "Save OpenProject settings"
+msgstr "Зберегти налаштування OpenProject"
+
 msgid "Save preferences"
 msgstr "Зберегти налаштування"
 
@@ -19277,6 +19401,12 @@ msgstr "Пошук серверів MCP…"
 
 msgid "Search models"
 msgstr "Пошук моделей"
+
+msgid "Search OpenProject"
+msgstr "Пошук в OpenProject"
+
+msgid "Search OpenProject…"
+msgstr "Пошук в OpenProject…"
 
 msgid "Search pages"
 msgstr "Пошук сторінок"
@@ -19644,6 +19774,9 @@ msgstr "Дії з виділенням"
 
 msgid "Self-hosted"
 msgstr "Власний хостинг"
+
+msgid "Self-hosted OpenProject instance and pull request rules for this organization."
+msgstr "Self-hosted інстанс OpenProject і правила pull request для цієї організації."
 
 msgid "Send"
 msgstr "Надіслати"
@@ -21044,6 +21177,9 @@ msgstr "Запустити або зупинити команду запуску
 
 msgid "Start script"
 msgstr "Скрипт запуску"
+
+msgid "Start session"
+msgstr "Почати сесію"
 
 msgid "Start voice mode"
 msgstr "Увімкнути голосовий режим"
@@ -23148,6 +23284,9 @@ msgstr "Розподіл токенів"
 msgid "Token budget indicator — hover the percentage"
 msgstr "Індикатор бюджету токенів — наведіть курсор на відсоток"
 
+msgid "Token saved — leave blank to keep it"
+msgstr "Токен збережено — залиште порожнім, щоб не змінювати"
+
 msgid "Token usage"
 msgstr "Використання токенів"
 
@@ -24810,6 +24949,9 @@ msgstr "Робота"
 msgid "Work from tickets"
 msgstr "Робота за тікетами"
 
+msgid "Work packages from your organization's OpenProject"
+msgstr "Робочі пакети з OpenProject вашої організації"
+
 msgid "Work the action items from a call"
 msgstr "Опрацювання завдань після дзвінка"
 
@@ -25010,6 +25152,9 @@ msgstr "Напишіть відповідь"
 
 msgid "Write a reply…"
 msgstr "Напишіть відповідь…"
+
+msgid "Write an OpenProject comment before creating the PR."
+msgstr "Напишіть коментар у OpenProject перед створенням PR."
 
 msgid "Write docs for the part everyone asks about…"
 msgstr "Напиши документацію для тієї частини, про яку всі питають…"

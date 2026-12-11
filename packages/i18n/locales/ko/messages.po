@@ -378,6 +378,10 @@ msgstr "{0, plural, one {선택한 워크스페이스 #개를 그룹으로 이�
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {채팅을 이동하는 중…} other {채팅을 이동하는 중…}}"
 
+#. placeholder {0}: items.length
+msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
+msgstr "{0, plural, one {OpenProject 작업} other {OpenProject 작업}}"
+
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
 msgstr "{0, plural, other {자동화 #개를 일시중지했습니다.}}"
@@ -1546,6 +1550,9 @@ msgstr "{subagentCount, plural, other {서브 에이전트 #개 실행 중}}"
 
 msgid "{tallyText} open"
 msgstr "{tallyText} 열림"
+
+msgid "{task}: {description} ({env})"
+msgstr "{task}: {description} ({env})"
 
 msgid "{teardownFailureCount, plural, one {Delete anyway skips the teardown script for the affected workspace.} other {Delete anyway skips the teardown script for the affected workspaces.}}"
 msgstr "{teardownFailureCount, plural, one {그래도 삭제하면 해당 워크스페이스의 정리 스크립트를 건너뜁니다.} other {그래도 삭제하면 해당 워크스페이스의 정리 스크립트를 건너뜁니다.}}"
@@ -2963,6 +2970,12 @@ msgstr "에이전트가 메인 체크아웃을 건드리지 않고 실행되는 
 msgid "An OpenAI API key."
 msgstr "OpenAI API 키."
 
+msgid "An OpenProject comment is required by your organization policy"
+msgstr "조직 정책에 따라 OpenProject 댓글이 필요합니다"
+
+msgid "An organization owner can add the host URL and API token in Settings → Organization."
+msgstr "조직 소유자는 설정 → 조직에서 호스트 URL과 API 토큰을 추가할 수 있습니다."
+
 msgid "An update is ready to install."
 msgstr "설치할 업데이트가 준비되었습니다."
 
@@ -3142,6 +3155,9 @@ msgstr "API 과금"
 msgid "API key"
 msgstr "API 키"
 
+msgid "API key (Basic)"
+msgstr "API 키 (Basic)"
+
 msgid "API key generated"
 msgstr "API 키가 생성되었습니다"
 
@@ -3153,6 +3169,9 @@ msgstr "API 키"
 
 msgid "API Keys"
 msgstr "API 키"
+
+msgid "API token"
+msgstr "API 토큰"
 
 msgid "API-equivalent"
 msgstr "API 환산"
@@ -3675,6 +3694,9 @@ msgstr "사용 가능"
 
 msgid "Available in cloud workspaces"
 msgstr "클라우드 워크스페이스에서 사용 가능"
+
+msgid "Available placeholders: {task} (OP-123), {id} (123), {description}, {env}."
+msgstr "사용 가능한 자리 표시자: {task} (OP-123), {id} (123), {description}, {env}."
 
 msgid "Available plugins show on each role's Plugins page. Installed plugins are installed for everyone in the role, who can disable but not remove them."
 msgstr "사용 가능한 플러그인은 각 역할의 플러그인 페이지에 표시됩니다. 설치된 플러그인은 해당 역할의 모든 사람에게 설치되며, 비활성화할 수는 있지만 제거할 수는 없습니다."
@@ -6350,6 +6372,9 @@ msgstr "사진 앱을 열지 못했습니다"
 msgid "Could not open this file"
 msgstr "이 파일을 열 수 없습니다"
 
+msgid "Could not post OpenProject comment"
+msgstr "OpenProject 댓글을 게시할 수 없음"
+
 #. placeholder {0}: params?.remote
 #. placeholder {1}: params?.branch
 #. placeholder {2}: params?.remote
@@ -8681,6 +8706,9 @@ msgstr "{minimum}~{maximum} 사이의 금액을 입력하세요."
 msgid "Enter new value"
 msgstr "새 값 입력"
 
+msgid "Enter the OpenProject API token"
+msgstr "OpenProject API 토큰 입력"
+
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "ChatGPT 로그인 페이지에 이 코드를 입력하세요:"
 
@@ -10138,6 +10166,9 @@ msgstr "일반 접근 권한"
 msgid "Generate"
 msgstr "생성"
 
+msgid "Generate a draft (not sent yet)"
+msgstr "초안 생성 (아직 전송되지 않음)"
+
 msgid "Generate a key to use with MCP servers."
 msgstr "MCP 서버에서 사용할 키를 생성하세요."
 
@@ -11137,6 +11168,9 @@ msgstr "앱 내 브라우저"
 msgid "In-app PR merge"
 msgstr "앱 내 PR 머지"
 
+msgid "Include closed"
+msgstr "닫힌 항목 포함"
+
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "프롬프트에 있는 Linear 티켓 id를 브랜치 이름에 포함하세요 (예: bin-344-fix-login). 작업에 따라 브랜치 이름 앞에 fix/ 또는 feat/를 붙이세요."
 
@@ -11360,6 +11394,9 @@ msgstr "설치 중… Mac의 다른 부분은 바뀌지 않습니다."
 
 msgid "Installs Paradev on a machine you can reach with ssh, signs Paradev in to your account, and keeps it running as a service."
 msgstr "ssh로 접속할 수 있는 머신에 Paradev를 설치하고, Paradev를 내 계정으로 로그인시킨 뒤 서비스로 계속 실행합니다."
+
+msgid "Instance URL"
+msgstr "인스턴스 URL"
 
 msgid "Instructions"
 msgstr "지침"
@@ -12142,6 +12179,15 @@ msgstr "링크"
 msgid "Link a GitHub repository on the project first to enable cloning."
 msgstr "클론하려면 먼저 프로젝트에 GitHub 리포지토리를 연결하세요."
 
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the PR title or branch name"
+msgstr "PR 제목이나 브랜치 이름에 OpenProject 작업(OP-<id> 또는 #<id>)을 연결하세요"
+
+msgid "Link an OpenProject task (OP-<id> or #<id>) in the title or select one below."
+msgstr "제목에 OpenProject 작업(OP-<id> 또는 #<id>)을 연결하거나 아래에서 선택하세요."
+
+msgid "Link an OpenProject task…"
+msgstr "OpenProject 작업 연결…"
+
 msgid "Link by Stripe"
 msgstr "Link by Stripe"
 
@@ -12505,6 +12551,9 @@ msgstr "더 불러오는 중..."
 msgid "Loading more…"
 msgstr "더 불러오는 중…"
 
+msgid "Loading OpenProject…"
+msgstr "OpenProject 로드 중…"
+
 msgid "Loading plans"
 msgstr "요금제 불러오는 중"
 
@@ -12534,6 +12583,9 @@ msgstr "리뷰를 불러오는 중..."
 
 msgid "Loading run…"
 msgstr "실행 불러오는 중…"
+
+msgid "Loading tasks…"
+msgstr "작업 로드 중…"
 
 msgid "Loading terminal scripts..."
 msgstr "터미널 스크립트를 불러오는 중..."
@@ -14141,6 +14193,9 @@ msgstr "열린 풀 리퀘스트가 없습니다."
 msgid "No open review comments."
 msgstr "열린 리뷰 코멘트가 없습니다."
 
+msgid "No OpenProject tasks found."
+msgstr "OpenProject 작업을 찾을 수 없습니다."
+
 msgid "No organization selected"
 msgstr "선택된 조직이 없습니다"
 
@@ -14776,6 +14831,9 @@ msgstr "오프라인 / 로컬 우선 모드"
 msgid "offline, seen {0}"
 msgstr "오프라인, 마지막 확인 {0}"
 
+msgid "OIDC access token (Bearer)"
+msgstr "OIDC 액세스 토큰 (Bearer)"
+
 msgid "OK"
 msgstr "확인"
 
@@ -15297,6 +15355,9 @@ msgstr "새 탭에서 열기"
 msgid "Open in New Tab"
 msgstr "새 탭에서 열기"
 
+msgid "Open in OpenProject"
+msgstr "OpenProject에서 열기"
+
 msgid "Open in Paradev"
 msgstr "Paradev에서 열기"
 
@@ -15364,6 +15425,12 @@ msgstr "현재 열림"
 
 msgid "Open on GitHub"
 msgstr "GitHub에서 열기"
+
+msgid "Open only"
+msgstr "열린 항목만"
+
+msgid "Open OpenProject"
+msgstr "OpenProject 열기"
 
 msgid "Open page"
 msgstr "페이지 열기"
@@ -15571,6 +15638,34 @@ msgstr "페이지 열기"
 msgctxt "Paradev tool"
 msgid "Opening terminal"
 msgstr "터미널 여는 중"
+
+msgid "OpenProject"
+msgstr "OpenProject"
+
+msgid "OpenProject #{activeOpTaskId}"
+msgstr "OpenProject #{activeOpTaskId}"
+
+msgid "OpenProject comment"
+msgstr "OpenProject 댓글"
+
+#. placeholder {0}: actions.activeOpTaskId
+msgid "OpenProject comment #{0}"
+msgstr "OpenProject 댓글 #{0}"
+
+msgid "OpenProject comment posted"
+msgstr "OpenProject 댓글이 게시됨"
+
+msgid "OpenProject connection"
+msgstr "OpenProject 연결"
+
+msgid "OpenProject is not configured for this organization"
+msgstr "이 조직에 OpenProject가 구성되지 않았습니다"
+
+msgid "OpenProject is not connected for this organization."
+msgstr "이 조직에 OpenProject가 연결되어 있지 않습니다."
+
+msgid "OpenProject settings saved"
+msgstr "OpenProject 설정이 저장됨"
 
 msgid "Opens your browser. Uses your Claude plan."
 msgstr "브라우저가 열립니다. Claude 요금제를 사용합니다."
@@ -16629,6 +16724,10 @@ msgstr "PR #{0} ({1})"
 msgid "PR #{0} created"
 msgstr "PR #{0} 생성됨"
 
+#. placeholder {0}: created.number
+msgid "PR #{0} created, but the OpenProject comment failed"
+msgstr "PR #{0}을 만들었지만 OpenProject 댓글 게시에 실패했습니다"
+
 msgid "PR Closed"
 msgstr "PR 닫힘"
 
@@ -16649,6 +16748,13 @@ msgstr "PR 리뷰 댓글"
 
 msgid "PR review submitted…"
 msgstr "PR 리뷰 제출됨…"
+
+#. placeholder {0}: params?.template
+msgid "PR title must follow the organization template: {0}"
+msgstr "PR 제목은 조직 템플릿을 따라야 합니다: {0}"
+
+msgid "PR title template"
+msgstr "PR 제목 템플릿"
 
 msgid "PR URL"
 msgstr "PR URL"
@@ -17687,6 +17793,9 @@ msgstr "Linear 이슈 새로 고침"
 msgid "Refresh metrics"
 msgstr "지표 새로 고침"
 
+msgid "Refresh OpenProject tasks"
+msgstr "OpenProject 작업 새로 고침"
+
 msgid "Refresh pull request"
 msgstr "풀 리퀘스트 새로 고침"
 
@@ -18189,6 +18298,12 @@ msgstr "변경 요청함"
 msgid "Requested Changes"
 msgstr "변경 요청함"
 
+msgid "Require an OpenProject comment when creating a pull request"
+msgstr "풀 리퀘스트 생성 시 OpenProject 댓글 필수"
+
+msgid "Require an OpenProject task link in every pull request"
+msgstr "모든 풀 리퀘스트에 OpenProject 작업 링크 필수"
+
 msgid "required"
 msgstr "필수"
 
@@ -18565,6 +18680,9 @@ msgstr "다시 시도"
 msgid "Retry after the connection refreshes."
 msgstr "연결이 새로 고쳐진 뒤 다시 시도하세요."
 
+msgid "Retry comment"
+msgstr "댓글 다시 시도"
+
 msgid "Retry dictation"
 msgstr "받아쓰기 다시 시도"
 
@@ -18637,6 +18755,9 @@ msgstr "워크스페이스가 깨어나면 검토를 불러옵니다"
 
 msgid "Review message"
 msgstr "리뷰 메시지"
+
+msgid "Review or generate a short summary to post on the work package after creating the PR."
+msgstr "PR 생성 후 작업 패키지에 게시할 짧은 요약을 검토하거나 생성합니다."
 
 msgid "Review our security"
 msgstr "보안 정보 확인"
@@ -19013,6 +19134,9 @@ msgstr "환경 저장"
 msgid "Save failed: {message}"
 msgstr "저장 실패: {message}"
 
+msgid "Save OpenProject settings"
+msgstr "OpenProject 설정 저장"
+
 msgid "Save preferences"
 msgstr "환경설정 저장"
 
@@ -19283,6 +19407,12 @@ msgstr "MCP 서버 검색…"
 
 msgid "Search models"
 msgstr "모델 검색"
+
+msgid "Search OpenProject"
+msgstr "OpenProject 검색"
+
+msgid "Search OpenProject…"
+msgstr "OpenProject 검색…"
 
 msgid "Search pages"
 msgstr "페이지 검색"
@@ -19650,6 +19780,9 @@ msgstr "선택 항목 작업"
 
 msgid "Self-hosted"
 msgstr "셀프 호스팅"
+
+msgid "Self-hosted OpenProject instance and pull request rules for this organization."
+msgstr "이 조직의 자체 호스팅 OpenProject 인스턴스 및 풀 리퀘스트 규칙."
 
 msgid "Send"
 msgstr "보내기"
@@ -21050,6 +21183,9 @@ msgstr "워크스페이스 실행 명령을 시작하거나 중지합니다"
 
 msgid "Start script"
 msgstr "시작 스크립트"
+
+msgid "Start session"
+msgstr "세션 시작"
 
 msgid "Start voice mode"
 msgstr "음성 모드 시작"
@@ -23154,6 +23290,9 @@ msgstr "토큰 구성"
 msgid "Token budget indicator — hover the percentage"
 msgstr "토큰 예산 표시기 — 백분율에 마우스를 올려 보세요"
 
+msgid "Token saved — leave blank to keep it"
+msgstr "토큰이 저장됨 — 유지하려면 비워 두세요"
+
 msgid "Token usage"
 msgstr "토큰 사용량"
 
@@ -24816,6 +24955,9 @@ msgstr "업무"
 msgid "Work from tickets"
 msgstr "티켓에서 바로 작업"
 
+msgid "Work packages from your organization's OpenProject"
+msgstr "조직의 OpenProject 작업 패키지"
+
 msgid "Work the action items from a call"
 msgstr "통화의 액션 아이템 처리"
 
@@ -25016,6 +25158,9 @@ msgstr "답글 작성"
 
 msgid "Write a reply…"
 msgstr "답글 작성…"
+
+msgid "Write an OpenProject comment before creating the PR."
+msgstr "PR을 만들기 전에 OpenProject 댓글을 작성하세요."
 
 msgid "Write docs for the part everyone asks about…"
 msgstr "모두가 궁금해하는 부분에 문서 작성…"
