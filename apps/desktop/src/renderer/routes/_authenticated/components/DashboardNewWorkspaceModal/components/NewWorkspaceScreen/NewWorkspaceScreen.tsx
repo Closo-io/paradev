@@ -52,6 +52,8 @@ import {
 	type AgentSwitcher,
 	ModelPicker,
 } from "renderer/routes/_authenticated/components/AgentComposer/components/ModelPicker";
+import { useVisibleProviders } from "renderer/routes/_authenticated/components/AgentComposer/components/ModelPicker/hooks/useVisibleProviders";
+import { filterVisibleAgents } from "renderer/routes/_authenticated/components/AgentComposer/components/ModelPicker/utils/providerVisibility";
 import { ModePicker } from "renderer/routes/_authenticated/components/AgentComposer/components/ModePicker";
 import { useGitHubMentionProviders } from "renderer/routes/_authenticated/components/AgentComposer/hooks/useGitHubMentionProviders";
 import { draftLinkedContext } from "renderer/routes/_authenticated/components/AgentComposer/utils/linkedContextChips";
@@ -601,9 +603,21 @@ export function NewWorkspaceScreen({
 		[isCloudHost, cloudAgents, hostAgents],
 	);
 	const agentsFetched = isCloudHost || hostAgentsFetched;
+	const { visiblePresetIds } = useVisibleProviders();
+	const visibleAgentConfigs = useMemo(
+		() =>
+			filterVisibleAgents(
+				agentConfigs.map((agent) => ({
+					...agent,
+					presetId: launchPresetIdOf(agent),
+				})),
+				visiblePresetIds,
+			).map(({ presetId: _presetId, ...agent }) => agent),
+		[agentConfigs, visiblePresetIds],
+	);
 	const selectableAgentIds = useMemo(
-		() => agentConfigs.map((agent) => agent.id),
-		[agentConfigs],
+		() => visibleAgentConfigs.map((agent) => agent.id),
+		[visibleAgentConfigs],
 	);
 	const defaultAgent =
 		(isCloudHost ? defaultCloudAgent : selectableAgentIds[0]) ?? "none";

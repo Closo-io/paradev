@@ -5625,6 +5625,9 @@ msgstr "GitHub App'i yapılandır…"
 msgid "Configure how tasks sync between Paradev and Linear."
 msgstr "Görevlerin Paradev ile Linear arasında nasıl eşitleneceğini yapılandırın."
 
+msgid "Configure models…"
+msgstr "Modelleri yapılandır…"
+
 msgid "Configure terminal behavior and reusable terminal scripts"
 msgstr "Terminal davranışını ve yeniden kullanılabilir terminal betiklerini yapılandırın"
 
@@ -9396,6 +9399,10 @@ msgstr "Yeniden adlandırılamadı"
 
 msgid "Failed to rename branch"
 msgstr "Dal yeniden adlandırılamadı"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to rename chat: {0}"
+msgstr "Sohbet yeniden adlandırılamadı: {0}"
 
 msgid "Failed to rename host"
 msgstr "Ana makine yeniden adlandırılamadı"
@@ -22408,6 +22415,9 @@ msgstr "Bu bilgisayardaki ana makine hizmeti çalışmıyor."
 
 msgid "The host service restarts once the download is verified. Terminals reconnect on their own; the previous build is kept until the new one answers."
 msgstr "İndirme doğrulandıktan sonra ana makine hizmeti yeniden başlar. Terminaller kendiliğinden yeniden bağlanır; yeni derleme yanıt verene kadar önceki derleme korunur."
+
+msgid "The host was restarted. Your history is saved — send a message or click Continue to pick up where you left off."
+msgstr "Ana bilgisayar yeniden başlatıldı. Geçmişiniz kaydedildi — kaldığınız yerden devam etmek için bir mesaj gönderin veya Devam'a tıklayın."
 
 msgid "The host went back to its previous build."
 msgstr "Ana makine önceki derlemesine geri döndü."

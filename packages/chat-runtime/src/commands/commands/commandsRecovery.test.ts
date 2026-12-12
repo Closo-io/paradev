@@ -159,7 +159,7 @@ describe("epoch recovery", () => {
 		expect(reopened.epoch).not.toBe(lost);
 		expect(runtime.sessions.get(sessionId)).toMatchObject({
 			status: "starting",
-			title: null,
+			title: "My thread",
 			queuedCount: 0,
 		});
 

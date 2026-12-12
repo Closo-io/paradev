@@ -56,6 +56,7 @@ import {
 	isSessionCollapsed,
 	useSessionTreeCollapseStore,
 } from "renderer/stores/session-tree-collapse";
+import { SessionRenameInput } from "./components/SessionRenameInput";
 
 function repositoryLabel(repositoryPath: string): string {
 	const parts = repositoryPath.split("/").filter(Boolean);
@@ -483,23 +484,12 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 								</span>
 							)}
 							{renamingId === node.sessionId ? (
-								<input
-									ref={(element) => {
-										element?.focus();
-										element?.select();
-									}}
+								<SessionRenameInput
 									value={renameValue}
-									onChange={(event) => setRenameValue(event.target.value)}
-									onClick={(event) => event.stopPropagation()}
-									onDoubleClick={(event) => event.stopPropagation()}
-									onBlur={() => void submitRename(node)}
-									onKeyDown={(event) => {
-										event.stopPropagation();
-										if (event.key === "Enter") void submitRename(node);
-										if (event.key === "Escape") setRenamingId(null);
-									}}
-									aria-label={t({ message: "Session name" })}
-									className="h-5 min-w-0 flex-1 rounded border bg-background px-1 text-xs outline-none focus-visible:ring-1 focus-visible:ring-ring"
+									ariaLabel={t({ message: "Session name" })}
+									onChange={setRenameValue}
+									onSubmit={() => void submitRename(node)}
+									onCancel={() => setRenamingId(null)}
 								/>
 							) : (
 								<span className="min-w-0 flex-1 truncate text-foreground/90">

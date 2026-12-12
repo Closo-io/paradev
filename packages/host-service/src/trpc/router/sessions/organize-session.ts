@@ -233,7 +233,7 @@ export const organizeSession = protectedProcedure
 			projectId: z.string().min(1).nullable().optional(),
 			parentSessionId: z.string().min(1).nullable().optional(),
 			repositoryPaths: z.array(z.string().min(1)).optional(),
-			title: z.string().trim().min(1).optional(),
+			title: z.string().trim().min(1).nullable().optional(),
 			sessionKind: z.enum(["dialog", "agent_run"]).optional(),
 			archived: z.boolean().optional(),
 			continuationFromSessionId: z.string().min(1).optional(),
@@ -294,7 +294,10 @@ export const organizeSession = protectedProcedure
 			if (input.repositoryPaths === undefined)
 				updates.repositoryPaths = source.repositoryPaths;
 		}
-		if (input.title !== undefined) updates.title = input.title;
+		if (input.title !== undefined) {
+			updates.title = input.title;
+			updates.customTitle = input.title;
+		}
 		if (input.projectId !== undefined) updates.projectId = input.projectId;
 		if (input.repositoryPaths !== undefined)
 			updates.repositoryPaths = input.repositoryPaths;
@@ -341,18 +344,21 @@ export const organizeSession = protectedProcedure
 			.set(updates)
 			.where(eq(chatSessionsLocal.sessionId, input.sessionId))
 			.run();
-		if (input.title !== undefined && input.title !== session.title) {
-			chat.journal.append(input.sessionId, {
-				type: "session",
-				session: {
-					status: session.status,
-					harness: session.harness,
-					title: input.title,
-					...(session.harnessSessionId
-						? { harnessSessionId: session.harnessSessionId }
-						: {}),
-				},
-			});
+		if (input.title !== undefined) {
+			chat.journal.forget(input.sessionId);
+			if (input.title !== null && input.title !== session.title) {
+				chat.journal.append(input.sessionId, {
+					type: "session",
+					session: {
+						status: session.status,
+						harness: session.harness,
+						title: input.title,
+						...(session.harnessSessionId
+							? { harnessSessionId: session.harnessSessionId }
+							: {}),
+					},
+				});
+			}
 		}
 		const appendNotice = (sessionId: string, text: string) => {
 			const now = Date.now();

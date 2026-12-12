@@ -5625,6 +5625,9 @@ msgstr "Configurar GitHub App…"
 msgid "Configure how tasks sync between Paradev and Linear."
 msgstr "Configure como as tarefas sincronizam entre o Paradev e o Linear."
 
+msgid "Configure models…"
+msgstr "Configurar modelos…"
+
 msgid "Configure terminal behavior and reusable terminal scripts"
 msgstr "Configure o comportamento do terminal e os scripts de terminal reutilizáveis"
 
@@ -9396,6 +9399,10 @@ msgstr "Falha ao renomear"
 
 msgid "Failed to rename branch"
 msgstr "Falha ao renomear a branch"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to rename chat: {0}"
+msgstr "Falha ao renomear o chat: {0}"
 
 msgid "Failed to rename host"
 msgstr "Falha ao renomear o host"
@@ -22408,6 +22415,9 @@ msgstr "O serviço de host deste computador não está em execução."
 
 msgid "The host service restarts once the download is verified. Terminals reconnect on their own; the previous build is kept until the new one answers."
 msgstr "O serviço de host reinicia assim que o download for verificado. Os terminais reconectam sozinhos; o build anterior é mantido até o novo responder."
+
+msgid "The host was restarted. Your history is saved — send a message or click Continue to pick up where you left off."
+msgstr "O host foi reiniciado. Seu histórico está salvo — envie uma mensagem ou clique em Continuar para retomar de onde parou."
 
 msgid "The host went back to its previous build."
 msgstr "O host voltou ao build anterior."

@@ -162,17 +162,33 @@ export function ChatPaneTitle({
 		});
 	};
 
-	const rename = (name: string) => {
+	const rename = async (name: string) => {
 		const trimmed = name.trim();
 		if (trimmed) {
 			context.actions.setTitle(trimmed);
-			return;
+		} else {
+			context.store.getState().setPaneTitleOverride({
+				tabId: context.tab.id,
+				paneId,
+				titleOverride: undefined,
+			});
 		}
-		context.store.getState().setPaneTitleOverride({
-			tabId: context.tab.id,
-			paneId,
-			titleOverride: undefined,
-		});
+		if (!activeHostUrl || !data.sessionId) return;
+		try {
+			await getHostServiceClientByUrl(activeHostUrl).sessions.organize.mutate({
+				workspaceId,
+				sessionId: data.sessionId,
+				title: trimmed || null,
+			});
+			await Promise.all([
+				queryClient.invalidateQueries({ queryKey: ["chat-session-title"] }),
+				queryClient.invalidateQueries({ queryKey: ["project-sessions"] }),
+			]);
+		} catch (error) {
+			toast.error(
+				t({ message: `Failed to rename chat: ${errorMessage(error)}` }),
+			);
+		}
 	};
 
 	const trigger = (
@@ -300,7 +316,7 @@ export function ChatPaneTitle({
 			{renaming && (
 				<StopHeaderEvents>
 					<RenameDialog
-						name={chatName ?? ""}
+						name={chatName ?? sessionTitle ?? ""}
 						title={t({ message: "Rename chat" })}
 						description={t({
 							message: "Leave it empty to go back to the default name.",

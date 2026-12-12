@@ -62,6 +62,10 @@ import { AgentMissingCard } from "./components/AgentMissingCard";
 import { CloudLaunchStatus } from "./components/CloudLaunchStatus";
 import { DraftChat } from "./components/DraftChat";
 import { MoveProgress } from "./components/MoveProgress";
+import {
+	StoppedChatBanner,
+	stoppedBannerKind,
+} from "./components/StoppedChatBanner";
 import { useChatSessionLiveness } from "./hooks/useChatSessionLiveness";
 import { useCloudLaunchHold } from "./hooks/useCloudLaunchHold";
 import { useLocalStoredChatSnapshot } from "./hooks/useLocalStoredChatSnapshot";
@@ -1218,35 +1222,15 @@ export function AcpChatPane({
 				composerHidden={!waitingForFirstMessage}
 				footer={
 					waitingForFirstMessage ? undefined : (
-						<div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t bg-muted/30 px-4 py-2.5">
-							<div className="min-w-0 text-xs text-muted-foreground">
-								{continuedInTerminal ? (
-									<Trans>
-										This chat continued in a terminal. History is read-only
-										here.
-									</Trans>
-								) : (
-									<Trans>
-										This chat was stopped. You can read the full history.
-									</Trans>
-								)}
-								{(failure ?? stored?.lastError) && (
-									<div className="mt-0.5 truncate font-mono text-[10px] text-muted-foreground/60">
-										{failure ?? stored?.lastError}
-									</div>
-								)}
-							</div>
-							<div className="flex shrink-0 gap-2">
-								<Button onClick={startFresh} size="sm" variant="secondary">
-									<Trans>New chat</Trans>
-								</Button>
-								{!continuedInTerminal && (
-									<Button onClick={() => setResumeArmed(true)} size="sm">
-										<Trans>Resume</Trans>
-									</Button>
-								)}
-							</div>
-						</div>
+						<StoppedChatBanner
+							kind={stoppedBannerKind({
+								continuedInTerminal,
+								closedByUser: stored?.session?.closedByUser,
+							})}
+							detail={failure ?? stored?.lastError}
+							onNewChat={startFresh}
+							onResume={() => setResumeArmed(true)}
+						/>
 					)
 				}
 				getOpenFilePaths={getOpenFilePaths}
