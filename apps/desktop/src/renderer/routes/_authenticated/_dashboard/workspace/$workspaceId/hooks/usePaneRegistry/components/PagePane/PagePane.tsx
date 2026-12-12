@@ -60,6 +60,7 @@ export function PagePane({
 
 	return (
 		<PageViewer
+			showShareBar
 			slug={data.slug}
 			pageId={data.pageId}
 			title={data.title}

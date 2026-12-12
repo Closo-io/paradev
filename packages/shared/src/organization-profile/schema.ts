@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { TerminalColors, Theme, UIColors } from "../themes/types";
+import { normalizeArtifactDomain } from "./artifact-domain";
 
 const colorToken = z.string().trim().min(1).max(200);
 
@@ -136,7 +137,24 @@ export const automationTemplateSchema = z.object({
 	target: automationTemplateTargetSchema.optional(),
 });
 
+export const artifactDomainSchema = z
+	.string()
+	.transform((value, ctx) => {
+		const normalized = normalizeArtifactDomain(value);
+		if (normalized === null) {
+			ctx.addIssue({
+				code: "custom",
+				message: "Enter a valid domain name, such as artifacts.example.com",
+			});
+			return z.NEVER;
+		}
+		return normalized;
+	})
+	.nullable()
+	.optional();
+
 export const organizationProfileDataSchema = z.object({
+	artifactDomain: artifactDomainSchema,
 	themes: organizationProfileThemesSchema,
 	tabs: z.array(organizationProfileTabSchema).max(20),
 	featuredPlugins: z.array(featuredPluginSchema).max(50),
@@ -144,6 +162,7 @@ export const organizationProfileDataSchema = z.object({
 });
 
 export const organizationProfileUpdateSchema = z.object({
+	artifactDomain: artifactDomainSchema,
 	themes: organizationProfileThemesSchema.optional(),
 	tabs: z.array(organizationProfileTabSchema).max(20).optional(),
 	featuredPlugins: z.array(featuredPluginSchema).max(50).optional(),

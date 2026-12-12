@@ -3409,6 +3409,12 @@ msgstr "Články a zprávy o {productName}, open-source pracovním prostoru pro 
 msgid "Artifact"
 msgstr "Artefakt"
 
+msgid "Artifact domain"
+msgstr "Doména artefaktů"
+
+msgid "Artifact domain saved"
+msgstr "Doména artefaktů uložena"
+
 msgid "As last reported. The host must be online to update."
 msgstr "Podle posledního hlášení. Hostitel musí být online, aby se mohl aktualizovat."
 
@@ -7399,6 +7405,9 @@ msgstr "Vlastní komponenty nad rámec sady shadcn"
 msgid "Custom contracts"
 msgstr "Smlouvy na míru"
 
+msgid "Custom domain"
+msgstr "Vlastní doména"
+
 msgid "Custom endpoint"
 msgstr "Vlastní koncový bod"
 
@@ -8726,6 +8735,9 @@ msgstr "Zajisti žádnou regresi"
 
 msgid "Enter a command."
 msgstr "Zadejte příkaz."
+
+msgid "Enter a domain name without a protocol or path."
+msgstr "Zadejte název domény bez protokolu a cesty."
 
 msgid "Enter a full email address"
 msgstr "Zadejte celou e-mailovou adresu"
@@ -17225,6 +17237,9 @@ msgstr "Publikujte z vlastního repozitáře"
 msgid "Publish new versions, rename and share"
 msgstr "Publikovat nové verze, přejmenovat a sdílet"
 
+msgid "Publish organization pages and interactive artifacts at https://<domain>/<slug>. Point a CNAME record for this domain to your Paradev web app host."
+msgstr "Publikujte stránky a interaktivní artefakty organizace na https://<domain>/<slug>. Nasměrujte CNAME záznam této domény na hostitele vaší webové aplikace Paradev."
+
 msgid "Publish Pages"
 msgstr "Publikujte stránky"
 
@@ -19189,6 +19204,9 @@ msgstr "Uložit a pokračovat"
 msgid "Save and send"
 msgstr "Uložit a odeslat"
 
+msgid "Save artifact domain"
+msgstr "Uložit doménu"
+
 msgid "Save as environment"
 msgstr "Uložit jako prostředí"
 
@@ -20216,6 +20234,9 @@ msgstr "Sdílet"
 msgctxt "part of the total usage"
 msgid "Share"
 msgstr "Podíl"
+
+msgid "Share artifact"
+msgstr "Sdílet artefakt"
 
 msgid "Share designs and reports. Let your agent handle the feedback."
 msgstr "Sdílejte návrhy a zprávy. Zpětnou vazbu nechte na svém agentovi."
@@ -22772,6 +22793,9 @@ msgstr "Tato aplikace bude moci:"
 
 msgid "This application will have access to data in the selected organization."
 msgstr "Tato aplikace bude mít přístup k datům ve vybrané organizaci."
+
+msgid "This artifact domain is already used by another organization"
+msgstr "Tuto doménu artefaktů již používá jiná organizace"
 
 #. placeholder {0}: params?.organizationName
 msgid "This automation belongs to {0}. Switch to that organization to open it."

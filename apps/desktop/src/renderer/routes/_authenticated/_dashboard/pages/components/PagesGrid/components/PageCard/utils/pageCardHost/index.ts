@@ -1,0 +1,1 @@
+export { customPageHost } from "./pageCardHost";

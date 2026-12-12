@@ -32,6 +32,9 @@ stub(db, {
 		values: (values: Record<string, unknown>) => ({
 			onConflictDoUpdate: ({ set }: { set: Record<string, unknown> }) => ({
 				returning: async () => {
+					if (values.artifactDomain === "taken.example.com") {
+						throw Object.assign(new Error("duplicate key"), { code: "23505" });
+					}
 					stored = { ...stored, ...values, ...set };
 					return [stored];
 				},
@@ -113,6 +116,20 @@ describe("organizationProfile", () => {
 			CLOSO_DEFAULT_PROFILE.featuredPlugins,
 		);
 		expect(updated.profile.tabs[0]?.title).toBe("Atlas 2");
+	});
+
+	test("saves a normalized artifact domain and reports a taken domain as CONFLICT", async () => {
+		role = "admin";
+		const saved = await callerFor().organizationProfile.update({
+			artifactDomain: "Artifacts.Closo.IO.",
+		});
+		expect(saved.profile.artifactDomain).toBe("artifacts.closo.io");
+
+		await expect(
+			callerFor().organizationProfile.update({
+				artifactDomain: "taken.example.com",
+			}),
+		).rejects.toMatchObject({ code: "CONFLICT" });
 	});
 
 	test("rejects a caller with no active organization", async () => {

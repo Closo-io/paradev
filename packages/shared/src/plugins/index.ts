@@ -301,6 +301,15 @@ export const SUPERSET_MANAGED_SKILLS = BUNDLED_SKILLS;
 
 export const PLUGIN_CATALOG: readonly PluginCatalogEntry[] = [
 	{
+		name: "org-artifacts",
+		version: "0.1.0",
+		description:
+			"Publish interactive HTML artifacts on your organization's custom domain",
+		interface: { displayName: "Org Artifacts", category: "Productivity" },
+		mcpServers: {},
+		skills: ["org-artifacts"],
+	},
+	{
 		name: "superset",
 		version: "1.0.0",
 		description: "Manage Paradev workspaces, tasks, and automations",

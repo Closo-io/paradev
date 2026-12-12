@@ -15,6 +15,7 @@ describe("organizationProfileDataSchema", () => {
 		expect(CLOSO_DEFAULT_PROFILE.featuredPlugins).toEqual([
 			{ name: "closo-core", recommendedScope: "global" },
 			{ name: "closo-openproject", recommendedScope: "project" },
+			{ name: "org-artifacts", recommendedScope: "global" },
 		]);
 	});
 

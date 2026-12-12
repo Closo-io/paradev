@@ -5,6 +5,7 @@ import { getSessionCookie } from "better-auth/cookies";
 import { headers } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
 
+import { artifactPageRewritePath } from "./lib/artifact-host";
 import {
 	adminReturnUrl,
 	agentsRewriteUrl,
@@ -16,6 +17,25 @@ import {
 } from "./proxy-routes";
 
 export default async function proxy(req: NextRequest) {
+	const host = req.headers.get("host");
+	const pathname = req.nextUrl.pathname;
+	if (
+		host &&
+		(pathname.startsWith("/page/") || artifactPageRewritePath(pathname))
+	) {
+		const { findArtifactOrganizationId } = await import("./lib/artifact-host");
+		const artifactOrgId = await findArtifactOrganizationId(host);
+		if (artifactOrgId) {
+			const target = artifactPageRewritePath(pathname);
+			const url = target
+				? new URL(target + req.nextUrl.search, req.url)
+				: req.nextUrl;
+			const headers = new Headers(req.headers);
+			headers.set("x-artifact-host", host.toLowerCase());
+			return NextResponse.rewrite(url, { request: { headers } });
+		}
+	}
+
 	const session = await auth.api.getSession({
 		headers: await headers(),
 	});

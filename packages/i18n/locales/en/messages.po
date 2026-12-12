@@ -3409,6 +3409,12 @@ msgstr "Articles and news coverage about {productName}, the open-source workspac
 msgid "Artifact"
 msgstr "Artifact"
 
+msgid "Artifact domain"
+msgstr "Artifact domain"
+
+msgid "Artifact domain saved"
+msgstr "Artifact domain saved"
+
 msgid "As last reported. The host must be online to update."
 msgstr "As last reported. The host must be online to update."
 
@@ -7399,6 +7405,9 @@ msgstr "Custom components beyond the shadcn set"
 msgid "Custom contracts"
 msgstr "Custom contracts"
 
+msgid "Custom domain"
+msgstr "Custom domain"
+
 msgid "Custom endpoint"
 msgstr "Custom endpoint"
 
@@ -8726,6 +8735,9 @@ msgstr "Ensure no regression"
 
 msgid "Enter a command."
 msgstr "Enter a command."
+
+msgid "Enter a domain name without a protocol or path."
+msgstr "Enter a domain name without a protocol or path."
 
 msgid "Enter a full email address"
 msgstr "Enter a full email address"
@@ -17225,6 +17237,9 @@ msgstr "Publish from your own repo"
 msgid "Publish new versions, rename and share"
 msgstr "Publish new versions, rename and share"
 
+msgid "Publish organization pages and interactive artifacts at https://<domain>/<slug>. Point a CNAME record for this domain to your Paradev web app host."
+msgstr "Publish organization pages and interactive artifacts at https://<domain>/<slug>. Point a CNAME record for this domain to your Paradev web app host."
+
 msgid "Publish Pages"
 msgstr "Publish Pages"
 
@@ -19189,6 +19204,9 @@ msgstr "Save and continue"
 msgid "Save and send"
 msgstr "Save and send"
 
+msgid "Save artifact domain"
+msgstr "Save artifact domain"
+
 msgid "Save as environment"
 msgstr "Save as environment"
 
@@ -20216,6 +20234,9 @@ msgstr "Share"
 msgctxt "part of the total usage"
 msgid "Share"
 msgstr "Share"
+
+msgid "Share artifact"
+msgstr "Share artifact"
 
 msgid "Share designs and reports. Let your agent handle the feedback."
 msgstr "Share designs and reports. Let your agent handle the feedback."
@@ -22772,6 +22793,9 @@ msgstr "This application will be able to:"
 
 msgid "This application will have access to data in the selected organization."
 msgstr "This application will have access to data in the selected organization."
+
+msgid "This artifact domain is already used by another organization"
+msgstr "This artifact domain is already used by another organization"
 
 #. placeholder {0}: params?.organizationName
 msgid "This automation belongs to {0}. Switch to that organization to open it."

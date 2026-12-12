@@ -22,7 +22,7 @@ import { userError } from "../../i18n-error";
 import { SNIFF_BYTES, sniffContentType } from "../../lib/files";
 import { copyObject, deleteObjects, getObject, headObject } from "../../lib/r2";
 import { assertPageEditable } from "./access";
-import { pageUrl } from "./page-url";
+import { getOrganizationArtifactDomain, pageUrl } from "./page-url";
 import {
 	isEntryPathConflict,
 	isVersionConflict,
@@ -389,11 +389,12 @@ async function runPublish({
 			.from(workspacePages)
 			.where(eq(workspacePages.pageId, page.id))
 			.limit(1);
+		const artifactDomain = await getOrganizationArtifactDomain(organizationId);
 
 		return {
 			id: page.id,
 			slug: page.slug,
-			url: pageUrl(page.slug),
+			url: pageUrl(page.slug, artifactDomain),
 			linked: Boolean(link),
 			title: page.title,
 			description: page.description,

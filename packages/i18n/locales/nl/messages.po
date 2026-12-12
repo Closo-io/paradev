@@ -3409,6 +3409,12 @@ msgstr "Artikelen en nieuwsberichten over {productName}, de open-source werkruim
 msgid "Artifact"
 msgstr "Artifact"
 
+msgid "Artifact domain"
+msgstr "Artifactdomein"
+
+msgid "Artifact domain saved"
+msgstr "Artifactdomein opgeslagen"
+
 msgid "As last reported. The host must be online to update."
 msgstr "Zoals laatst gemeld. De host moet online zijn om bij te werken."
 
@@ -7399,6 +7405,9 @@ msgstr "Eigen componenten buiten de shadcn-set"
 msgid "Custom contracts"
 msgstr "Maatwerkcontracten"
 
+msgid "Custom domain"
+msgstr "Aangepast domein"
+
 msgid "Custom endpoint"
 msgstr "Aangepast endpoint"
 
@@ -8726,6 +8735,9 @@ msgstr "Zorg dat er geen regressie is"
 
 msgid "Enter a command."
 msgstr "Voer een commando in."
+
+msgid "Enter a domain name without a protocol or path."
+msgstr "Voer een domeinnaam in zonder protocol of pad."
 
 msgid "Enter a full email address"
 msgstr "Voer een volledig e-mailadres in"
@@ -17225,6 +17237,9 @@ msgstr "Publiceer vanuit je eigen repo"
 msgid "Publish new versions, rename and share"
 msgstr "Nieuwe versies publiceren, hernoemen en delen"
 
+msgid "Publish organization pages and interactive artifacts at https://<domain>/<slug>. Point a CNAME record for this domain to your Paradev web app host."
+msgstr "Publiceer organisatiepagina's en interactieve artefacten op https://<domain>/<slug>. Richt een CNAME-record voor dit domein op je Paradev-webapphost."
+
 msgid "Publish Pages"
 msgstr "Pagina's publiceren"
 
@@ -19189,6 +19204,9 @@ msgstr "Opslaan en doorgaan"
 msgid "Save and send"
 msgstr "Opslaan en versturen"
 
+msgid "Save artifact domain"
+msgstr "Domein opslaan"
+
 msgid "Save as environment"
 msgstr "Opslaan als omgeving"
 
@@ -20216,6 +20234,9 @@ msgstr "Delen"
 msgctxt "part of the total usage"
 msgid "Share"
 msgstr "Aandeel"
+
+msgid "Share artifact"
+msgstr "Artifact delen"
 
 msgid "Share designs and reports. Let your agent handle the feedback."
 msgstr "Deel ontwerpen en rapporten. Laat je agent de feedback verwerken."
@@ -22772,6 +22793,9 @@ msgstr "Deze applicatie kan:"
 
 msgid "This application will have access to data in the selected organization."
 msgstr "Deze applicatie krijgt toegang tot gegevens in de gekozen organisatie."
+
+msgid "This artifact domain is already used by another organization"
+msgstr "Dit artifactdomein wordt al gebruikt door een andere organisatie"
 
 #. placeholder {0}: params?.organizationName
 msgid "This automation belongs to {0}. Switch to that organization to open it."

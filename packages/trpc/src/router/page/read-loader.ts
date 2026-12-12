@@ -10,6 +10,10 @@ import { and, eq, type SQL } from "drizzle-orm";
 import { userError } from "../../i18n-error";
 import { loadPageShareRole, pageReadableBy } from "./access";
 import { noPageAccess, type PageCaller, pageCaller } from "./page-caller";
+import {
+	assertArtifactHostMatch,
+	getOrganizationByArtifactHost,
+} from "./page-url";
 import { pageReadFor } from "./read-access";
 import { isPubliclyServed } from "./shared-version";
 
@@ -68,7 +72,7 @@ export async function pageNotFound(
  * caller's organization.
  */
 export async function loadReadablePage(
-	ctx: Parameters<typeof pageCaller>[0],
+	ctx: Parameters<typeof pageCaller>[0] & { headers?: Headers },
 	ref: { id?: string; slug?: string },
 ): Promise<
 	| { page: SelectPage; member: true; caller: PageCaller }
@@ -90,6 +94,16 @@ export async function loadReadablePage(
 		throw caller;
 	}
 	if (page) {
+		const hostOrganizationId = await getOrganizationByArtifactHost(
+			ctx.headers?.get("x-artifact-host"),
+		);
+		if (!assertArtifactHostMatch(page.organizationId, hostOrganizationId)) {
+			throw userError({
+				code: "NOT_FOUND",
+				message: "Page not found",
+				i18nKey: "serverError.page.pageNotFound",
+			});
+		}
 		const inOrganization =
 			caller.reader !== null && page.organizationId === caller.organizationId;
 		const read = pageReadFor({
@@ -155,7 +169,7 @@ export async function readAsMember<T>(
 }
 
 async function readsAsNonMember(
-	ctx: Parameters<typeof pageCaller>[0],
+	ctx: Parameters<typeof pageCaller>[0] & { headers?: Headers },
 	id: string,
 ): Promise<boolean> {
 	try {

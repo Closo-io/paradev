@@ -11,9 +11,11 @@ import {
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { env } from "../../env";
+import { userError } from "../../i18n-error";
 import { nudge } from "../../lib/realtime";
 import { createTRPCRouter, personProcedure } from "../../trpc";
 import { verifyOrgAdmin } from "../integration/utils";
+import { clearArtifactDomainCache } from "../page/page-url";
 import {
 	requireActiveOrgId,
 	requireActiveOrgMembership,
@@ -55,6 +57,7 @@ export const organizationProfileRouter = createTRPCRouter({
 		return {
 			profile: row
 				? organizationProfileDataSchema.parse({
+						artifactDomain: row.artifactDomain,
 						themes: row.themes,
 						tabs: row.tabs,
 						featuredPlugins: row.featuredPlugins,
@@ -90,6 +93,10 @@ export const organizationProfileRouter = createTRPCRouter({
 				: (seedProfileForOrganization(org?.slug) ?? EMPTY_ORGANIZATION_PROFILE);
 
 			const next = organizationProfileDataSchema.parse({
+				artifactDomain:
+					input.artifactDomain !== undefined
+						? input.artifactDomain
+						: (base.artifactDomain ?? null),
 				themes: input.themes ?? base.themes,
 				tabs: input.tabs ?? base.tabs,
 				featuredPlugins: input.featuredPlugins ?? base.featuredPlugins,
@@ -108,7 +115,23 @@ export const organizationProfileRouter = createTRPCRouter({
 					target: organizationProfiles.organizationId,
 					set: { ...next, updatedByUserId: ctx.session.user.id },
 				})
-				.returning();
+				.returning()
+				.catch((error: unknown) => {
+					if (
+						error &&
+						typeof error === "object" &&
+						"code" in error &&
+						(error as { code?: unknown }).code === "23505"
+					) {
+						throw userError({
+							code: "CONFLICT",
+							message:
+								"This artifact domain is already used by another organization",
+							i18nKey: "serverError.organizationProfile.artifactDomainTaken",
+						});
+					}
+					throw error;
+				});
 
 			if (!row) {
 				throw new TRPCError({
@@ -116,6 +139,7 @@ export const organizationProfileRouter = createTRPCRouter({
 					message: "Failed to save organization profile",
 				});
 			}
+			clearArtifactDomainCache(organizationId);
 			nudge(organizationId, "organization_profile");
 			return {
 				profile: next,

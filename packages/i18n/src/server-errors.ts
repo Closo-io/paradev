@@ -842,6 +842,12 @@ export const serverErrorMessages: Record<
 				message: "This personal credential profile belongs to another user",
 			}),
 		),
+	"serverError.organizationProfile.artifactDomainTaken": () =>
+		i18n._(
+			msg({
+				message: "This artifact domain is already used by another organization",
+			}),
+		),
 	"serverError.openProject.notConfigured": () =>
 		i18n._(
 			msg({

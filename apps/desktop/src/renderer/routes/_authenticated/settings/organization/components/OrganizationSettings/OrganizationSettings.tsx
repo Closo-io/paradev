@@ -69,6 +69,7 @@ import {
 	SETTING_ITEM_ID,
 	type SettingItemId,
 } from "../../../utils/settings-search";
+import { ArtifactDomainSettings } from "./components/ArtifactDomainSettings";
 import { CredentialProfilesSettings } from "./components/CredentialProfilesSettings";
 import { OpenProjectSettings } from "./components/OpenProjectSettings";
 import { OrganizationLogo } from "./components/OrganizationLogo";
@@ -573,6 +574,8 @@ export function OrganizationSettings({
 								{organization.taskTracker === "openproject" && (
 									<OpenProjectSettings />
 								)}
+
+								<ArtifactDomainSettings />
 
 								<CredentialProfilesSettings />
 
