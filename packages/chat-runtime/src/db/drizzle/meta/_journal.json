@@ -92,6 +92,13 @@
       "when": 1797004262387,
       "tag": "0012_session_kind",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1797029433738,
+      "tag": "0013_session_custom_title",
+      "breakpoints": true
     }
   ]
 }
