@@ -1,0 +1,2 @@
+ALTER TABLE "organization_profiles" ADD COLUMN "artifact_domain" text;--> statement-breakpoint
+CREATE UNIQUE INDEX "organization_profiles_artifact_domain_unique" ON "organization_profiles" USING btree ("artifact_domain") WHERE "organization_profiles"."artifact_domain" IS NOT NULL;
