@@ -1604,6 +1604,13 @@
       "when": 1797028116186,
       "tag": "0228_credential_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 229,
+      "version": "7",
+      "when": 1797057398250,
+      "tag": "0229_organization_artifact_domain",
+      "breakpoints": true
     }
   ]
 }
