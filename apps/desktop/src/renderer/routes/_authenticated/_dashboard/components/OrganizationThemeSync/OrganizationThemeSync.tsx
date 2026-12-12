@@ -4,13 +4,13 @@ import { useOrganizationProfile } from "../../hooks/useOrganizationProfile";
 import { syncOrganizationThemes } from "./organizationThemes";
 
 export function OrganizationThemeSync() {
-	const { organizationId, profile } = useOrganizationProfile();
+	const { organizationId, profile, isLoading } = useOrganizationProfile();
 	const themes = profile?.themes;
 
 	useEffect(() => {
-		if (!organizationId || !themes) return;
-		syncOrganizationThemes(useThemeStore, organizationId, themes);
-	}, [organizationId, themes]);
+		if (!organizationId || isLoading) return;
+		syncOrganizationThemes(useThemeStore, organizationId, themes ?? {});
+	}, [organizationId, isLoading, themes]);
 
 	return null;
 }
