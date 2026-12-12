@@ -3409,6 +3409,12 @@ msgstr "Claude Code, Codex 등 여러 코딩 에이전트를 병렬로 실행하
 msgid "Artifact"
 msgstr "아티팩트"
 
+msgid "Artifact domain"
+msgstr "아티팩트 도메인"
+
+msgid "Artifact domain saved"
+msgstr "아티팩트 도메인이 저장됨"
+
 msgid "As last reported. The host must be online to update."
 msgstr "마지막으로 보고된 값입니다. 업데이트하려면 호스트가 온라인이어야 합니다."
 
@@ -7399,6 +7405,9 @@ msgstr "shadcn 세트를 넘어선 커스텀 컴포넌트"
 msgid "Custom contracts"
 msgstr "맞춤 계약"
 
+msgid "Custom domain"
+msgstr "사용자 지정 도메인"
+
 msgid "Custom endpoint"
 msgstr "사용자 지정 엔드포인트"
 
@@ -8726,6 +8735,9 @@ msgstr "회귀가 없는지 확인해 주세요"
 
 msgid "Enter a command."
 msgstr "명령을 입력하세요."
+
+msgid "Enter a domain name without a protocol or path."
+msgstr "프로토콜이나 경로 없이 도메인 이름을 입력하세요."
 
 msgid "Enter a full email address"
 msgstr "전체 이메일 주소를 입력하세요"
@@ -17225,6 +17237,9 @@ msgstr "내 저장소에서 게시"
 msgid "Publish new versions, rename and share"
 msgstr "새 버전 게시, 이름 변경 및 공유"
 
+msgid "Publish organization pages and interactive artifacts at https://<domain>/<slug>. Point a CNAME record for this domain to your Paradev web app host."
+msgstr "조직 페이지와 대화형 아티팩트를 https://<domain>/<slug>에서 게시합니다. 이 도메인의 CNAME 레코드를 Paradev 웹 앱 호스트로 지정하세요."
+
 msgid "Publish Pages"
 msgstr "페이지 게시"
 
@@ -19189,6 +19204,9 @@ msgstr "저장하고 계속"
 msgid "Save and send"
 msgstr "저장 후 보내기"
 
+msgid "Save artifact domain"
+msgstr "도메인 저장"
+
 msgid "Save as environment"
 msgstr "환경으로 저장"
 
@@ -20216,6 +20234,9 @@ msgstr "공유"
 msgctxt "part of the total usage"
 msgid "Share"
 msgstr "비율"
+
+msgid "Share artifact"
+msgstr "아티팩트 공유"
 
 msgid "Share designs and reports. Let your agent handle the feedback."
 msgstr "디자인과 보고서를 공유하세요. 피드백 처리는 에이전트에게 맡기세요."
@@ -22772,6 +22793,9 @@ msgstr "이 애플리케이션은 다음을 할 수 있습니다:"
 
 msgid "This application will have access to data in the selected organization."
 msgstr "이 애플리케이션은 선택한 조직의 데이터에 접근할 수 있습니다."
+
+msgid "This artifact domain is already used by another organization"
+msgstr "이 아티팩트 도메인은 다른 조직에서 이미 사용 중입니다"
 
 #. placeholder {0}: params?.organizationName
 msgid "This automation belongs to {0}. Switch to that organization to open it."

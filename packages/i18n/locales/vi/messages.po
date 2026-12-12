@@ -3409,6 +3409,12 @@ msgstr "Các bài viết và tin tức về {productName}, workspace mã nguồn
 msgid "Artifact"
 msgstr "Artifact"
 
+msgid "Artifact domain"
+msgstr "Tên miền artifact"
+
+msgid "Artifact domain saved"
+msgstr "Đã lưu tên miền artifact"
+
 msgid "As last reported. The host must be online to update."
 msgstr "Theo báo cáo gần nhất. Máy chủ phải trực tuyến để cập nhật."
 
@@ -7399,6 +7405,9 @@ msgstr "Component tùy chỉnh ngoài bộ shadcn"
 msgid "Custom contracts"
 msgstr "Hợp đồng tùy chỉnh"
 
+msgid "Custom domain"
+msgstr "Tên miền tùy chỉnh"
+
 msgid "Custom endpoint"
 msgstr "Endpoint tùy chỉnh"
 
@@ -8726,6 +8735,9 @@ msgstr "Đảm bảo không có hồi quy"
 
 msgid "Enter a command."
 msgstr "Hãy nhập một lệnh."
+
+msgid "Enter a domain name without a protocol or path."
+msgstr "Nhập tên miền không có giao thức hoặc đường dẫn."
 
 msgid "Enter a full email address"
 msgstr "Nhập địa chỉ email đầy đủ"
@@ -17225,6 +17237,9 @@ msgstr "Xuất bản từ repo của bạn"
 msgid "Publish new versions, rename and share"
 msgstr "Xuất bản phiên bản mới, đổi tên và chia sẻ"
 
+msgid "Publish organization pages and interactive artifacts at https://<domain>/<slug>. Point a CNAME record for this domain to your Paradev web app host."
+msgstr "Xuất bản trang và artifact tương tác của tổ chức tại https://<domain>/<slug>. Trỏ bản ghi CNAME của tên miền này đến máy chủ ứng dụng web Paradev của bạn."
+
 msgid "Publish Pages"
 msgstr "Xuất bản trang"
 
@@ -19189,6 +19204,9 @@ msgstr "Lưu và tiếp tục"
 msgid "Save and send"
 msgstr "Lưu và gửi"
 
+msgid "Save artifact domain"
+msgstr "Lưu tên miền"
+
 msgid "Save as environment"
 msgstr "Lưu thành environment"
 
@@ -20216,6 +20234,9 @@ msgstr "Chia sẻ"
 msgctxt "part of the total usage"
 msgid "Share"
 msgstr "Tỷ lệ"
+
+msgid "Share artifact"
+msgstr "Chia sẻ artifact"
 
 msgid "Share designs and reports. Let your agent handle the feedback."
 msgstr "Chia sẻ thiết kế và báo cáo. Hãy để agent của bạn xử lý phản hồi."
@@ -22772,6 +22793,9 @@ msgstr "Ứng dụng này sẽ có thể:"
 
 msgid "This application will have access to data in the selected organization."
 msgstr "Ứng dụng này sẽ truy cập được dữ liệu trong tổ chức đã chọn."
+
+msgid "This artifact domain is already used by another organization"
+msgstr "Tên miền artifact này đã được tổ chức khác sử dụng"
 
 #. placeholder {0}: params?.organizationName
 msgid "This automation belongs to {0}. Switch to that organization to open it."

@@ -167,6 +167,7 @@ export const CLOSO_DEFAULT_PROFILE = organizationProfileDataSchema.parse({
 	featuredPlugins: [
 		{ name: "closo-core", recommendedScope: "global" },
 		{ name: "closo-openproject", recommendedScope: "project" },
+		{ name: "org-artifacts", recommendedScope: "global" },
 	],
 	automationTemplates: [],
 });

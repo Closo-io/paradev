@@ -6,6 +6,32 @@
 // trusting one from a request would be an exfiltration path.
 
 export const FIRST_PARTY_MANIFESTS = {
+	"org-artifacts": {
+		"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+		"name": "org-artifacts",
+		"version": "0.1.0",
+		"description": "Create and publish interactive HTML artifacts on your organization's custom domain, shared with your team via SSO.",
+		"author": {
+			"name": "Paradev",
+			"url": "https://paradev.com"
+		},
+		"homepage": "https://docs.paradev.com/pages",
+		"repository": "https://github.com/paradevai/paradev",
+		"license": "MIT",
+		"keywords": [
+			"artifacts",
+			"pages",
+			"html",
+			"reports",
+			"dashboards"
+		],
+		"skills": [
+			{
+				"name": "org-artifacts",
+				"description": "\"Create and publish self-contained interactive HTML artifacts (reports, dashboards, prototypes, diagrams) on your organization's custom domain with org-wide SSO sharing. Use when the user asks for an artifact, an interactive page, a shareable report or dashboard for the team, or to update an artifact already published to the organization.\""
+			}
+		]
+	} as const,
 	"github": {
 		"$schema": "https://superset.sh/schemas/plugin/1.0.0.json",
 		"name": "github",

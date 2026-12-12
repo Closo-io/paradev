@@ -60,7 +60,12 @@ import { withCommentSummaries } from "./comment-summary";
 import { decodePageCursor, encodePageCursor } from "./cursor";
 import { duplicatePage } from "./duplicate";
 import { noPageAccess, pageCaller, pageReader } from "./page-caller";
-import { pageUrl } from "./page-url";
+import {
+	assertArtifactHostMatch,
+	getOrganizationArtifactDomain,
+	getOrganizationByArtifactHost,
+	pageUrl,
+} from "./page-url";
 import { pagePreview } from "./preview";
 import { PUBLIC_DOWNLOAD_SECONDS, publicDownloadUrl } from "./public-download";
 import { publishPage } from "./publish";
@@ -427,7 +432,10 @@ async function listPageBatch({
 			return {
 				...row,
 				workspaceLinks: linksByPage.get(row.id) ?? [],
-				url: pageUrl(row.slug),
+				url: pageUrl(
+					row.slug,
+					await getOrganizationArtifactDomain(organizationId),
+				),
 				viewUrl: pageViewUrl({ baseUrl, pageId: row.id, ticket }),
 				thumbnailUrl:
 					served === null
@@ -516,7 +524,10 @@ export const pageRouter = {
 				return {
 					id: page.id,
 					slug: page.slug,
-					url: pageUrl(page.slug),
+					url: pageUrl(
+						page.slug,
+						await getOrganizationArtifactDomain(organizationId),
+					),
 					title: page.title,
 					visibility: page.visibility,
 				};
@@ -712,7 +723,10 @@ export const pageRouter = {
 		const { watchState: _ownership, ...pageDetails } = page;
 		return {
 			...pageDetails,
-			url: pageUrl(page.slug),
+			url: pageUrl(
+				page.slug,
+				await getOrganizationArtifactDomain(page.organizationId),
+			),
 			viewUrl: pageViewUrl({
 				baseUrl: env.USERCONTENT_URL,
 				pageId: page.id,
@@ -1338,7 +1352,10 @@ export const pageRouter = {
 		return {
 			id: page.id,
 			slug: page.slug,
-			url: pageUrl(page.slug),
+			url: pageUrl(
+				page.slug,
+				await getOrganizationArtifactDomain(page.organizationId),
+			),
 			title: page.title,
 			description: page.description,
 			visibility: page.visibility,
@@ -1370,6 +1387,12 @@ export const pageRouter = {
 				.where(eq(pages.slug, input.slug))
 				.limit(1);
 			if (!page || !isPubliclyServed(page)) return null;
+			const hostOrganizationId = await getOrganizationByArtifactHost(
+				ctx.headers.get("x-artifact-host"),
+			);
+			if (!assertArtifactHostMatch(page.organizationId, hostOrganizationId)) {
+				return null;
+			}
 
 			const version = servedVersion(
 				page.sharedVersion,
@@ -1386,7 +1409,10 @@ export const pageRouter = {
 				slug: page.slug,
 				title: page.title,
 				description: page.description,
-				url: pageUrl(page.slug),
+				url: pageUrl(
+					page.slug,
+					await getOrganizationArtifactDomain(page.organizationId),
+				),
 				updatedAt: page.updatedAt,
 				version,
 				viewUrl: pageViewUrl({ baseUrl, pageId: page.id, version }),

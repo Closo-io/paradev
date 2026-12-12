@@ -3409,6 +3409,12 @@ msgstr "關於 {productName} 的文章與新聞報導：這個開源工作區可
 msgid "Artifact"
 msgstr "Artifact"
 
+msgid "Artifact domain"
+msgstr "工件網域"
+
+msgid "Artifact domain saved"
+msgstr "工件網域已儲存"
+
 msgid "As last reported. The host must be online to update."
 msgstr "上次回報的版本。主機必須在線上才能更新。"
 
@@ -7399,6 +7405,9 @@ msgstr "shadcn元件集之外的自訂元件"
 msgid "Custom contracts"
 msgstr "定製合約"
 
+msgid "Custom domain"
+msgstr "自訂網域"
+
 msgid "Custom endpoint"
 msgstr "自訂端點"
 
@@ -8726,6 +8735,9 @@ msgstr "確保沒有回歸"
 
 msgid "Enter a command."
 msgstr "請輸入命令。"
+
+msgid "Enter a domain name without a protocol or path."
+msgstr "請輸入不含協定和路徑的網域名稱。"
 
 msgid "Enter a full email address"
 msgstr "請輸入完整的電子郵件地址"
@@ -17225,6 +17237,9 @@ msgstr "從你自己的儲存庫發布"
 msgid "Publish new versions, rename and share"
 msgstr "發布新版本、重新命名和共用"
 
+msgid "Publish organization pages and interactive artifacts at https://<domain>/<slug>. Point a CNAME record for this domain to your Paradev web app host."
+msgstr "在 https://<domain>/<slug> 發佈組織頁面和互動式工件。請將此網域的 CNAME 記錄指向您的 Paradev Web 應用主機。"
+
 msgid "Publish Pages"
 msgstr "發布頁面"
 
@@ -19189,6 +19204,9 @@ msgstr "儲存並繼續"
 msgid "Save and send"
 msgstr "儲存並傳送"
 
+msgid "Save artifact domain"
+msgstr "儲存網域"
+
 msgid "Save as environment"
 msgstr "儲存為環境"
 
@@ -20216,6 +20234,9 @@ msgstr "分享"
 msgctxt "part of the total usage"
 msgid "Share"
 msgstr "占比"
+
+msgid "Share artifact"
+msgstr "分享工件"
 
 msgid "Share designs and reports. Let your agent handle the feedback."
 msgstr "分享設計和報告，讓你的代理程式處理回饋。"
@@ -22772,6 +22793,9 @@ msgstr "該應用程式將能夠："
 
 msgid "This application will have access to data in the selected organization."
 msgstr "該應用程式將可以存取所選組織中的資料。"
+
+msgid "This artifact domain is already used by another organization"
+msgstr "此工件網域已被其他組織使用"
 
 #. placeholder {0}: params?.organizationName
 msgid "This automation belongs to {0}. Switch to that organization to open it."

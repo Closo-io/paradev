@@ -3409,6 +3409,12 @@ msgstr "Artikel dan liputan berita tentang {productName}, workspace open source 
 msgid "Artifact"
 msgstr "Artifact"
 
+msgid "Artifact domain"
+msgstr "Domain artifact"
+
+msgid "Artifact domain saved"
+msgstr "Domain artifact disimpan"
+
 msgid "As last reported. The host must be online to update."
 msgstr "Sesuai laporan terakhir. Host harus online untuk memperbarui."
 
@@ -7399,6 +7405,9 @@ msgstr "Komponen kustom di luar set shadcn"
 msgid "Custom contracts"
 msgstr "Kontrak khusus"
 
+msgid "Custom domain"
+msgstr "Domain kustom"
+
 msgid "Custom endpoint"
 msgstr "Endpoint kustom"
 
@@ -8726,6 +8735,9 @@ msgstr "Pastikan tidak ada regresi"
 
 msgid "Enter a command."
 msgstr "Masukkan perintah."
+
+msgid "Enter a domain name without a protocol or path."
+msgstr "Masukkan nama domain tanpa protokol atau path."
 
 msgid "Enter a full email address"
 msgstr "Masukkan alamat email lengkap"
@@ -17225,6 +17237,9 @@ msgstr "Terbitkan dari repo Anda sendiri"
 msgid "Publish new versions, rename and share"
 msgstr "Menerbitkan versi baru, mengganti nama, dan berbagi"
 
+msgid "Publish organization pages and interactive artifacts at https://<domain>/<slug>. Point a CNAME record for this domain to your Paradev web app host."
+msgstr "Publikasikan halaman dan artifact interaktif organisasi di https://<domain>/<slug>. Arahkan catatan CNAME domain ini ke host aplikasi web Paradev Anda."
+
 msgid "Publish Pages"
 msgstr "Terbitkan Halaman"
 
@@ -19189,6 +19204,9 @@ msgstr "Simpan dan lanjutkan"
 msgid "Save and send"
 msgstr "Simpan dan kirim"
 
+msgid "Save artifact domain"
+msgstr "Simpan domain"
+
 msgid "Save as environment"
 msgstr "Simpan sebagai environment"
 
@@ -20216,6 +20234,9 @@ msgstr "Bagikan"
 msgctxt "part of the total usage"
 msgid "Share"
 msgstr "Porsi"
+
+msgid "Share artifact"
+msgstr "Bagikan artifact"
 
 msgid "Share designs and reports. Let your agent handle the feedback."
 msgstr "Bagikan desain dan laporan. Biarkan agen Anda menangani masukan."
@@ -22772,6 +22793,9 @@ msgstr "Aplikasi ini akan bisa:"
 
 msgid "This application will have access to data in the selected organization."
 msgstr "Aplikasi ini akan punya akses ke data di organisasi yang dipilih."
+
+msgid "This artifact domain is already used by another organization"
+msgstr "Domain artifact ini sudah digunakan oleh organisasi lain"
 
 #. placeholder {0}: params?.organizationName
 msgid "This automation belongs to {0}. Switch to that organization to open it."

@@ -1,0 +1,14 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "org-artifacts",
+	"version": "0.1.0",
+	"description": "Create and publish interactive HTML artifacts on your organization's custom domain, shared with your team via SSO.",
+	"author": {
+		"name": "Paradev",
+		"url": "https://paradev.com"
+	},
+	"homepage": "https://docs.paradev.com/pages",
+	"repository": "https://github.com/paradevai/paradev",
+	"license": "MIT",
+	"keywords": ["artifacts", "pages", "html", "reports", "dashboards"]
+}

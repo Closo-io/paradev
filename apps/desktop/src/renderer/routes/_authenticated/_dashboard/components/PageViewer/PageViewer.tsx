@@ -28,6 +28,7 @@ import { usePluginMutations } from "renderer/routes/_authenticated/_dashboard/ho
 import { canonicalizeChord } from "shared/hotkey-chord";
 import { CommentDeepLink } from "./components/CommentDeepLink";
 import { MarkCommentsRead } from "./components/MarkCommentsRead";
+import { PageShareControl } from "./components/PageShareControl";
 import { PageViewerMessage } from "./components/PageViewerMessage";
 import { usePageUpdates } from "./hooks/usePageUpdates";
 
@@ -54,6 +55,8 @@ interface PageViewerProps {
 	onExitPreview?: () => void;
 	/** Whether the find shortcut belongs to this viewer: its pane is focused. */
 	findActive?: boolean;
+	/** Renders a compact share/copy-link bar when no full page header is shown. */
+	showShareBar?: boolean;
 }
 
 export function PageViewer({
@@ -74,6 +77,7 @@ export function PageViewer({
 	version,
 	onExitPreview,
 	findActive = false,
+	showShareBar = false,
 }: PageViewerProps) {
 	const { t } = useLingui();
 	const [findRequest, setFindRequest] = useState(0);
@@ -238,6 +242,14 @@ export function PageViewer({
 			/>
 			{resolvedPageId ? <MarkCommentsRead pageId={resolvedPageId} /> : null}
 			<div className="flex h-full w-full flex-col">
+				{showShareBar && (
+					<div className="flex h-9 shrink-0 items-center justify-between gap-2 border-b border-border px-3">
+						<span className="truncate text-xs font-medium text-foreground">
+							{resolvedTitle}
+						</span>
+						<PageShareControl slug={slug} />
+					</div>
+				)}
 				{previewing && onExitPreview ? (
 					<PageVersionBanner
 						version={pull.data.version}

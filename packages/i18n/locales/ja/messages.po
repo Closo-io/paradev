@@ -3409,6 +3409,12 @@ msgstr "Claude Code、Codexなどのコーディングエージェントを並�
 msgid "Artifact"
 msgstr "Artifact"
 
+msgid "Artifact domain"
+msgstr "アーティファクトドメイン"
+
+msgid "Artifact domain saved"
+msgstr "アーティファクトドメインを保存しました"
+
 msgid "As last reported. The host must be online to update."
 msgstr "最後に報告された値です。更新するにはホストがオンラインである必要があります。"
 
@@ -7399,6 +7405,9 @@ msgstr "shadcnのセットにない独自コンポーネント"
 msgid "Custom contracts"
 msgstr "個別契約"
 
+msgid "Custom domain"
+msgstr "カスタムドメイン"
+
 msgid "Custom endpoint"
 msgstr "カスタムエンドポイント"
 
@@ -8726,6 +8735,9 @@ msgstr "デグレがないことを確認して"
 
 msgid "Enter a command."
 msgstr "コマンドを入力してください。"
+
+msgid "Enter a domain name without a protocol or path."
+msgstr "プロトコルやパスを含めずにドメイン名を入力してください。"
 
 msgid "Enter a full email address"
 msgstr "完全なメールアドレスを入力してください"
@@ -17225,6 +17237,9 @@ msgstr "自分のリポジトリから公開"
 msgid "Publish new versions, rename and share"
 msgstr "新しいバージョンの公開、名前の変更、共有"
 
+msgid "Publish organization pages and interactive artifacts at https://<domain>/<slug>. Point a CNAME record for this domain to your Paradev web app host."
+msgstr "組織のページとインタラクティブなアーティファクトを https://<domain>/<slug> で公開します。このドメインの CNAME レコードを Paradev Web アプリのホストに向けてください。"
+
 msgid "Publish Pages"
 msgstr "ページを公開"
 
@@ -19189,6 +19204,9 @@ msgstr "保存して続行"
 msgid "Save and send"
 msgstr "保存して送信"
 
+msgid "Save artifact domain"
+msgstr "ドメインを保存"
+
 msgid "Save as environment"
 msgstr "環境として保存"
 
@@ -20216,6 +20234,9 @@ msgstr "共有"
 msgctxt "part of the total usage"
 msgid "Share"
 msgstr "割合"
+
+msgid "Share artifact"
+msgstr "アーティファクトを共有"
 
 msgid "Share designs and reports. Let your agent handle the feedback."
 msgstr "デザインやレポートを共有しましょう。フィードバックへの対応はエージェントに任せられます。"
@@ -22772,6 +22793,9 @@ msgstr "このアプリケーションは次のことができます:"
 
 msgid "This application will have access to data in the selected organization."
 msgstr "このアプリケーションは選択した組織のデータにアクセスできます。"
+
+msgid "This artifact domain is already used by another organization"
+msgstr "このアーティファクトドメインは別の組織で既に使用されています"
 
 #. placeholder {0}: params?.organizationName
 msgid "This automation belongs to {0}. Switch to that organization to open it."

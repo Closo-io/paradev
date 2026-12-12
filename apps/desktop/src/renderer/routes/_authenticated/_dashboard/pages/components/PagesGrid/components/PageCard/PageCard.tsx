@@ -24,12 +24,14 @@ import {
 	Trash2,
 } from "lucide-react";
 import { type MouseEvent, memo, useId, useRef } from "react";
+import { env } from "renderer/env.renderer";
 import { useNow } from "renderer/hooks/useNow";
 import { PageThumbnail } from "renderer/routes/_authenticated/_dashboard/components/PageThumbnail";
 import { CommentCount } from "./components/CommentCount";
 import { CommentPreviewPanel } from "./components/CommentPreviewPanel";
 import { useCommentPreview } from "./hooks/useCommentPreview";
 import type { PageCardCommentPreview } from "./types";
+import { customPageHost } from "./utils/pageCardHost";
 
 export interface PageCardItem {
 	id: string;
@@ -92,6 +94,7 @@ export const PageCard = memo(function PageCard({
 	const created = new Date(page.createdAt).getTime();
 	const wasEdited = edited - created > 60_000;
 	const timestamp = formatRelativeTime(wasEdited ? edited : created, now);
+	const customHost = customPageHost(page.url, env.NEXT_PUBLIC_WEB_URL);
 
 	const preview = page.commentPreview;
 	const trigger = useCommentPreview({ eligible: preview !== null });
@@ -209,6 +212,12 @@ export const PageCard = memo(function PageCard({
 						</>
 					) : null}
 				</span>
+				{customHost ? (
+					<span className="flex items-center gap-1 truncate text-[11px] text-muted-foreground">
+						<Link2 className="size-3 shrink-0" />
+						<span className="truncate">{customHost}</span>
+					</span>
+				) : null}
 			</div>
 
 			{isPinned && (

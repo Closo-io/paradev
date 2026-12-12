@@ -13,7 +13,7 @@ import {
 import { and, desc, eq } from "drizzle-orm";
 import { env } from "../../env";
 import { objectExists } from "../../lib/r2";
-import { pageUrl } from "./page-url";
+import { getOrganizationArtifactDomain, pageUrl } from "./page-url";
 import { servedVersion } from "./shared-version";
 import { mintPageTicket } from "./storage";
 
@@ -102,7 +102,10 @@ export async function pagePreview({
 			slug: page.slug,
 			title: page.title,
 			description: page.description,
-			url: pageUrl(page.slug),
+			url: pageUrl(
+				page.slug,
+				await getOrganizationArtifactDomain(organizationId),
+			),
 			updatedAt: page.updatedAt,
 			thumbnailUrl: captured
 				? pageThumbnailUrl({

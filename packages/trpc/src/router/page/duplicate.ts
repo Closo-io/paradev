@@ -12,7 +12,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { userError } from "../../i18n-error";
 import { detachAll, reapOrphanFiles } from "../../lib/files";
 import { copyObject, deleteObjects } from "../../lib/r2";
-import { pageUrl } from "./page-url";
+import { getOrganizationArtifactDomain, pageUrl } from "./page-url";
 import { servedVersion } from "./shared-version";
 import { writePageManifest } from "./storage";
 import { enqueuePageThumbnail } from "./thumbnail";
@@ -161,7 +161,10 @@ export async function duplicatePage({
 	return {
 		id: copy.id,
 		slug: copy.slug,
-		url: pageUrl(copy.slug),
+		url: pageUrl(
+			copy.slug,
+			await getOrganizationArtifactDomain(copy.organizationId),
+		),
 		title: copy.title,
 		visibility: copy.visibility,
 	};
