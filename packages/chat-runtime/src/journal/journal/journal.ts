@@ -64,6 +64,7 @@ type SessionCache = {
 	queuedItemIds: Set<string>;
 	status: SessionStatus;
 	title: string | null;
+	customTitle: string | null;
 	harnessSessionId: string | null;
 };
 
@@ -356,7 +357,8 @@ export class ChatJournal {
 				repositoryPaths: session.repositoryPaths ?? [],
 				epoch,
 				status,
-				title: session.title ?? null,
+				title: existing?.customTitle ?? session.title ?? null,
+				customTitle: existing?.customTitle ?? null,
 				queuedCount: queued.size,
 				updatedAt: now,
 				closedAt: null,
@@ -440,7 +442,7 @@ export class ChatJournal {
 		if (event.type === "session") {
 			return {
 				status: event.session.status,
-				title: event.session.title ?? cache.title,
+				title: cache.customTitle ?? cache.title ?? event.session.title ?? null,
 				harnessSessionId:
 					event.session.harnessSessionId ?? cache.harnessSessionId,
 				queuedItemIds: cache.queuedItemIds,
@@ -488,14 +490,15 @@ export class ChatJournal {
 		const queuedItemIds = new Set<string>();
 		let lastSeq = 0;
 		let status = row.status;
-		let title = row.title;
+		let title = row.customTitle ?? row.title;
+		const customTitle = row.customTitle;
 		let harnessSessionId = row.harnessSessionId;
 		for (const envelope of replay.envelopes) {
 			lastSeq = envelope.cursor.seq;
 			const event = envelope.event;
 			if (event.type === "session") {
 				status = event.session.status;
-				title = event.session.title ?? title;
+				title = customTitle ?? title ?? event.session.title ?? null;
 				harnessSessionId = event.session.harnessSessionId ?? harnessSessionId;
 				continue;
 			}
@@ -519,6 +522,7 @@ export class ChatJournal {
 			queuedItemIds,
 			status,
 			title,
+			customTitle,
 			harnessSessionId,
 		};
 		this.sessions.set(sessionId, cache);

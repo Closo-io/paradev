@@ -14,6 +14,7 @@ function saved(overrides: Partial<SavedSession> = {}): SavedSession {
 		epoch: "epoch",
 		status: "idle",
 		title: "Saved chat",
+		customTitle: null,
 		queuedCount: 0,
 		updatedAt: 1000,
 		closedAt: null,

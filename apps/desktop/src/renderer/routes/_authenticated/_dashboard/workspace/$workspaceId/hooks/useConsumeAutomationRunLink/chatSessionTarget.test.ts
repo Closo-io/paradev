@@ -13,6 +13,7 @@ const session: NonNullable<SessionResult["session"]> = {
 	epoch: "epoch-1",
 	status: "idle",
 	title: "Automation run",
+	customTitle: null,
 	queuedCount: 0,
 	updatedAt: 1,
 	closedAt: null,

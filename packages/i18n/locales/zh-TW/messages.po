@@ -5625,6 +5625,9 @@ msgstr "設定 GitHub App…"
 msgid "Configure how tasks sync between Paradev and Linear."
 msgstr "配置任務在Paradev和Linear之間的同步方式。"
 
+msgid "Configure models…"
+msgstr "設定模型…"
+
 msgid "Configure terminal behavior and reusable terminal scripts"
 msgstr "配置終端行為和可複用的終端指令碼"
 
@@ -9396,6 +9399,10 @@ msgstr "重新命名失敗"
 
 msgid "Failed to rename branch"
 msgstr "重新命名分支失敗"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to rename chat: {0}"
+msgstr "重新命名聊天失敗：{0}"
 
 msgid "Failed to rename host"
 msgstr "重新命名主機失敗"
@@ -22408,6 +22415,9 @@ msgstr "這台電腦上的主機服務未執行。"
 
 msgid "The host service restarts once the download is verified. Terminals reconnect on their own; the previous build is kept until the new one answers."
 msgstr "下載驗證完成後主機服務會重新啟動。終端機會自動重新連線；在新版本回應之前會保留先前的版本。"
+
+msgid "The host was restarted. Your history is saved — send a message or click Continue to pick up where you left off."
+msgstr "主機已重新啟動。歷史記錄已儲存——傳送訊息或點擊「繼續」即可從上次中斷的地方繼續。"
 
 msgid "The host went back to its previous build."
 msgstr "主機已回退到先前的版本。"

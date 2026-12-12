@@ -5625,6 +5625,9 @@ msgstr "Configure GitHub App…"
 msgid "Configure how tasks sync between Paradev and Linear."
 msgstr "Configure how tasks sync between Paradev and Linear."
 
+msgid "Configure models…"
+msgstr "Configure models…"
+
 msgid "Configure terminal behavior and reusable terminal scripts"
 msgstr "Configure terminal behavior and reusable terminal scripts"
 
@@ -9396,6 +9399,10 @@ msgstr "Failed to rename"
 
 msgid "Failed to rename branch"
 msgstr "Failed to rename branch"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to rename chat: {0}"
+msgstr "Failed to rename chat: {0}"
 
 msgid "Failed to rename host"
 msgstr "Failed to rename host"
@@ -22408,6 +22415,9 @@ msgstr "The host service on this computer is not running."
 
 msgid "The host service restarts once the download is verified. Terminals reconnect on their own; the previous build is kept until the new one answers."
 msgstr "The host service restarts once the download is verified. Terminals reconnect on their own; the previous build is kept until the new one answers."
+
+msgid "The host was restarted. Your history is saved — send a message or click Continue to pick up where you left off."
+msgstr "The host was restarted. Your history is saved — send a message or click Continue to pick up where you left off."
 
 msgid "The host went back to its previous build."
 msgstr "The host went back to its previous build."

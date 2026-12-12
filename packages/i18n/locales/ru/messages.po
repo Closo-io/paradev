@@ -5625,6 +5625,9 @@ msgstr "Настроить GitHub App…"
 msgid "Configure how tasks sync between Paradev and Linear."
 msgstr "Настройте, как задачи синхронизируются между Paradev и Linear."
 
+msgid "Configure models…"
+msgstr "Настроить модели…"
+
 msgid "Configure terminal behavior and reusable terminal scripts"
 msgstr "Настройка поведения терминала и переиспользуемых скриптов терминала"
 
@@ -9396,6 +9399,10 @@ msgstr "Не удалось переименовать"
 
 msgid "Failed to rename branch"
 msgstr "Не удалось переименовать ветку"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to rename chat: {0}"
+msgstr "Не удалось переименовать чат: {0}"
 
 msgid "Failed to rename host"
 msgstr "Не удалось переименовать хост"
@@ -22408,6 +22415,9 @@ msgstr "Служба хоста на этом компьютере не запу
 
 msgid "The host service restarts once the download is verified. Terminals reconnect on their own; the previous build is kept until the new one answers."
 msgstr "Служба хоста перезапустится после проверки загрузки. Терминалы переподключатся сами; предыдущая сборка сохраняется, пока новая не ответит."
+
+msgid "The host was restarted. Your history is saved — send a message or click Continue to pick up where you left off."
+msgstr "Хост был перезапущен. История сохранена — напишите сообщение или нажмите «Продолжить», чтобы продолжить с текущим контекстом."
 
 msgid "The host went back to its previous build."
 msgstr "Хост вернулся к предыдущей сборке."

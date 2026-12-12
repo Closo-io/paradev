@@ -5625,6 +5625,9 @@ msgstr "Nastavit GitHub App…"
 msgid "Configure how tasks sync between Paradev and Linear."
 msgstr "Nastavte, jak se úkoly synchronizují mezi Paradev a Linearem."
 
+msgid "Configure models…"
+msgstr "Nastavit modely…"
+
 msgid "Configure terminal behavior and reusable terminal scripts"
 msgstr "Nastavte chování terminálu a znovupoužitelné terminálové skripty"
 
@@ -9396,6 +9399,10 @@ msgstr "Nepodařilo se přejmenovat"
 
 msgid "Failed to rename branch"
 msgstr "Nepodařilo se přejmenovat větev"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to rename chat: {0}"
+msgstr "Chat se nepodařilo přejmenovat: {0}"
 
 msgid "Failed to rename host"
 msgstr "Hostitele se nepodařilo přejmenovat"
@@ -22408,6 +22415,9 @@ msgstr "Služba hostitele na tomto počítači neběží."
 
 msgid "The host service restarts once the download is verified. Terminals reconnect on their own; the previous build is kept until the new one answers."
 msgstr "Služba hostitele se restartuje po ověření stažení. Terminály se připojí samy; předchozí sestavení zůstane, dokud nové neodpoví."
+
+msgid "The host was restarted. Your history is saved — send a message or click Continue to pick up where you left off."
+msgstr "Hostitel byl restartován. Vaše historie je uložena — napište zprávu nebo klikněte na Pokračovat a pokračujte tam, kde jste skončili."
 
 msgid "The host went back to its previous build."
 msgstr "Hostitel se vrátil k předchozímu sestavení."

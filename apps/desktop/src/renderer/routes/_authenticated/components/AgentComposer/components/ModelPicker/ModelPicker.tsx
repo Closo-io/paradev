@@ -32,7 +32,9 @@ import {
 import { fastOption, thinkingOption } from "../../utils/toggleOption";
 import { EffortSliderCard } from "./components/EffortSliderCard";
 import { ModelPanel } from "./components/ModelPanel";
+import { useVisibleProviders } from "./hooks/useVisibleProviders";
 import type { AgentSwitcher } from "./types";
+import { filterVisibleAgents } from "./utils/providerVisibility";
 
 export type ModelPickerProps = {
 	configOptions: SessionConfigOption[];
@@ -82,6 +84,18 @@ export function ModelPicker({
 	);
 	const choose = (configId: string, value: string) =>
 		select(configId, value, () => onSelect(configId, value));
+	const { visiblePresetIds } = useVisibleProviders();
+	const visibleAgents = useMemo(
+		() =>
+			agentSwitcher
+				? filterVisibleAgents(
+						agentSwitcher.agents,
+						visiblePresetIds,
+						agentSwitcher.currentPresetId,
+					)
+				: [],
+		[agentSwitcher, visiblePresetIds],
+	);
 	const currentAgent = agentSwitcher?.agents.find(
 		(agent) => agent.presetId === agentSwitcher.currentPresetId,
 	);
@@ -94,7 +108,7 @@ export function ModelPicker({
 	const model = options.find(
 		(option) => option.category === "model" && option.options.length > 0,
 	);
-	const canSwitchAgent = (agentSwitcher?.agents.length ?? 0) > 1;
+	const canSwitchAgent = visibleAgents.length > 1;
 	const settings = options.filter(
 		(option) =>
 			option.category !== "model" &&
@@ -237,6 +251,7 @@ export function ModelPicker({
 			>
 				{showsModels ? (
 					<ModelPanel
+						visibleAgents={visibleAgents}
 						agentSwitcher={
 							agentSwitcher && {
 								...agentSwitcher,

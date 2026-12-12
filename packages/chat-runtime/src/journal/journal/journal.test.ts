@@ -3,9 +3,10 @@ import { existsSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { DurableEnvelope } from "@superset/chat/protocol";
-import { gt } from "drizzle-orm";
-import { CHAT_DB_FILENAME, chatJournal } from "../../db";
+import { eq, gt } from "drizzle-orm";
+import { CHAT_DB_FILENAME, chatJournal, chatSessionsLocal } from "../../db";
 import { type ChatRuntime, createChatRuntime } from "../../index";
+import { resetSessionForEpoch } from "../../projection";
 import { readSince } from "../../replay";
 import {
 	agentMessage,
@@ -85,6 +86,64 @@ describe("ChatJournal", () => {
 				envelope.event.type === "item" ? envelope.event.item.id : null,
 			),
 		).toEqual(["a", "b", "c", "d"]);
+	});
+
+	test("customTitle survives an epoch reset and an ACP auto-title event", () => {
+		runtime.journal.open(init());
+		runtime.db
+			.update(chatSessionsLocal)
+			.set({
+				title: "closo: Протокол KNIT",
+				customTitle: "closo: Протокол KNIT",
+			})
+			.where(eq(chatSessionsLocal.sessionId, SESSION))
+			.run();
+		resetSessionForEpoch(
+			runtime.db,
+			SESSION,
+			"epoch-2",
+			"running",
+			Date.now(),
+			null,
+		);
+		runtime.journal.forget(SESSION);
+		runtime.journal.append(SESSION, {
+			type: "session",
+			session: sessionState({
+				status: "running",
+				title: "расскажи про наш протокол knit",
+			}),
+		});
+		expect(runtime.sessions.get(SESSION)).toMatchObject({
+			title: "closo: Протокол KNIT",
+			customTitle: "closo: Протокол KNIT",
+		});
+	});
+
+	test("an imported session's title without customTitle survives an epoch reset and ACP auto-title", () => {
+		runtime.journal.open(init());
+		runtime.db
+			.update(chatSessionsLocal)
+			.set({ title: "closo: Протокол KNIT", customTitle: null })
+			.where(eq(chatSessionsLocal.sessionId, SESSION))
+			.run();
+		resetSessionForEpoch(
+			runtime.db,
+			SESSION,
+			"epoch-2",
+			"running",
+			Date.now(),
+			null,
+		);
+		runtime.journal.forget(SESSION);
+		runtime.journal.append(SESSION, {
+			type: "session",
+			session: sessionState({
+				status: "running",
+				title: "расскажи про наш протокол knit",
+			}),
+		});
+		expect(runtime.sessions.get(SESSION)?.title).toBe("closo: Протокол KNIT");
 	});
 
 	test("projects session status and title from session events", () => {

@@ -5625,6 +5625,9 @@ msgstr "Konfigurasi GitHub App…"
 msgid "Configure how tasks sync between Paradev and Linear."
 msgstr "Atur cara tugas disinkronkan antara Paradev dan Linear."
 
+msgid "Configure models…"
+msgstr "Konfigurasi model…"
+
 msgid "Configure terminal behavior and reusable terminal scripts"
 msgstr "Atur perilaku terminal dan skrip terminal pakai ulang"
 
@@ -9396,6 +9399,10 @@ msgstr "Gagal mengganti nama"
 
 msgid "Failed to rename branch"
 msgstr "Gagal mengganti nama branch"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to rename chat: {0}"
+msgstr "Gagal mengganti nama chat: {0}"
 
 msgid "Failed to rename host"
 msgstr "Gagal mengganti nama host"
@@ -22408,6 +22415,9 @@ msgstr "Layanan host di komputer ini tidak berjalan."
 
 msgid "The host service restarts once the download is verified. Terminals reconnect on their own; the previous build is kept until the new one answers."
 msgstr "Layanan host dimulai ulang setelah unduhan diverifikasi. Terminal tersambung kembali sendiri; build sebelumnya disimpan sampai yang baru merespons."
+
+msgid "The host was restarted. Your history is saved — send a message or click Continue to pick up where you left off."
+msgstr "Host telah dimulai ulang. Riwayat Anda tersimpan — kirim pesan atau klik Lanjutkan untuk melanjutkan dari tempat terakhir."
 
 msgid "The host went back to its previous build."
 msgstr "Host kembali ke build sebelumnya."

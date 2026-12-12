@@ -52,12 +52,20 @@ export function resetSessionForEpoch(
 	updatedAt: number,
 	agentConfigId: string | null,
 ): void {
+	const existing = db
+		.select({
+			title: chatSessionsLocal.title,
+			customTitle: chatSessionsLocal.customTitle,
+		})
+		.from(chatSessionsLocal)
+		.where(eq(chatSessionsLocal.sessionId, sessionId))
+		.get();
 	db.update(chatSessionsLocal)
 		.set({
 			epoch,
 			status,
 			agentConfigId,
-			title: null,
+			title: existing?.customTitle ?? existing?.title ?? null,
 			queuedCount: 0,
 			updatedAt,
 			closedAt: null,
@@ -108,8 +116,16 @@ export function writeSessionProjection(
 	sessionId: string,
 	projection: SessionProjection,
 ): void {
+	const customTitle = db
+		.select({ customTitle: chatSessionsLocal.customTitle })
+		.from(chatSessionsLocal)
+		.where(eq(chatSessionsLocal.sessionId, sessionId))
+		.get()?.customTitle;
 	db.update(chatSessionsLocal)
-		.set(projection)
+		.set({
+			...projection,
+			title: customTitle ?? projection.title,
+		})
 		.where(eq(chatSessionsLocal.sessionId, sessionId))
 		.run();
 }

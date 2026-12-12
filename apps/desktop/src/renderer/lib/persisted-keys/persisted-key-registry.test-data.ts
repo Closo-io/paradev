@@ -187,6 +187,10 @@ export const PERSISTED_KEY_REGISTRY: ReadonlyArray<
 		["chatFavoriteModels"],
 	],
 	[
+		"src/renderer/routes/_authenticated/components/AgentComposer/components/ModelPicker/hooks/useVisibleProviders/useVisibleProviders.ts",
+		["modelPickerVisibleProviders"],
+	],
+	[
 		"src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/utils/savedChatMode/savedChatMode.ts",
 		["chatModeByAgent"],
 	],

@@ -5625,6 +5625,9 @@ msgstr "Cấu hình GitHub App…"
 msgid "Configure how tasks sync between Paradev and Linear."
 msgstr "Cấu hình cách tác vụ đồng bộ giữa Paradev và Linear."
 
+msgid "Configure models…"
+msgstr "Cấu hình mô hình…"
+
 msgid "Configure terminal behavior and reusable terminal scripts"
 msgstr "Cấu hình hành vi terminal và các script terminal dùng lại được"
 
@@ -9396,6 +9399,10 @@ msgstr "Không thể đổi tên"
 
 msgid "Failed to rename branch"
 msgstr "Không thể đổi tên nhánh"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to rename chat: {0}"
+msgstr "Không thể đổi tên chat: {0}"
 
 msgid "Failed to rename host"
 msgstr "Không đổi tên được máy chủ"
@@ -22408,6 +22415,9 @@ msgstr "Dịch vụ máy chủ trên máy tính này chưa chạy."
 
 msgid "The host service restarts once the download is verified. Terminals reconnect on their own; the previous build is kept until the new one answers."
 msgstr "Dịch vụ máy chủ sẽ khởi động lại sau khi xác minh bản tải xuống. Các terminal tự kết nối lại; bản dựng cũ được giữ cho đến khi bản mới phản hồi."
+
+msgid "The host was restarted. Your history is saved — send a message or click Continue to pick up where you left off."
+msgstr "Máy chủ đã được khởi động lại. Lịch sử của bạn đã được lưu — hãy gửi tin nhắn hoặc nhấn Tiếp tục để tiếp tục từ nơi bạn đã dừng."
 
 msgid "The host went back to its previous build."
 msgstr "Máy chủ đã quay lại bản dựng trước."

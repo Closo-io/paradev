@@ -165,7 +165,12 @@ export function ProjectDashboardHeader({
 				{editingName ? (
 					<div className="flex items-center gap-2">
 						<input
-							ref={(element) => element?.focus()}
+							ref={(element) => {
+								if (element && document.activeElement !== element) {
+									element.focus();
+								}
+							}}
+							onFocus={(event) => event.currentTarget.select()}
 							value={nameValue}
 							onChange={(event) => setNameValue(event.target.value)}
 							onKeyDown={(event) => {

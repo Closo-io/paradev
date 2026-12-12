@@ -1,4 +1,4 @@
-import { useLingui } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import type { SessionConfigOption } from "@superset/chat/protocol";
 import {
 	collapsedModelId,
@@ -8,17 +8,31 @@ import {
 	type ModelMetadata,
 } from "@superset/shared/agent-models";
 import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
-import { DropdownMenuItem } from "@superset/ui/dropdown-menu";
+import {
+	DropdownMenuCheckboxItem,
+	DropdownMenuItem,
+	DropdownMenuPortal,
+	DropdownMenuSub,
+	DropdownMenuSubContent,
+	DropdownMenuSubTrigger,
+} from "@superset/ui/dropdown-menu";
 import { OverflowFadeContainer } from "@superset/ui/overflow-fade-container";
 import { cn } from "@superset/ui/utils";
 import {
 	type KeyboardEvent,
 	type RefObject,
 	useEffect,
+	useMemo,
 	useRef,
 	useState,
 } from "react";
-import { LuCheck, LuLoaderCircle, LuSearch, LuStar } from "react-icons/lu";
+import {
+	LuCheck,
+	LuLoaderCircle,
+	LuSearch,
+	LuSettings2,
+	LuStar,
+} from "react-icons/lu";
 import {
 	getPresetIcon,
 	useIsDarkTheme,
@@ -28,6 +42,7 @@ import {
 	type FavoriteModel,
 	useFavoriteModels,
 } from "../../hooks/useFavoriteModels";
+import { useVisibleProviders } from "../../hooks/useVisibleProviders";
 import type { AgentSwitcher } from "../../types";
 
 type Row = {
@@ -58,12 +73,14 @@ function scrollSelectedTabIntoView(tab: HTMLButtonElement | null) {
 
 export function ModelPanel({
 	agentSwitcher,
+	visibleAgents,
 	model,
 	onLeave,
 	onPick,
 	searchRef,
 }: {
 	agentSwitcher?: AgentSwitcher;
+	visibleAgents?: AgentSwitcher["agents"];
 	model: SessionConfigOption | undefined;
 	/** Tab past the last agent tab (or Shift+Tab before the first) leaves the panel. */
 	onLeave?: (direction: 1 | -1) => void;
@@ -78,6 +95,12 @@ export function ModelPanel({
 	const [provider, setProvider] = useState("");
 	const [showAllModels, setShowAllModels] = useState(false);
 	const { favorites, toggle } = useFavoriteModels();
+	const { visiblePresetIds, setProviderVisible } = useVisibleProviders();
+	const shownAgents = visibleAgents ?? agentSwitcher?.agents ?? [];
+	const knownProviderIds = useMemo(
+		() => (agentSwitcher?.agents ?? []).map((agent) => agent.presetId),
+		[agentSwitcher?.agents],
+	);
 	const listRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
@@ -237,7 +260,7 @@ export function ModelPanel({
 					iconId: undefined,
 					label: t({ message: "Favorites" }),
 				},
-				...agentSwitcher.agents,
+				...shownAgents,
 			]
 		: [];
 	const selectTab = (next: string) => {
@@ -502,6 +525,48 @@ export function ModelPanel({
 				<div className="flex h-7 shrink-0 items-center gap-1.5 px-2.5 text-[11px] text-muted-foreground/70">
 					<SpinningIcon icon={LuLoaderCircle} className="size-3 animate-spin" />
 					{t({ message: "Loading..." })}
+				</div>
+			) : null}
+			{agentSwitcher && agentSwitcher.agents.length > 0 ? (
+				<div className="shrink-0 border-t p-1">
+					<DropdownMenuSub>
+						<DropdownMenuSubTrigger
+							className={cn(MENU_ROW_CLASS, "text-muted-foreground")}
+						>
+							<LuSettings2 className="size-3.5" />
+							<span className="flex-1">
+								<Trans>Configure models…</Trans>
+							</span>
+						</DropdownMenuSubTrigger>
+						<DropdownMenuPortal>
+							<DropdownMenuSubContent className="w-56">
+								{(agentSwitcher.agents ?? []).map((entry) => {
+									const checked =
+										visiblePresetIds === null
+											? entry.presetId === "kimi" ||
+												entry.presetId === "kimi-acp" ||
+												entry.presetId === "kimi-code"
+											: visiblePresetIds.includes(entry.presetId);
+									return (
+										<DropdownMenuCheckboxItem
+											checked={checked}
+											key={entry.presetId}
+											onCheckedChange={(next) =>
+												setProviderVisible(
+													entry.presetId,
+													next === true,
+													knownProviderIds,
+												)
+											}
+											onSelect={(event) => event.preventDefault()}
+										>
+											{entry.label}
+										</DropdownMenuCheckboxItem>
+									);
+								})}
+							</DropdownMenuSubContent>
+						</DropdownMenuPortal>
+					</DropdownMenuSub>
 				</div>
 			) : null}
 		</div>
