@@ -1,10 +1,25 @@
 const KIMI_IDS = new Set(["kimi", "kimi-acp", "kimi-code"]);
+const CODEX_IDS = new Set(["codex", "codex-acp", "chatgpt"]);
 
 export function isKimiProvider(
 	presetId: string,
 	iconId?: string | null,
 ): boolean {
 	return KIMI_IDS.has(presetId) || (iconId != null && KIMI_IDS.has(iconId));
+}
+
+export function isCodexProvider(
+	presetId: string,
+	iconId?: string | null,
+): boolean {
+	return CODEX_IDS.has(presetId) || (iconId != null && CODEX_IDS.has(iconId));
+}
+
+export function isDefaultVisibleProvider(
+	presetId: string,
+	iconId?: string | null,
+): boolean {
+	return isKimiProvider(presetId, iconId) || isCodexProvider(presetId, iconId);
 }
 
 export function filterVisibleAgents<
@@ -17,7 +32,7 @@ export function filterVisibleAgents<
 	if (visiblePresetIds === null) {
 		return agents.filter(
 			(agent) =>
-				isKimiProvider(agent.presetId, agent.iconId) ||
+				isDefaultVisibleProvider(agent.presetId, agent.iconId) ||
 				agent.presetId === currentPresetId,
 		);
 	}

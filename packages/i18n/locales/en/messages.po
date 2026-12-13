@@ -3295,6 +3295,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Apply"
 
+msgid "Apply to all unavailable sessions"
+msgstr "Apply to all unavailable sessions"
+
 msgid "Approve edits"
 msgstr "Approve edits"
 
@@ -4837,6 +4840,9 @@ msgstr "Choose MCP servers for this message"
 
 msgid "Choose one"
 msgstr "Choose one"
+
+msgid "Choose provider"
+msgstr "Choose provider"
 
 msgid "Choose the model"
 msgstr "Choose the model"
@@ -7451,6 +7457,12 @@ msgstr "Custom image"
 
 msgid "Custom integrations"
 msgstr "Custom integrations"
+
+msgid "Custom model id"
+msgstr "Custom model id"
+
+msgid "Custom model…"
+msgstr "Custom model…"
 
 msgid "Custom prefix"
 msgstr "Custom prefix"
@@ -16957,6 +16969,9 @@ msgstr "Press a key…"
 msgid "Press coverage"
 msgstr "Press coverage"
 
+msgid "Press Enter to use this model id with the selected provider."
+msgstr "Press Enter to use this model id with the selected provider."
+
 msgid "Press esc to pick a different element."
 msgstr "Press esc to pick a different element."
 
@@ -17273,6 +17288,9 @@ msgstr "Properties"
 
 msgid "Provide either id or slug"
 msgstr "Provide either id or slug"
+
+msgid "Provider {agentLabel} is unavailable"
+msgstr "Provider {agentLabel} is unavailable"
 
 msgid "Provider changed: {fromLabel} → {toLabel}"
 msgstr "Provider changed: {fromLabel} → {toLabel}"
@@ -21758,6 +21776,9 @@ msgstr "Switch organization or sign in again to restart the host service."
 msgid "Switch plan"
 msgstr "Switch plan"
 
+msgid "Switch provider"
+msgstr "Switch provider"
+
 msgid "Switch sign-in"
 msgstr "Switch sign-in"
 
@@ -22532,6 +22553,9 @@ msgstr "The image upload expired — attach it again"
 msgid "The install stopped responding."
 msgstr "The install stopped responding."
 
+msgid "The installed version of this provider is too old for chat. Pick a replacement and this chat's history will carry over to it."
+msgstr "The installed version of this provider is too old for chat. Pick a replacement and this chat's history will carry over to it."
+
 msgid "The job description shifts. Engineers stop being typists with taste and become dispatchers with taste: decomposing work, routing it to fleets, arbitrating conflicts between agents that both touched the same module."
 msgstr "The job description shifts. Engineers stop being typists with taste and become dispatchers with taste: decomposing work, routing it to fleets, arbitrating conflicts between agents that both touched the same module."
 
@@ -23185,6 +23209,12 @@ msgstr "This project still uses the older config.json. It keeps working; convert
 
 msgid "This project's host is offline"
 msgstr "This project's host is offline"
+
+msgid "This provider is turned off in the model picker. Pick a replacement and this chat's history will carry over to it."
+msgstr "This provider is turned off in the model picker. Pick a replacement and this chat's history will carry over to it."
+
+msgid "This provider isn't installed on this machine. Pick a replacement and this chat's history will carry over to it."
+msgstr "This provider isn't installed on this machine. Pick a replacement and this chat's history will carry over to it."
 
 msgid "This pull request has no GitHub access to act through."
 msgstr "This pull request has no GitHub access to act through."
@@ -23892,6 +23922,9 @@ msgstr "Unavailable"
 msgctxt "plugin access"
 msgid "Unavailable"
 msgstr "Unavailable"
+
+msgid "Unavailable sessions switch to:"
+msgstr "Unavailable sessions switch to:"
 
 msgid "Uncached input"
 msgstr "Uncached input"

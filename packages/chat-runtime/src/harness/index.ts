@@ -1,10 +1,19 @@
 export type {
 	AcpAdapterOptions,
+	AcpHttpMcpServer,
 	AcpImageSource,
 	AcpImageStoreContext,
+	AcpMcpServer,
+	AcpStdioMcpServer,
 	AcpStoredImage,
 } from "./acp";
-export { AcpAdapter, createAcpAdapter } from "./acp";
+export {
+	AcpAdapter,
+	createAcpAdapter,
+	PARADEV_PROJECT_LEAD_INSTRUCTIONS,
+	PARADEV_SESSIONS_SERVER_NAME,
+	withProjectLeadInstructions,
+} from "./acp";
 export { startOptionId } from "./acp/startOption";
 export { attachedFilesBlock } from "./attachedFiles";
 export { BackgroundTasks } from "./backgroundTasks";

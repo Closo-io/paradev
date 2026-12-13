@@ -85,6 +85,7 @@ import type {
 } from "../../checkpoints";
 import type { ChatDb, ChatSessionRow } from "../../db";
 import { sessionProjects } from "../../db/schema";
+import { withProjectLeadInstructions } from "../../harness/acp/projectSessionsMcp";
 import type { ChatJournal } from "../../journal";
 import type { ChatSessionStore } from "../../projection";
 import { computeHasUserMessagesForStubCandidates } from "../../projection";
@@ -737,8 +738,9 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 				},
 			},
 		});
-		if (input.context?.trim()) {
-			pendingHandoffs.set(sessionId, input.context);
+		const handoff = withProjectLeadInstructions(row.sessionKind, input.context);
+		if (handoff?.trim()) {
+			pendingHandoffs.set(sessionId, handoff);
 		} else {
 			pendingHandoffs.delete(sessionId);
 		}
@@ -892,6 +894,13 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 				} catch (error) {
 					options.journal.discard(sessionId);
 					throw error;
+				}
+				const leadInstructions = withProjectLeadInstructions(
+					parsed.sessionKind ?? sourceRow?.sessionKind,
+					undefined,
+				);
+				if (leadInstructions) {
+					pendingHandoffs.set(sessionId, leadInstructions);
 				}
 				if (parsed.rememberSelections && !parsed.resume) {
 					const live = options.live.require(sessionId);

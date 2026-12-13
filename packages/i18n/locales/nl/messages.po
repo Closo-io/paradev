@@ -3295,6 +3295,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Solliciteer"
 
+msgid "Apply to all unavailable sessions"
+msgstr "Toepassen op alle niet-beschikbare sessies"
+
 msgid "Approve edits"
 msgstr "Bewerkingen goedkeuren"
 
@@ -4837,6 +4840,9 @@ msgstr "Kies MCP-servers voor dit bericht"
 
 msgid "Choose one"
 msgstr "Kies er een"
+
+msgid "Choose provider"
+msgstr "Kies provider"
 
 msgid "Choose the model"
 msgstr "Model kiezen"
@@ -7451,6 +7457,12 @@ msgstr "Eigen afbeelding"
 
 msgid "Custom integrations"
 msgstr "Maatwerkintegraties"
+
+msgid "Custom model id"
+msgstr "Aangepaste model-id"
+
+msgid "Custom model…"
+msgstr "Aangepast model…"
 
 msgid "Custom prefix"
 msgstr "Eigen prefix"
@@ -16957,6 +16969,9 @@ msgstr "Druk op een toets…"
 msgid "Press coverage"
 msgstr "In de pers"
 
+msgid "Press Enter to use this model id with the selected provider."
+msgstr "Druk op Enter om deze model-id te gebruiken met de geselecteerde provider."
+
 msgid "Press esc to pick a different element."
 msgstr "Druk op esc om een ander element te kiezen."
 
@@ -17273,6 +17288,9 @@ msgstr "Eigenschappen"
 
 msgid "Provide either id or slug"
 msgstr "Geef een id of een slug op"
+
+msgid "Provider {agentLabel} is unavailable"
+msgstr "Provider {agentLabel} is niet beschikbaar"
 
 msgid "Provider changed: {fromLabel} → {toLabel}"
 msgstr "Provider gewijzigd: {fromLabel} → {toLabel}"
@@ -21758,6 +21776,9 @@ msgstr "Wissel van organisatie of log opnieuw in om de hostservice te herstarten
 msgid "Switch plan"
 msgstr "Abonnement wisselen"
 
+msgid "Switch provider"
+msgstr "Wissel van provider"
+
 msgid "Switch sign-in"
 msgstr "Login wisselen"
 
@@ -22532,6 +22553,9 @@ msgstr "De upload van de afbeelding is verlopen — voeg deze opnieuw toe"
 msgid "The install stopped responding."
 msgstr "De installatie reageert niet meer."
 
+msgid "The installed version of this provider is too old for chat. Pick a replacement and this chat's history will carry over to it."
+msgstr "De geïnstalleerde versie van deze provider is te oud voor chat. Kies een vervanging en de geschiedenis van deze chat wordt meegenomen."
+
 msgid "The job description shifts. Engineers stop being typists with taste and become dispatchers with taste: decomposing work, routing it to fleets, arbitrating conflicts between agents that both touched the same module."
 msgstr "De functieomschrijving verschuift. Engineers zijn geen typisten met smaak meer, maar dispatchers met smaak: werk opdelen, het naar vloten routeren, en conflicten beslechten tussen agents die dezelfde module aanraakten."
 
@@ -23185,6 +23209,12 @@ msgstr "Dit project gebruikt nog de oudere config.json. Die blijft werken; zet h
 
 msgid "This project's host is offline"
 msgstr "De host van dit project is offline"
+
+msgid "This provider is turned off in the model picker. Pick a replacement and this chat's history will carry over to it."
+msgstr "Deze provider is uitgeschakeld in de modelkiezer. Kies een vervanging en de geschiedenis van deze chat wordt meegenomen."
+
+msgid "This provider isn't installed on this machine. Pick a replacement and this chat's history will carry over to it."
+msgstr "Deze provider is niet geïnstalleerd op deze machine. Kies een vervanging en de geschiedenis van deze chat wordt meegenomen."
 
 msgid "This pull request has no GitHub access to act through."
 msgstr "Er is geen GitHub-toegang beschikbaar om deze pull request te beheren."
@@ -23892,6 +23922,9 @@ msgstr "Niet beschikbaar"
 msgctxt "plugin access"
 msgid "Unavailable"
 msgstr "Niet beschikbaar"
+
+msgid "Unavailable sessions switch to:"
+msgstr "Niet-beschikbare sessies wisselen naar:"
 
 msgid "Uncached input"
 msgstr "Niet-gecachete input"

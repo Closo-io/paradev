@@ -277,6 +277,16 @@ export function ChatPane({
 						latest.current = rest;
 						ctx.actions.updateData(rest);
 					}}
+					onProviderSwitched={({ presetId, label, model }) => {
+						const { pendingProviderSwitch: _handled, ...rest } = latest.current;
+						latest.current = {
+							...rest,
+							agent: { id: presetId },
+							chatTitle: rest.chatTitle ?? label,
+							...(model ? { chatModelId: model.id } : {}),
+						};
+						ctx.actions.updateData(latest.current);
+					}}
 					onOpenAgentChat={({
 						presetId,
 						label,

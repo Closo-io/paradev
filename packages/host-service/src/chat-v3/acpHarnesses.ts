@@ -1,4 +1,8 @@
-import type { HarnessFactory, ResolveAttachment } from "@superset/chat-runtime";
+import type {
+	AcpMcpServer,
+	HarnessFactory,
+	ResolveAttachment,
+} from "@superset/chat-runtime";
 import { createAcpAdapter } from "@superset/chat-runtime";
 import type { HostDb } from "../db";
 import { captureSessionAccount } from "../trpc/router/usage/session-account/session-account";
@@ -15,6 +19,7 @@ export function acpHarnessFactory(
 	agents?: ChatAgentBridge,
 	discovery?: { launch: AcpLaunch; startupTimeoutMs: number },
 	api?: ApiClient,
+	mcp?: { serverForSession(sessionId: string): AcpMcpServer[] },
 ): HarnessFactory | null {
 	const entry = ACP_HARNESSES[harness];
 	if (!entry) return null;
@@ -24,6 +29,7 @@ export function acpHarnessFactory(
 			command: entry.binary,
 			...(discovery ? { startupTimeoutMs: discovery.startupTimeoutMs } : {}),
 			cwd: options.cwd,
+			mcpServers: () => mcp?.serverForSession(options.sessionId) ?? [],
 			resolveAttachment,
 			storeImage: storeAgentImage,
 			...(entry.startModeId ? { defaultModeId: entry.startModeId } : {}),
@@ -68,6 +74,7 @@ export function acpHarnessEntries(
 	resolveAttachment: ResolveAttachment,
 	agents?: ChatAgentBridge,
 	api?: ApiClient,
+	mcp?: { serverForSession(sessionId: string): AcpMcpServer[] },
 ): [string, HarnessFactory][] {
 	const entries: [string, HarnessFactory][] = [];
 	for (const harness of Object.keys(ACP_HARNESSES)) {
@@ -78,6 +85,7 @@ export function acpHarnessEntries(
 			agents,
 			undefined,
 			api,
+			mcp,
 		);
 		if (factory) entries.push([harness, factory]);
 	}

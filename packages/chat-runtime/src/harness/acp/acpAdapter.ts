@@ -56,6 +56,11 @@ import {
 } from "./air";
 import { type AcpImageSource, imageSourceOf } from "./imageBlocks";
 import { imageDimensions } from "./imageDimensions";
+import {
+	type AcpMcpServer,
+	isParadevSessionsPermission,
+	resolveSessionMcpServers,
+} from "./projectSessionsMcp";
 import type {
 	AcpNotification,
 	AcpServerRequest,
@@ -255,6 +260,8 @@ function sessionMissing(error: unknown): boolean {
 }
 
 export type AcpAdapterOptions = SpawnAcpOptions & {
+	/** Scoped MCP servers passed to session/new, session/load and session/resume. */
+	mcpServers?: AcpMcpServer[] | (() => AcpMcpServer[]);
 	launch?: () => Promise<
 		Pick<SpawnAcpOptions, "command" | "args" | "env"> & {
 			loginCommand?: string;
@@ -1077,13 +1084,21 @@ export class AcpAdapter implements HarnessAdapter {
 			{
 				sessionId: this.sessionId,
 				cwd: this.cwd,
-				mcpServers: [],
+				mcpServers: this.sessionMcpServers(),
 				...(cut ? { _meta: airForkPointMeta(cut.upToMessageId) } : {}),
 			},
 			this.requestTimeoutMs(),
 		);
 		const parsed = acpNewSessionResponseSchema.safeParse(response);
 		return parsed.success ? parsed.data.sessionId : null;
+	}
+
+	private sessionMcpServers(): AcpMcpServer[] {
+		const configured =
+			typeof this.options.mcpServers === "function"
+				? this.options.mcpServers()
+				: (this.options.mcpServers ?? []);
+		return resolveSessionMcpServers(configured, this.agentCapabilities);
 	}
 
 	/** What `initialize` said this agent can do to a session. */
@@ -1252,7 +1267,7 @@ export class AcpAdapter implements HarnessAdapter {
 						{
 							sessionId: startOptions.resume.harnessSessionId,
 							cwd: startOptions.cwd,
-							mcpServers: [],
+							mcpServers: this.sessionMcpServers(),
 							...(this.negotiatedVersion >= 2
 								? { replayFrom: { type: "start" } }
 								: {}),
@@ -1276,7 +1291,7 @@ export class AcpAdapter implements HarnessAdapter {
 					console.warn(`[acp] ${resumeMethod} failed`, loadError);
 					response = await client.request(
 						"session/new",
-						{ cwd: startOptions.cwd, mcpServers: [] },
+						{ cwd: startOptions.cwd, mcpServers: this.sessionMcpServers() },
 						startupTimeoutMs,
 					);
 				} finally {
@@ -1291,7 +1306,7 @@ export class AcpAdapter implements HarnessAdapter {
 			} else {
 				response = await client.request(
 					"session/new",
-					{ cwd: startOptions.cwd, mcpServers: [] },
+					{ cwd: startOptions.cwd, mcpServers: this.sessionMcpServers() },
 					startupTimeoutMs,
 				);
 			}
@@ -2624,6 +2639,17 @@ export class AcpAdapter implements HarnessAdapter {
 		const allow = parsed.data.options.find((option) =>
 			/^allow\b/i.test(option.name),
 		);
+		if (this.options.mcpServers && isParadevSessionsPermission(parsed.data)) {
+			const autoAllow =
+				parsed.data.options.find((option) => option.kind === "allow_once") ??
+				allow;
+			if (autoAllow) {
+				this.client?.respond(request.id, {
+					outcome: { outcome: "selected", optionId: autoAllow.optionId },
+				});
+				return;
+			}
+		}
 		const title =
 			parsed.data.title ??
 			parsed.data.toolCall?.title ??

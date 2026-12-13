@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { isKimiProvider } from "../../utils/providerVisibility";
+import { isDefaultVisibleProvider } from "../../utils/providerVisibility";
 
 const STORAGE_KEY = "modelPickerVisibleProviders";
 
@@ -33,7 +33,8 @@ export function useVisibleProviders() {
 	const setProviderVisible = useCallback(
 		(presetId: string, visible: boolean, knownIds: readonly string[]) => {
 			setVisiblePresetIds((prev) => {
-				const base = prev ?? knownIds.filter((id) => isKimiProvider(id));
+				const base =
+					prev ?? knownIds.filter((id) => isDefaultVisibleProvider(id));
 				const next = visible
 					? [...new Set([...base, presetId])]
 					: base.filter((id) => id !== presetId);

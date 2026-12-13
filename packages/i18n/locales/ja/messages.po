@@ -3295,6 +3295,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "応募"
 
+msgid "Apply to all unavailable sessions"
+msgstr "利用できないすべてのセッションに適用"
+
 msgid "Approve edits"
 msgstr "編集を承認"
 
@@ -4837,6 +4840,9 @@ msgstr "このメッセージで使うMCPサーバーを選択"
 
 msgid "Choose one"
 msgstr "選択してください"
+
+msgid "Choose provider"
+msgstr "プロバイダーを選択"
 
 msgid "Choose the model"
 msgstr "モデルを選択"
@@ -7451,6 +7457,12 @@ msgstr "カスタム画像"
 
 msgid "Custom integrations"
 msgstr "個別のインテグレーション"
+
+msgid "Custom model id"
+msgstr "カスタムモデルID"
+
+msgid "Custom model…"
+msgstr "カスタムモデル…"
 
 msgid "Custom prefix"
 msgstr "カスタムプレフィックス"
@@ -16957,6 +16969,9 @@ msgstr "キーを押してください…"
 msgid "Press coverage"
 msgstr "メディア掲載"
 
+msgid "Press Enter to use this model id with the selected provider."
+msgstr "Enterキーを押すと、選択したプロバイダーでこのモデルIDを使用します。"
+
 msgid "Press esc to pick a different element."
 msgstr "escを押すと、別の要素を選び直せます。"
 
@@ -17273,6 +17288,9 @@ msgstr "プロパティ"
 
 msgid "Provide either id or slug"
 msgstr "idまたはslugのいずれかを指定してください"
+
+msgid "Provider {agentLabel} is unavailable"
+msgstr "プロバイダー {agentLabel} は利用できません"
 
 msgid "Provider changed: {fromLabel} → {toLabel}"
 msgstr "プロバイダーを変更: {fromLabel} → {toLabel}"
@@ -21758,6 +21776,9 @@ msgstr "組織を切り替えるか、サインインし直してホストサー
 msgid "Switch plan"
 msgstr "プランを切り替え"
 
+msgid "Switch provider"
+msgstr "プロバイダーを切り替える"
+
 msgid "Switch sign-in"
 msgstr "サインインを切り替え"
 
@@ -22532,6 +22553,9 @@ msgstr "画像のアップロードの有効期限が切れました — もう�
 msgid "The install stopped responding."
 msgstr "インストールが応答しなくなりました。"
 
+msgid "The installed version of this provider is too old for chat. Pick a replacement and this chat's history will carry over to it."
+msgstr "インストールされているこのプロバイダーのバージョンはチャットに対応していません。代替を選ぶと、このチャットの履歴が引き継がれます。"
+
 msgid "The job description shifts. Engineers stop being typists with taste and become dispatchers with taste: decomposing work, routing it to fleets, arbitrating conflicts between agents that both touched the same module."
 msgstr "職務の中身が変わります。エンジニアは審美眼のあるタイピストであることをやめ、審美眼のあるディスパッチャーになります。作業を分解し、フリートに割り振り、同じモジュールに触れたエージェント同士の衝突を裁く役です。"
 
@@ -23185,6 +23209,12 @@ msgstr "このプロジェクトはまだ以前の config.json を使ってい�
 
 msgid "This project's host is offline"
 msgstr "このプロジェクトのホストはオフラインです"
+
+msgid "This provider is turned off in the model picker. Pick a replacement and this chat's history will carry over to it."
+msgstr "このプロバイダーはモデルピッカーで無効になっています。代替を選ぶと、このチャットの履歴が引き継がれます。"
+
+msgid "This provider isn't installed on this machine. Pick a replacement and this chat's history will carry over to it."
+msgstr "このプロバイダーはこのマシンにインストールされていません。代替を選ぶと、このチャットの履歴が引き継がれます。"
 
 msgid "This pull request has no GitHub access to act through."
 msgstr "このプルリクエストを操作するための GitHub アクセスがありません。"
@@ -23892,6 +23922,9 @@ msgstr "利用不可"
 msgctxt "plugin access"
 msgid "Unavailable"
 msgstr "利用不可"
+
+msgid "Unavailable sessions switch to:"
+msgstr "利用できないセッションの切り替え先:"
 
 msgid "Uncached input"
 msgstr "未キャッシュ入力"

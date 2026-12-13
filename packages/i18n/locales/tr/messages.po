@@ -3295,6 +3295,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Başvur"
 
+msgid "Apply to all unavailable sessions"
+msgstr "Tüm kullanılamayan oturumlara uygula"
+
 msgid "Approve edits"
 msgstr "Düzenlemeleri onayla"
 
@@ -4837,6 +4840,9 @@ msgstr "Bu ileti için MCP sunucularını seçin"
 
 msgid "Choose one"
 msgstr "Birini seçin"
+
+msgid "Choose provider"
+msgstr "Sağlayıcı seç"
 
 msgid "Choose the model"
 msgstr "Modeli seç"
@@ -7451,6 +7457,12 @@ msgstr "Özel görsel"
 
 msgid "Custom integrations"
 msgstr "Özel entegrasyonlar"
+
+msgid "Custom model id"
+msgstr "Özel model kimliği"
+
+msgid "Custom model…"
+msgstr "Özel model…"
 
 msgid "Custom prefix"
 msgstr "Özel ön ek"
@@ -16957,6 +16969,9 @@ msgstr "Bir tuşa basın…"
 msgid "Press coverage"
 msgstr "Basında biz"
 
+msgid "Press Enter to use this model id with the selected provider."
+msgstr "Bu model kimliğini seçili sağlayıcıyla kullanmak için Enter'a basın."
+
 msgid "Press esc to pick a different element."
 msgstr "Farklı bir öğe seçmek için esc tuşuna basın."
 
@@ -17273,6 +17288,9 @@ msgstr "Özellikler"
 
 msgid "Provide either id or slug"
 msgstr "id veya slug değerlerinden birini sağlayın"
+
+msgid "Provider {agentLabel} is unavailable"
+msgstr "{agentLabel} sağlayıcısı kullanılamıyor"
 
 msgid "Provider changed: {fromLabel} → {toLabel}"
 msgstr "Sağlayıcı değişti: {fromLabel} → {toLabel}"
@@ -21758,6 +21776,9 @@ msgstr "Host hizmetini yeniden başlatmak için kuruluş değiştirin veya yenid
 msgid "Switch plan"
 msgstr "Plan değiştir"
 
+msgid "Switch provider"
+msgstr "Sağlayıcıyı değiştir"
+
 msgid "Switch sign-in"
 msgstr "Oturumu değiştir"
 
@@ -22532,6 +22553,9 @@ msgstr "Görsel yüklemesinin süresi doldu — yeniden ekleyin"
 msgid "The install stopped responding."
 msgstr "Yükleme yanıt vermiyor."
 
+msgid "The installed version of this provider is too old for chat. Pick a replacement and this chat's history will carry over to it."
+msgstr "Bu sağlayıcının yüklü sürümü sohbet için çok eski. Bir yedek seçin; bu sohbetin geçmişi ona taşınır."
+
 msgid "The job description shifts. Engineers stop being typists with taste and become dispatchers with taste: decomposing work, routing it to fleets, arbitrating conflicts between agents that both touched the same module."
 msgstr "İş tanımı değişir. Mühendisler zevk sahibi daktilocular olmayı bırakıp zevk sahibi dağıtıcılar olur: işi parçalara ayırır, filolara yönlendirir ve aynı modüle dokunan iki ajan arasındaki çakışmalara hakemlik eder."
 
@@ -23185,6 +23209,12 @@ msgstr "Bu proje hâlâ eski config.json dosyasını kullanıyor. Çalışmaya d
 
 msgid "This project's host is offline"
 msgstr "Bu projenin host'u çevrimdışı"
+
+msgid "This provider is turned off in the model picker. Pick a replacement and this chat's history will carry over to it."
+msgstr "Bu sağlayıcı model seçicide devre dışı. Bir yedek seçin; bu sohbetin geçmişi ona taşınır."
+
+msgid "This provider isn't installed on this machine. Pick a replacement and this chat's history will carry over to it."
+msgstr "Bu sağlayıcı bu bilgisayarda yüklü değil. Bir yedek seçin; bu sohbetin geçmişi ona taşınır."
 
 msgid "This pull request has no GitHub access to act through."
 msgstr "Bu pull request üzerinde işlem yapmak için GitHub erişimi yok."
@@ -23892,6 +23922,9 @@ msgstr "Kullanılamıyor"
 msgctxt "plugin access"
 msgid "Unavailable"
 msgstr "Kullanılamaz"
+
+msgid "Unavailable sessions switch to:"
+msgstr "Kullanılamayan oturumlar şuraya geçer:"
 
 msgid "Uncached input"
 msgstr "Önbelleksiz girdi"

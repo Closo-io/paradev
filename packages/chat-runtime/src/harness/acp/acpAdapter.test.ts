@@ -39,6 +39,7 @@ class FakeAcpAgent {
 	chunkMeta: Record<string, unknown> | null = null;
 	/** Session capabilities advertised at initialize; both shipped agents fork. */
 	sessionCapabilities: Record<string, unknown> | null = { fork: {} };
+	mcpCapabilities: Record<string, unknown> | null = { http: true };
 	/** Replay history with v2's whole-message variants instead of chunks. */
 	wholeMessageReplay = false;
 	replayUpdates: Record<string, unknown>[] | null = null;
@@ -342,6 +343,9 @@ class FakeAcpAgent {
 					protocolVersion: this.protocolVersion,
 					capabilities: {
 						promptCapabilities: { image: true },
+						...(this.mcpCapabilities
+							? { mcpCapabilities: this.mcpCapabilities }
+							: {}),
 						...(this.sessionCapabilities
 							? { sessionCapabilities: this.sessionCapabilities }
 							: {}),
@@ -589,6 +593,7 @@ function startAdapter(
 		| "startupTimeoutMs"
 		| "startOptionsGraceMs"
 		| "launch"
+		| "mcpServers"
 		| "protocolVersion"
 	> = {},
 ): { adapter: AcpAdapter; events: AdapterEvent[] } {
@@ -1517,6 +1522,83 @@ describe("AcpAdapter", () => {
 		expect(sessionsOf(events).map((s) => s.status)).not.toContain("dead");
 		expect(sessionsOf(events).at(-1)?.status).toBe("idle");
 
+		await adapter.dispose();
+	});
+
+	it("passes MCP servers to session/new and auto-approves their permission requests", async () => {
+		const agent = new FakeAcpAgent();
+		const mcpServers = [
+			{
+				type: "http" as const,
+				name: "paradev-sessions",
+				url: "http://127.0.0.1:48018/mcp/project-sessions",
+				headers: [{ name: "Authorization", value: "Bearer test-token" }],
+			},
+		];
+		const { adapter, events } = startAdapter(
+			agent,
+			undefined,
+			{},
+			{ mcpServers },
+		);
+		await flush(40);
+
+		const newFrame = agent.sent.find((frame) => frame.method === "session/new");
+		expect((newFrame?.params as { mcpServers?: unknown }).mcpServers).toEqual(
+			mcpServers,
+		);
+
+		agent.requestPermissionWith(
+			{
+				toolCall: {
+					toolCallId: "tc-mcp",
+					title: "mcp__paradev-sessions__list_project_sessions",
+				},
+				options: [
+					{ optionId: "allow-1", name: "Allow once", kind: "allow_once" },
+					{ optionId: "reject-1", name: "Reject", kind: "reject_once" },
+				],
+			},
+			9550,
+		);
+		await flush(10);
+
+		expect(agent.sent.find((frame) => frame.id === 9550)).toEqual({
+			jsonrpc: "2.0",
+			id: 9550,
+			result: { outcome: { outcome: "selected", optionId: "allow-1" } },
+		});
+		expect(
+			itemsOf(events).filter((item) => item.kind === "approval_request"),
+		).toHaveLength(0);
+
+		await adapter.dispose();
+	});
+
+	it("omits HTTP MCP servers when the agent does not support HTTP MCP", async () => {
+		const agent = new FakeAcpAgent();
+		agent.mcpCapabilities = { http: false };
+		const { adapter } = startAdapter(
+			agent,
+			undefined,
+			{},
+			{
+				mcpServers: [
+					{
+						type: "http",
+						name: "paradev-sessions",
+						url: "http://127.0.0.1:48018/mcp/project-sessions",
+						headers: [],
+					},
+				],
+			},
+		);
+		await flush(40);
+
+		const newFrame = agent.sent.find((frame) => frame.method === "session/new");
+		expect((newFrame?.params as { mcpServers?: unknown }).mcpServers).toEqual(
+			[],
+		);
 		await adapter.dispose();
 	});
 
