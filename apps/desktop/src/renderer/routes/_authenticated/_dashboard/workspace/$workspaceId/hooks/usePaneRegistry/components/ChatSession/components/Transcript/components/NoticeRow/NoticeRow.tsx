@@ -43,6 +43,9 @@ export function NoticeRow({ item }: { item: Notice }) {
 				}));
 	const nativeSessionId =
 		transition.toHarnessSessionId ?? transition.fromHarnessSessionId;
+	const messageCount = transition.context
+		? (transition.context.match(/^(User|Assistant|Agent|Lead):/gm) ?? []).length
+		: 0;
 
 	return (
 		<Collapsible className="py-2" onOpenChange={setOpen} open={open}>
@@ -57,6 +60,15 @@ export function NoticeRow({ item }: { item: Notice }) {
 					className="group flex min-w-0 items-center gap-1.5 rounded-md px-2 py-1 text-left text-[11px] text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
 				>
 					<span className="truncate">{label}</span>
+					{transition.context ? (
+						<span className="shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
+							{messageCount > 0 ? (
+								<Trans>Context restored · {messageCount} messages</Trans>
+							) : (
+								<Trans>Context restored</Trans>
+							)}
+						</span>
+					) : null}
 					<ChevronRight
 						className={cn(
 							"size-3 shrink-0 transition-transform",

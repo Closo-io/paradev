@@ -822,8 +822,13 @@ export function AcpChatPane({
 							fromLabel,
 						)
 					: "";
+				const hasNativeHarnessSession = Boolean(
+					stored?.session?.harnessSessionId &&
+						stored.session.harness === harness,
+				);
 				const context =
-					pendingProviderSwitch && transcript.trim()
+					transcript.trim() &&
+					(pendingProviderSwitch || !hasNativeHarnessSession)
 						? buildChatSessionHandoffPrompt({
 								transcript,
 								sourceAgentLabel: fromLabel,
@@ -877,6 +882,8 @@ export function AcpChatPane({
 			pendingProviderSwitch,
 			agentLabel,
 			agent?.id,
+			stored?.session?.harnessSessionId,
+			stored?.session?.harness,
 			storedSnapshot,
 			localSnapshot,
 			wiring.transport,

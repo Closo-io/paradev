@@ -7,7 +7,9 @@ export function sessionInfoPaneData(
 ): ChatPaneData | null {
 	const rebound = harnessSessionId !== undefined && current.agent;
 	const changed = {
-		...(title !== undefined && title !== current.chatTitle
+		...(current.sessionId == null &&
+		title !== undefined &&
+		title !== current.chatTitle
 			? { chatTitle: title }
 			: {}),
 		...(modelId !== undefined && modelId !== current.chatModelId

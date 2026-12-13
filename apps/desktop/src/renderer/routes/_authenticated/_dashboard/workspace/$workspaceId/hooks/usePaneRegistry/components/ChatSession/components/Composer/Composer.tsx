@@ -774,6 +774,7 @@ export const Composer = memo(function Composer({
 						) : modes && onSetMode ? (
 							<ModePicker
 								currentModeId={currentModeId}
+								resetKey={sessionId}
 								iconOnly={footerTier >= 2}
 								modes={modes}
 								onSelect={onSetMode}
@@ -800,6 +801,7 @@ export const Composer = memo(function Composer({
 								{configOptions && onSetConfigOption && (
 									<ModelPicker
 										agentSwitcher={agentSwitcher}
+										resetKey={sessionId}
 										configOptions={configOptions}
 										hideEffortLabel={footerTier >= 1}
 										hideModelLabel={footerTier >= 3}

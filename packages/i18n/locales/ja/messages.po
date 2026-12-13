@@ -5958,6 +5958,12 @@ msgstr "Context"
 msgid "Context Menu"
 msgstr "Context Menu"
 
+msgid "Context restored"
+msgstr "コンテキストを復元しました"
+
+msgid "Context restored · {messageCount} messages"
+msgstr "コンテキストを復元 · {messageCount} 件のメッセージ"
+
 msgid "Context window"
 msgstr "コンテキストウィンドウ"
 
@@ -9048,6 +9054,10 @@ msgstr "グループを展開"
 
 msgid "Expand project"
 msgstr "プロジェクトを展開"
+
+#. placeholder {0}: node.children.length
+msgid "Expand sub-sessions ({0})"
+msgstr "サブセッションを展開 ({0})"
 
 msgid "Expand the right pane to fill the window, or restore it"
 msgstr "右ペインをウィンドウ全体に広げる、または元に戻す"
@@ -22087,6 +22097,9 @@ msgstr "このチャット内の技術的なエージェントおよびワーク
 
 msgid "Technical interview"
 msgstr "技術面接"
+
+msgid "Technical sessions"
+msgstr "技術的なセッション"
 
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "任意のエージェントに<0>superset</0> CLIを使わせて、ワークスペースの作成、タスクの実行、オートメーションの管理ができます。"

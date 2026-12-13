@@ -375,4 +375,35 @@ describe("chat selections", () => {
 		});
 		await runtime.dispose();
 	});
+
+	test("switching to another harness drops the old provider's model unless one is picked explicitly", async () => {
+		const { runtime, starts, create, idle, pick } = selectionRuntime();
+		const source = create(FAKE_HARNESS, {});
+		await pick(source.sessionId);
+		await idle(source.sessionId);
+
+		await runtime.commands.transitionSession({
+			commandId: randomUUID(),
+			scopeId: "workspace-1",
+			sessionId: source.sessionId,
+			harness: OTHER_HARNESS,
+			kind: "provider_switch",
+			notice: "Provider changed",
+			cwd: "/tmp/workspace",
+		});
+		expect(starts.at(-1)).toEqual({});
+
+		await runtime.commands.transitionSession({
+			commandId: randomUUID(),
+			scopeId: "workspace-1",
+			sessionId: source.sessionId,
+			harness: FAKE_HARNESS,
+			kind: "provider_switch",
+			notice: "Provider changed back",
+			cwd: "/tmp/workspace",
+			modelId: "deepseek-v4.1-flash",
+		});
+		expect(starts.at(-1)).toEqual({ modelId: "deepseek-v4.1-flash" });
+		await runtime.dispose();
+	});
 });

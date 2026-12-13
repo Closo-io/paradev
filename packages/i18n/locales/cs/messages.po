@@ -5958,6 +5958,12 @@ msgstr "Kontext"
 msgid "Context Menu"
 msgstr "Kontextová nabídka"
 
+msgid "Context restored"
+msgstr "Kontext obnoven"
+
+msgid "Context restored · {messageCount} messages"
+msgstr "Kontext obnoven · {messageCount} zpráv"
+
 msgid "Context window"
 msgstr "Kontextové okno"
 
@@ -9048,6 +9054,10 @@ msgstr "Rozbalit skupinu"
 
 msgid "Expand project"
 msgstr "Rozbalit projekt"
+
+#. placeholder {0}: node.children.length
+msgid "Expand sub-sessions ({0})"
+msgstr "Rozbalit podrelace ({0})"
 
 msgid "Expand the right pane to fill the window, or restore it"
 msgstr "Roztáhnout pravý panel na celé okno, nebo ho obnovit"
@@ -22087,6 +22097,9 @@ msgstr "Technická spuštění agentů a pracovních postupů v tomto chatu. Pou
 
 msgid "Technical interview"
 msgstr "Technický pohovor"
+
+msgid "Technical sessions"
+msgstr "Technické relace"
 
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "Řekněte libovolnému agentovi, ať použije CLI <0>superset</0> k vytváření pracovních prostorů, spouštění úkolů nebo správě automatizací."

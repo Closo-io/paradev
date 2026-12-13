@@ -5958,6 +5958,12 @@ msgstr "컨텍스트"
 msgid "Context Menu"
 msgstr "컨텍스트 메뉴"
 
+msgid "Context restored"
+msgstr "컨텍스트 복원됨"
+
+msgid "Context restored · {messageCount} messages"
+msgstr "컨텍스트 복원 · 메시지 {messageCount}개"
+
 msgid "Context window"
 msgstr "컨텍스트 창"
 
@@ -9048,6 +9054,10 @@ msgstr "그룹 펼치기"
 
 msgid "Expand project"
 msgstr "프로젝트 펼치기"
+
+#. placeholder {0}: node.children.length
+msgid "Expand sub-sessions ({0})"
+msgstr "하위 세션 펼치기 ({0})"
 
 msgid "Expand the right pane to fill the window, or restore it"
 msgstr "오른쪽 패널을 창 전체로 확장하거나 원래대로 복원"
@@ -22087,6 +22097,9 @@ msgstr "이 채팅 내의 기술적인 에이전트 및 워크플로 실행입�
 
 msgid "Technical interview"
 msgstr "기술 면접"
+
+msgid "Technical sessions"
+msgstr "기술 세션"
 
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "어떤 에이전트에게든 <0>superset</0> CLI로 워크스페이스를 띄우거나 작업을 실행하거나 자동화를 관리하라고 지시하세요."

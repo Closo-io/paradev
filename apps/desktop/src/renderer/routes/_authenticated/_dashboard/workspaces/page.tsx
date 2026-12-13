@@ -115,7 +115,7 @@ function WorkspacesPage() {
 				search,
 				useWorkspacesFilterStore.getState().savedViews,
 			),
-			...(search.view !== undefined && { viewMode: search.view }),
+			viewMode: search.view ?? "overview",
 			...(search.group !== undefined && { groupBy: search.group }),
 			...(search.order !== undefined && { orderBy: search.order }),
 		});

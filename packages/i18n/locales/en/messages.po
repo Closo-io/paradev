@@ -5958,6 +5958,12 @@ msgstr "Context"
 msgid "Context Menu"
 msgstr "Context Menu"
 
+msgid "Context restored"
+msgstr "Context restored"
+
+msgid "Context restored · {messageCount} messages"
+msgstr "Context restored · {messageCount} messages"
+
 msgid "Context window"
 msgstr "Context window"
 
@@ -9048,6 +9054,10 @@ msgstr "Expand group"
 
 msgid "Expand project"
 msgstr "Expand project"
+
+#. placeholder {0}: node.children.length
+msgid "Expand sub-sessions ({0})"
+msgstr "Expand sub-sessions ({0})"
 
 msgid "Expand the right pane to fill the window, or restore it"
 msgstr "Expand the right pane to fill the window, or restore it"
@@ -22087,6 +22097,9 @@ msgstr "Technical agent and workflow runs inside this chat. Read-only; open one 
 
 msgid "Technical interview"
 msgstr "Technical interview"
+
+msgid "Technical sessions"
+msgstr "Technical sessions"
 
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."

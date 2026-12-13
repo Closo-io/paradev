@@ -9,6 +9,8 @@ import type {
 	ProjectSession,
 	SessionProject,
 } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionProjects";
+import { isTechnicalStubSession } from "renderer/routes/_authenticated/_dashboard/utils/isTechnicalStubSession";
+import type { SessionTreeNode } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceActivityMenu/components/SessionHistoryMenu/sessionTree";
 import type { AccessibleV2Workspace } from "../../hooks/useAccessibleWorkspaces";
 import type { BoardColumnKey } from "../deriveBoardColumn";
 
@@ -26,6 +28,7 @@ export interface OverviewProject {
 	lead: ProjectSession | null;
 	leadSessionId: string | null;
 	recentSessions: ProjectSession[];
+	recentSessionNodes: SessionTreeNode<ProjectSession>[];
 	totalSessions: number;
 	activeSessions: number;
 	workspaces: AccessibleV2Workspace[];
@@ -120,7 +123,10 @@ export function buildWorkspacesOverview(input: {
 			) ??
 			null;
 		const roots = sessions.filter(
-			(row) => isRootProjectSession(row) && row.sessionId !== lead?.sessionId,
+			(row) =>
+				isRootProjectSession(row) &&
+				row.sessionId !== lead?.sessionId &&
+				!isTechnicalStubSession(row),
 		);
 		const folderPaths = new Set(
 			[folder.path, ...folder.repositoryPaths].map(normalizePath),
@@ -148,6 +154,28 @@ export function buildWorkspacesOverview(input: {
 		const recentSessions = [...visibleRoots]
 			.sort((a, b) => b.updatedAt - a.updatedAt)
 			.slice(0, recentLimit);
+		const childrenByParent = new Map<string, ProjectSession[]>();
+		for (const row of sessions) {
+			if (
+				row.parentSessionId &&
+				row.sessionKind !== "agent_run" &&
+				row.relationType !== "archive"
+			) {
+				const list = childrenByParent.get(row.parentSessionId) ?? [];
+				list.push(row);
+				childrenByParent.set(row.parentSessionId, list);
+			}
+		}
+		const toNode = (row: ProjectSession): SessionTreeNode<ProjectSession> => ({
+			...row,
+			children: (childrenByParent.get(row.sessionId) ?? [])
+				.sort(
+					(a, b) =>
+						a.updatedAt - b.updatedAt || a.sessionId.localeCompare(b.sessionId),
+				)
+				.map(toNode),
+		});
+		const recentSessionNodes = recentSessions.map(toNode);
 		const scopedWorkspaces = input.workspaces.filter(
 			(workspace) =>
 				workspace.projectId === folder.id ||
@@ -190,6 +218,7 @@ export function buildWorkspacesOverview(input: {
 			lead,
 			leadSessionId: folder.leadSessionId,
 			recentSessions,
+			recentSessionNodes,
 			totalSessions: roots.length,
 			activeSessions: roots.filter(
 				(row) => row.live !== false && row.status !== "dead",
@@ -229,6 +258,7 @@ export function buildWorkspacesOverview(input: {
 			lead: null,
 			leadSessionId: null,
 			recentSessions: [],
+			recentSessionNodes: [],
 			totalSessions: 0,
 			activeSessions: 0,
 			workspaces: scopedWorkspaces,

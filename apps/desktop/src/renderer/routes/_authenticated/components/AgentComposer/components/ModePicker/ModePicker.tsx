@@ -48,15 +48,20 @@ export function ModePicker({
 	iconOnly,
 	modes,
 	onSelect,
+	resetKey,
 }: {
 	modes: readonly SessionMode[];
 	currentModeId: string | undefined;
 	hiddenModeIds?: ReadonlySet<string>;
 	iconOnly?: boolean;
 	onSelect: (modeId: string) => void;
+	resetKey?: string;
 }) {
 	const { i18n, t } = useLingui();
-	const { shown, select } = useOptimisticSelections({ mode: currentModeId });
+	const { shown, select } = useOptimisticSelections(
+		{ mode: currentModeId },
+		resetKey,
+	);
 	const shownModeId = shown("mode");
 	const offeredModes = modes.filter((mode) => !hiddenModeIds.has(mode.id));
 	if (offeredModes.length < 2) return null;

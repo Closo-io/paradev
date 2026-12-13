@@ -1,7 +1,52 @@
 import type { SessionStatus } from "@superset/chat/protocol";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, like } from "drizzle-orm";
 import type { ChatDb, ChatSessionRow } from "../db";
-import { chatSessionsLocal } from "../db";
+import { chatJournal, chatSessionsLocal } from "../db";
+
+export function sessionHasUserMessages(db: ChatDb, sessionId: string): boolean {
+	return Boolean(
+		db
+			.select({ sessionId: chatJournal.sessionId })
+			.from(chatJournal)
+			.where(
+				and(
+					eq(chatJournal.sessionId, sessionId),
+					like(chatJournal.eventJson, '%"user_message"%'),
+				),
+			)
+			.limit(1)
+			.get(),
+	);
+}
+
+const STUB_TITLE_UUID_PATTERN =
+	/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function isTechnicalStubCandidate(
+	row: Pick<
+		ChatSessionRow,
+		"customTitle" | "sessionKind" | "parentSessionId" | "title"
+	>,
+): boolean {
+	if (row.customTitle) return false;
+	if (row.sessionKind != null && row.sessionKind !== "dialog") return false;
+	if (row.parentSessionId != null) return false;
+	const title = row.title?.trim();
+	return !title || STUB_TITLE_UUID_PATTERN.test(title);
+}
+
+export function computeHasUserMessagesForStubCandidates<
+	Row extends Pick<
+		ChatSessionRow,
+		"sessionId" | "customTitle" | "sessionKind" | "parentSessionId" | "title"
+	>,
+>(db: ChatDb, rows: readonly Row[]): (boolean | undefined)[] {
+	return rows.map((row) =>
+		isTechnicalStubCandidate(row)
+			? sessionHasUserMessages(db, row.sessionId)
+			: undefined,
+	);
+}
 
 export type SessionRowInsert = typeof chatSessionsLocal.$inferInsert & {
 	closedAt: number | null;

@@ -258,4 +258,37 @@ describe("buildWorkspacesOverview", () => {
 			"regular",
 		]);
 	});
+
+	test("nests sub-sessions under their root and omits empty UUID technical stubs", () => {
+		const result = buildWorkspacesOverview({
+			sessionProjects: [closoFolder],
+			projectSessions: new Map([
+				[
+					"p-closo",
+					[
+						session("lead-closo", { sessionKind: "project_lead" }),
+						session("root", { title: "Атлас и ClickUp", updatedAt: 300 }),
+						session("child-1", {
+							parentSessionId: "root",
+							relationType: "subagent",
+							title: "Проверка API",
+							updatedAt: 350,
+						}),
+						session("02571169-ce39-4a11-9c22-111111111111", {
+							title: "02571169-ce39-4a11-9c22-111111111111",
+							hasUserMessages: false,
+						}),
+					],
+				],
+			]),
+			hostProjects: [],
+			workspaces: [],
+		});
+		const card = result.projects[0];
+		expect(card?.totalSessions).toBe(1);
+		expect(card?.recentSessionNodes).toHaveLength(1);
+		expect(
+			card?.recentSessionNodes[0]?.children.map((row) => row.sessionId),
+		).toEqual(["child-1"]);
+	});
 });

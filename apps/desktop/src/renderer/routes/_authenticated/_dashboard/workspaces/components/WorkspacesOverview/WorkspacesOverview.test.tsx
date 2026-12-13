@@ -155,6 +155,7 @@ describe("WorkspacesOverview components", () => {
 			lead,
 			leadSessionId: lead.sessionId,
 			recentSessions: [recent],
+			recentSessionNodes: [{ ...recent, children: [] }],
 			totalSessions: 4,
 			activeSessions: 2,
 			workspaces: [],

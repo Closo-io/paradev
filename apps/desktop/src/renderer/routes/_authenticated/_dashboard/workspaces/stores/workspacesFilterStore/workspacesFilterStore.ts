@@ -304,16 +304,19 @@ export const useWorkspacesFilterStore = create<WorkspacesFilterState>()(
 		}),
 		{
 			name: "v2-workspaces-view",
-			version: 1,
-			migrate: (persisted) => ({
-				...(persisted as object),
-				viewMode: "overview",
-			}),
-			// Bounded: three enums plus at most MAX_SAVED_VIEWS small filter
-			// sets. Filters and search stay per-visit (a deep link still wins —
-			// the page hydrates URL params over the rehydrated value on mount).
+			version: 2,
+			migrate: (persisted) => {
+				const stored = (persisted ?? {}) as Record<string, unknown>;
+				return {
+					groupBy: stored.groupBy as V2WorkspacesGroupBy | undefined,
+					orderBy: stored.orderBy as V2WorkspacesOrderBy | undefined,
+					savedViews: sanitizeSavedViews(stored.savedViews),
+				};
+			},
+			// Bounded: two enums plus at most MAX_SAVED_VIEWS small filter
+			// sets. viewMode always opens on the project overview unless a deep
+			// link pins ?view=list or ?view=board.
 			partialize: (state) => ({
-				viewMode: state.viewMode,
 				groupBy: state.groupBy,
 				orderBy: state.orderBy,
 				savedViews: state.savedViews,

@@ -44,6 +44,8 @@ export type ModelPickerProps = {
 	hideModelLabel?: boolean;
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
+	/** Session or workspace key: changing it drops pending picks from another session. */
+	resetKey?: string;
 };
 
 const TRAIT_ROW_CLASS = cn(
@@ -59,6 +61,7 @@ export function ModelPicker({
 	onOpenChange,
 	onSelect,
 	open,
+	resetKey,
 }: ModelPickerProps) {
 	const { t } = useLingui();
 	const searchRef = useRef<HTMLInputElement>(null);
@@ -71,7 +74,10 @@ export function ModelPicker({
 			),
 		[configOptions],
 	);
-	const { shown, select } = useOptimisticSelections(settled);
+	const { shown, select } = useOptimisticSelections(
+		settled,
+		resetKey ?? agentSwitcher?.currentPresetId,
+	);
 	const options = useMemo(
 		() =>
 			configOptions.map((option) => {

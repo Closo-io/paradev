@@ -27,7 +27,9 @@ import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId"
 import { useCopyToClipboard } from "renderer/hooks/useCopyToClipboard";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { reportRendererError } from "renderer/lib/report-renderer-error";
+import { pickRootChatSession } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/hooks/useMoveSessionToProject";
 import { useCopyShareLink } from "renderer/routes/_authenticated/_dashboard/hooks/useCopyShareLink";
+import { startChatSessionOpen } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionProjects";
 import { useCloudSidebarStore } from "renderer/routes/_authenticated/_dashboard/stores/cloudSidebarStore";
 import {
 	navigateToWorkspace,
@@ -117,6 +119,35 @@ export function WorkspaceContextMenu({
 	const open = useCallback(() => {
 		if (isArchived) return;
 		const go = () => {
+			if (workspace.type === "session" && hostUrl) {
+				const client = getHostServiceClientByUrl(hostUrl);
+				void client.sessions.list
+					.query({ workspaceId: workspace.id, limit: 50 })
+					.then(async (sessions) => {
+						const root = pickRootChatSession(sessions);
+						if (!root) {
+							await navigateToWorkspaceAndThen(workspace.id, router, markSeen);
+							return;
+						}
+						await startChatSessionOpen({
+							navigate: () =>
+								navigateToWorkspaceAndThen(workspace.id, router, markSeen, {
+									search: { sessionId: root.sessionId },
+								}),
+							openTab: () =>
+								client.panes.newTab.mutate({
+									workspaceId: workspace.id,
+									sessionId: root.sessionId,
+									focus: true,
+								}),
+						});
+					})
+					.catch((error: unknown) => {
+						reportRendererError(error);
+						void navigateToWorkspaceAndThen(workspace.id, router, markSeen);
+					});
+				return;
+			}
 			void navigateToWorkspaceAndThen(workspace.id, router, markSeen).catch(
 				reportRendererError,
 			);
@@ -128,11 +159,13 @@ export function WorkspaceContextMenu({
 		go();
 	}, [
 		gateFeature,
+		hostUrl,
 		isArchived,
 		markSeen,
 		router,
 		workspace.hostType,
 		workspace.id,
+		workspace.type,
 	]);
 
 	// The cloud sidebar store is read at call time: a subscription per row

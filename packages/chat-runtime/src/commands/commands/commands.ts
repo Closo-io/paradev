@@ -87,6 +87,7 @@ import type { ChatDb, ChatSessionRow } from "../../db";
 import { sessionProjects } from "../../db/schema";
 import type { ChatJournal } from "../../journal";
 import type { ChatSessionStore } from "../../projection";
+import { computeHasUserMessagesForStubCandidates } from "../../projection";
 import type { ChatResetReason, PageResult } from "../../replay";
 import { latestSeq, readPage, readSince } from "../../replay";
 import type { SelectionMemory } from "../../selections";
@@ -309,6 +310,8 @@ export type GetQueueResult = QueueState & { live: boolean };
 export type ChatSessionListEntry = ChatSessionRow & {
 	live: boolean;
 	terminalId: string | null;
+	/** True once any user_message was journaled; false marks an empty stub. */
+	hasUserMessages?: boolean;
 };
 
 export type ChatCommands = {
@@ -595,16 +598,20 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 		const rows = parsed.scopeId
 			? options.sessions.listByScope(parsed.scopeId)
 			: options.sessions.list();
-		return sessionsTitled(rows, parsed.query)
-			.slice(0, parsed.limit)
-			.map((row) => {
-				const live = options.live.get(row.sessionId);
-				return {
-					...row,
-					live: live !== null,
-					terminalId: live?.terminalId ?? null,
-				};
-			});
+		const limited = sessionsTitled(rows, parsed.query).slice(0, parsed.limit);
+		const stubUserMessageFlags = computeHasUserMessagesForStubCandidates(
+			options.db,
+			limited,
+		);
+		return limited.map((row, index) => {
+			const live = options.live.get(row.sessionId);
+			return {
+				...row,
+				live: live !== null,
+				terminalId: live?.terminalId ?? null,
+				hasUserMessages: stubUserMessageFlags[index],
+			};
+		});
 	};
 
 	/**
@@ -677,7 +684,9 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 				? input.agentConfigId
 				: (row.agentConfigId ?? null);
 		const selections: ChatSelections = {
-			...(replay.ok ? sessionSelections(replay.snapshot.session) : {}),
+			...(replay.ok && fromHarness === input.harness
+				? sessionSelections(replay.snapshot.session)
+				: {}),
 			...explicitSelections(input),
 		};
 		const terminalId = input.terminalId ?? row.launchTerminalId ?? undefined;

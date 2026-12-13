@@ -46,3 +46,17 @@ test("replaces the agent label a chat was launched with by the session's generat
 		),
 	).toMatchObject({ chatTitle: "Fix the build" });
 });
+
+test("keeps the saved session title when a live ACP session_info_update arrives with another title", () => {
+	expect(
+		sessionInfoPaneData(
+			{
+				terminalId: "t",
+				sessionId: "s1",
+				agent: { id: "claude" },
+				chatTitle: "Руководитель — Closo",
+			},
+			{ title: "тест" },
+		),
+	).toBeNull();
+});

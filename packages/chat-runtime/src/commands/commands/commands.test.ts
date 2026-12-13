@@ -310,6 +310,33 @@ describe("chat commands", () => {
 		await runtime.dispose();
 	});
 
+	test("listSessions checks user messages only for empty or UUID-titled stub candidates", async () => {
+		const { runtime } = newRuntime();
+		const named = createSession(runtime);
+		const uuidStub = createSession(runtime);
+		const { chatSessionsLocal } = await import("../../db");
+		const { eq } = await import("drizzle-orm");
+		runtime.db
+			.update(chatSessionsLocal)
+			.set({ title: "Named session" })
+			.where(eq(chatSessionsLocal.sessionId, named.sessionId))
+			.run();
+		runtime.db
+			.update(chatSessionsLocal)
+			.set({ title: "02571169-ce39-4a11-9c22-111111111111" })
+			.where(eq(chatSessionsLocal.sessionId, uuidStub.sessionId))
+			.run();
+
+		const byId = new Map(
+			runtime.commands
+				.listSessions({})
+				.map((session) => [session.sessionId, session]),
+		);
+		expect(byId.get(named.sessionId)?.hasUserMessages).toBeUndefined();
+		expect(byId.get(uuidStub.sessionId)?.hasUserMessages).toBe(false);
+		await runtime.dispose();
+	});
+
 	test("a session keeps its terminal after its harness stops", async () => {
 		const { runtime } = newRuntime();
 		const launched = runtime.commands.createSession({

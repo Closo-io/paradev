@@ -1,21 +1,123 @@
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { formatRelativeTime } from "@superset/i18n/format";
 import { Button } from "@superset/ui/button";
 import { cn } from "@superset/ui/utils";
 import { useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Bot, Compass } from "lucide-react";
+import { ArrowRight, Bot, ChevronRight, Compass } from "lucide-react";
+import { useState } from "react";
 import { SessionStatusDot } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/components/DashboardSidebarProjectSection/components/SessionProjectTree/components/SessionStatusDot";
 import { TaskProjectIcon } from "renderer/routes/_authenticated/_dashboard/components/TaskProjectIcon";
 import { useOpenProjectLead } from "renderer/routes/_authenticated/_dashboard/hooks/useOpenProjectLead";
 import {
+	type ProjectSession,
 	useOpenChatSession,
 	useProjectSessions,
 } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionProjects";
+import {
+	paginateSessionChildren,
+	SESSION_CHILDREN_PAGE_SIZE,
+	type SessionTreeNode,
+} from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceActivityMenu/components/SessionHistoryMenu/sessionTree";
 import { navigateToWorkspace } from "../../../../../utils/workspace-navigation";
 import { useWorkspacesFilterStore } from "../../../../stores/workspacesFilterStore";
 import type { OverviewProject } from "../../../../utils/buildWorkspacesOverview";
 import { WorkspaceProjectIcon } from "../../../WorkspaceProjectIcon";
 import { WorkspaceStateGlyph } from "../../../WorkspaceStateGlyph";
+
+function OverviewSessionNode({
+	node,
+	depth,
+	openChatSession,
+}: {
+	node: SessionTreeNode<ProjectSession>;
+	depth: number;
+	openChatSession: (session: ProjectSession) => Promise<void>;
+}) {
+	const { t } = useLingui();
+	const [expanded, setExpanded] = useState(false);
+	const [visibleCount, setVisibleCount] = useState(SESSION_CHILDREN_PAGE_SIZE);
+	const hasChildren = node.children.length > 0;
+	const { items: visibleChildren, remaining } = paginateSessionChildren(
+		node.children,
+		visibleCount,
+	);
+
+	return (
+		<div>
+			<div
+				className="flex w-full items-center gap-1.5 rounded-md px-1 py-1 transition-colors hover:bg-fill-hover"
+				style={{ paddingLeft: `${4 + Math.min(depth, 3) * 14}px` }}
+			>
+				{hasChildren ? (
+					<button
+						type="button"
+						aria-label={
+							expanded
+								? t({ message: "Collapse" })
+								: t({
+										message: `Expand sub-sessions (${node.children.length})`,
+									})
+						}
+						aria-expanded={expanded}
+						onClick={() => setExpanded((value) => !value)}
+						className="flex size-4 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-fill-selected"
+					>
+						<ChevronRight
+							className={cn(
+								"size-3 transition-transform",
+								expanded && "rotate-90",
+							)}
+						/>
+					</button>
+				) : (
+					<span className="size-4 shrink-0" />
+				)}
+				<button
+					type="button"
+					onClick={() => void openChatSession(node)}
+					className="flex min-w-0 flex-1 items-center gap-2.5 rounded-sm py-0.5 text-left"
+				>
+					<SessionStatusDot session={node} />
+					<span className="min-w-0 flex-1 truncate text-sm text-foreground/90">
+						{node.title ?? node.sessionId}
+					</span>
+					{hasChildren && (
+						<span className="shrink-0 rounded-full bg-muted px-1.5 text-[10px] tabular-nums text-muted-foreground">
+							{node.children.length}
+						</span>
+					)}
+					<span className="shrink-0 text-xs text-muted-foreground">
+						{formatRelativeTime(node.updatedAt)}
+					</span>
+				</button>
+			</div>
+			{expanded && (
+				<div>
+					{visibleChildren.map((child) => (
+						<OverviewSessionNode
+							key={child.sessionId}
+							node={child}
+							depth={depth + 1}
+							openChatSession={openChatSession}
+						/>
+					))}
+					{remaining > 0 && (
+						<button
+							type="button"
+							onClick={() =>
+								setVisibleCount((count) => count + SESSION_CHILDREN_PAGE_SIZE)
+							}
+							className="flex h-6 w-full items-center rounded-sm px-2 text-[11px] text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
+							style={{ paddingLeft: `${22 + Math.min(depth + 1, 3) * 14}px` }}
+						>
+							<Trans>Show 10 more · {remaining} left</Trans>
+						</button>
+					)}
+				</div>
+			)}
+		</div>
+	);
+}
 
 export function ProjectOverviewCard({ project }: { project: OverviewProject }) {
 	const navigate = useNavigate();
@@ -139,23 +241,15 @@ export function ProjectOverviewCard({ project }: { project: OverviewProject }) {
 
 			{project.kind === "folder" ? (
 				<div className="flex flex-col gap-0.5">
-					{project.recentSessions.map((session) => (
-						<button
-							key={session.sessionId}
-							type="button"
-							onClick={() => void openChatSession(session)}
-							className="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-fill-hover"
-						>
-							<SessionStatusDot session={session} />
-							<span className="min-w-0 flex-1 truncate text-sm text-foreground/90">
-								{session.title ?? session.sessionId}
-							</span>
-							<span className="shrink-0 text-xs text-muted-foreground">
-								{formatRelativeTime(session.updatedAt)}
-							</span>
-						</button>
+					{project.recentSessionNodes.map((node) => (
+						<OverviewSessionNode
+							key={node.sessionId}
+							node={node}
+							depth={0}
+							openChatSession={openChatSession}
+						/>
 					))}
-					{project.recentSessions.length === 0 && (
+					{project.recentSessionNodes.length === 0 && (
 						<p className="px-2 py-1 text-xs text-muted-foreground">
 							<Trans>No recent sessions</Trans>
 						</p>

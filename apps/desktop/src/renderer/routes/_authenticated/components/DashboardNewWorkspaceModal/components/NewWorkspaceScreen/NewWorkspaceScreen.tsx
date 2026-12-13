@@ -1384,6 +1384,7 @@ export function NewWorkspaceScreen({
 			currentModeId={
 				selectedMode ?? startModes?.defaultModeId ?? AGENT_DEFAULT_OPTION_ID
 			}
+			resetKey={selectedPresetId ?? undefined}
 			hiddenModeIds={startModes ? undefined : NO_HIDDEN_MODES}
 			modes={pickerModes}
 			onSelect={(modeId) =>
