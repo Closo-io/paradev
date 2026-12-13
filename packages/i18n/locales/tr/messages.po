@@ -12606,9 +12606,6 @@ msgstr "Yükleniyor"
 msgid "Loading and in-flight activity indicators"
 msgstr "Yükleme ve devam eden etkinlik göstergeleri"
 
-msgid "Loading automations…"
-msgstr "Otomasyonlar yükleniyor…"
-
 msgid "Loading changes..."
 msgstr "Değişiklikler yükleniyor..."
 
@@ -12651,6 +12648,9 @@ msgstr "Issue yükleniyor…"
 msgid "Loading issues…"
 msgstr "Issue'lar yükleniyor…"
 
+msgid "Loading Linear…"
+msgstr "Linear yükleniyor…"
+
 msgid "Loading link preview"
 msgstr "Bağlantı önizlemesi yükleniyor"
 
@@ -12666,6 +12666,9 @@ msgstr "Daha fazlası yükleniyor…"
 msgid "Loading OpenProject…"
 msgstr "OpenProject yükleniyor…"
 
+msgid "Loading page…"
+msgstr "Sayfa yükleniyor…"
+
 msgid "Loading plans"
 msgstr "Planlar yükleniyor"
 
@@ -12680,9 +12683,6 @@ msgstr "Pull request yükleniyor…"
 
 msgid "Loading pull requests…"
 msgstr "Pull request'ler yükleniyor…"
-
-msgid "Loading recent messages…"
-msgstr "Son mesajlar yükleniyor…"
 
 msgid "Loading repositories"
 msgstr "Depolar yükleniyor"

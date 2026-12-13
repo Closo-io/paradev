@@ -12606,9 +12606,6 @@ msgstr "Wird geladen"
 msgid "Loading and in-flight activity indicators"
 msgstr "Lade- und Aktivitätsanzeigen"
 
-msgid "Loading automations…"
-msgstr "Automatisierungen werden geladen…"
-
 msgid "Loading changes..."
 msgstr "Änderungen werden geladen..."
 
@@ -12651,6 +12648,9 @@ msgstr "Issue wird geladen…"
 msgid "Loading issues…"
 msgstr "Issues werden geladen…"
 
+msgid "Loading Linear…"
+msgstr "Linear wird geladen…"
+
 msgid "Loading link preview"
 msgstr "Linkvorschau wird geladen"
 
@@ -12666,6 +12666,9 @@ msgstr "Mehr wird geladen…"
 msgid "Loading OpenProject…"
 msgstr "OpenProject wird geladen…"
 
+msgid "Loading page…"
+msgstr "Seite wird geladen…"
+
 msgid "Loading plans"
 msgstr "Pläne werden geladen"
 
@@ -12680,9 +12683,6 @@ msgstr "Pull Request wird geladen…"
 
 msgid "Loading pull requests…"
 msgstr "Pull Requests werden geladen…"
-
-msgid "Loading recent messages…"
-msgstr "Letzte Nachrichten werden geladen…"
 
 msgid "Loading repositories"
 msgstr "Repositories werden geladen"

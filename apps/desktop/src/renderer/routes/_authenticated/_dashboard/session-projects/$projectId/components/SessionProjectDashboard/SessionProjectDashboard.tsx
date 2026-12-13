@@ -19,6 +19,7 @@ import { buildSessionTree } from "renderer/routes/_authenticated/_dashboard/work
 import { ProjectAutomations } from "../ProjectAutomations";
 import { ProjectDashboardHeader } from "../ProjectDashboardHeader";
 import { ProjectLeadReport } from "../ProjectLeadReport";
+import { SessionProjectDashboardSkeleton } from "./SessionProjectDashboardSkeleton";
 
 const routeApi = getRouteApi(
 	"/_authenticated/_dashboard/session-projects/$projectId/",
@@ -64,12 +65,11 @@ export function SessionProjectDashboard() {
 	);
 	const subSessionCount = Math.max(0, sessions.length - roots.length);
 
-	if (projectsQuery.isLoading) {
-		return (
-			<main className="p-6 text-sm text-muted-foreground">
-				<Trans>Loading project…</Trans>
-			</main>
-		);
+	if (
+		projectsQuery.isLoading ||
+		(Boolean(project) && sessionsQuery.isLoading && !sessionsQuery.data)
+	) {
+		return <SessionProjectDashboardSkeleton />;
 	}
 
 	if (!project) {

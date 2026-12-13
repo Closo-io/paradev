@@ -5,7 +5,7 @@ import {
 	PageHeader as PageTitleBar,
 } from "@superset/ui/page-comments";
 import { PagePresenceStack } from "@superset/ui/presence";
-import { Spinner } from "@superset/ui/spinner";
+import { Skeleton } from "@superset/ui/skeleton";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
@@ -121,22 +121,35 @@ export function PageDetailView({
 					start={
 						<>
 							{backButton}
-							<Spinner className="size-3.5" />
+							<Skeleton className="h-4 w-44 rounded" />
 						</>
 					}
 				/>
 			)}
 			<div className="min-h-0 min-w-0 flex-1">
-				<PageViewer
-					key={slug}
-					slug={slug}
-					version={previewVersion}
-					commentsEnabled={commentsEnabled && canComment}
-					onCommentsEnabledChange={setCommentsEnabled}
-					initialThreadId={initialThreadId}
-					initialPanelOpen={initialPanelOpen}
-					findActive
-				/>
+				{page ? (
+					<PageViewer
+						key={slug}
+						slug={slug}
+						version={previewVersion}
+						commentsEnabled={commentsEnabled && canComment}
+						onCommentsEnabledChange={setCommentsEnabled}
+						initialThreadId={initialThreadId}
+						initialPanelOpen={initialPanelOpen}
+						findActive
+					/>
+				) : (
+					<output
+						aria-label={t({ message: "Loading page…" })}
+						className="mx-auto flex w-full max-w-4xl flex-col gap-4 px-6 py-8"
+					>
+						<Skeleton className="h-8 w-2/3 rounded-md" />
+						<Skeleton className="h-4 w-full rounded" />
+						<Skeleton className="h-4 w-11/12 rounded" />
+						<Skeleton className="h-4 w-4/5 rounded" />
+						<Skeleton className="mt-4 h-48 w-full rounded-lg" />
+					</output>
+				)}
 			</div>
 		</div>
 	);

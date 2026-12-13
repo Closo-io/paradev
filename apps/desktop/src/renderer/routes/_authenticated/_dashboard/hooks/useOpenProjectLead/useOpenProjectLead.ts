@@ -8,6 +8,7 @@ import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import {
 	type ProjectSession,
 	type SessionProject,
+	startChatSessionOpen,
 	useOpenChatSession,
 } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionProjects";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
@@ -49,22 +50,24 @@ export function useOpenProjectLead() {
 					agent,
 					title: `${t({ message: "Project lead" })} — ${project.name}`,
 				});
-				await Promise.all([
-					queryClient.invalidateQueries({
-						queryKey: ["session-projects", activeHostUrl],
-					}),
-					queryClient.invalidateQueries({
-						queryKey: ["project-sessions", activeHostUrl, project.id],
-					}),
-				]);
-				await navigate({
-					to: "/workspace/$workspaceId",
-					params: { workspaceId: created.workspaceId },
+				void queryClient.invalidateQueries({
+					queryKey: ["session-projects", activeHostUrl],
 				});
-				await client.panes.newTab.mutate({
-					workspaceId: created.workspaceId,
-					sessionId: created.sessionId,
-					focus: true,
+				void queryClient.invalidateQueries({
+					queryKey: ["project-sessions", activeHostUrl, project.id],
+				});
+				await startChatSessionOpen({
+					navigate: () =>
+						navigate({
+							to: "/workspace/$workspaceId",
+							params: { workspaceId: created.workspaceId },
+						}),
+					openTab: () =>
+						client.panes.newTab.mutate({
+							workspaceId: created.workspaceId,
+							sessionId: created.sessionId,
+							focus: true,
+						}),
 				});
 			} catch (error) {
 				toast.error(

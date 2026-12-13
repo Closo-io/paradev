@@ -12606,9 +12606,6 @@ msgstr "Đang tải"
 msgid "Loading and in-flight activity indicators"
 msgstr "Chỉ báo đang tải và hoạt động đang diễn ra"
 
-msgid "Loading automations…"
-msgstr "Đang tải tự động hóa…"
-
 msgid "Loading changes..."
 msgstr "Đang tải thay đổi..."
 
@@ -12651,6 +12648,9 @@ msgstr "Đang tải issue…"
 msgid "Loading issues…"
 msgstr "Đang tải issue…"
 
+msgid "Loading Linear…"
+msgstr "Đang tải Linear…"
+
 msgid "Loading link preview"
 msgstr "Đang tải bản xem trước liên kết"
 
@@ -12666,6 +12666,9 @@ msgstr "Đang tải thêm…"
 msgid "Loading OpenProject…"
 msgstr "Đang tải OpenProject…"
 
+msgid "Loading page…"
+msgstr "Đang tải trang…"
+
 msgid "Loading plans"
 msgstr "Đang tải các gói"
 
@@ -12680,9 +12683,6 @@ msgstr "Đang tải pull request…"
 
 msgid "Loading pull requests…"
 msgstr "Đang tải pull request…"
-
-msgid "Loading recent messages…"
-msgstr "Đang tải tin nhắn gần đây…"
 
 msgid "Loading repositories"
 msgstr "Đang tải repository"

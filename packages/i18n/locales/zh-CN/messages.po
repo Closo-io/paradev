@@ -12606,9 +12606,6 @@ msgstr "加载中"
 msgid "Loading and in-flight activity indicators"
 msgstr "加载状态与进行中活动的指示器"
 
-msgid "Loading automations…"
-msgstr "正在加载自动化…"
-
 msgid "Loading changes..."
 msgstr "正在加载更改..."
 
@@ -12651,6 +12648,9 @@ msgstr "正在加载议题…"
 msgid "Loading issues…"
 msgstr "正在加载议题…"
 
+msgid "Loading Linear…"
+msgstr "正在加载 Linear…"
+
 msgid "Loading link preview"
 msgstr "正在加载链接预览"
 
@@ -12666,6 +12666,9 @@ msgstr "正在加载更多…"
 msgid "Loading OpenProject…"
 msgstr "正在加载 OpenProject…"
 
+msgid "Loading page…"
+msgstr "正在加载页面…"
+
 msgid "Loading plans"
 msgstr "正在加载套餐"
 
@@ -12680,9 +12683,6 @@ msgstr "正在加载拉取请求…"
 
 msgid "Loading pull requests…"
 msgstr "正在加载拉取请求…"
-
-msgid "Loading recent messages…"
-msgstr "正在加载最近的消息…"
 
 msgid "Loading repositories"
 msgstr "正在加载仓库"

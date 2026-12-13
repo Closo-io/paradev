@@ -40,12 +40,20 @@ export function usePageHeaderData(data: PageHeaderTarget): PageHeaderData {
 	const { data: session } = authClient.useSession();
 	const ref = data.pageId ? { id: data.pageId } : { slug: data.slug };
 
-	const pull = cloudTrpc.page.pull.useQuery(ref);
+	const pull = cloudTrpc.page.pull.useQuery(ref, {
+		placeholderData: (previous) => previous,
+	});
 	const pageId = data.pageId ?? pull.data?.id;
 	const enabled = Boolean(pull.data);
 
-	const versions = cloudTrpc.page.versions.useQuery(ref, { enabled });
-	const access = cloudTrpc.page.access.useQuery(ref, { enabled });
+	const versions = cloudTrpc.page.versions.useQuery(ref, {
+		enabled,
+		placeholderData: (previous) => previous,
+	});
+	const access = cloudTrpc.page.access.useQuery(ref, {
+		enabled,
+		placeholderData: (previous) => previous,
+	});
 
 	const version = data.version ?? pull.data?.version ?? 0;
 	const { threads } = usePageCommentThreads({

@@ -46,6 +46,7 @@ import {
 	replyToPullRequestThread,
 	setPullRequestThreadResolution,
 } from "../../utils/pullRequestClient";
+import { PullRequestDetailSkeleton } from "../PullRequestDetailSkeleton";
 import { PullRequestCommentComposer } from "./components/PullRequestCommentComposer";
 import { PullRequestCommentThread } from "./components/PullRequestCommentThread";
 import { PullRequestFileList } from "./components/PullRequestFileList";
@@ -720,14 +721,7 @@ export function PullRequestCodeTab({
 	if (isLoading) {
 		return (
 			<div ref={rootRef} className="flex min-h-0 flex-1 flex-col">
-				<div className="flex flex-1 items-center justify-center">
-					<WorkItemDetailState
-						message={t({
-							message: "Loading diff…",
-						})}
-						isLoading
-					/>
-				</div>
+				<PullRequestDetailSkeleton variant="diff" />
 			</div>
 		);
 	}

@@ -19,7 +19,9 @@ import { cloudTrpc } from "renderer/lib/cloud-trpc";
 export function OpenProjectSettings() {
 	const { t } = useLingui();
 	const utils = cloudTrpc.useUtils();
-	const query = cloudTrpc.openProject.getConfig.useQuery();
+	const query = cloudTrpc.openProject.getConfig.useQuery(undefined, {
+		placeholderData: (previous) => previous,
+	});
 	const update = cloudTrpc.openProject.updateConfig.useMutation({
 		onSuccess: async () => {
 			await utils.openProject.getConfig.invalidate();
@@ -182,7 +184,11 @@ export function OpenProjectSettings() {
 							})
 						}
 					>
-						<Trans>Save OpenProject settings</Trans>
+						{update.isPending ? (
+							<Trans>Saving…</Trans>
+						) : (
+							<Trans>Save OpenProject settings</Trans>
+						)}
 					</Button>
 				</div>
 			)}

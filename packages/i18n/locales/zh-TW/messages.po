@@ -12606,9 +12606,6 @@ msgstr "載入中"
 msgid "Loading and in-flight activity indicators"
 msgstr "載入狀態與進行中活動的指示器"
 
-msgid "Loading automations…"
-msgstr "正在載入自動化…"
-
 msgid "Loading changes..."
 msgstr "正在載入更改..."
 
@@ -12651,6 +12648,9 @@ msgstr "正在載入議題…"
 msgid "Loading issues…"
 msgstr "正在載入議題…"
 
+msgid "Loading Linear…"
+msgstr "正在載入 Linear…"
+
 msgid "Loading link preview"
 msgstr "正在載入連結預覽"
 
@@ -12666,6 +12666,9 @@ msgstr "正在載入更多…"
 msgid "Loading OpenProject…"
 msgstr "正在載入 OpenProject…"
 
+msgid "Loading page…"
+msgstr "正在載入頁面…"
+
 msgid "Loading plans"
 msgstr "正在載入方案"
 
@@ -12680,9 +12683,6 @@ msgstr "正在載入拉取請求…"
 
 msgid "Loading pull requests…"
 msgstr "正在載入拉取請求…"
-
-msgid "Loading recent messages…"
-msgstr "正在載入最近的訊息…"
 
 msgid "Loading repositories"
 msgstr "正在載入儲存庫"

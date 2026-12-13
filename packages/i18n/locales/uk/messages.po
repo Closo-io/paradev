@@ -12600,9 +12600,6 @@ msgstr "Завантаження"
 msgid "Loading and in-flight activity indicators"
 msgstr "Індикатори завантаження й поточної активності"
 
-msgid "Loading automations…"
-msgstr "Завантаження автоматизацій…"
-
 msgid "Loading changes..."
 msgstr "Завантаження змін..."
 
@@ -12645,6 +12642,9 @@ msgstr "Завантаження issue…"
 msgid "Loading issues…"
 msgstr "Завантаження issues…"
 
+msgid "Loading Linear…"
+msgstr "Завантаження Linear…"
+
 msgid "Loading link preview"
 msgstr "Завантаження попереднього перегляду посилання"
 
@@ -12660,6 +12660,9 @@ msgstr "Завантажуємо ще…"
 msgid "Loading OpenProject…"
 msgstr "Завантаження OpenProject…"
 
+msgid "Loading page…"
+msgstr "Завантаження сторінки…"
+
 msgid "Loading plans"
 msgstr "Завантаження тарифів"
 
@@ -12674,9 +12677,6 @@ msgstr "Завантаження пул-реквесту…"
 
 msgid "Loading pull requests…"
 msgstr "Завантаження пул-реквестів…"
-
-msgid "Loading recent messages…"
-msgstr "Завантаження останніх повідомлень…"
 
 msgid "Loading repositories"
 msgstr "Завантаження репозиторіїв"

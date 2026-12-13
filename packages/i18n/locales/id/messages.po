@@ -12606,9 +12606,6 @@ msgstr "Memuat"
 msgid "Loading and in-flight activity indicators"
 msgstr "Indikator pemuatan dan aktivitas yang sedang berjalan"
 
-msgid "Loading automations…"
-msgstr "Memuat otomatisasi…"
-
 msgid "Loading changes..."
 msgstr "Memuat perubahan..."
 
@@ -12651,6 +12648,9 @@ msgstr "Memuat issue…"
 msgid "Loading issues…"
 msgstr "Memuat issue…"
 
+msgid "Loading Linear…"
+msgstr "Memuat Linear…"
+
 msgid "Loading link preview"
 msgstr "Memuat pratinjau tautan"
 
@@ -12666,6 +12666,9 @@ msgstr "Memuat lagi…"
 msgid "Loading OpenProject…"
 msgstr "Memuat OpenProject…"
 
+msgid "Loading page…"
+msgstr "Memuat halaman…"
+
 msgid "Loading plans"
 msgstr "Memuat paket"
 
@@ -12680,9 +12683,6 @@ msgstr "Memuat pull request…"
 
 msgid "Loading pull requests…"
 msgstr "Memuat pull request…"
-
-msgid "Loading recent messages…"
-msgstr "Memuat pesan terbaru…"
 
 msgid "Loading repositories"
 msgstr "Memuat repositori"

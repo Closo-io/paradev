@@ -1,6 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { Badge } from "@superset/ui/badge";
 import { Button } from "@superset/ui/button";
+import { Skeleton } from "@superset/ui/skeleton";
 import { useNavigate } from "@tanstack/react-router";
 import { Clock, Plus } from "lucide-react";
 import { useMemo } from "react";
@@ -20,7 +21,9 @@ export function ProjectAutomations({
 }) {
 	const navigate = useNavigate();
 	const { projects: hostProjects } = useHostProjects();
-	const automationsQuery = cloudTrpc.automation.list.useQuery(undefined);
+	const automationsQuery = cloudTrpc.automation.list.useQuery(undefined, {
+		placeholderData: (previous) => previous,
+	});
 
 	const repoProjectIds = useMemo(() => {
 		const paths = new Set(project.repositoryPaths);
@@ -68,9 +71,10 @@ export function ProjectAutomations({
 			</div>
 
 			{automationsQuery.isLoading ? (
-				<p className="text-xs text-muted-foreground">
-					<Trans>Loading automations…</Trans>
-				</p>
+				<div className="flex flex-col gap-2">
+					<Skeleton className="h-11 w-full rounded-md" />
+					<Skeleton className="h-11 w-full rounded-md" />
+				</div>
 			) : automations.length === 0 ? (
 				<p className="text-sm text-muted-foreground">
 					<Trans>

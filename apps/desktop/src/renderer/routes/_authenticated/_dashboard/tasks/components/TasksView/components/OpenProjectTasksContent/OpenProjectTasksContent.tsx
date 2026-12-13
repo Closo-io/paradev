@@ -14,6 +14,7 @@ import { useDeferredValue, useState } from "react";
 import { LuArrowUpRight, LuRefreshCw } from "react-icons/lu";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { RunInWorkspacePopover } from "../../../RunInWorkspacePopover";
+import { TasksListSkeleton } from "../TasksListSkeleton";
 
 interface OpenProjectTasksContentProps {
 	search: string;
@@ -27,9 +28,13 @@ export function OpenProjectTasksContent({
 	const [projectId, setProjectId] = useState<number | undefined>(undefined);
 	const [includeClosed, setIncludeClosed] = useState(false);
 
-	const config = cloudTrpc.openProject.getConfig.useQuery();
+	const config = cloudTrpc.openProject.getConfig.useQuery(undefined, {
+		placeholderData: (previous) => previous,
+	});
+	const hasToken = Boolean(config.data?.config?.hasToken);
 	const projects = cloudTrpc.openProject.listProjects.useQuery(undefined, {
-		enabled: Boolean(config.data?.config?.hasToken),
+		enabled: hasToken,
+		placeholderData: (previous) => previous,
 	});
 	const tasks = cloudTrpc.openProject.listTasks.useQuery(
 		{
@@ -38,16 +43,19 @@ export function OpenProjectTasksContent({
 			status: includeClosed ? undefined : "open",
 			pageSize: 100,
 		},
-		{ enabled: Boolean(config.data?.config?.hasToken) },
+		{
+			enabled: hasToken,
+			placeholderData: (previous) => previous,
+		},
 	);
 
-	if (config.isLoading) {
+	if (config.isLoading || (hasToken && tasks.isLoading && !tasks.data)) {
 		return (
-			<div className="flex flex-1 items-center justify-center gap-2 p-8 text-muted-foreground">
-				<SpinningIcon icon={LuRefreshCw} className="size-4 animate-spin" />
-				<span className="text-sm">
+			<div className="flex h-full min-h-0 flex-col overflow-hidden">
+				<div className="flex h-10 shrink-0 items-center border-b bg-muted/30 px-4 text-xs text-muted-foreground">
 					<Trans>Loading OpenProject…</Trans>
-				</span>
+				</div>
+				<TasksListSkeleton />
 			</div>
 		);
 	}
@@ -73,7 +81,7 @@ export function OpenProjectTasksContent({
 		<div className="flex h-full min-h-0 flex-col overflow-hidden">
 			<div className="flex shrink-0 items-center gap-2 border-b bg-muted/30 px-4 py-2">
 				<span className="text-xs text-muted-foreground" aria-live="polite">
-					{tasks.isLoading ? (
+					{items.length === 0 && tasks.isFetching ? (
 						<Trans>Loading…</Trans>
 					) : (
 						<>
@@ -162,13 +170,8 @@ export function OpenProjectTasksContent({
 						<Trans>Try again</Trans>
 					</Button>
 				</div>
-			) : tasks.isLoading ? (
-				<div className="flex flex-1 items-center justify-center gap-2 p-8 text-muted-foreground">
-					<SpinningIcon icon={LuRefreshCw} className="size-4 animate-spin" />
-					<span className="text-sm">
-						<Trans>Loading tasks…</Trans>
-					</span>
-				</div>
+			) : items.length === 0 && tasks.isFetching ? (
+				<TasksListSkeleton />
 			) : items.length === 0 ? (
 				<div className="flex flex-1 items-center justify-center p-8">
 					<span className="text-sm text-muted-foreground">

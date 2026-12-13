@@ -31,6 +31,7 @@ export function useLinearIssues(filters: LinearIssueFilters) {
 		{
 			enabled: !!organizationId,
 			getNextPageParam: (page) => page.nextCursor,
+			placeholderData: (previous) => previous,
 			staleTime: ISSUES_STALE_MS,
 			retry: false,
 		},

@@ -162,6 +162,7 @@ export function usePullRequestDetail({
 			!isResolvingProject &&
 			!!target.repoFullName &&
 			prNumber !== null,
+		placeholderData: (previous) => previous,
 	});
 	return {
 		data: query.data,

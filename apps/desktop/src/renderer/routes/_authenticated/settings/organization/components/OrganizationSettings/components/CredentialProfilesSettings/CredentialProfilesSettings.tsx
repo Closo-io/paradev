@@ -28,8 +28,12 @@ const NONE = "none";
 export function CredentialProfilesSettings() {
 	const { t } = useLingui();
 	const utils = cloudTrpc.useUtils();
-	const data = cloudTrpc.credentialProfiles.list.useQuery();
-	const organizations = cloudTrpc.organization.list.useQuery();
+	const data = cloudTrpc.credentialProfiles.list.useQuery(undefined, {
+		placeholderData: (previous) => previous,
+	});
+	const organizations = cloudTrpc.organization.list.useQuery(undefined, {
+		placeholderData: (previous) => previous,
+	});
 
 	const invalidate = () => utils.credentialProfiles.list.invalidate();
 	const create = cloudTrpc.credentialProfiles.create.useMutation({
@@ -291,7 +295,11 @@ export function CredentialProfilesSettings() {
 					}
 				>
 					<LuPlus className="size-3.5" />
-					<Trans>Add profile</Trans>
+					{create.isPending ? (
+						<Trans>Saving…</Trans>
+					) : (
+						<Trans>Add profile</Trans>
+					)}
 				</Button>
 			</div>
 
