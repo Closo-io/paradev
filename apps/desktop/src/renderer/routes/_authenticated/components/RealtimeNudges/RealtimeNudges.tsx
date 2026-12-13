@@ -47,7 +47,7 @@ export function RealtimeNudges() {
 		useFeatureFlagEnabled(FEATURE_FLAGS.CHANNELS) === true;
 
 	useEffect(() => {
-		if (!organizationId) return;
+		if (!organizationId || !env.REALTIME_URL) return;
 
 		// A hidden window marks the query stale and refetches on focus, the way
 		// its polls used to pause in the background.

@@ -20,7 +20,8 @@ export function readTelemetrySetting(
 	try {
 		text = fs.readFileSync(filePath, "utf-8");
 	} catch (error) {
-		return (error as NodeJS.ErrnoException).code === "ENOENT";
+		if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+		return false;
 	}
 	try {
 		const raw: unknown = JSON.parse(text);

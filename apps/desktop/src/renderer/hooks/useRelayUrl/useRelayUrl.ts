@@ -16,5 +16,5 @@ export function useRelayUrl(): string {
 		staleTime: Number.POSITIVE_INFINITY,
 		retry: 3,
 	});
-	return data?.url ?? env.RELAY_URL;
+	return data?.url ?? env.RELAY_URL ?? "";
 }

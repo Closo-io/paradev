@@ -23,8 +23,9 @@ const envSchema = z.object({
 	NEXT_PUBLIC_POSTHOG_KEY: z.string().optional(),
 	NEXT_PUBLIC_POSTHOG_HOST: z.string().default("https://us.i.posthog.com"),
 	SENTRY_DSN_DESKTOP: z.string().optional(),
-	RELAY_URL: z.url().default("https://relay.superset.sh"),
-	REALTIME_URL: z.url().default("https://realtime.superset.sh"),
+	PARADEV_DISABLE_RELAY: z.string().optional(),
+	RELAY_URL: z.url().optional(),
+	REALTIME_URL: z.url().optional(),
 	DESKTOP_DISPLAY_NAME: z.string().default(BRAND.NAME),
 });
 
@@ -47,10 +48,19 @@ const rawEnv = {
 		| string
 		| undefined,
 	SENTRY_DSN_DESKTOP: import.meta.env.SENTRY_DSN_DESKTOP as string | undefined,
+	PARADEV_DISABLE_RELAY: process.env.PARADEV_DISABLE_RELAY,
 	RELAY_URL: process.env.RELAY_URL,
 	REALTIME_URL: process.env.REALTIME_URL,
 	DESKTOP_DISPLAY_NAME: process.env.DESKTOP_DISPLAY_NAME,
 };
+
+const relayDisabled =
+	rawEnv.PARADEV_DISABLE_RELAY === "1" ||
+	rawEnv.PARADEV_DISABLE_RELAY === "true";
+if (relayDisabled) {
+	rawEnv.RELAY_URL = undefined;
+	rawEnv.REALTIME_URL = undefined;
+}
 
 // Only allow skipping validation in development (never in production)
 const SKIP_ENV_VALIDATION =

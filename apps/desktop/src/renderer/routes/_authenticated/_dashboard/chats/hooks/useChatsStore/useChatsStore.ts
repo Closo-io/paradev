@@ -40,7 +40,9 @@ import { createChatsApi } from "../../utils/chatsApi";
 const applyAll = (state: LiveTurns, actions: LiveAction[]) =>
 	actions.reduce(liveTurnsReducer, state);
 
-const REALTIME_URL = `${env.REALTIME_URL.replace(/^http/, "ws")}${CHATS_REALTIME_PATH}`;
+const REALTIME_URL = env.REALTIME_URL
+	? `${env.REALTIME_URL.replace(/^http/, "ws")}${CHATS_REALTIME_PATH}`
+	: null;
 const UNAUTHORIZED_RETRY_MS = 15_000;
 
 /** A clock that never repeats a millisecond, so files sent together keep the order they were picked in. */
@@ -169,6 +171,11 @@ export function useChatsStore(organizationId: string) {
 	const [restarts, setRestarts] = useState(0);
 	// biome-ignore lint/correctness/useExhaustiveDependencies: `restarts` starts the sync again
 	useEffect(() => {
+		if (!REALTIME_URL) {
+			setConnection("connected");
+			setStatus({ kind: "error", message: "" });
+			return;
+		}
 		let restartTimer: ReturnType<typeof setTimeout> | undefined;
 		const sync = startSync({
 			api,

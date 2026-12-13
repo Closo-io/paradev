@@ -3684,8 +3684,8 @@ msgstr "Tự động cập nhật bị tắt bởi biến môi trường DISABLE
 msgid "Auto-updates are disabled in development mode."
 msgstr "Tự động cập nhật bị tắt ở chế độ phát triển."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "Tự động cập nhật chỉ có trên macOS và Linux."
+msgid "Auto-updates are only available on macOS, Windows and Linux."
+msgstr "Cập nhật tự động chỉ khả dụng trên macOS, Windows và Linux."
 
 msgid "Autocomplete gets good. A model suggests the next few tokens, but nothing ships without a human typing most of it."
 msgstr "Tự động hoàn thành trở nên khá. Mô hình gợi ý vài token kế tiếp, nhưng không gì được ship mà không do con người gõ phần lớn."

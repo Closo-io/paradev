@@ -1150,7 +1150,10 @@ export class HostServiceCoordinator extends EventEmitter {
 		// so the child definitely doesn't see a relay URL when disabled. This is
 		// only the child's fallback; it asks the API for the relay once
 		// authenticated.
-		const effectiveRelayUrl = mainEnv.RELAY_URL;
+		const relayDisabled =
+			mainEnv.PARADEV_DISABLE_RELAY === "1" ||
+			mainEnv.PARADEV_DISABLE_RELAY === "true";
+		const effectiveRelayUrl = relayDisabled ? undefined : mainEnv.RELAY_URL;
 		if (exposeViaRelay && effectiveRelayUrl) {
 			childEnv.RELAY_URL = effectiveRelayUrl;
 		} else {

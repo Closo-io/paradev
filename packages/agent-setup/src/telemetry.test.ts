@@ -22,9 +22,9 @@ afterEach(() => {
 });
 
 describe("telemetry setting", () => {
-	test("is on when nothing is stored", () => {
-		expect(readTelemetrySetting(filePath)).toBe(true);
-		expect(isTelemetryEnabled({ env: {}, filePath })).toBe(true);
+	test("is off until the user opts in", () => {
+		expect(readTelemetrySetting(filePath)).toBe(false);
+		expect(isTelemetryEnabled({ env: {}, filePath })).toBe(false);
 	});
 
 	test("round-trips the stored choice", () => {

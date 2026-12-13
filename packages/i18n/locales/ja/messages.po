@@ -3684,8 +3684,8 @@ msgstr "環境変数 DISABLE_UPDATE_CHECK により自動アップデートは�
 msgid "Auto-updates are disabled in development mode."
 msgstr "開発モードでは自動アップデートは無効です。"
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "自動アップデートはmacOSとLinuxでのみ利用できます。"
+msgid "Auto-updates are only available on macOS, Windows and Linux."
+msgstr "自動アップデートは macOS、Windows、Linux でのみ利用できます。"
 
 msgid "Autocomplete gets good. A model suggests the next few tokens, but nothing ships without a human typing most of it."
 msgstr "補完が賢くなります。モデルが次の数トークンを提案しますが、人間がほとんどを打たなければ何も出荷されません。"

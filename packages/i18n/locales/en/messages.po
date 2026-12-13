@@ -3684,8 +3684,8 @@ msgstr "Auto-updates are disabled by the DISABLE_UPDATE_CHECK environment variab
 msgid "Auto-updates are disabled in development mode."
 msgstr "Auto-updates are disabled in development mode."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "Auto-updates are only available on macOS and Linux."
+msgid "Auto-updates are only available on macOS, Windows and Linux."
+msgstr "Auto-updates are only available on macOS, Windows and Linux."
 
 msgid "Autocomplete gets good. A model suggests the next few tokens, but nothing ships without a human typing most of it."
 msgstr "Autocomplete gets good. A model suggests the next few tokens, but nothing ships without a human typing most of it."

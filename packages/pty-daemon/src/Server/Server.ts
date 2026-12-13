@@ -31,8 +31,20 @@ import {
 	writeSnapshot,
 } from "../SessionStore/index.ts";
 
+export function isWindowsNamedPipePath(socketPath: string): boolean {
+	return /^\\\\\.\\pipe\\/i.test(socketPath);
+}
+
+export function shouldManageSocketFile(
+	socketPath: string,
+	platform: NodeJS.Platform = process.platform,
+): boolean {
+	return !(platform === "win32" && isWindowsNamedPipePath(socketPath));
+}
+
 export interface ServerOptions {
 	socketPath: string;
+	platform?: NodeJS.Platform;
 	daemonVersion: string;
 	/** macOS trustd reachability, probed once at daemon startup; see main.ts. */
 	trustdHealthy?: boolean;
@@ -109,13 +121,19 @@ export class Server {
 	}
 
 	async listen(): Promise<void> {
-		const dir = path.dirname(this.opts.socketPath);
-		fs.mkdirSync(dir, { recursive: true });
-		// Stale-socket cleanup: remove any prior socket file at this path.
-		try {
-			fs.unlinkSync(this.opts.socketPath);
-		} catch (err) {
-			if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+		const manageFile = shouldManageSocketFile(
+			this.opts.socketPath,
+			this.opts.platform,
+		);
+		if (manageFile) {
+			const dir = path.dirname(this.opts.socketPath);
+			fs.mkdirSync(dir, { recursive: true });
+			// Stale-socket cleanup: remove any prior socket file at this path.
+			try {
+				fs.unlinkSync(this.opts.socketPath);
+			} catch (err) {
+				if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+			}
 		}
 		await new Promise<void>((resolve, reject) => {
 			this.server.once("error", reject);
@@ -125,7 +143,7 @@ export class Server {
 			});
 		});
 		// Owner-only access. The socket file IS the auth boundary.
-		fs.chmodSync(this.opts.socketPath, 0o600);
+		if (manageFile) fs.chmodSync(this.opts.socketPath, 0o600);
 	}
 
 	/**
@@ -390,10 +408,12 @@ export class Server {
 			}
 		}
 		await new Promise<void>((resolve) => this.server.close(() => resolve()));
-		try {
-			fs.unlinkSync(this.opts.socketPath);
-		} catch {
-			// ignore
+		if (shouldManageSocketFile(this.opts.socketPath, this.opts.platform)) {
+			try {
+				fs.unlinkSync(this.opts.socketPath);
+			} catch {
+				// ignore
+			}
 		}
 	}
 

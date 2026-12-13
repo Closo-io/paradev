@@ -3684,8 +3684,8 @@ msgstr "Automatische updates zijn uitgeschakeld door de omgevingsvariabele DISAB
 msgid "Auto-updates are disabled in development mode."
 msgstr "Automatische updates zijn uitgeschakeld in de ontwikkelmodus."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "Automatische updates zijn alleen beschikbaar op macOS en Linux."
+msgid "Auto-updates are only available on macOS, Windows and Linux."
+msgstr "Automatische updates zijn alleen beschikbaar op macOS, Windows en Linux."
 
 msgid "Autocomplete gets good. A model suggests the next few tokens, but nothing ships without a human typing most of it."
 msgstr "Autocomplete wordt goed. Een model stelt de volgende tokens voor, maar er gaat niets live zonder dat een mens het meeste typt."

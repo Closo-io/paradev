@@ -3684,8 +3684,8 @@ msgstr "As atualizações automáticas estão desativadas pela variável de ambi
 msgid "Auto-updates are disabled in development mode."
 msgstr "As atualizações automáticas estão desativadas no modo de desenvolvimento."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "As atualizações automáticas estão disponíveis apenas no macOS e no Linux."
+msgid "Auto-updates are only available on macOS, Windows and Linux."
+msgstr "As atualizações automáticas estão disponíveis apenas no macOS, Windows e Linux."
 
 msgid "Autocomplete gets good. A model suggests the next few tokens, but nothing ships without a human typing most of it."
 msgstr "O autocompletar fica bom. Um modelo sugere os próximos tokens, mas nada é entregue sem alguém digitar a maior parte."

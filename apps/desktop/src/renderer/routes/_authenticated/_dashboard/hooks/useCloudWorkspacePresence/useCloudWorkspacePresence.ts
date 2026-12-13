@@ -20,7 +20,7 @@ export function useCloudWorkspacePresence(
 
 	const url = useCallback(async () => {
 		const token = await ensureFreshJwt();
-		if (!token || !organizationId) return null;
+		if (!token || !organizationId || !env.REALTIME_URL) return null;
 		const address = new URL(
 			realtimeWorkspacePresencePath(organizationId, workspaceId),
 			env.REALTIME_URL.replace(/^http/, "ws"),

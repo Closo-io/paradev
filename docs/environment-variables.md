@@ -228,6 +228,29 @@ build again.
 Do not change the shared secrets to move desktop: the legacy API uses
 `NEXT_PUBLIC_API_URL` as its token issuer and audience.
 
+## Self-hosted fork build (Closo)
+
+These variables configure desktop builds of the fork without Superset's
+production secrets:
+
+- `PARADEV_API_URL` and `PARADEV_WEB_URL` are fallbacks for `CANONICAL_URLS.API`
+  and `CANONICAL_URLS.APP` when `NEXT_PUBLIC_API_URL` / `NEXT_PUBLIC_WEB_URL`
+  are unset. They default to `https://paradev-api.closo.io` and
+  `https://paradev.closo.io`.
+- `PARADEV_UPDATE_OWNER` and `PARADEV_UPDATE_REPO` (default `Closo-io` /
+  `paradev`) select the GitHub repository for `electron-builder` `publish` and
+  the desktop `electron-updater` feed (`releases/latest/download` or
+  `releases/download/desktop-canary`).
+- `PARADEV_DISABLE_RELAY=1` (or `true`) prevents desktop and host-service from
+  connecting to a remote relay; local host-service connections over loopback
+  keep working. Leaving `RELAY_URL` and `REALTIME_URL` unset disables the
+  Superset relay and realtime nudge sockets by default.
+- macOS signing and notarization are opt-in: `build-desktop.yml` sets up a
+  signing keychain only when `secrets.MAC_CERTIFICATE` is present, and
+  `electron-builder.ts` notarizes only when `APPLE_TEAM_ID`, `APPLE_ID`, and
+  `APPLE_APP_SPECIFIC_PASSWORD` (or `APPLE_ID_PASSWORD`) are all set.
+  Without them the workflow builds an unsigned `.dmg`.
+
 ## Not this: variables a terminal sees
 
 This page is for deploy and server variables. The variables the app sets in

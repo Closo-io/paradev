@@ -3684,8 +3684,8 @@ msgstr "Pembaruan otomatis dinonaktifkan oleh variabel lingkungan DISABLE_UPDATE
 msgid "Auto-updates are disabled in development mode."
 msgstr "Pembaruan otomatis dinonaktifkan di mode development."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "Pembaruan otomatis hanya tersedia di macOS dan Linux."
+msgid "Auto-updates are only available on macOS, Windows and Linux."
+msgstr "Pembaruan otomatis hanya tersedia di macOS, Windows, dan Linux."
 
 msgid "Autocomplete gets good. A model suggests the next few tokens, but nothing ships without a human typing most of it."
 msgstr "Autocomplete jadi bagus. Model menyarankan beberapa token berikutnya, tapi tidak ada yang dirilis tanpa manusia mengetik sebagian besarnya."

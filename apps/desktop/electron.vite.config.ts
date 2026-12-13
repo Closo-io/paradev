@@ -98,6 +98,15 @@ export default defineConfig({
 			),
 			"process.env.RELAY_URL": defineEnv(process.env.RELAY_URL),
 			"process.env.REALTIME_URL": defineEnv(process.env.REALTIME_URL),
+			"process.env.PARADEV_DISABLE_RELAY": defineEnv(
+				process.env.PARADEV_DISABLE_RELAY,
+			),
+			"process.env.PARADEV_UPDATE_OWNER": defineEnv(
+				process.env.PARADEV_UPDATE_OWNER,
+			),
+			"process.env.PARADEV_UPDATE_REPO": defineEnv(
+				process.env.PARADEV_UPDATE_REPO,
+			),
 			// Must match renderer for analytics in main process
 			"process.env.NEXT_PUBLIC_POSTHOG_KEY": defineEnv(
 				process.env.NEXT_PUBLIC_POSTHOG_KEY,
@@ -224,6 +233,9 @@ export default defineConfig({
 			),
 			"process.env.RELAY_URL": defineEnv(process.env.RELAY_URL),
 			"process.env.REALTIME_URL": defineEnv(process.env.REALTIME_URL),
+			"process.env.PARADEV_DISABLE_RELAY": defineEnv(
+				process.env.PARADEV_DISABLE_RELAY,
+			),
 			"process.env.STREAMS_URL": defineEnv(
 				process.env.STREAMS_URL,
 				"https://superset-stream.fly.dev",

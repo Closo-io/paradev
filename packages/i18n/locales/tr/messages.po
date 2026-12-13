@@ -3684,8 +3684,8 @@ msgstr "Otomatik güncellemeler DISABLE_UPDATE_CHECK ortam değişkeni tarafınd
 msgid "Auto-updates are disabled in development mode."
 msgstr "Geliştirme modunda otomatik güncellemeler devre dışıdır."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "Otomatik güncellemeler yalnızca macOS ve Linux'ta kullanılabilir."
+msgid "Auto-updates are only available on macOS, Windows and Linux."
+msgstr "Otomatik güncellemeler yalnızca macOS, Windows ve Linux'ta kullanılabilir."
 
 msgid "Autocomplete gets good. A model suggests the next few tokens, but nothing ships without a human typing most of it."
 msgstr "Otomatik tamamlama iyileşir. Model sonraki birkaç token'ı önerir, ancak çoğunu bir insan yazmadan hiçbir şey gönderilmez."
