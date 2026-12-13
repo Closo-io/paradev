@@ -31,8 +31,14 @@ export const ROOT_DOMAIN = readRootDomain();
 // The API keeps its host when the root domain changes: released clients and OAuth clients call it.
 export const CANONICAL_URLS = {
 	MARKETING: `https://${ROOT_DOMAIN}`,
-	API: "https://api.superset.sh",
-	APP: `https://app.${ROOT_DOMAIN}`,
+	API:
+		process.env.NEXT_PUBLIC_API_URL ||
+		process.env.PARADEV_API_URL ||
+		"https://paradev-api.closo.io",
+	APP:
+		process.env.NEXT_PUBLIC_WEB_URL ||
+		process.env.PARADEV_WEB_URL ||
+		`https://paradev.closo.io`,
 	DOCS: `https://docs.${ROOT_DOMAIN}`,
 	MCP: "https://api.paradev.com/mcp",
 } as const;

@@ -5,6 +5,10 @@ const ROOT_DOMAIN_VARS = [
 	"EXPO_PUBLIC_ROOT_DOMAIN",
 	"NEXT_PUBLIC_MARKETING_URL",
 	"NEXT_PUBLIC_DOCS_URL",
+	"NEXT_PUBLIC_API_URL",
+	"PARADEV_API_URL",
+	"NEXT_PUBLIC_WEB_URL",
+	"PARADEV_WEB_URL",
 ];
 
 function loadConstants(overrides: Record<string, string> = {}) {
@@ -27,8 +31,8 @@ describe("root-domain constants", () => {
 		const { CANONICAL_URLS, COMPANY } = loadConstants();
 		expect(CANONICAL_URLS).toEqual({
 			MARKETING: "https://superset.sh",
-			API: "https://api.superset.sh",
-			APP: "https://app.superset.sh",
+			API: "https://paradev-api.closo.io",
+			APP: "https://paradev.closo.io",
 			DOCS: "https://docs.superset.sh",
 			MCP: "https://api.paradev.com/mcp",
 		});
@@ -52,8 +56,20 @@ describe("root-domain constants", () => {
 		const { CANONICAL_URLS } = loadConstants({
 			NEXT_PUBLIC_ROOT_DOMAIN: "",
 			EXPO_PUBLIC_ROOT_DOMAIN: "",
+			NEXT_PUBLIC_API_URL: "",
+			PARADEV_WEB_URL: "",
 		});
-		expect(CANONICAL_URLS.API).toBe("https://api.superset.sh");
+		expect(CANONICAL_URLS.API).toBe("https://paradev-api.closo.io");
+		expect(CANONICAL_URLS.APP).toBe("https://paradev.closo.io");
+	});
+
+	test("honours API and web URL overrides", () => {
+		const { CANONICAL_URLS } = loadConstants({
+			PARADEV_API_URL: "https://api.example.org",
+			PARADEV_WEB_URL: "https://app.example.org",
+		});
+		expect(CANONICAL_URLS.API).toBe("https://api.example.org");
+		expect(CANONICAL_URLS.APP).toBe("https://app.example.org");
 	});
 
 	test("follow NEXT_PUBLIC_ROOT_DOMAIN, or EXPO_PUBLIC_ROOT_DOMAIN on mobile", () => {
@@ -61,8 +77,8 @@ describe("root-domain constants", () => {
 			const { CANONICAL_URLS, COMPANY } = loadConstants({
 				[key]: "example.org",
 			});
-			expect(CANONICAL_URLS.API).toBe("https://api.superset.sh");
-			expect(CANONICAL_URLS.APP).toBe("https://app.example.org");
+			expect(CANONICAL_URLS.API).toBe("https://paradev-api.closo.io");
+			expect(CANONICAL_URLS.APP).toBe("https://paradev.closo.io");
 			expect(CANONICAL_URLS.MARKETING).toBe("https://example.org");
 			expect(COMPANY.MAIL_TO).toBe("mailto:support@example.org");
 		}

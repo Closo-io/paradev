@@ -3684,8 +3684,8 @@ msgstr "Automatické aktualizace jsou vypnuté proměnnou prostředí DISABLE_UP
 msgid "Auto-updates are disabled in development mode."
 msgstr "Automatické aktualizace jsou ve vývojovém režimu vypnuté."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "Automatické aktualizace jsou dostupné jen na macOS a Linuxu."
+msgid "Auto-updates are only available on macOS, Windows and Linux."
+msgstr "Automatické aktualizace jsou k dispozici pouze v systémech macOS, Windows a Linux."
 
 msgid "Autocomplete gets good. A model suggests the next few tokens, but nothing ships without a human typing most of it."
 msgstr "Napovídání se zlepšuje. Model navrhne pár dalších tokenů, ale nic se nedodá, aniž by většinu napsal člověk."

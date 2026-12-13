@@ -3684,8 +3684,8 @@ msgstr "自动更新已被 DISABLE_UPDATE_CHECK 环境变量禁用。"
 msgid "Auto-updates are disabled in development mode."
 msgstr "开发模式下已禁用自动更新。"
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "自动更新仅在macOS和Linux上可用。"
+msgid "Auto-updates are only available on macOS, Windows and Linux."
+msgstr "自动更新仅适用于 macOS、Windows 和 Linux。"
 
 msgid "Autocomplete gets good. A model suggests the next few tokens, but nothing ships without a human typing most of it."
 msgstr "自动补全变好了。模型会建议接下来的几个token，但没有哪次交付不是人敲出大部分代码的。"

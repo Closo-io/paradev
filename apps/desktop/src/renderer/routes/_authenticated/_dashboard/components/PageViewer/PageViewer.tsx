@@ -116,11 +116,13 @@ export function PageViewer({
 	});
 	const storageTicket = useCallback(
 		() =>
-			pageStorageSocketUrl({
-				pageId: resolvedPageId ?? "",
-				realtimeUrl: env.REALTIME_URL,
-				token: async () => getJwt(),
-			}),
+			env.REALTIME_URL
+				? pageStorageSocketUrl({
+						pageId: resolvedPageId ?? "",
+						realtimeUrl: env.REALTIME_URL,
+						token: async () => getJwt(),
+					})
+				: Promise.resolve(null),
 		[resolvedPageId],
 	);
 	const pluginMutations = usePluginMutations();
@@ -154,6 +156,7 @@ export function PageViewer({
 		[resolvedPageId, pluginMutations.install],
 	);
 	const presenceUrl = useCallback(async () => {
+		if (!env.REALTIME_URL) return null;
 		const token = await ensureFreshJwt();
 		return token && resolvedPageId
 			? pagePresenceUrl({

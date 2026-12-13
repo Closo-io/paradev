@@ -3684,8 +3684,8 @@ msgstr "Auto-Updates sind durch die Umgebungsvariable DISABLE_UPDATE_CHECK deakt
 msgid "Auto-updates are disabled in development mode."
 msgstr "Auto-Updates sind im Entwicklungsmodus deaktiviert."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "Auto-Updates sind nur unter macOS und Linux verfügbar."
+msgid "Auto-updates are only available on macOS, Windows and Linux."
+msgstr "Auto-Updates sind nur auf macOS, Windows und Linux verfügbar."
 
 msgid "Autocomplete gets good. A model suggests the next few tokens, but nothing ships without a human typing most of it."
 msgstr "Autovervollständigung wird gut. Ein Modell schlägt die nächsten Tokens vor, aber nichts geht raus, ohne dass ein Mensch das meiste davon tippt."

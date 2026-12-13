@@ -23,6 +23,7 @@ export const env = createEnv({
 			.transform((s) => s.split(",").map((o) => o.trim()))
 			.optional(),
 		PORT: z.coerce.number().int().positive().default(4879),
+		PARADEV_DISABLE_RELAY: z.enum(["1", "true"]).optional(),
 		RELAY_URL: z.string().url().optional(),
 		// Loopback control surface for the desktop's in-app browser panes. Only
 		// set when a desktop app spawned this host; absent on standalone hosts.

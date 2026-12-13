@@ -75,13 +75,15 @@ function useRelayPresence(
 ): Map<string, HostConnectionStatus> {
 	const hostUrls = useMemo(
 		() =>
-			rows.map(
-				(row) =>
-					[
-						row.machineId,
-						`${relayUrl}/hosts/${buildHostRoutingKey(row.organizationId, row.machineId)}`,
-					] as const,
-			),
+			relayUrl
+				? rows.map(
+						(row) =>
+							[
+								row.machineId,
+								`${relayUrl}/hosts/${buildHostRoutingKey(row.organizationId, row.machineId)}`,
+							] as const,
+					)
+				: [],
 		[rows, relayUrl],
 	);
 	const [presence, setPresence] = useState(() => peekPresence(hostUrls));

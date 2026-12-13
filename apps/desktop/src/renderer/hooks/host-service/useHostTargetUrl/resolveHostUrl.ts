@@ -30,6 +30,7 @@ export function resolveHostUrl(args: {
 	if (args.sandboxUrl) return args.sandboxUrl;
 	if (args.hostId === CLOUD_HOST_ID) return null;
 	if (args.hostId === args.machineId) return args.activeHostUrl;
+	if (!args.relayUrl) return null;
 	const routingKey = buildHostRoutingKey(args.organizationId, args.hostId);
 	return `${args.relayUrl}/hosts/${routingKey}`;
 }

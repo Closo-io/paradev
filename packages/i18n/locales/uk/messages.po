@@ -3678,8 +3678,8 @@ msgstr "Автооновлення вимкнено змінною середо�
 msgid "Auto-updates are disabled in development mode."
 msgstr "Автооновлення вимкнено в режимі розробки."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "Автооновлення доступні лише в macOS і Linux."
+msgid "Auto-updates are only available on macOS, Windows and Linux."
+msgstr "Автооновлення доступні лише на macOS, Windows і Linux."
 
 msgid "Autocomplete gets good. A model suggests the next few tokens, but nothing ships without a human typing most of it."
 msgstr "Автодоповнення стає добрим. Модель пропонує кілька наступних токенів, але нічого не виходить, поки людина не набере більшу частину коду."

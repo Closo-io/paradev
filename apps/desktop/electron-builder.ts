@@ -42,6 +42,11 @@ const extraResourceDirs = [
 	"bin",
 ];
 // Chromium names its macOS locale folders zh_CN, zh_CN_FEMININE, and so on.
+const hasAppleNotarizeCredentials = Boolean(
+	process.env.APPLE_TEAM_ID &&
+		process.env.APPLE_ID &&
+		(process.env.APPLE_APP_SPECIFIC_PASSWORD || process.env.APPLE_ID_PASSWORD),
+);
 const macElectronLanguages = SUPPORTED_LOCALES.flatMap((locale) => {
 	const folder = locale.replace("-", "_");
 	return [
@@ -72,8 +77,8 @@ const config: Configuration = {
 	// Generate latest-mac.yml for auto-update (workflow handles actual upload)
 	publish: {
 		provider: "github",
-		owner: "paradevai",
-		repo: "paradev",
+		owner: process.env.PARADEV_UPDATE_OWNER || "Closo-io",
+		repo: process.env.PARADEV_UPDATE_REPO || "paradev",
 	},
 
 	// Directories
@@ -153,7 +158,7 @@ const config: Configuration = {
 		electronLanguages: macElectronLanguages,
 		hardenedRuntime: true,
 		gatekeeperAssess: false,
-		notarize: true,
+		notarize: hasAppleNotarizeCredentials,
 		entitlements: join(pkg.resources, "build/entitlements.mac.plist"),
 		entitlementsInherit: join(
 			pkg.resources,

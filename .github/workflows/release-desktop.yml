@@ -118,6 +118,31 @@ jobs:
               break
             fi
           done
+          for file in *.exe; do
+            if [[ -f "$file" ]]; then
+              arch=$(echo "$file" | sed -E 's/.*-([^-]+)\.exe$/\1/')
+              if [[ "$arch" =~ ^[0-9]+\.[0-9]+\.[0-9] ]]; then
+                arch="x64"
+              fi
+              name="${file%%-[0-9]*}"
+              for alias in "Paradev-${arch}.exe" "Superset-${arch}.exe" "${name}-${arch}.exe"; do
+                if [[ ! -f "$alias" ]]; then
+                  cp "$file" "$alias"
+                  echo "Created stable copy: $alias"
+                fi
+              done
+            fi
+          done
+          # Keep Windows updater manifest at a stable filename for generic provider lookups.
+          if [[ ! -f "latest.yml" ]]; then
+            for file in *-win.yml; do
+              if [[ -f "$file" ]]; then
+                cp "$file" "latest.yml"
+                echo "Created stable copy: latest.yml"
+                break
+              fi
+            done
+          fi
           echo "Release artifacts:"
           ls -la
 

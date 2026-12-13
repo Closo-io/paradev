@@ -53,6 +53,7 @@ export function setForwardReportOrganization(
 	workspaceId: string,
 	organizationId: string,
 ): void {
+	if (!env.REALTIME_URL) return;
 	forwardReporter.setReportUrl(
 		workspaceId,
 		new URL(

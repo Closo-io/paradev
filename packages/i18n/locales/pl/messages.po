@@ -3684,8 +3684,8 @@ msgstr "Automatyczne aktualizacje są wyłączone przez zmienną środowiskową 
 msgid "Auto-updates are disabled in development mode."
 msgstr "Automatyczne aktualizacje są wyłączone w trybie deweloperskim."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "Automatyczne aktualizacje są dostępne tylko na macOS i Linux."
+msgid "Auto-updates are only available on macOS, Windows and Linux."
+msgstr "Automatyczne aktualizacje są dostępne tylko w systemach macOS, Windows i Linux."
 
 msgid "Autocomplete gets good. A model suggests the next few tokens, but nothing ships without a human typing most of it."
 msgstr "Autouzupełnianie robi się dobre. Model podpowiada kilka kolejnych tokenów, ale nic nie trafia na produkcję bez człowieka, który wpisze większość."

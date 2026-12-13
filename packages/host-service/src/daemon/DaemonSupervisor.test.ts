@@ -299,6 +299,22 @@ describe("probeDaemonHelloWithRetry stopWhenNoListener", () => {
 	});
 });
 
+describe("ptyDaemonSocketPath", () => {
+	test("uses a Windows named pipe on win32 and a Unix socket elsewhere", () => {
+		const org = "11111111-1111-4111-8111-111111111111";
+		const winPath = ptyDaemonSocketPath(org, {}, "win32");
+		expect(winPath).toMatch(/^\\\\\.\\pipe\\superset-ptyd-[0-9a-f]{12}$/);
+		expect(ptyDaemonSocketPath(org, {}, "win32")).toBe(winPath);
+		expect(
+			ptyDaemonSocketPath(org, { SUPERSET_RUN_DIR: "C:\\run" }, "win32"),
+		).toBe(winPath);
+		const macPath = ptyDaemonSocketPath(org, {}, "darwin");
+		expect(
+			macPath.endsWith(`superset-ptyd-${winPath.split("-").at(-1)}.sock`),
+		).toBe(true);
+	});
+});
+
 describe("shouldKillStaleDaemonForDev", () => {
 	test("keeps production adoption behavior", () => {
 		expect(shouldKillStaleDaemonForDev({ NODE_ENV: "production" })).toBe(false);

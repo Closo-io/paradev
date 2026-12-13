@@ -175,12 +175,14 @@ export function shouldKillStaleDaemonForDev(
 export function ptyDaemonSocketPath(
 	organizationId: string,
 	env: NodeJS.ProcessEnv = process.env,
+	platform: NodeJS.Platform = process.platform,
 ): string {
 	assertIsolatedDaemonNamespaceInTests(env);
 	// A cloud workspace sandbox keeps every per-boot file under one directory
 	// the boot runner clears, so a socket from the previous session never
 	// looks live on a restored disk.
-	if (env.SUPERSET_RUN_DIR) return path.join(env.SUPERSET_RUN_DIR, "ptyd.sock");
+	if (env.SUPERSET_RUN_DIR && platform !== "win32")
+		return path.join(env.SUPERSET_RUN_DIR, "ptyd.sock");
 	const home = env.SUPERSET_HOME_DIR;
 	// Hash the RESOLVED home so equivalent spellings of one custom home
 	// (trailing slash, relative segments) land on the same socket.
@@ -189,6 +191,7 @@ export function ptyDaemonSocketPath(
 			? organizationId
 			: `${organizationId}:${path.resolve(home)}`;
 	const shortId = createHash("sha256").update(key).digest("hex").slice(0, 12);
+	if (platform === "win32") return `\\\\.\\pipe\\superset-ptyd-${shortId}`;
 	return path.join(os.tmpdir(), `superset-ptyd-${shortId}.sock`);
 }
 

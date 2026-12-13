@@ -252,7 +252,11 @@ async function main(): Promise<void> {
 			});
 		}
 
-		if (env.RELAY_URL && env.SUPERSET_HOST_RUN_MODE !== "sandbox") {
+		if (
+			env.RELAY_URL &&
+			!env.PARADEV_DISABLE_RELAY &&
+			env.SUPERSET_HOST_RUN_MODE !== "sandbox"
+		) {
 			tunnelPromise = connectRelay({
 				signal: relayAbort.signal,
 				api,
