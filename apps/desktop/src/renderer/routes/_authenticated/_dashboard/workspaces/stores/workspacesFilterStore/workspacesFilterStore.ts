@@ -15,7 +15,7 @@ export const PROJECT_FILTER_SESSIONS = "__sessions__";
 /** One of the WHERE_FILTER_* sentinels, or a device's machine id. */
 export type V2WorkspacesWhereFilter = string;
 
-export type WorkspacesViewMode = "list" | "board";
+export type WorkspacesViewMode = "overview" | "list" | "board";
 export type V2WorkspacesGroupBy =
 	| "status"
 	| "project"
@@ -227,7 +227,7 @@ export const useWorkspacesFilterStore = create<WorkspacesFilterState>()(
 		(set, get) => ({
 			searchQuery: "",
 			...EMPTY_VIEW_FILTERS,
-			viewMode: "list",
+			viewMode: "overview",
 			groupBy: "none",
 			orderBy: "activity",
 			activeViewId: BUILT_IN_VIEW_ALL,
@@ -304,6 +304,11 @@ export const useWorkspacesFilterStore = create<WorkspacesFilterState>()(
 		}),
 		{
 			name: "v2-workspaces-view",
+			version: 1,
+			migrate: (persisted) => ({
+				...(persisted as object),
+				viewMode: "overview",
+			}),
 			// Bounded: three enums plus at most MAX_SAVED_VIEWS small filter
 			// sets. Filters and search stay per-visit (a deep link still wins —
 			// the page hydrates URL params over the rehydrated value on mount).
@@ -322,7 +327,9 @@ export const useWorkspacesFilterStore = create<WorkspacesFilterState>()(
 				>;
 				return {
 					...current,
-					...(stored.viewMode === "list" || stored.viewMode === "board"
+					...(stored.viewMode === "overview" ||
+					stored.viewMode === "list" ||
+					stored.viewMode === "board"
 						? { viewMode: stored.viewMode }
 						: {}),
 					...(stored.groupBy !== undefined &&

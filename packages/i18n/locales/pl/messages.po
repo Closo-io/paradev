@@ -452,6 +452,11 @@ msgstr "{0} → {1} oczekuje"
 msgid "{0} actions"
 msgstr "Akcje {0}"
 
+#. placeholder {0}: project.activeSessions
+#. placeholder {1}: project.totalSessions
+msgid "{0} active · {1} sessions"
+msgstr "{0} aktywnych · {1} sesji"
+
 #. placeholder {0}: account.provider
 msgid "{0} API key"
 msgstr "Klucz API {0}"
@@ -667,6 +672,10 @@ msgstr "{0} wygrywa w {1} turach"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} wygrywa na obrażenia po {1} turach"
+
+#. placeholder {0}: project.workspaces.length
+msgid "{0} workspaces"
+msgstr "{0} obszarów roboczych"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2835,6 +2844,10 @@ msgstr "Wszystkie przeglądy"
 msgid "All runs"
 msgstr "Wszystkie uruchomienia"
 
+#. placeholder {0}: project.totalSessions
+msgid "All sessions ({0})"
+msgstr "Wszystkie sesje ({0})"
+
 msgid "All sessions preserved across the upgrade."
 msgstr "Wszystkie sesje zachowane mimo aktualizacji."
 
@@ -2870,6 +2883,10 @@ msgstr "Wszystkie aktualizacje"
 
 msgid "All workspaces"
 msgstr "Wszystkie obszary robocze"
+
+#. placeholder {0}: project.workspaces.length
+msgid "All workspaces ({0})"
+msgstr "Wszystkie obszary robocze ({0})"
 
 msgid "Allow"
 msgstr "Zezwól"
@@ -3501,6 +3518,9 @@ msgstr "Przypisz"
 
 msgid "Assign a lead to coordinate this project's sessions, plan work and report progress here."
 msgstr "Przypisz tech leada, aby koordynował sesje tego projektu, planował pracę i pokazywał raporty tutaj."
+
+msgid "Assign project lead"
+msgstr "Przypisz lidera projektu"
 
 msgid "Assign to…"
 msgstr "Przypisz do…"
@@ -12676,6 +12696,9 @@ msgstr "Wczytywanie skryptów terminala..."
 msgid "Loading usage history…"
 msgstr "Wczytywanie historii zużycia…"
 
+msgid "Loading workspaces…"
+msgstr "Ładowanie obszarów roboczych…"
+
 msgid "Loading..."
 msgstr "Wczytywanie..."
 
@@ -13386,6 +13409,10 @@ msgstr "Większość historii oprogramowania"
 
 msgid "Move"
 msgstr "Przenieś"
+
+#. placeholder {0}: workspace.name
+msgid "Move {0} to project"
+msgstr "Przenieś {0} do projektu"
 
 msgid "Move {count} to Group"
 msgstr "Przenieś {count} do grupy"
@@ -14406,6 +14433,9 @@ msgstr "Brak publicznych konfiguracji agentów. Ta ścieżka jest gotowa na przy
 msgid "No pull requests found."
 msgstr "Nie znaleziono pull requestów."
 
+msgid "No recent sessions"
+msgstr "Brak ostatnich sesji"
+
 msgid "No release notes at {url}"
 msgstr "Brak informacji o wydaniu pod {url}"
 
@@ -14489,6 +14519,9 @@ msgstr "Brak witryn z zalogowaniem"
 
 msgid "No stack frames"
 msgstr "Brak ramek stosu"
+
+msgid "No standalone sessions yet. Sessions you start without a project will appear here."
+msgstr "Nie ma jeszcze samodzielnych sesji. Sesje uruchomione bez projektu pojawią się tutaj."
 
 msgid "No stars in this range."
 msgstr "Brak gwiazdek w tym zakresie."
@@ -20096,6 +20129,9 @@ msgstr "Sesje · top {0} wg kosztu"
 
 msgid "Sessions waiting for input"
 msgstr "Sesje oczekujące na odpowiedź"
+
+msgid "Sessions without a project"
+msgstr "Sesje bez projektu"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"

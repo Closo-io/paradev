@@ -8,6 +8,7 @@ import {
 	viewTabId,
 } from "./components/WorkspacesHeader/components/V2WorkspacesViewsBar";
 import { WorkspacesList } from "./components/WorkspacesList";
+import { WorkspacesOverview } from "./components/WorkspacesOverview";
 import { useAccessibleWorkspaces } from "./hooks/useAccessibleWorkspaces";
 import {
 	BUILT_IN_VIEW_ALL,
@@ -65,7 +66,9 @@ export const Route = createFileRoute("/_authenticated/_dashboard/workspaces/")({
 				? search.status
 				: undefined,
 		view:
-			search.view === "board" || search.view === "list"
+			search.view === "overview" ||
+			search.view === "board" ||
+			search.view === "list"
 				? search.view
 				: undefined,
 		group: parseGroupBy(search.group),
@@ -137,7 +140,7 @@ function WorkspacesPage() {
 						: undefined,
 					status: statusFilters.length ? statusFilters.join(",") : undefined,
 					tab: activeViewId !== BUILT_IN_VIEW_ALL ? activeViewId : undefined,
-					view: viewMode !== "list" ? viewMode : undefined,
+					view: viewMode !== "overview" ? viewMode : undefined,
 					group: groupBy !== "none" ? groupBy : undefined,
 					order: orderBy !== "activity" ? orderBy : undefined,
 					archived: showArchived ? true : undefined,
@@ -238,6 +241,14 @@ function WorkspacesPage() {
 					<WorkspacesBoard
 						workspaces={deferredWorkspaces}
 						isReady={deferredIsReady}
+					/>
+				) : viewMode === "overview" ? (
+					<WorkspacesOverview
+						workspaces={deferredWorkspaces}
+						isReady={deferredIsReady}
+						searchQuery={deferredSearchQuery}
+						statusFilters={statusFilters}
+						projectFilters={projectFilters}
 					/>
 				) : (
 					<WorkspacesList

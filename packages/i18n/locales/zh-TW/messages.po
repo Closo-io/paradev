@@ -452,6 +452,11 @@ msgstr "{0} → {1}待更新"
 msgid "{0} actions"
 msgstr "{0}的操作"
 
+#. placeholder {0}: project.activeSessions
+#. placeholder {1}: project.totalSessions
+msgid "{0} active · {1} sessions"
+msgstr "{0} 個活躍 · {1} 個工作階段"
+
 #. placeholder {0}: account.provider
 msgid "{0} API key"
 msgstr "{0} API金鑰"
@@ -667,6 +672,10 @@ msgstr "{0} 在第 {1} 回合獲勝"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{1} 回合結束，{0} 以傷害判定獲勝"
+
+#. placeholder {0}: project.workspaces.length
+msgid "{0} workspaces"
+msgstr "{0} 個工作區"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2835,6 +2844,10 @@ msgstr "所有審查"
 msgid "All runs"
 msgstr "所有執行"
 
+#. placeholder {0}: project.totalSessions
+msgid "All sessions ({0})"
+msgstr "所有工作階段 ({0})"
+
 msgid "All sessions preserved across the upgrade."
 msgstr "升級過程中所有會話都已保留。"
 
@@ -2870,6 +2883,10 @@ msgstr "全部更新"
 
 msgid "All workspaces"
 msgstr "全部工作區"
+
+#. placeholder {0}: project.workspaces.length
+msgid "All workspaces ({0})"
+msgstr "所有工作區 ({0})"
 
 msgid "Allow"
 msgstr "允許"
@@ -3501,6 +3518,9 @@ msgstr "指派"
 
 msgid "Assign a lead to coordinate this project's sessions, plan work and report progress here."
 msgstr "指派技術負責人來協調此專案的工作階段、規劃工作並在此顯示進度報告。"
+
+msgid "Assign project lead"
+msgstr "指派專案負責人"
 
 msgid "Assign to…"
 msgstr "指派給…"
@@ -12676,6 +12696,9 @@ msgstr "正在載入終端指令碼..."
 msgid "Loading usage history…"
 msgstr "正在載入用量歷史…"
 
+msgid "Loading workspaces…"
+msgstr "正在載入工作區…"
+
 msgid "Loading..."
 msgstr "載入中..."
 
@@ -13386,6 +13409,10 @@ msgstr "軟體史的大部分時間"
 
 msgid "Move"
 msgstr "移動"
+
+#. placeholder {0}: workspace.name
+msgid "Move {0} to project"
+msgstr "將 {0} 移動到專案"
 
 msgid "Move {count} to Group"
 msgstr "將{count}個移動到群組"
@@ -14406,6 +14433,9 @@ msgstr "暫無公開的代理程式配置。此頁面已為將來的代理程式
 msgid "No pull requests found."
 msgstr "未找到拉取請求。"
 
+msgid "No recent sessions"
+msgstr "沒有最近的工作階段"
+
 msgid "No release notes at {url}"
 msgstr "{url} 上沒有版本說明"
 
@@ -14489,6 +14519,9 @@ msgstr "沒有已登入的站點"
 
 msgid "No stack frames"
 msgstr "沒有堆疊框架"
+
+msgid "No standalone sessions yet. Sessions you start without a project will appear here."
+msgstr "尚無獨立工作階段。您在不指定專案時啟動的工作階段將顯示在這裡。"
 
 msgid "No stars in this range."
 msgstr "此區間內沒有星標。"
@@ -20096,6 +20129,9 @@ msgstr "會話 · 按費用排名前{0}"
 
 msgid "Sessions waiting for input"
 msgstr "等待回覆的工作階段"
+
+msgid "Sessions without a project"
+msgstr "無專案的工作階段"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"

@@ -452,6 +452,11 @@ msgstr "{0} → {1} pendiente"
 msgid "{0} actions"
 msgstr "Acciones de {0}"
 
+#. placeholder {0}: project.activeSessions
+#. placeholder {1}: project.totalSessions
+msgid "{0} active · {1} sessions"
+msgstr "{0} activas · {1} sesiones"
+
 #. placeholder {0}: account.provider
 msgid "{0} API key"
 msgstr "Clave de API de {0}"
@@ -667,6 +672,10 @@ msgstr "{0} gana en {1} turnos"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} gana por daño tras {1} turnos"
+
+#. placeholder {0}: project.workspaces.length
+msgid "{0} workspaces"
+msgstr "{0} espacios de trabajo"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2835,6 +2844,10 @@ msgstr "Todas las revisiones"
 msgid "All runs"
 msgstr "Todas las ejecuciones"
 
+#. placeholder {0}: project.totalSessions
+msgid "All sessions ({0})"
+msgstr "Todas las sesiones ({0})"
+
 msgid "All sessions preserved across the upgrade."
 msgstr "Todas las sesiones se conservaron durante la actualización."
 
@@ -2870,6 +2883,10 @@ msgstr "Todas las actualizaciones"
 
 msgid "All workspaces"
 msgstr "Todos los espacios de trabajo"
+
+#. placeholder {0}: project.workspaces.length
+msgid "All workspaces ({0})"
+msgstr "Todos los espacios de trabajo ({0})"
 
 msgid "Allow"
 msgstr "Permitir"
@@ -3501,6 +3518,9 @@ msgstr "Asignar"
 
 msgid "Assign a lead to coordinate this project's sessions, plan work and report progress here."
 msgstr "Asigna un tech lead para coordinar las sesiones de este proyecto, planificar el trabajo y mostrar informes aquí."
+
+msgid "Assign project lead"
+msgstr "Asignar responsable del proyecto"
 
 msgid "Assign to…"
 msgstr "Asignar a…"
@@ -12676,6 +12696,9 @@ msgstr "Cargando los scripts de terminal..."
 msgid "Loading usage history…"
 msgstr "Cargando el historial de uso…"
 
+msgid "Loading workspaces…"
+msgstr "Cargando espacios de trabajo…"
+
 msgid "Loading..."
 msgstr "Cargando..."
 
@@ -13386,6 +13409,10 @@ msgstr "Casi toda la historia del software"
 
 msgid "Move"
 msgstr "Mover"
+
+#. placeholder {0}: workspace.name
+msgid "Move {0} to project"
+msgstr "Mover {0} al proyecto"
 
 msgid "Move {count} to Group"
 msgstr "Mover {count} a un grupo"
@@ -14406,6 +14433,9 @@ msgstr "Todavía no hay configuraciones de agente públicas. Esta ruta está lis
 msgid "No pull requests found."
 msgstr "No se encontraron pull requests."
 
+msgid "No recent sessions"
+msgstr "No hay sesiones recientes"
+
 msgid "No release notes at {url}"
 msgstr "No hay notas de la versión en {url}"
 
@@ -14489,6 +14519,9 @@ msgstr "No hay sesión iniciada en ningún sitio"
 
 msgid "No stack frames"
 msgstr "Sin marcos de pila"
+
+msgid "No standalone sessions yet. Sessions you start without a project will appear here."
+msgstr "Aún no hay sesiones independientes. Las sesiones que inicies sin un proyecto aparecerán aquí."
 
 msgid "No stars in this range."
 msgstr "No hay estrellas en este intervalo."
@@ -20096,6 +20129,9 @@ msgstr "Sesiones · las {0} de mayor coste"
 
 msgid "Sessions waiting for input"
 msgstr "Sesiones esperando respuesta"
+
+msgid "Sessions without a project"
+msgstr "Sesiones sin proyecto"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"

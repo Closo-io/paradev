@@ -452,6 +452,11 @@ msgstr "čeká {0} → {1}"
 msgid "{0} actions"
 msgstr "Akce {0}"
 
+#. placeholder {0}: project.activeSessions
+#. placeholder {1}: project.totalSessions
+msgid "{0} active · {1} sessions"
+msgstr "{0} aktivních · {1} relací"
+
 #. placeholder {0}: account.provider
 msgid "{0} API key"
 msgstr "API klíč {0}"
@@ -667,6 +672,10 @@ msgstr "{0} vítězí za {1} kol"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} vítězí na poškození po {1} kolech"
+
+#. placeholder {0}: project.workspaces.length
+msgid "{0} workspaces"
+msgstr "{0} pracovních prostorů"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2835,6 +2844,10 @@ msgstr "Všechny revize"
 msgid "All runs"
 msgstr "Všechny běhy"
 
+#. placeholder {0}: project.totalSessions
+msgid "All sessions ({0})"
+msgstr "Všechny relace ({0})"
+
 msgid "All sessions preserved across the upgrade."
 msgstr "Všechny relace přežily aktualizaci."
 
@@ -2870,6 +2883,10 @@ msgstr "Všechny novinky"
 
 msgid "All workspaces"
 msgstr "Všechny pracovní prostory"
+
+#. placeholder {0}: project.workspaces.length
+msgid "All workspaces ({0})"
+msgstr "Všechny pracovní prostory ({0})"
 
 msgid "Allow"
 msgstr "Povolit"
@@ -3501,6 +3518,9 @@ msgstr "Přiřadit"
 
 msgid "Assign a lead to coordinate this project's sessions, plan work and report progress here."
 msgstr "Přiřaďte tech leada, aby koordinoval relace tohoto projektu, plánoval práci a zobrazoval zde zprávy."
+
+msgid "Assign project lead"
+msgstr "Přiřadit vedoucího projektu"
 
 msgid "Assign to…"
 msgstr "Přiřadit…"
@@ -12676,6 +12696,9 @@ msgstr "Načítám terminálové skripty..."
 msgid "Loading usage history…"
 msgstr "Načítám historii využití…"
 
+msgid "Loading workspaces…"
+msgstr "Načítání pracovních prostorů…"
+
 msgid "Loading..."
 msgstr "Načítám..."
 
@@ -13386,6 +13409,10 @@ msgstr "Většina historie softwaru"
 
 msgid "Move"
 msgstr "Přesunout"
+
+#. placeholder {0}: workspace.name
+msgid "Move {0} to project"
+msgstr "Přesunout {0} do projektu"
 
 msgid "Move {count} to Group"
 msgstr "Přesunout {count} do skupiny"
@@ -14406,6 +14433,9 @@ msgstr "Zatím žádné veřejné konfigurace agentů. Tato adresa je připraven
 msgid "No pull requests found."
 msgstr "Nenalezeny žádné pull requesty."
 
+msgid "No recent sessions"
+msgstr "Žádné nedávné relace"
+
 msgid "No release notes at {url}"
 msgstr "Žádné poznámky k vydání na {url}"
 
@@ -14489,6 +14519,9 @@ msgstr "Nikde nejste přihlášeni"
 
 msgid "No stack frames"
 msgstr "Žádné rámce zásobníku"
+
+msgid "No standalone sessions yet. Sessions you start without a project will appear here."
+msgstr "Zatím žádné samostatné relace. Relace spuštěné bez projektu se zobrazí zde."
 
 msgid "No stars in this range."
 msgstr "V tomto období žádné hvězdy."
@@ -20096,6 +20129,9 @@ msgstr "Relace · top {0} podle nákladů"
 
 msgid "Sessions waiting for input"
 msgstr "Relace čekající na odpověď"
+
+msgid "Sessions without a project"
+msgstr "Relace bez projektu"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"

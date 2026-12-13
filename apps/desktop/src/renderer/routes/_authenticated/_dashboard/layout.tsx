@@ -1,4 +1,9 @@
-import { createFileRoute, Outlet, useNavigate } from "@tanstack/react-router";
+import {
+	createFileRoute,
+	Outlet,
+	useNavigate,
+	useRouterState,
+} from "@tanstack/react-router";
 import { useEffect, useMemo } from "react";
 import { CommandPaletteHost } from "renderer/commandPalette";
 import { useWorkspaceNamingFailedToast } from "renderer/hooks/host-service/useWorkspaceNamingFailedToast";
@@ -34,6 +39,7 @@ import { RestoreCloudWorkspaceMount } from "./components/RestoreCloudWorkspaceMo
 import { SaveAsEnvironmentMount } from "./components/SaveAsEnvironmentMount";
 import { TitleBar } from "./components/TitleBar";
 import { TitleBarSlotsProvider } from "./providers/TitleBarSlotsProvider";
+import { isWorkspacesOverviewPath } from "./utils/isWorkspacesOverviewPath";
 import { browserRuntimeRegistry } from "./workspace/$workspaceId/hooks/usePaneRegistry/components/BrowserPane/browserRuntimeRegistry";
 
 export const Route = createFileRoute("/_authenticated/_dashboard")({
@@ -81,6 +87,9 @@ function DashboardLayout() {
 	});
 	const currentWorkspaceId =
 		workspaceMatch !== false ? workspaceMatch.workspaceId : null;
+	const isWorkspacesRoute = useRouterState({
+		select: (state) => isWorkspacesOverviewPath(state.location.pathname),
+	});
 	useHistoryNavigationShortcuts();
 
 	const currentWorkspace = useMemo(
@@ -192,15 +201,21 @@ function DashboardLayout() {
 								<TitleBar />
 								<div className="flex min-h-0 flex-1">
 									<NavigationRail />
-									<WorkspaceSidebarPanel
-										collapsedWidth={0}
-										slides
-										hold={browserPaneHold}
-										className="mb-1.5 h-auto self-stretch rounded-l-[10px] border-y border-l border-r-0 bg-sidebar [--sidebar:var(--shell-sidebar)]"
+									{!isWorkspacesRoute && (
+										<WorkspaceSidebarPanel
+											collapsedWidth={0}
+											slides
+											hold={browserPaneHold}
+											className="mb-1.5 h-auto self-stretch rounded-l-[10px] border-y border-l border-r-0 bg-sidebar [--sidebar:var(--shell-sidebar)]"
+										>
+											<DashboardSidebar />
+										</WorkspaceSidebarPanel>
+									)}
+									<ContentCard
+										joinsSidebar={
+											!isWorkspacesRoute && !isWorkspaceSidebarCollapsed
+										}
 									>
-										<DashboardSidebar />
-									</WorkspaceSidebarPanel>
-									<ContentCard joinsSidebar={!isWorkspaceSidebarCollapsed}>
 										{content}
 									</ContentCard>
 								</div>

@@ -1,4 +1,5 @@
 import { cn } from "@superset/ui/utils";
+import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { ZoomStable } from "renderer/components/ZoomStable";
 import { useZoomFactor } from "renderer/hooks/useZoomFactor";
@@ -15,6 +16,7 @@ import {
 	useTitleBarSideWidth,
 	useTitleBarSlots,
 } from "../../providers/TitleBarSlotsProvider";
+import { isWorkspacesOverviewPath } from "../../utils/isWorkspacesOverviewPath";
 import { AppMenuButton } from "../AppMenuButton";
 import { CompanySwitcher } from "../CompanySwitcher";
 import { NavigationControls } from "../NavigationControls";
@@ -56,6 +58,9 @@ export function TitleBar() {
 	const isListPanelCollapsed = useWorkspaceSidebarStore((state) =>
 		state.isCollapsed(),
 	);
+	const isWorkspacesRoute = useRouterState({
+		select: (state) => isWorkspacesOverviewPath(state.location.pathname),
+	});
 	const theme = useResolvedTheme();
 
 	// The Windows/Linux window controls are painted by the window, so they take
@@ -137,9 +142,13 @@ export function TitleBar() {
 					<div className="flex shrink-0 items-center">
 						<ZoomStable enabled={isMac} className="flex items-center gap-0.5">
 							<NavigationControls />
-							<SidebarToggle />
-							{isListPanelCollapsed && <WorkspaceSwitcherButton />}
-							{isListPanelCollapsed && <NewWorkspaceButton />}
+							{!isWorkspacesRoute && <SidebarToggle />}
+							{isListPanelCollapsed && !isWorkspacesRoute && (
+								<WorkspaceSwitcherButton />
+							)}
+							{isListPanelCollapsed && !isWorkspacesRoute && (
+								<NewWorkspaceButton />
+							)}
 							<PortsDropdown align="start" />
 							<OfflineBadge />
 							<UpdateButton />

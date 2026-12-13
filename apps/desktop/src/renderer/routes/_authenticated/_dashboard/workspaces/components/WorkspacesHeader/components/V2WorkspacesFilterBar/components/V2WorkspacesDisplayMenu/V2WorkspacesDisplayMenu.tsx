@@ -69,6 +69,9 @@ export function V2WorkspacesDisplayMenu() {
 					value={viewMode}
 					onValueChange={(value) => setViewMode(value as WorkspacesViewMode)}
 				>
+					<DropdownMenuRadioItem value="overview">
+						<Trans>Overview</Trans>
+					</DropdownMenuRadioItem>
 					<DropdownMenuRadioItem value="list">
 						<Trans>List</Trans>
 					</DropdownMenuRadioItem>
