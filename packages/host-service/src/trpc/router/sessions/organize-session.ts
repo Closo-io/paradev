@@ -1,4 +1,5 @@
 import {
+	canonicalizeSessionFamilies,
 	chatJournal,
 	chatSessionsLocal,
 	computeHasUserMessagesForStubCandidates,
@@ -125,29 +126,32 @@ export const listSessionsByProject = queryProcedure
 			const owner = ownerDialogId(row, byId, dialogIds, nativeToDialog);
 			if (owner) runCounts.set(owner, (runCounts.get(owner) ?? 0) + 1);
 		}
-		const superseded = new Set(
-			projectRows.flatMap((row) =>
-				row.relationType === "continuation" && row.parentSessionId
-					? [row.parentSessionId]
-					: [],
-			),
-		);
-		const visibleRows = rows.filter(
-			(row) =>
-				!superseded.has(row.sessionId) ||
-				row.sessionId === project?.leadSessionId,
-		);
+		const { rows: visibleRows, membersByCanonicalId } =
+			canonicalizeSessionFamilies(rows, {
+				leadSessionId: project?.leadSessionId,
+				allRows: projectRows,
+			});
 		const stubUserMessageFlags = computeHasUserMessagesForStubCandidates(
 			chat.db,
 			visibleRows,
 		);
 		return visibleRows.map((row, index) => {
 			const live = chat.live.get(row.sessionId);
+			const members = membersByCanonicalId.get(row.sessionId) ?? [row];
+			const title =
+				resolveSessionTitle(chat.db, row) ??
+				members
+					.map((member) => resolveSessionTitle(chat.db, member))
+					.find((value): value is string => Boolean(value)) ??
+				null;
 			return {
 				...row,
 				live: live !== null && live.state.status !== "dead",
-				title: resolveSessionTitle(chat.db, row),
-				runCount: runCounts.get(row.sessionId) ?? 0,
+				title,
+				runCount: members.reduce(
+					(sum, member) => sum + (runCounts.get(member.sessionId) ?? 0),
+					0,
+				),
 				hasUserMessages: stubUserMessageFlags[index],
 			};
 		});
