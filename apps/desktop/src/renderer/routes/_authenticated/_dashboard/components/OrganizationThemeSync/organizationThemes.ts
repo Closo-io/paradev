@@ -1,8 +1,17 @@
 import type { OrganizationProfileThemes } from "@superset/shared/organization-profile";
 import type { Theme } from "@superset/shared/themes/types";
-import { SYSTEM_THEME_ID, useThemeStore } from "renderer/stores/theme/store";
+import {
+	resolveThemeModeFromId,
+	SYSTEM_THEME_ID,
+	type ThemeMode,
+	useThemeStore,
+} from "renderer/stores/theme/store";
+
+export type { ThemeMode };
 
 const DEFAULT_BUILTIN_IDS = new Set(["light", "dark"]);
+
+type ThemeStoreLike = Pick<typeof useThemeStore, "getState" | "setState">;
 
 export function organizationThemeId(
 	organizationId: string,
@@ -45,14 +54,42 @@ export function shouldApplyOrganizationPair(state: {
 	);
 }
 
+function applyModeTarget(
+	state: ReturnType<ThemeStoreLike["getState"]>,
+	mode: ThemeMode,
+	lightId: string | null,
+	darkId: string | null,
+): boolean {
+	if (mode === "auto") {
+		if (state.activeThemeId === SYSTEM_THEME_ID) return false;
+		state.setTheme(SYSTEM_THEME_ID);
+		return true;
+	}
+	const targetId = mode === "light" ? (lightId ?? "light") : (darkId ?? "dark");
+	if (state.activeThemeId === targetId) return false;
+	state.setTheme(targetId);
+	return true;
+}
+
+export function hasCachedOrganizationPair(
+	customThemes: readonly Theme[],
+	organizationId: string,
+): boolean {
+	const lightId = organizationThemeId(organizationId, "light");
+	const darkId = organizationThemeId(organizationId, "dark");
+	return customThemes.some(
+		(theme) => theme.id === lightId || theme.id === darkId,
+	);
+}
+
 export function syncOrganizationThemes(
-	store: Pick<typeof useThemeStore, "getState" | "setState"> = useThemeStore,
+	store: ThemeStoreLike = useThemeStore,
 	organizationId: string,
 	themes: OrganizationProfileThemes,
 ): boolean {
 	const incoming = buildOrganizationThemes(organizationId, themes);
+	const state = store.getState();
 	if (incoming.length === 0) {
-		const state = store.getState();
 		const staleOrgPref =
 			state.systemLightThemeId.startsWith("org:") ||
 			state.systemDarkThemeId.startsWith("org:");
@@ -63,13 +100,15 @@ export function syncOrganizationThemes(
 		if (state.systemDarkThemeId !== "dark") {
 			state.setSystemThemePreference("dark", "dark");
 		}
-		if (state.activeThemeId.startsWith("org:")) {
-			state.setTheme(SYSTEM_THEME_ID);
-		}
+		applyModeTarget(
+			store.getState(),
+			store.getState().preferredMode,
+			null,
+			null,
+		);
 		return true;
 	}
 
-	const state = store.getState();
 	const byId = new Map(state.customThemes.map((theme) => [theme.id, theme]));
 	let changed = false;
 	for (const theme of incoming) {
@@ -99,29 +138,24 @@ export function syncOrganizationThemes(
 		store.getState().setSystemThemePreference("dark", darkId);
 		applied = true;
 	}
-	if (applied && store.getState().activeThemeId !== SYSTEM_THEME_ID) {
-		store.getState().setTheme(SYSTEM_THEME_ID);
+	if (
+		applyModeTarget(
+			store.getState(),
+			store.getState().preferredMode,
+			lightId,
+			darkId,
+		)
+	) {
+		applied = true;
 	}
 	return applied;
 }
-
-export type ThemeMode = "light" | "dark" | "auto";
 
 export function resolveThemeMode(state: {
 	activeThemeId: string;
 	activeThemeType?: "light" | "dark" | null;
 }): ThemeMode {
-	if (state.activeThemeId === SYSTEM_THEME_ID) return "auto";
-	if (
-		state.activeThemeId === "light" ||
-		state.activeThemeId.endsWith(":light")
-	) {
-		return "light";
-	}
-	if (state.activeThemeId === "dark" || state.activeThemeId.endsWith(":dark")) {
-		return "dark";
-	}
-	return state.activeThemeType ?? "light";
+	return resolveThemeModeFromId(state.activeThemeId, state.activeThemeType);
 }
 
 function orgIdFromThemeId(themeId: string): string | null {
@@ -131,11 +165,12 @@ function orgIdFromThemeId(themeId: string): string | null {
 }
 
 export function applyThemeMode(
-	store: Pick<typeof useThemeStore, "getState"> = useThemeStore,
+	store: ThemeStoreLike = useThemeStore,
 	mode: ThemeMode,
 	organizationId?: string | null,
 ): void {
 	const state = store.getState();
+	state.setPreferredMode(mode);
 	if (mode === "auto") {
 		state.setTheme(SYSTEM_THEME_ID);
 		return;

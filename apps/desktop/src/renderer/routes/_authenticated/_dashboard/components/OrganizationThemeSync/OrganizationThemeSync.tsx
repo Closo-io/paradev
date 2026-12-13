@@ -1,21 +1,41 @@
-import { useEffect } from "react";
-import { SYSTEM_THEME_ID, useThemeStore } from "renderer/stores/theme/store";
+import { useEffect, useRef } from "react";
+import { runThemeWave } from "renderer/lib/theme-transition";
+import { useThemeStore } from "renderer/stores/theme/store";
 import { useOrganizationProfile } from "../../hooks/useOrganizationProfile";
-import { syncOrganizationThemes } from "./organizationThemes";
+import {
+	hasCachedOrganizationPair,
+	organizationThemeId,
+	syncOrganizationThemes,
+} from "./organizationThemes";
 
 export function OrganizationThemeSync() {
 	const { organizationId, profile, isLoading } = useOrganizationProfile();
 	const themes = profile?.themes;
+	const previousOrgRef = useRef<string | null>(null);
 
 	useEffect(() => {
 		if (!organizationId) return;
+		if (
+			previousOrgRef.current !== null &&
+			previousOrgRef.current !== organizationId
+		) {
+			runThemeWave();
+		}
+		previousOrgRef.current = organizationId;
 		if (isLoading) {
 			const state = useThemeStore.getState();
-			if (
-				state.activeThemeId.startsWith("org:") &&
-				!state.activeThemeId.startsWith(`org:${organizationId}:`)
-			) {
-				state.setTheme(SYSTEM_THEME_ID);
+			if (state.activeThemeId.startsWith(`org:${organizationId}:`)) return;
+			if (hasCachedOrganizationPair(state.customThemes, organizationId)) {
+				const light = state.customThemes.find(
+					(theme) => theme.id === organizationThemeId(organizationId, "light"),
+				);
+				const dark = state.customThemes.find(
+					(theme) => theme.id === organizationThemeId(organizationId, "dark"),
+				);
+				syncOrganizationThemes(useThemeStore, organizationId, {
+					...(light ? { light } : {}),
+					...(dark ? { dark } : {}),
+				});
 			}
 			return;
 		}

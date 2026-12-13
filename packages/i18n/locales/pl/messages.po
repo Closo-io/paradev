@@ -5867,6 +5867,9 @@ msgstr "Połączenie pozwoli Twoim agentom czytać i działać w {name} w Twoim 
 msgid "Connecting to {deviceName}…"
 msgstr "Łączenie z {deviceName}…"
 
+msgid "Connecting to host…"
+msgstr "Łączenie z hostem…"
+
 msgid "Connecting to the desktop…"
 msgstr "Łączenie z pulpitem…"
 
@@ -7069,6 +7072,9 @@ msgstr "Utwórz zespół"
 
 msgid "Create a workspace for the auth feature on my MacBook"
 msgstr "Utwórz obszar roboczy dla funkcji auth na moim MacBooku"
+
+msgid "Create a workspace or start a session without a project to get started."
+msgstr "Utwórz obszar roboczy lub rozpocznij sesję bez projektu, aby zacząć."
 
 msgid "Create account"
 msgstr "Utwórz konto"
@@ -12696,6 +12702,9 @@ msgstr "Wczytywanie skryptów terminala..."
 msgid "Loading usage history…"
 msgstr "Wczytywanie historii zużycia…"
 
+msgid "Loading workspace…"
+msgstr "Ładowanie obszaru roboczego…"
+
 msgid "Loading workspaces…"
 msgstr "Ładowanie obszarów roboczych…"
 
@@ -14414,6 +14423,9 @@ msgstr "Brak pasujących projektów."
 
 msgid "No projects on this host yet"
 msgstr "Brak projektów na tym hoście"
+
+msgid "No projects or sessions in this company yet"
+msgstr "W tej firmie nie ma jeszcze projektów ani sesji"
 
 msgid "No projects to link."
 msgstr "Brak projektów do powiązania."

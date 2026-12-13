@@ -5867,6 +5867,9 @@ msgstr "连接后，你的智能体可代表你在 {name} 中读取和操作。�
 msgid "Connecting to {deviceName}…"
 msgstr "正在连接 {deviceName}…"
 
+msgid "Connecting to host…"
+msgstr "正在连接到主机…"
+
 msgid "Connecting to the desktop…"
 msgstr "正在连接桌面…"
 
@@ -7069,6 +7072,9 @@ msgstr "创建团队"
 
 msgid "Create a workspace for the auth feature on my MacBook"
 msgstr "在我的MacBook上为认证功能创建一个工作区"
+
+msgid "Create a workspace or start a session without a project to get started."
+msgstr "创建工作区或不指定项目开始会话，即可开始使用。"
 
 msgid "Create account"
 msgstr "创建账户"
@@ -12696,6 +12702,9 @@ msgstr "正在加载终端脚本..."
 msgid "Loading usage history…"
 msgstr "正在加载用量历史…"
 
+msgid "Loading workspace…"
+msgstr "正在加载工作区…"
+
 msgid "Loading workspaces…"
 msgstr "正在加载工作区…"
 
@@ -14414,6 +14423,9 @@ msgstr "没有匹配的项目。"
 
 msgid "No projects on this host yet"
 msgstr "此主机上暂无项目"
+
+msgid "No projects or sessions in this company yet"
+msgstr "该公司暂无项目或会话"
 
 msgid "No projects to link."
 msgstr "没有可关联的项目。"

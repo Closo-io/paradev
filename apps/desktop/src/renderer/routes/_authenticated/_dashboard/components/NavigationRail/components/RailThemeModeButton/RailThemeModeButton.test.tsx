@@ -20,6 +20,7 @@ beforeEach(() => {
 		customThemes: [],
 		systemLightThemeId: "light",
 		systemDarkThemeId: "dark",
+		preferredMode: "auto",
 		previewThemeId: null,
 	});
 	syncOrganizationThemes(useThemeStore, ORG, CLOSO_DEFAULT_PROFILE.themes);

@@ -5867,6 +5867,9 @@ msgstr "La connexion permet à vos agents de lire et d'agir dans {name} en votre
 msgid "Connecting to {deviceName}…"
 msgstr "Connexion à {deviceName}…"
 
+msgid "Connecting to host…"
+msgstr "Connexion à l’hôte…"
+
 msgid "Connecting to the desktop…"
 msgstr "Connexion au bureau…"
 
@@ -7069,6 +7072,9 @@ msgstr "Créer une équipe"
 
 msgid "Create a workspace for the auth feature on my MacBook"
 msgstr "Crée un espace de travail pour la fonctionnalité d'authentification sur mon MacBook"
+
+msgid "Create a workspace or start a session without a project to get started."
+msgstr "Créez un espace de travail ou lancez une session sans projet pour commencer."
 
 msgid "Create account"
 msgstr "Créer un compte"
@@ -12696,6 +12702,9 @@ msgstr "Chargement des scripts de terminal..."
 msgid "Loading usage history…"
 msgstr "Chargement de l'historique d'utilisation…"
 
+msgid "Loading workspace…"
+msgstr "Chargement de l’espace de travail…"
+
 msgid "Loading workspaces…"
 msgstr "Chargement des espaces de travail…"
 
@@ -14414,6 +14423,9 @@ msgstr "Aucun projet ne correspond."
 
 msgid "No projects on this host yet"
 msgstr "Aucun projet sur cet hôte pour l'instant"
+
+msgid "No projects or sessions in this company yet"
+msgstr "Aucun projet ni session dans cette entreprise pour le moment"
 
 msgid "No projects to link."
 msgstr "Aucun projet à lier."

@@ -10,9 +10,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { HiCheck } from "react-icons/hi2";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
+import { runThemeWave } from "renderer/lib/theme-transition";
 import {
 	applyThemeMode,
-	resolveThemeMode,
 	type ThemeMode,
 } from "renderer/routes/_authenticated/_dashboard/components/OrganizationThemeSync/organizationThemes";
 import {
@@ -25,12 +25,7 @@ import { useThemeStore } from "renderer/stores/theme/store";
 export function RailThemeModeButton() {
 	const { t } = useLingui();
 	const organizationId = useActiveOrganizationId();
-	const activeThemeId = useThemeStore((state) => state.activeThemeId);
-	const activeThemeType = useThemeStore((state) => state.activeTheme?.type);
-	const mode = resolveThemeMode({
-		activeThemeId,
-		activeThemeType: activeThemeType ?? null,
-	});
+	const mode = useThemeStore((state) => state.preferredMode);
 
 	const modeLabel =
 		mode === "light"
@@ -81,9 +76,10 @@ export function RailThemeModeButton() {
 				{options.map((option) => (
 					<DropdownMenuItem
 						key={option.mode}
-						onSelect={() =>
-							applyThemeMode(useThemeStore, option.mode, organizationId)
-						}
+						onSelect={() => {
+							runThemeWave();
+							applyThemeMode(useThemeStore, option.mode, organizationId);
+						}}
 					>
 						<option.icon className="mr-2 size-4" />
 						{option.label}

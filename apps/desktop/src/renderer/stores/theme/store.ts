@@ -22,6 +22,8 @@ import {
 /** Special theme ID for system preference (follows OS dark/light mode) */
 export const SYSTEM_THEME_ID = "system";
 
+export type ThemeMode = "light" | "dark" | "auto";
+
 /** Built-in fallback theme IDs for system mode */
 const DEFAULT_LIGHT_THEME_ID = "light";
 const DEFAULT_DARK_THEME_ID = "dark";
@@ -47,6 +49,12 @@ interface ThemeState {
 
 	/** Theme shown in place of the active one while a picker previews it; never persisted */
 	previewThemeId: string | null;
+
+	/** Global light/dark/auto preference carried across organization switches */
+	preferredMode: ThemeMode;
+
+	/** Set the global light/dark/auto preference */
+	setPreferredMode: (mode: ThemeMode) => void;
 
 	/** Set the active theme by ID (can be "system" or a specific theme ID) */
 	setTheme: (themeId: string) => void;
@@ -132,6 +140,20 @@ function findTheme(themeId: string, customThemes: Theme[]): Theme | undefined {
 		builtInThemes.find((t) => t.id === themeId) ||
 		customThemes.find((t) => t.id === themeId)
 	);
+}
+
+export function resolveThemeModeFromId(
+	activeThemeId: string,
+	activeThemeType?: "light" | "dark" | null,
+): ThemeMode {
+	if (activeThemeId === SYSTEM_THEME_ID) return "auto";
+	if (activeThemeId === "light" || activeThemeId.endsWith(":light")) {
+		return "light";
+	}
+	if (activeThemeId === "dark" || activeThemeId.endsWith(":dark")) {
+		return "dark";
+	}
+	return activeThemeType ?? "light";
 }
 
 const builtInThemeIds = new Set(builtInThemes.map((theme) => theme.id));
@@ -223,6 +245,11 @@ export const useThemeStore = create<ThemeState>()(
 				activeTheme: null,
 				terminalTheme: null,
 				previewThemeId: null,
+				preferredMode: "auto",
+
+				setPreferredMode: (mode: ThemeMode) => {
+					set({ preferredMode: mode });
+				},
 
 				setTheme: (themeId: string) => {
 					const state = get();
@@ -549,9 +576,22 @@ export const useThemeStore = create<ThemeState>()(
 					customThemes: state.customThemes,
 					systemLightThemeId: state.systemLightThemeId,
 					systemDarkThemeId: state.systemDarkThemeId,
+					preferredMode: state.preferredMode,
 				}),
 				onRehydrateStorage: () => (state) => {
 					if (state) {
+						if (
+							state.preferredMode !== "light" &&
+							state.preferredMode !== "dark" &&
+							state.preferredMode !== "auto"
+						) {
+							state.setPreferredMode(
+								resolveThemeModeFromId(
+									state.activeThemeId,
+									state.activeTheme?.type,
+								),
+							);
+						}
 						state.initializeTheme();
 					}
 				},

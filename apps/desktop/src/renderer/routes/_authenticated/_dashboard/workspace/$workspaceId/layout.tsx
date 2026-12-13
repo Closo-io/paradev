@@ -27,6 +27,7 @@ import { CloudWorkspaceProvisioningState } from "../components/CloudWorkspacePro
 import { WorkspaceCreateErrorState } from "../components/WorkspaceCreateErrorState";
 import { WorkspaceCreatingState } from "../components/WorkspaceCreatingState";
 import { WorkspaceHostIncompatibleState } from "../components/WorkspaceHostIncompatibleState";
+import { WorkspaceLoadingState } from "../components/WorkspaceLoadingState";
 import { useArchivedCloudWorkspace } from "../hooks/useArchivedCloudWorkspace";
 import { useRemoteHostStatus } from "../hooks/useRemoteHostStatus";
 import { useWorkspaceMissVerdict } from "../hooks/useWorkspaceMissVerdict";
@@ -206,7 +207,11 @@ function WorkspaceLayout() {
 			);
 		}
 		if (!missConfirmed) {
-			return <StateScreenShell>{null}</StateScreenShell>;
+			return (
+				<StateScreenShell>
+					<WorkspaceLoadingState />
+				</StateScreenShell>
+			);
 		}
 		return (
 			<StateScreenShell>
@@ -250,7 +255,11 @@ function WorkspaceLayout() {
 			);
 		}
 		if (hostStatus.status === "loading") {
-			return <StateScreenShell>{null}</StateScreenShell>;
+			return (
+				<StateScreenShell>
+					<WorkspaceLoadingState />
+				</StateScreenShell>
+			);
 		}
 	}
 

@@ -5867,6 +5867,9 @@ msgstr "接続すると、エージェントがあなたに代わって {name} �
 msgid "Connecting to {deviceName}…"
 msgstr "{deviceName} に接続中…"
 
+msgid "Connecting to host…"
+msgstr "ホストに接続中…"
+
 msgid "Connecting to the desktop…"
 msgstr "デスクトップに接続しています…"
 
@@ -7069,6 +7072,9 @@ msgstr "チームを作成"
 
 msgid "Create a workspace for the auth feature on my MacBook"
 msgstr "MacBookに認証機能用のワークスペースを作って"
+
+msgid "Create a workspace or start a session without a project to get started."
+msgstr "ワークスペースを作成するか、プロジェクトなしでセッションを開始して始めましょう。"
 
 msgid "Create account"
 msgstr "アカウントを作成"
@@ -12696,6 +12702,9 @@ msgstr "ターミナルスクリプトを読み込み中..."
 msgid "Loading usage history…"
 msgstr "使用履歴を読み込み中…"
 
+msgid "Loading workspace…"
+msgstr "ワークスペースを読み込み中…"
+
 msgid "Loading workspaces…"
 msgstr "ワークスペースを読み込み中…"
 
@@ -14414,6 +14423,9 @@ msgstr "一致するプロジェクトがありません。"
 
 msgid "No projects on this host yet"
 msgstr "このホストにはまだプロジェクトがありません"
+
+msgid "No projects or sessions in this company yet"
+msgstr "この会社にはまだプロジェクトやセッションがありません"
 
 msgid "No projects to link."
 msgstr "リンクできるプロジェクトはありません。"

@@ -5867,6 +5867,9 @@ msgstr "Kết nối cho phép các tác nhân của bạn đọc và thao tác t
 msgid "Connecting to {deviceName}…"
 msgstr "Đang kết nối với {deviceName}…"
 
+msgid "Connecting to host…"
+msgstr "Đang kết nối với máy chủ…"
+
 msgid "Connecting to the desktop…"
 msgstr "Đang kết nối tới màn hình nền…"
 
@@ -7069,6 +7072,9 @@ msgstr "Tạo một nhóm"
 
 msgid "Create a workspace for the auth feature on my MacBook"
 msgstr "Tạo một workspace cho tính năng xác thực trên MacBook của tôi"
+
+msgid "Create a workspace or start a session without a project to get started."
+msgstr "Tạo không gian làm việc hoặc bắt đầu phiên không có dự án để bắt đầu."
 
 msgid "Create account"
 msgstr "Tạo tài khoản"
@@ -12696,6 +12702,9 @@ msgstr "Đang tải script terminal..."
 msgid "Loading usage history…"
 msgstr "Đang tải lịch sử sử dụng…"
 
+msgid "Loading workspace…"
+msgstr "Đang tải không gian làm việc…"
+
 msgid "Loading workspaces…"
 msgstr "Đang tải không gian làm việc…"
 
@@ -14414,6 +14423,9 @@ msgstr "Không có dự án nào khớp."
 
 msgid "No projects on this host yet"
 msgstr "Chưa có dự án nào trên host này"
+
+msgid "No projects or sessions in this company yet"
+msgstr "Chưa có dự án hoặc phiên nào trong công ty này"
 
 msgid "No projects to link."
 msgstr "Không có dự án nào để liên kết."

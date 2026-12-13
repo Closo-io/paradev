@@ -5867,6 +5867,9 @@ msgstr "Připojením umožníte svým agentům číst a jednat v {name} vaším 
 msgid "Connecting to {deviceName}…"
 msgstr "Připojování k {deviceName}…"
 
+msgid "Connecting to host…"
+msgstr "Připojování k hostu…"
+
 msgid "Connecting to the desktop…"
 msgstr "Připojování k ploše…"
 
@@ -7069,6 +7072,9 @@ msgstr "Vytvořit tým"
 
 msgid "Create a workspace for the auth feature on my MacBook"
 msgstr "Vytvoř na mém MacBooku pracovní prostor pro funkci auth"
+
+msgid "Create a workspace or start a session without a project to get started."
+msgstr "Vytvořte pracovní prostor nebo spusťte relaci bez projektu a začněte."
 
 msgid "Create account"
 msgstr "Vytvořit účet"
@@ -12696,6 +12702,9 @@ msgstr "Načítám terminálové skripty..."
 msgid "Loading usage history…"
 msgstr "Načítám historii využití…"
 
+msgid "Loading workspace…"
+msgstr "Načítání pracovního prostoru…"
+
 msgid "Loading workspaces…"
 msgstr "Načítání pracovních prostorů…"
 
@@ -14414,6 +14423,9 @@ msgstr "Žádný projekt neodpovídá."
 
 msgid "No projects on this host yet"
 msgstr "Na tomto hostu zatím nejsou žádné projekty"
+
+msgid "No projects or sessions in this company yet"
+msgstr "V této společnosti zatím nejsou žádné projekty ani relace"
 
 msgid "No projects to link."
 msgstr "Žádné projekty k propojení."

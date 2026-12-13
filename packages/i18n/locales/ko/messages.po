@@ -5867,6 +5867,9 @@ msgstr "연결하면 에이전트가 사용자를 대신해 {name}에서 읽고 
 msgid "Connecting to {deviceName}…"
 msgstr "{deviceName}에 연결하는 중…"
 
+msgid "Connecting to host…"
+msgstr "호스트에 연결 중…"
+
 msgid "Connecting to the desktop…"
 msgstr "데스크톱에 연결하는 중…"
 
@@ -7069,6 +7072,9 @@ msgstr "팀 만들기"
 
 msgid "Create a workspace for the auth feature on my MacBook"
 msgstr "내 MacBook에 인증 기능용 워크스페이스를 만들어 줘"
+
+msgid "Create a workspace or start a session without a project to get started."
+msgstr "작업 공간을 만들거나 프로젝트 없이 세션을 시작해 보세요."
 
 msgid "Create account"
 msgstr "계정 만들기"
@@ -12696,6 +12702,9 @@ msgstr "터미널 스크립트를 불러오는 중..."
 msgid "Loading usage history…"
 msgstr "사용량 기록을 불러오는 중…"
 
+msgid "Loading workspace…"
+msgstr "작업 공간 불러오는 중…"
+
 msgid "Loading workspaces…"
 msgstr "작업 공간 불러오는 중…"
 
@@ -14414,6 +14423,9 @@ msgstr "일치하는 프로젝트가 없습니다."
 
 msgid "No projects on this host yet"
 msgstr "아직 이 호스트에 프로젝트가 없습니다"
+
+msgid "No projects or sessions in this company yet"
+msgstr "이 회사에는 아직 프로젝트나 세션이 없습니다"
 
 msgid "No projects to link."
 msgstr "연결할 프로젝트가 없습니다."

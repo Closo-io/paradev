@@ -54,6 +54,7 @@ import type {
 	WorkspaceProjectOption,
 	WorkspacePrSummary,
 } from "./types";
+import { useBoundedPending } from "./useBoundedPending";
 
 export type {
 	AccessibleV2Workspace,
@@ -728,11 +729,17 @@ export function useAccessibleWorkspaces(
 		);
 	}, [hostEnriched, cloudEnriched]);
 
-	// An unresolved flag holds the cloud list's query disabled, which reads as
-	// not loading; it must not let an empty cloud view settle.
-	const isReady =
-		(!includesHosts || hostSource.isReady) &&
-		(!includesCloud || (cloudFlag !== undefined && !cloudLoading));
+	// An unresolved PostHog flag or a hanging cloud request must not pin an
+	// empty organization on a loader forever: once the cap elapses, local rows
+	// settle and late cloud rows still stream in when they arrive.
+	const cloudWaitExpired = useBoundedPending(
+		includesCloud && (cloudFlag === undefined || cloudLoading),
+	);
+	const cloudSettled =
+		!includesCloud ||
+		(cloudFlag !== undefined && !cloudLoading) ||
+		cloudWaitExpired;
+	const isReady = (!includesHosts || hostSource.isReady) && cloudSettled;
 
 	const searchFiltered = useMemo(
 		() =>
