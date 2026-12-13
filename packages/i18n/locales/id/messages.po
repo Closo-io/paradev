@@ -5867,6 +5867,9 @@ msgstr "Menghubungkan memungkinkan agen Anda membaca dan bertindak di {name} ata
 msgid "Connecting to {deviceName}…"
 msgstr "Menghubungkan ke {deviceName}…"
 
+msgid "Connecting to host…"
+msgstr "Menghubungkan ke host…"
+
 msgid "Connecting to the desktop…"
 msgstr "Menghubungkan ke desktop…"
 
@@ -7069,6 +7072,9 @@ msgstr "Buat sebuah tim"
 
 msgid "Create a workspace for the auth feature on my MacBook"
 msgstr "Buat workspace untuk fitur auth di MacBook saya"
+
+msgid "Create a workspace or start a session without a project to get started."
+msgstr "Buat ruang kerja atau mulai sesi tanpa proyek untuk memulai."
 
 msgid "Create account"
 msgstr "Buat akun"
@@ -12696,6 +12702,9 @@ msgstr "Memuat skrip terminal..."
 msgid "Loading usage history…"
 msgstr "Memuat riwayat penggunaan…"
 
+msgid "Loading workspace…"
+msgstr "Memuat ruang kerja…"
+
 msgid "Loading workspaces…"
 msgstr "Memuat ruang kerja…"
 
@@ -14414,6 +14423,9 @@ msgstr "Tidak ada proyek yang cocok."
 
 msgid "No projects on this host yet"
 msgstr "Belum ada proyek di host ini"
+
+msgid "No projects or sessions in this company yet"
+msgstr "Belum ada proyek atau sesi di perusahaan ini"
 
 msgid "No projects to link."
 msgstr "Tidak ada proyek untuk ditautkan."

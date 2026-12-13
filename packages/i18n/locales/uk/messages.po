@@ -5861,6 +5861,9 @@ msgstr "Після підключення ваші агенти зможуть �
 msgid "Connecting to {deviceName}…"
 msgstr "Підключення до {deviceName}…"
 
+msgid "Connecting to host…"
+msgstr "Підключаємося до хоста…"
+
 msgid "Connecting to the desktop…"
 msgstr "Підключення до десктопного застосунку…"
 
@@ -7063,6 +7066,9 @@ msgstr "Створити команду"
 
 msgid "Create a workspace for the auth feature on my MacBook"
 msgstr "Створи робочий простір для функції автентифікації на моєму MacBook"
+
+msgid "Create a workspace or start a session without a project to get started."
+msgstr "Створіть робочу область або розпочніть сесію без проєкту, щоб почати."
 
 msgid "Create account"
 msgstr "Створити обліковий запис"
@@ -12690,6 +12696,9 @@ msgstr "Завантаження скриптів термінала..."
 msgid "Loading usage history…"
 msgstr "Завантаження історії використання…"
 
+msgid "Loading workspace…"
+msgstr "Завантаження робочої області…"
+
 msgid "Loading workspaces…"
 msgstr "Завантаження робочих областей…"
 
@@ -14408,6 +14417,9 @@ msgstr "Немає відповідних проєктів."
 
 msgid "No projects on this host yet"
 msgstr "На цьому хості ще немає проєктів"
+
+msgid "No projects or sessions in this company yet"
+msgstr "У цій компанії поки немає проєктів і сесій"
 
 msgid "No projects to link."
 msgstr "Немає проєктів для прив'язки."

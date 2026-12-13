@@ -5867,6 +5867,9 @@ msgstr "Verbinden laat je agents in {name} lezen en handelen namens jou. Control
 msgid "Connecting to {deviceName}…"
 msgstr "Verbinden met {deviceName}…"
 
+msgid "Connecting to host…"
+msgstr "Verbinden met host…"
+
 msgid "Connecting to the desktop…"
 msgstr "Verbinden met het bureaublad…"
 
@@ -7069,6 +7072,9 @@ msgstr "Een team aanmaken"
 
 msgid "Create a workspace for the auth feature on my MacBook"
 msgstr "Maak een werkruimte voor de auth-feature op mijn MacBook"
+
+msgid "Create a workspace or start a session without a project to get started."
+msgstr "Maak een werkruimte aan of start een sessie zonder project om te beginnen."
 
 msgid "Create account"
 msgstr "Account aanmaken"
@@ -12696,6 +12702,9 @@ msgstr "Terminalscripts laden..."
 msgid "Loading usage history…"
 msgstr "Gebruiksgeschiedenis laden…"
 
+msgid "Loading workspace…"
+msgstr "Werkruimte laden…"
+
 msgid "Loading workspaces…"
 msgstr "Werkruimtes laden…"
 
@@ -14414,6 +14423,9 @@ msgstr "Geen overeenkomende projecten."
 
 msgid "No projects on this host yet"
 msgstr "Nog geen projecten op deze host"
+
+msgid "No projects or sessions in this company yet"
+msgstr "In dit bedrijf zijn nog geen projecten of sessies"
 
 msgid "No projects to link."
 msgstr "Geen projecten om te koppelen."

@@ -5867,6 +5867,9 @@ msgstr "Collegandolo, i tuoi agenti potranno leggere e agire in {name} per tuo c
 msgid "Connecting to {deviceName}…"
 msgstr "Connessione a {deviceName}…"
 
+msgid "Connecting to host…"
+msgstr "Connessione all’host in corso…"
+
 msgid "Connecting to the desktop…"
 msgstr "Connessione al desktop…"
 
@@ -7069,6 +7072,9 @@ msgstr "Crea un team"
 
 msgid "Create a workspace for the auth feature on my MacBook"
 msgstr "Crea un workspace per la funzione di autenticazione sul mio MacBook"
+
+msgid "Create a workspace or start a session without a project to get started."
+msgstr "Crea un’area di lavoro o avvia una sessione senza progetto per iniziare."
 
 msgid "Create account"
 msgstr "Crea account"
@@ -12696,6 +12702,9 @@ msgstr "Caricamento degli script del terminale..."
 msgid "Loading usage history…"
 msgstr "Caricamento della cronologia di utilizzo…"
 
+msgid "Loading workspace…"
+msgstr "Caricamento dell’area di lavoro…"
+
 msgid "Loading workspaces…"
 msgstr "Caricamento delle aree di lavoro…"
 
@@ -14414,6 +14423,9 @@ msgstr "Nessun progetto corrisponde."
 
 msgid "No projects on this host yet"
 msgstr "Ancora nessun progetto su questo host"
+
+msgid "No projects or sessions in this company yet"
+msgstr "Nessun progetto o sessione in questa azienda per ora"
 
 msgid "No projects to link."
 msgstr "Nessun progetto da collegare."

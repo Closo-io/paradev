@@ -20,6 +20,7 @@ describe("organizationThemes", () => {
 			customThemes: [],
 			systemLightThemeId: "light",
 			systemDarkThemeId: "dark",
+			preferredMode: "auto",
 			previewThemeId: null,
 		});
 	});
@@ -161,5 +162,33 @@ describe("organizationThemes", () => {
 		expect(useThemeStore.getState().activeThemeId).toBe(
 			organizationThemeId(ORG, "light"),
 		);
+	});
+
+	test("carries the global Light, Dark, and Auto preference across company switches", () => {
+		const orgB = "22222222-0000-4000-8000-000000000000";
+		syncOrganizationThemes(useThemeStore, ORG, CLOSO_DEFAULT_PROFILE.themes);
+
+		applyThemeMode(useThemeStore, "dark", ORG);
+		expect(useThemeStore.getState().preferredMode).toBe("dark");
+		syncOrganizationThemes(useThemeStore, orgB, CLOSO_DEFAULT_PROFILE.themes);
+		expect(useThemeStore.getState().activeThemeId).toBe(
+			organizationThemeId(orgB, "dark"),
+		);
+
+		syncOrganizationThemes(useThemeStore, ORG, CLOSO_DEFAULT_PROFILE.themes);
+		applyThemeMode(useThemeStore, "light", ORG);
+		expect(useThemeStore.getState().preferredMode).toBe("light");
+		syncOrganizationThemes(useThemeStore, orgB, CLOSO_DEFAULT_PROFILE.themes);
+		expect(useThemeStore.getState().activeThemeId).toBe(
+			organizationThemeId(orgB, "light"),
+		);
+
+		syncOrganizationThemes(useThemeStore, ORG, CLOSO_DEFAULT_PROFILE.themes);
+		applyThemeMode(useThemeStore, "auto", ORG);
+		syncOrganizationThemes(useThemeStore, orgB, CLOSO_DEFAULT_PROFILE.themes);
+		const state = useThemeStore.getState();
+		expect(state.preferredMode).toBe("auto");
+		expect(state.activeThemeId).toBe("system");
+		expect(state.systemDarkThemeId).toBe(organizationThemeId(orgB, "dark"));
 	});
 });

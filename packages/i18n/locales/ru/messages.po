@@ -5867,6 +5867,9 @@ msgstr "Подключение позволит вашим агентам чит
 msgid "Connecting to {deviceName}…"
 msgstr "Подключение к {deviceName}…"
 
+msgid "Connecting to host…"
+msgstr "Подключаемся к хосту…"
+
 msgid "Connecting to the desktop…"
 msgstr "Подключение к рабочему столу…"
 
@@ -7069,6 +7072,9 @@ msgstr "Создать команду"
 
 msgid "Create a workspace for the auth feature on my MacBook"
 msgstr "Создай рабочую область для фичи авторизации на моём MacBook"
+
+msgid "Create a workspace or start a session without a project to get started."
+msgstr "Создайте рабочую область или начните сессию без проекта, чтобы приступить к работе."
 
 msgid "Create account"
 msgstr "Создать аккаунт"
@@ -12696,6 +12702,9 @@ msgstr "Загрузка скриптов терминала..."
 msgid "Loading usage history…"
 msgstr "Загрузка истории использования…"
 
+msgid "Loading workspace…"
+msgstr "Загрузка рабочей области…"
+
 msgid "Loading workspaces…"
 msgstr "Загрузка рабочих областей…"
 
@@ -14414,6 +14423,9 @@ msgstr "Нет подходящих проектов."
 
 msgid "No projects on this host yet"
 msgstr "На этом хосте пока нет проектов"
+
+msgid "No projects or sessions in this company yet"
+msgstr "В этой компании пока нет проектов и сессий"
 
 msgid "No projects to link."
 msgstr "Нет проектов для связывания."

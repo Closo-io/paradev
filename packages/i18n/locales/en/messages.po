@@ -5867,6 +5867,9 @@ msgstr "Connecting lets your agents read and act in {name} on your behalf. Revie
 msgid "Connecting to {deviceName}…"
 msgstr "Connecting to {deviceName}…"
 
+msgid "Connecting to host…"
+msgstr "Connecting to host…"
+
 msgid "Connecting to the desktop…"
 msgstr "Connecting to the desktop…"
 
@@ -7069,6 +7072,9 @@ msgstr "Create a team"
 
 msgid "Create a workspace for the auth feature on my MacBook"
 msgstr "Create a workspace for the auth feature on my MacBook"
+
+msgid "Create a workspace or start a session without a project to get started."
+msgstr "Create a workspace or start a session without a project to get started."
 
 msgid "Create account"
 msgstr "Create account"
@@ -12696,6 +12702,9 @@ msgstr "Loading terminal scripts..."
 msgid "Loading usage history…"
 msgstr "Loading usage history…"
 
+msgid "Loading workspace…"
+msgstr "Loading workspace…"
+
 msgid "Loading workspaces…"
 msgstr "Loading workspaces…"
 
@@ -14414,6 +14423,9 @@ msgstr "No projects match."
 
 msgid "No projects on this host yet"
 msgstr "No projects on this host yet"
+
+msgid "No projects or sessions in this company yet"
+msgstr "No projects or sessions in this company yet"
 
 msgid "No projects to link."
 msgstr "No projects to link."

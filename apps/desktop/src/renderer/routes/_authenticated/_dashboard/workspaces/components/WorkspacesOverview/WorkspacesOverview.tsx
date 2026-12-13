@@ -1,7 +1,14 @@
 import { Trans } from "@lingui/react/macro";
+import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
+import { Button } from "@superset/ui/button";
 import { useQueries, useQuery } from "@tanstack/react-query";
+import { FolderPlus, Loader2, MessageSquare, Plus } from "lucide-react";
 import { useMemo } from "react";
 import { useHostProjects } from "renderer/hooks/host-projects/useHostProjects";
+import {
+	useOpenNewSession,
+	useOpenNewWorkspace,
+} from "renderer/hooks/useOpenNewWorkspace";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { activeChatWorkspaceIdsFromSessions } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/hooks/useDashboardSidebarData/filterStandaloneSessionRows";
 import {
@@ -30,7 +37,9 @@ export function WorkspacesOverview({
 	statusFilters,
 	projectFilters,
 }: WorkspacesOverviewProps) {
-	const { activeHostUrl } = useLocalHostService();
+	const { activeHostUrl, hostServiceStatus } = useLocalHostService();
+	const openNewWorkspace = useOpenNewWorkspace();
+	const openNewSession = useOpenNewSession();
 	const sessionProjectsQuery = useSessionProjects();
 	const { projects: hostProjects } = useHostProjects();
 	const sessionProjects = useMemo(
@@ -123,18 +132,70 @@ export function WorkspacesOverview({
 		);
 	}
 
+	const isEmpty =
+		overview.projects.length === 0 &&
+		overview.standaloneWorkspaces.length === 0;
+	const hostPending = hostServiceStatus !== "running";
+
 	return (
 		<div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
-			{overview.projects.length > 0 && (
-				<div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-					{overview.projects.map((project) => (
-						<ProjectOverviewCard key={project.key} project={project} />
-					))}
+			{hostPending && (
+				<div className="mb-4 flex items-center gap-2 rounded-lg border border-border/70 bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
+					<SpinningIcon
+						icon={Loader2}
+						className="size-3.5 animate-spin motion-reduce:animate-none"
+						aria-hidden="true"
+					/>
+					<Trans>Connecting to host…</Trans>
 				</div>
 			)}
-			<div className={overview.projects.length > 0 ? "mt-6" : undefined}>
-				<StandaloneSessionsSection workspaces={overview.standaloneWorkspaces} />
-			</div>
+			{isEmpty ? (
+				<div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border px-6 py-16 text-center">
+					<span className="flex size-12 items-center justify-center rounded-xl border border-border bg-muted text-muted-foreground">
+						<FolderPlus className="size-5.5" />
+					</span>
+					<div className="flex max-w-sm flex-col gap-1.5">
+						<h2 className="text-base font-semibold text-foreground">
+							<Trans>No projects or sessions in this company yet</Trans>
+						</h2>
+						<p className="text-sm text-muted-foreground">
+							<Trans>
+								Create a workspace or start a session without a project to get
+								started.
+							</Trans>
+						</p>
+					</div>
+					<div className="flex items-center gap-2">
+						<Button size="sm" onClick={() => openNewWorkspace()}>
+							<Plus className="size-3.5" />
+							<Trans>Create workspace</Trans>
+						</Button>
+						<Button
+							size="sm"
+							variant="outline"
+							onClick={() => openNewSession()}
+						>
+							<MessageSquare className="size-3.5" />
+							<Trans>New session</Trans>
+						</Button>
+					</div>
+				</div>
+			) : (
+				<>
+					{overview.projects.length > 0 && (
+						<div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+							{overview.projects.map((project) => (
+								<ProjectOverviewCard key={project.key} project={project} />
+							))}
+						</div>
+					)}
+					<div className={overview.projects.length > 0 ? "mt-6" : undefined}>
+						<StandaloneSessionsSection
+							workspaces={overview.standaloneWorkspaces}
+						/>
+					</div>
+				</>
+			)}
 		</div>
 	);
 }

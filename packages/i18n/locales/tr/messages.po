@@ -5867,6 +5867,9 @@ msgstr "Bağlanmak, aracılarınızın {name} içinde sizin adınıza okuma ve i
 msgid "Connecting to {deviceName}…"
 msgstr "{deviceName} cihazına bağlanılıyor…"
 
+msgid "Connecting to host…"
+msgstr "Ana bilgisayara bağlanılıyor…"
+
 msgid "Connecting to the desktop…"
 msgstr "Masaüstüne bağlanılıyor…"
 
@@ -7069,6 +7072,9 @@ msgstr "Takım oluştur"
 
 msgid "Create a workspace for the auth feature on my MacBook"
 msgstr "MacBook'umda auth özelliği için bir çalışma alanı oluştur"
+
+msgid "Create a workspace or start a session without a project to get started."
+msgstr "Başlamak için bir çalışma alanı oluşturun veya projesiz bir oturum başlatın."
 
 msgid "Create account"
 msgstr "Hesap oluştur"
@@ -12696,6 +12702,9 @@ msgstr "Terminal betikleri yükleniyor..."
 msgid "Loading usage history…"
 msgstr "Kullanım geçmişi yükleniyor…"
 
+msgid "Loading workspace…"
+msgstr "Çalışma alanı yükleniyor…"
+
 msgid "Loading workspaces…"
 msgstr "Çalışma alanları yükleniyor…"
 
@@ -14414,6 +14423,9 @@ msgstr "Eşleşen proje yok."
 
 msgid "No projects on this host yet"
 msgstr "Bu host'ta henüz proje yok"
+
+msgid "No projects or sessions in this company yet"
+msgstr "Bu şirkette henüz proje veya oturum yok"
 
 msgid "No projects to link."
 msgstr "Bağlanacak proje yok."

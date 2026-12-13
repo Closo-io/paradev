@@ -87,7 +87,7 @@ export function CompanySwitcher() {
 		attentionSessionId: string | null,
 	) => {
 		if (orgId !== activeOrganizationId) {
-			await switchOrganization(orgId);
+			void switchOrganization(orgId);
 		}
 		if (attentionSessionId) {
 			navigate({

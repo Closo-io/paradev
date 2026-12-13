@@ -5867,6 +5867,9 @@ msgstr "連線後，你的代理可代表你在 {name} 中讀取和操作。繼�
 msgid "Connecting to {deviceName}…"
 msgstr "正在連線至 {deviceName}…"
 
+msgid "Connecting to host…"
+msgstr "正在連線到主機…"
+
 msgid "Connecting to the desktop…"
 msgstr "正在連線至桌面…"
 
@@ -7069,6 +7072,9 @@ msgstr "建立團隊"
 
 msgid "Create a workspace for the auth feature on my MacBook"
 msgstr "在我的MacBook上為認證功能建立一個工作區"
+
+msgid "Create a workspace or start a session without a project to get started."
+msgstr "建立工作區或不指定專案開始工作階段，即可開始使用。"
 
 msgid "Create account"
 msgstr "建立帳戶"
@@ -12696,6 +12702,9 @@ msgstr "正在載入終端指令碼..."
 msgid "Loading usage history…"
 msgstr "正在載入用量歷史…"
 
+msgid "Loading workspace…"
+msgstr "正在載入工作區…"
+
 msgid "Loading workspaces…"
 msgstr "正在載入工作區…"
 
@@ -14414,6 +14423,9 @@ msgstr "沒有匹配的專案。"
 
 msgid "No projects on this host yet"
 msgstr "此主機上暫無專案"
+
+msgid "No projects or sessions in this company yet"
+msgstr "此公司尚無專案或工作階段"
 
 msgid "No projects to link."
 msgstr "沒有可關聯的專案。"
