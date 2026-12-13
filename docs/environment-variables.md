@@ -250,6 +250,10 @@ production secrets:
   `electron-builder.ts` notarizes only when `APPLE_TEAM_ID`, `APPLE_ID`, and
   `APPLE_APP_SPECIFIC_PASSWORD` (or `APPLE_ID_PASSWORD`) are all set.
   Without them the workflow builds an unsigned `.dmg`.
+- `OPENPROJECT_INTERNAL_BASE_URL` (optional) routes server-side OpenProject
+  `/api/v3/*` calls through an internal gateway (e.g. `http://op-gateway:8080`)
+  when the public OpenProject URL is behind an SSO edge; task links still use
+  the organization's public OpenProject `baseUrl`.
 
 ## Not this: variables a terminal sees
 

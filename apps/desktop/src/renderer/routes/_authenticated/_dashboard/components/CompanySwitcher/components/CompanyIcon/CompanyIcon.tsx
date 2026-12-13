@@ -61,13 +61,13 @@ export function CompanyIcon({
 				</span>
 			)}
 			{badge && badge.running > 0 && (
-				<span className="absolute -bottom-1 -left-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-sky-500 px-0.5 text-[9px] font-bold text-white tabular-nums shadow-sm">
-					{badge.running}
+				<span className="absolute -bottom-1.5 -left-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-sky-500 px-1 text-[10px] font-bold text-white tabular-nums shadow-sm ring-2 ring-background">
+					{badge.running > 99 ? "99+" : badge.running}
 				</span>
 			)}
 			{badge && badge.needsInput > 0 && (
-				<span className="absolute -top-1 -right-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-amber-500 px-0.5 text-[9px] font-bold text-white tabular-nums shadow-sm">
-					{badge.needsInput}
+				<span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-white tabular-nums shadow-sm ring-2 ring-background">
+					{badge.needsInput > 99 ? "99+" : badge.needsInput}
 				</span>
 			)}
 			{badge?.attention && badge.needsInput === 0 && (

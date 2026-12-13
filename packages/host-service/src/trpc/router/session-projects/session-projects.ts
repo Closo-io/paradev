@@ -1,6 +1,7 @@
 import { sessionProjects } from "@superset/chat-runtime";
+import { inferProjectAppearance } from "@superset/shared/project-appearance";
 import { TRPCError } from "@trpc/server";
-import { eq } from "drizzle-orm";
+import { eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 import {
 	createCallerFactory,
@@ -14,6 +15,7 @@ import {
 } from "../sessions/session-service";
 import { seedDefaultsIfEmpty } from "../settings/agent-configs";
 import { workspacesRouter } from "../workspaces/workspaces";
+import { findRepoIconDataUrl } from "./repo-icon";
 
 const createWorkspaceCaller = createCallerFactory(workspacesRouter);
 
@@ -37,20 +39,47 @@ export const sessionProjectsRouter = router({
 				.get();
 			if (existing) return existing;
 			const now = Date.now();
+			const inferred = inferProjectAppearance(
+				input.name,
+				input.repositoryPaths,
+			);
 			const row = {
 				id: crypto.randomUUID(),
 				name: input.name,
 				path: input.path,
 				repositoryPaths: input.repositoryPaths,
+				icon: inferred.icon,
+				iconUrl: findRepoIconDataUrl([input.path, ...input.repositoryPaths]),
+				color: inferred.color,
 				createdAt: now,
 				updatedAt: now,
 			};
 			chat.db.insert(sessionProjects).values(row).run();
 			return row;
 		}),
-	list: queryProcedure.query(({ ctx }) =>
-		requireChatRuntime(ctx).db.select().from(sessionProjects).all(),
-	),
+	list: queryProcedure.query(({ ctx }) => {
+		const chat = requireChatRuntime(ctx);
+		const unstyled = chat.db
+			.select()
+			.from(sessionProjects)
+			.where(isNull(sessionProjects.color))
+			.all();
+		for (const project of unstyled) {
+			const inferred = inferProjectAppearance(
+				project.name,
+				project.repositoryPaths,
+			);
+			const iconUrl =
+				project.iconUrl ??
+				findRepoIconDataUrl([project.path, ...project.repositoryPaths]);
+			chat.db
+				.update(sessionProjects)
+				.set({ icon: inferred.icon, color: inferred.color, iconUrl })
+				.where(eq(sessionProjects.id, project.id))
+				.run();
+		}
+		return chat.db.select().from(sessionProjects).all();
+	}),
 	setRepositories: protectedProcedure
 		.input(
 			z.object({
@@ -60,9 +89,22 @@ export const sessionProjectsRouter = router({
 		)
 		.mutation(({ ctx, input }) => {
 			const chat = requireChatRuntime(ctx);
+			const project = chat.db
+				.select()
+				.from(sessionProjects)
+				.where(eq(sessionProjects.id, input.projectId))
+				.get();
+			const iconUrl =
+				project && !project.iconUrl
+					? findRepoIconDataUrl([project.path, ...input.repositoryPaths])
+					: undefined;
 			const result = chat.db
 				.update(sessionProjects)
-				.set({ repositoryPaths: input.repositoryPaths, updatedAt: Date.now() })
+				.set({
+					repositoryPaths: input.repositoryPaths,
+					...(iconUrl ? { iconUrl } : {}),
+					updatedAt: Date.now(),
+				})
 				.where(eq(sessionProjects.id, input.projectId))
 				.run();
 			return { updated: result.changes > 0 };

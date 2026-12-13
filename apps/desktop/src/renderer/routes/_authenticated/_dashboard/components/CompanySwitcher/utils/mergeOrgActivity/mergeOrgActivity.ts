@@ -14,6 +14,7 @@ export interface LiveWorkspaceRow {
 export function mergeOrgActivity(
 	summary: OrgActivityBadge | undefined,
 	liveRows: readonly LiveWorkspaceRow[],
+	localSummary?: OrgActivityBadge | null,
 ): OrgActivityBadge {
 	const local = computeOrgActivityBadge(
 		liveRows.map((row) => ({
@@ -29,10 +30,23 @@ export function mergeOrgActivity(
 		})),
 	);
 	return {
-		running: Math.max(summary?.running ?? 0, local.running),
-		needsInput: Math.max(summary?.needsInput ?? 0, local.needsInput),
-		attention: Boolean(summary?.attention || local.attention),
+		running: Math.max(
+			summary?.running ?? 0,
+			local.running,
+			localSummary?.running ?? 0,
+		),
+		needsInput: Math.max(
+			summary?.needsInput ?? 0,
+			local.needsInput,
+			localSummary?.needsInput ?? 0,
+		),
+		attention: Boolean(
+			summary?.attention || local.attention || localSummary?.attention,
+		),
 		firstAttentionSessionId:
-			local.firstAttentionSessionId ?? summary?.firstAttentionSessionId ?? null,
+			localSummary?.firstAttentionSessionId ??
+			local.firstAttentionSessionId ??
+			summary?.firstAttentionSessionId ??
+			null,
 	};
 }

@@ -9,6 +9,8 @@ export type OpenProjectFetch = (
 
 export interface OpenProjectClientOptions {
 	baseUrl: string;
+	/** Optional loopback/docker-network gateway for API calls; public baseUrl is kept for user links. */
+	internalBaseUrl?: string;
 	token: string;
 	authType: OpenProjectAuthType;
 	fetchImpl?: OpenProjectFetch;
@@ -141,17 +143,20 @@ function buildWorkPackageFilters(input: ListWorkPackagesInput): string {
 
 export function createOpenProjectClient({
 	baseUrl,
+	internalBaseUrl = process.env.OPENPROJECT_INTERNAL_BASE_URL,
 	token,
 	authType,
 	fetchImpl = fetch,
 	timeoutMs = 10_000,
 }: OpenProjectClientOptions) {
 	const normalizedBase = baseUrl.replace(/\/+$/, "");
+	const requestBase =
+		internalBaseUrl?.trim().replace(/\/+$/, "") || normalizedBase;
 
 	async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 		let response: Response;
 		try {
-			response = await fetchImpl(`${normalizedBase}/api/v3${path}`, {
+			response = await fetchImpl(`${requestBase}/api/v3${path}`, {
 				...init,
 				headers: {
 					Accept: "application/json",

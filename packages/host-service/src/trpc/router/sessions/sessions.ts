@@ -1,6 +1,12 @@
 import { presetForAcpHarness } from "@superset/chat/core";
 import { cursorSchema } from "@superset/chat/protocol";
+import {
+	canonicalizeSessionFamilies,
+	chatSessionsLocal,
+} from "@superset/chat-runtime";
+import { computeOrgActivityBadge } from "@superset/shared/company-workspaces";
 import { TRPCError } from "@trpc/server";
+import { ne } from "drizzle-orm";
 import { z } from "zod";
 import { resolveHostAgentConfig } from "../../../terminal-agents/agent-config";
 import { protectedProcedure, queryProcedure, router } from "../../index";
@@ -40,6 +46,36 @@ export const sessionsRouter = router({
 	closedMidTurn: queryProcedure.query(
 		({ ctx }) => ctx.runtime.closedMidTurn?.list() ?? [],
 	),
+	activitySummary: queryProcedure.query(({ ctx }) => {
+		const chat = requireChatRuntime(ctx);
+		const rows = chat.db
+			.select()
+			.from(chatSessionsLocal)
+			.where(ne(chatSessionsLocal.relationType, "archive"))
+			.all();
+		const byProject = new Map<string, typeof rows>();
+		for (const row of rows) {
+			const key = row.projectId ?? row.scopeId;
+			const list = byProject.get(key) ?? [];
+			list.push(row);
+			byProject.set(key, list);
+		}
+		const active = [...byProject.values()].flatMap(
+			(group) => canonicalizeSessionFamilies(group).rows,
+		);
+		return computeOrgActivityBadge(
+			active.map((row) => ({
+				sessionId: row.sessionId,
+				status:
+					row.status === "dead" && !row.closedByUser
+						? "needs_input"
+						: row.closedByUser
+							? "closed"
+							: row.status,
+				sessionKind: row.sessionKind,
+			})),
+		);
+	}),
 	resumeClosedMidTurn: protectedProcedure.mutation(async ({ ctx }) => ({
 		resumed: (await ctx.runtime.closedMidTurn?.resume()) ?? 0,
 	})),
