@@ -9,6 +9,7 @@ import {
 import { cn } from "@superset/ui/utils";
 import { ChevronRight } from "lucide-react";
 import { useState } from "react";
+import { SessionHygieneReportCard } from "../SessionHygieneReportCard";
 
 export function NoticeRow({ item }: { item: Notice }) {
 	const { t } = useLingui();
@@ -16,7 +17,7 @@ export function NoticeRow({ item }: { item: Notice }) {
 	const transition = item.transition;
 
 	if (!transition) {
-		return (
+		const plain = (
 			<div
 				className={cn(
 					"break-words text-xs",
@@ -28,6 +29,15 @@ export function NoticeRow({ item }: { item: Notice }) {
 				{item.text ?? item.noticeKind}
 			</div>
 		);
+		if (item.changeSetId) {
+			return (
+				<SessionHygieneReportCard
+					changeSetId={item.changeSetId}
+					fallback={plain}
+				/>
+			);
+		}
+		return plain;
 	}
 
 	const fromLabel = transition.fromHarness;

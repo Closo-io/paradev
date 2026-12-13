@@ -31,6 +31,14 @@ export type SessionRelationType =
 	| "continuation"
 	| "archive";
 
+export type SessionAutoFixMode = "off" | "suggest" | "auto_safe";
+export type SessionChangeActor = "lead" | "automation" | "user";
+export type SessionChangeAction =
+	| "rename"
+	| "reparent"
+	| "archive"
+	| "unarchive";
+
 export type SessionKind = "dialog" | "agent_run" | "project_lead";
 
 export const sessionProjects = sqliteTable(
@@ -102,6 +110,58 @@ export const chatSessionsLocal = sqliteTable(
 	],
 );
 
+export const sessionProjectRules = sqliteTable("session_project_rules", {
+	projectId: text("project_id")
+		.primaryKey()
+		.references(() => sessionProjects.id, { onDelete: "cascade" }),
+	businessPrefix: text("business_prefix").notNull().default(""),
+	mapMarkdown: text("map_markdown").notNull().default(""),
+	customInstructions: text("custom_instructions").notNull().default(""),
+	autoFixMode: text("auto_fix_mode")
+		.$type<SessionAutoFixMode>()
+		.notNull()
+		.default("auto_safe"),
+	auditIntervalMinutes: integer("audit_interval_minutes").notNull().default(60),
+	createdAt: integer("created_at").notNull(),
+	updatedAt: integer("updated_at").notNull(),
+});
+
+export const sessionChangeSets = sqliteTable(
+	"session_change_sets",
+	{
+		id: text("id").primaryKey(),
+		projectId: text("project_id")
+			.notNull()
+			.references(() => sessionProjects.id, { onDelete: "cascade" }),
+		actor: text("actor").$type<SessionChangeActor>().notNull(),
+		summary: text("summary").notNull(),
+		createdAt: integer("created_at").notNull(),
+		undoneAt: integer("undone_at"),
+	},
+	(table) => [index("session_change_sets_project_id_idx").on(table.projectId)],
+);
+
+export const sessionChangeItems = sqliteTable(
+	"session_change_items",
+	{
+		id: text("id").primaryKey(),
+		changeSetId: text("change_set_id")
+			.notNull()
+			.references(() => sessionChangeSets.id, { onDelete: "cascade" }),
+		sessionId: text("session_id").notNull(),
+		sessionTitleSnapshot: text("session_title_snapshot"),
+		action: text("action").$type<SessionChangeAction>().notNull(),
+		reason: text("reason").notNull(),
+		beforeJson: text("before_json").notNull(),
+		afterJson: text("after_json").notNull(),
+		undoneAt: integer("undone_at"),
+	},
+	(table) => [
+		index("session_change_items_change_set_id_idx").on(table.changeSetId),
+		index("session_change_items_session_id_idx").on(table.sessionId),
+	],
+);
+
 /** How far a session's journal has been pushed to the cloud, per epoch. */
 export const chatSyncState = sqliteTable("chat_sync_state", {
 	sessionId: text("session_id").primaryKey(),
@@ -114,6 +174,9 @@ export type JournalRow = typeof chatJournal.$inferSelect;
 export type SyncStateRow = typeof chatSyncState.$inferSelect;
 export type ChatSessionRow = typeof chatSessionsLocal.$inferSelect;
 export type SessionProjectRow = typeof sessionProjects.$inferSelect;
+export type SessionProjectRulesRow = typeof sessionProjectRules.$inferSelect;
+export type SessionChangeSetRow = typeof sessionChangeSets.$inferSelect;
+export type SessionChangeItemRow = typeof sessionChangeItems.$inferSelect;
 
 /** The model, effort and mode the user last picked for each harness. */
 export const chatSelections = sqliteTable(

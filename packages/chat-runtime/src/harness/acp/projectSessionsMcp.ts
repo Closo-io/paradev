@@ -6,6 +6,11 @@ export const PARADEV_SESSIONS_TOOL_NAMES = [
 	"delegate_task",
 	"send_session_message",
 	"read_session",
+	"get_session_rules",
+	"update_session_rules",
+	"audit_session_structure",
+	"apply_session_fixes",
+	"undo_session_change",
 ] as const;
 
 export type AcpHttpMcpServer = {
@@ -85,7 +90,9 @@ export const PARADEV_PROJECT_LEAD_INSTRUCTIONS = [
 	"- `delegate_task`: start a new subsession in this project with an initial task prompt.",
 	"- `send_session_message`: send a follow-up task or message to an existing session in this project (restarts it if stopped).",
 	"- `read_session`: inspect a session's live status and latest messages/result.",
-	"These tools are already authorized for this session; do not ask the user to run CLI commands to inspect or reorganize project sessions.",
+	"- `get_session_rules` / `update_session_rules`: follow the project's top-level session map and naming rules when creating or renaming sessions; save new owner rules via `update_session_rules`.",
+	"- `audit_session_structure` / `apply_session_fixes` / `undo_session_change`: when the user asks to tidy up or fix the session tree, run the deterministic audit, apply the safe fixes (and ask before `needs_approval` ones), then report each change with its reason.",
+	"Never create new top-level root projects on your own; only suggest them for approval. These tools are already authorized for this session; do not ask the user to run CLI commands to inspect or reorganize project sessions.",
 ].join("\n");
 
 export function withProjectLeadInstructions(
@@ -93,7 +100,7 @@ export function withProjectLeadInstructions(
 	existing: string | undefined,
 ): string | undefined {
 	if (sessionKind !== "project_lead") return existing;
-	if (existing?.includes(PARADEV_PROJECT_LEAD_INSTRUCTIONS)) return existing;
+	if (existing?.includes("apply_session_fixes")) return existing;
 	return existing
 		? `${existing}\n\n${PARADEV_PROJECT_LEAD_INSTRUCTIONS}`
 		: PARADEV_PROJECT_LEAD_INSTRUCTIONS;

@@ -12,6 +12,16 @@ import { and, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { createCallerFactory } from "../trpc/index";
 import {
+	applySessionFixes,
+	runSessionAudit,
+	undoSessionChangeItem,
+	undoSessionChangeSet,
+} from "../trpc/router/session-hygiene/hygiene-service";
+import {
+	getSessionRules,
+	upsertSessionRules,
+} from "../trpc/router/session-hygiene/rules-service";
+import {
 	createChatSessionInWorkspace,
 	requireChatRuntime,
 	restartStoppedChat,
@@ -620,6 +630,81 @@ const TOOLS = [
 			},
 		},
 	},
+	{
+		name: "get_session_rules",
+		description:
+			"Read this project's session naming rules, top-level session map, auto-fix mode, and audit interval.",
+		inputSchema: { type: "object", properties: {} },
+	},
+	{
+		name: "update_session_rules",
+		description:
+			"Save owner refinements to this project's session rules (business prefix, top-level map markdown, custom instructions, auto-fix mode, audit interval).",
+		inputSchema: {
+			type: "object",
+			properties: {
+				businessPrefix: { type: "string" },
+				mapMarkdown: { type: "string" },
+				customInstructions: { type: "string" },
+				autoFixMode: {
+					type: "string",
+					enum: ["off", "suggest", "auto_safe"],
+				},
+				auditIntervalMinutes: { type: "integer", minimum: 0, maximum: 10080 },
+			},
+		},
+	},
+	{
+		name: "audit_session_structure",
+		description:
+			"Run the deterministic (0-token) session hygiene audit: untitled/raw/long titles, misplaced roots, orphans, excessive depth, and empty stubs.",
+		inputSchema: { type: "object", properties: {} },
+	},
+	{
+		name: "apply_session_fixes",
+		description:
+			"Apply session hygiene fixes transactionally and record an undoable change set. Defaults to all 'safe' audit proposals when none are passed.",
+		inputSchema: {
+			type: "object",
+			properties: {
+				proposals: {
+					type: "array",
+					maxItems: 50,
+					items: {
+						type: "object",
+						required: ["sessionId", "action", "reason", "risk"],
+						properties: {
+							sessionId: { type: "string" },
+							action: {
+								type: "string",
+								enum: ["rename", "reparent", "archive"],
+							},
+							currentTitle: { type: ["string", "null"] },
+							suggestedTitle: { type: "string" },
+							currentParentId: { type: ["string", "null"] },
+							suggestedParentId: { type: ["string", "null"] },
+							reason: { type: "string" },
+							confidence: { type: "number" },
+							risk: { type: "string", enum: ["safe", "needs_approval"] },
+						},
+					},
+				},
+				summary: { type: "string" },
+			},
+		},
+	},
+	{
+		name: "undo_session_change",
+		description:
+			"Undo one session change item (changeItemId) or a whole change set (changeSetId). Refuses to overwrite newer manual edits.",
+		inputSchema: {
+			type: "object",
+			properties: {
+				changeItemId: { type: "string" },
+				changeSetId: { type: "string" },
+			},
+		},
+	},
 ] as const;
 
 type JsonRpcRequest = {
@@ -783,7 +868,61 @@ export class ProjectSessionMcpService {
 											)
 										: name === "read_session"
 											? readProjectSession(chat, projectId, args)
-											: null;
+											: name === "get_session_rules"
+												? getSessionRules(this.options.ctx, projectId)
+												: name === "update_session_rules"
+													? upsertSessionRules(
+															this.options.ctx,
+															projectId,
+															(args ?? {}) as Record<string, never>,
+														)
+													: name === "audit_session_structure"
+														? runSessionAudit(this.options.ctx, projectId)
+														: name === "apply_session_fixes"
+															? await applySessionFixes(this.options.ctx, {
+																	projectId,
+																	proposals:
+																		(
+																			args as
+																				| { proposals?: never[] }
+																				| undefined
+																		)?.proposals ??
+																		runSessionAudit(
+																			this.options.ctx,
+																			projectId,
+																		).filter(
+																			(proposal) => proposal.risk === "safe",
+																		),
+																	actor: "lead",
+																	...((args as { summary?: string } | undefined)
+																		?.summary
+																		? {
+																				summary: (args as { summary?: string })
+																					.summary,
+																			}
+																		: {}),
+																})
+															: name === "undo_session_change"
+																? (() => {
+																		const input = (args ?? {}) as {
+																			changeItemId?: string;
+																			changeSetId?: string;
+																		};
+																		if (input.changeItemId)
+																			return undoSessionChangeItem(
+																				this.options.ctx,
+																				input.changeItemId,
+																			);
+																		if (input.changeSetId)
+																			return undoSessionChangeSet(
+																				this.options.ctx,
+																				input.changeSetId,
+																			);
+																		throw new Error(
+																			"Pass changeItemId or changeSetId",
+																		);
+																	})()
+																: null;
 					if (!output) throw new Error(`Unknown tool: ${name}`);
 					result = {
 						content: [{ type: "text", text: JSON.stringify(output, null, 2) }],

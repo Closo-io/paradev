@@ -16,6 +16,7 @@ export * from "./checkpoints";
 export * from "./commands";
 export * from "./db";
 export * from "./harness";
+export * from "./hygiene/auditSessionStructure";
 export * from "./journal";
 export * from "./projection";
 export * from "./replay";

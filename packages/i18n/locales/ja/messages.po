@@ -2516,6 +2516,9 @@ msgstr "キューに追加中…"
 msgid "Adding..."
 msgstr "追加中..."
 
+msgid "Additional naming rules"
+msgstr "追加の命名ルール"
+
 msgid "Address Comments with Agent"
 msgstr "エージェントでコメントに対応"
 
@@ -3295,6 +3298,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "応募"
 
+msgid "Apply selected"
+msgstr "選択した項目を適用"
+
 msgid "Apply to all unavailable sessions"
 msgstr "利用できないすべてのセッションに適用"
 
@@ -3672,6 +3678,9 @@ msgstr "自動保存"
 msgid "Auto top-up"
 msgstr "自動チャージ"
 
+msgid "Auto-fix mode"
+msgstr "自動修正モード"
+
 msgid "Auto-run on new tab"
 msgstr "新しいタブで自動実行"
 
@@ -3695,6 +3704,9 @@ msgstr "タスクを自動化"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "{projectName}のワークスペースのセットアップを自動化"
+
+msgid "Automatic"
+msgstr "自動"
 
 msgid "Automation"
 msgstr "オートメーション"
@@ -4201,6 +4213,9 @@ msgstr "このデバイスのParadevアプリに同梱されています。"
 msgid "Bundled with the Paradev app on this device. Updates with the app."
 msgstr "このデバイスのParadevアプリに同梱されています。アプリと一緒に更新されます。"
 
+msgid "Business prefix"
+msgstr "ビジネスプレフィックス"
+
 msgid "Button — sizes"
 msgstr "Button — サイズ"
 
@@ -4669,6 +4684,12 @@ msgstr "アップデートを確認..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "モバイルアプリで、どこからでもエージェントの様子を確認できます。コンピューター、クラウド、リモートマシンで作業を開始。ネイティブの PR、diff、ページビューアを搭載。"
+
+msgid "Check interval (min)"
+msgstr "チェック間隔（分）"
+
+msgid "Check now"
+msgstr "今すぐチェック"
 
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "iPhone、iPad、Android からエージェントの様子を確認し、作業をレビューできます。"
@@ -6292,6 +6313,9 @@ msgstr "リポジトリを追加できませんでした"
 msgid "Could not answer the agent"
 msgstr "エージェントに応答できませんでした"
 
+msgid "Could not apply session fixes"
+msgstr "セッションの修正を適用できませんでした"
+
 msgid "Could not archive this page"
 msgstr "このページをアーカイブできませんでした"
 
@@ -6545,6 +6569,9 @@ msgstr "再開できませんでした"
 msgid "Could not resume the chat"
 msgstr "チャットを再開できませんでした"
 
+msgid "Could not save session rules"
+msgstr "セッションルールを保存できませんでした"
+
 msgid "Could not send"
 msgstr "送信できませんでした"
 
@@ -6610,6 +6637,9 @@ msgstr "このページのアーカイブを解除できませんでした"
 
 msgid "Could not undo"
 msgstr "取り消せませんでした"
+
+msgid "Could not undo session change"
+msgstr "セッションの変更を元に戻せませんでした"
 
 msgid "Could not update {name}"
 msgstr "{name} を更新できませんでした"
@@ -9950,6 +9980,9 @@ msgstr "webの新しいエラーを修正してください。それぞれをテ
 
 msgid "Fix production bugs"
 msgstr "本番環境のバグを修正"
+
+msgid "Fix safe automatically"
+msgstr "安全なものを自動修正"
 
 msgid "Fix the failing tests"
 msgstr "失敗しているテストを修正"
@@ -13651,6 +13684,9 @@ msgstr "再実行が必要"
 msgid "Needs Action"
 msgstr "対応が必要"
 
+msgid "Needs approval"
+msgstr "承認が必要"
+
 msgid "Needs attention"
 msgstr "要対応"
 
@@ -14532,6 +14568,12 @@ msgstr "保存されたワークスペースはありません"
 
 msgid "No screenshots yet"
 msgstr "スクリーンショットはまだありません"
+
+msgid "No session cleanups recorded yet."
+msgstr "セッションの整理履歴はまだありません。"
+
+msgid "No session issues found"
+msgstr "セッションの問題は見つかりませんでした"
 
 msgid "No sessions"
 msgstr "セッションなし"
@@ -17286,6 +17328,10 @@ msgstr "送信したプロンプトがここに表示されます。"
 msgid "Properties"
 msgstr "プロパティ"
 
+#. placeholder {0}: selected.size
+msgid "Proposed fixes ({0} selected)"
+msgstr "提案された修正（{0} 件選択中）"
+
 msgid "Provide either id or slug"
 msgstr "idまたはslugのいずれかを指定してください"
 
@@ -17864,6 +17910,9 @@ msgstr "最近使ったアプリ"
 
 msgid "Recent chats"
 msgstr "最近のチャット"
+
+msgid "Recent hygiene changes"
+msgstr "最近のセッション整理の変更"
 
 msgid "Recent invoices"
 msgstr "最近の請求書"
@@ -19257,6 +19306,9 @@ msgstr "テストを実行し、レビューを依頼されたプルリクエス
 msgid "Runs while you sleep"
 msgstr "寝ている間も動く"
 
+msgid "Safe"
+msgstr "安全"
+
 msgid "Same as Switch Workspace"
 msgstr "「ワークスペースを切り替え」と同じ"
 
@@ -19325,6 +19377,9 @@ msgstr "設定を保存"
 
 msgid "Save profile"
 msgstr "プロフィールを保存"
+
+msgid "Save rules"
+msgstr "ルールを保存"
 
 msgid "save the agent"
 msgstr "エージェントを保存する"
@@ -20126,6 +20181,9 @@ msgstr "セッション"
 msgid "Session {0}"
 msgstr "セッション {0}"
 
+msgid "Session audit failed"
+msgstr "セッション監査に失敗しました"
+
 msgid "Session cost"
 msgstr "セッションのコスト"
 
@@ -20143,6 +20201,10 @@ msgstr "セッションが終了しました。Enter キーを押すと新しい
 
 msgid "Session history"
 msgstr "セッション履歴"
+
+#. placeholder {0}: set.items.length
+msgid "Session hygiene · {0} changes"
+msgstr "セッション整理 · {0} 件の変更"
 
 msgctxt "cloud workspace boot"
 msgid "Session limit"
@@ -20162,6 +20224,12 @@ msgstr "セッション名を {trimmed} に変更しました"
 
 msgid "Session resumed ({fromLabel} → {toLabel})"
 msgstr "セッションを再開しました ({fromLabel} → {toLabel})"
+
+msgid "Session rules & hygiene"
+msgstr "セッションルールと整理"
+
+msgid "Session rules saved"
+msgstr "セッションルールを保存しました"
 
 msgid "Session snapshots & revert"
 msgstr "セッションのスナップショットと巻き戻し"
@@ -21008,6 +21076,9 @@ msgstr "SOC 2 Type II準拠。レポートをご請求ください。"
 msgid "SOC 2 Type II report"
 msgstr "SOC 2 Type IIレポート"
 
+msgid "Some changes could not be undone"
+msgstr "一部の変更を元に戻せませんでした"
+
 msgid "Some chat history could not be loaded."
 msgstr "一部のチャット履歴を読み込めませんでした。"
 
@@ -21678,6 +21749,9 @@ msgstr "成功しました!"
 
 msgid "Successful runs <0>· 7d</0>"
 msgstr "成功した実行 <0>· 7日</0>"
+
+msgid "Suggest only"
+msgstr "提案のみ"
 
 msgid "Suggested"
 msgstr "提案"
@@ -23632,6 +23706,9 @@ msgstr "最上位ティア。クリアすべきものはもうありません。
 msgid "top-level only"
 msgstr "トップレベルのみ"
 
+msgid "Top-level session map"
+msgstr "トップレベルのセッションマップ"
+
 msgid "Topic"
 msgstr "トピック"
 
@@ -23950,6 +24027,9 @@ msgstr "進行中"
 msgid "Undo"
 msgstr "取り消す"
 
+msgid "Undo all ({pendingCount})"
+msgstr "すべて元に戻す ({pendingCount})"
+
 msgid "Undo changes"
 msgstr "変更を取り消す"
 
@@ -23958,6 +24038,9 @@ msgstr "このカードのファイル変更を取り消しますか？"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "直前のワークスペースのアーカイブまたはチャットのクローズを元に戻す"
+
+msgid "Undone"
+msgstr "元に戻しました"
 
 msgid "Ungroup"
 msgstr "グループ解除"
@@ -24220,6 +24303,9 @@ msgstr "両方のコンピューターでホストサービスを更新してか
 
 msgid "Update the host service on this device and try again."
 msgstr "このデバイスのホストサービスを更新してから、もう一度お試しください。"
+
+msgid "Update the host service to manage session rules and automatic cleanup."
+msgstr "セッションルールと自動整理を管理するにはホストサービスを更新してください。"
 
 msgid "Update the setup guide"
 msgstr "セットアップガイドを更新"

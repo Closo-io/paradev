@@ -2516,6 +2516,9 @@ msgstr "Wird zur Warteschlange hinzugefügt…"
 msgid "Adding..."
 msgstr "Wird hinzugefügt..."
 
+msgid "Additional naming rules"
+msgstr "Zusätzliche Benennungsregeln"
+
 msgid "Address Comments with Agent"
 msgstr "Kommentare mit Agent bearbeiten"
 
@@ -3295,6 +3298,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Bewerben"
 
+msgid "Apply selected"
+msgstr "Ausgewählte anwenden"
+
 msgid "Apply to all unavailable sessions"
 msgstr "Auf alle nicht verfügbaren Sitzungen anwenden"
 
@@ -3672,6 +3678,9 @@ msgstr "Automatisches Speichern"
 msgid "Auto top-up"
 msgstr "Automatisch nachkaufen"
 
+msgid "Auto-fix mode"
+msgstr "Auto-Fix-Modus"
+
 msgid "Auto-run on new tab"
 msgstr "Automatisch bei neuem Tab starten"
 
@@ -3695,6 +3704,9 @@ msgstr "Aufgaben automatisieren"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Arbeitsbereich-Setup für {projectName} automatisieren"
+
+msgid "Automatic"
+msgstr "Automatisch"
 
 msgid "Automation"
 msgstr "Automatisierung"
@@ -4201,6 +4213,9 @@ msgstr "Im Lieferumfang der Paradev-App auf diesem Gerät enthalten."
 msgid "Bundled with the Paradev app on this device. Updates with the app."
 msgstr "Im Lieferumfang der Paradev-App auf diesem Gerät enthalten. Wird mit der App aktualisiert."
 
+msgid "Business prefix"
+msgstr "Unternehmenspräfix"
+
 msgid "Button — sizes"
 msgstr "Button — Größen"
 
@@ -4669,6 +4684,12 @@ msgstr "Nach Updates suchen..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Behalte deine Agenten mit unserer mobilen App von überall im Blick. Starte Arbeit auf deinem Computer, in der Cloud oder auf einem Remote-Rechner. Mit nativen Ansichten für PRs, Diffs und Pages."
+
+msgid "Check interval (min)"
+msgstr "Prüfintervall (Min.)"
+
+msgid "Check now"
+msgstr "Jetzt prüfen"
 
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "Behalte Agenten im Blick und prüfe ihre Arbeit auf iPhone, iPad oder Android."
@@ -6292,6 +6313,9 @@ msgstr "Repository konnte nicht hinzugefügt werden"
 msgid "Could not answer the agent"
 msgstr "Antwort an den Agenten nicht möglich"
 
+msgid "Could not apply session fixes"
+msgstr "Sitzungskorrekturen konnten nicht angewendet werden"
+
 msgid "Could not archive this page"
 msgstr "Diese Seite konnte nicht archiviert werden"
 
@@ -6545,6 +6569,9 @@ msgstr "Fortsetzen nicht möglich"
 msgid "Could not resume the chat"
 msgstr "Der Chat konnte nicht fortgesetzt werden"
 
+msgid "Could not save session rules"
+msgstr "Sitzungsregeln konnten nicht gespeichert werden"
+
 msgid "Could not send"
 msgstr "Senden nicht möglich"
 
@@ -6610,6 +6637,9 @@ msgstr "Die Archivierung dieser Seite konnte nicht aufgehoben werden"
 
 msgid "Could not undo"
 msgstr "Rückgängig machen nicht möglich"
+
+msgid "Could not undo session change"
+msgstr "Sitzungsänderung konnte nicht rückgängig gemacht werden"
 
 msgid "Could not update {name}"
 msgstr "{name} konnte nicht aktualisiert werden"
@@ -9950,6 +9980,9 @@ msgstr "Behebe neue Fehler in web. Reproduziere jeden in einem Test und öffne e
 
 msgid "Fix production bugs"
 msgstr "Produktionsfehler beheben"
+
+msgid "Fix safe automatically"
+msgstr "Sichere automatisch beheben"
 
 msgid "Fix the failing tests"
 msgstr "Fehlschlagende Tests beheben"
@@ -13651,6 +13684,9 @@ msgstr "Erneuter Versuch nötig"
 msgid "Needs Action"
 msgstr "Aktion nötig"
 
+msgid "Needs approval"
+msgstr "Bestätigung erforderlich"
+
 msgid "Needs attention"
 msgstr "Braucht Aufmerksamkeit"
 
@@ -14532,6 +14568,12 @@ msgstr "Keine gespeicherten Arbeitsbereiche"
 
 msgid "No screenshots yet"
 msgstr "Noch keine Screenshots"
+
+msgid "No session cleanups recorded yet."
+msgstr "Noch keine Bereinigungen aufgezeichnet."
+
+msgid "No session issues found"
+msgstr "Keine Sitzungsprobleme gefunden"
 
 msgid "No sessions"
 msgstr "Keine Sitzungen"
@@ -17286,6 +17328,10 @@ msgstr "Von dir gesendete Prompts erscheinen hier."
 msgid "Properties"
 msgstr "Eigenschaften"
 
+#. placeholder {0}: selected.size
+msgid "Proposed fixes ({0} selected)"
+msgstr "Vorgeschlagene Korrekturen ({0} ausgewählt)"
+
 msgid "Provide either id or slug"
 msgstr "Gib entweder id oder slug an"
 
@@ -17864,6 +17910,9 @@ msgstr "Letzte Apps"
 
 msgid "Recent chats"
 msgstr "Letzte Chats"
+
+msgid "Recent hygiene changes"
+msgstr "Letzte Sitzungsbereinigungen"
 
 msgid "Recent invoices"
 msgstr "Letzte Rechnungen"
@@ -19257,6 +19306,9 @@ msgstr "Führt die Tests aus und reviewt jeden Pull Request, für den du angefra
 msgid "Runs while you sleep"
 msgstr "Läuft, während du schläfst"
 
+msgid "Safe"
+msgstr "Sicher"
+
 msgid "Same as Switch Workspace"
 msgstr "Wie „Arbeitsbereich wechseln“"
 
@@ -19325,6 +19377,9 @@ msgstr "Einstellungen speichern"
 
 msgid "Save profile"
 msgstr "Profil speichern"
+
+msgid "Save rules"
+msgstr "Regeln speichern"
 
 msgid "save the agent"
 msgstr "den Agenten speichern"
@@ -20126,6 +20181,9 @@ msgstr "Sitzung"
 msgid "Session {0}"
 msgstr "Sitzung {0}"
 
+msgid "Session audit failed"
+msgstr "Sitzungsprüfung fehlgeschlagen"
+
 msgid "Session cost"
 msgstr "Sitzungskosten"
 
@@ -20143,6 +20201,10 @@ msgstr "Sitzung beendet. Drücke die Eingabetaste, um eine neue Shell zu starten
 
 msgid "Session history"
 msgstr "Sitzungsverlauf"
+
+#. placeholder {0}: set.items.length
+msgid "Session hygiene · {0} changes"
+msgstr "Sitzungsordnung · {0} Änderungen"
 
 msgctxt "cloud workspace boot"
 msgid "Session limit"
@@ -20162,6 +20224,12 @@ msgstr "Sitzung in {trimmed} umbenannt"
 
 msgid "Session resumed ({fromLabel} → {toLabel})"
 msgstr "Sitzung fortgesetzt ({fromLabel} → {toLabel})"
+
+msgid "Session rules & hygiene"
+msgstr "Sitzungsregeln & Ordnung"
+
+msgid "Session rules saved"
+msgstr "Sitzungsregeln gespeichert"
 
 msgid "Session snapshots & revert"
 msgstr "Sitzungs-Snapshots & Zurücksetzen"
@@ -21008,6 +21076,9 @@ msgstr "SOC 2 Type II konform. Fordere unseren Bericht an."
 msgid "SOC 2 Type II report"
 msgstr "SOC-2-Type-II-Bericht"
 
+msgid "Some changes could not be undone"
+msgstr "Einige Änderungen konnten nicht rückgängig gemacht werden"
+
 msgid "Some chat history could not be loaded."
 msgstr "Ein Teil des Chatverlaufs konnte nicht geladen werden."
 
@@ -21678,6 +21749,9 @@ msgstr "Geschafft!"
 
 msgid "Successful runs <0>· 7d</0>"
 msgstr "Erfolgreiche Läufe <0>· 7 T.</0>"
+
+msgid "Suggest only"
+msgstr "Nur vorschlagen"
 
 msgid "Suggested"
 msgstr "Vorschläge"
@@ -23632,6 +23706,9 @@ msgstr "Höchste Stufe. Es bleibt nichts mehr zu erreichen."
 msgid "top-level only"
 msgstr "nur oberste Ebene"
 
+msgid "Top-level session map"
+msgstr "Übersicht der obersten Sitzungsebene"
+
 msgid "Topic"
 msgstr "Thema"
 
@@ -23950,6 +24027,9 @@ msgstr "Läuft"
 msgid "Undo"
 msgstr "Rückgängig"
 
+msgid "Undo all ({pendingCount})"
+msgstr "Alle rückgängig machen ({pendingCount})"
+
 msgid "Undo changes"
 msgstr "Änderungen rückgängig machen"
 
@@ -23958,6 +24038,9 @@ msgstr "Die Dateiänderungen in dieser Karte rückgängig machen?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Letzte Archivierung eines Arbeitsbereichs oder geschlossene Chats rückgängig machen"
+
+msgid "Undone"
+msgstr "Rückgängig gemacht"
 
 msgid "Ungroup"
 msgstr "Gruppierung aufheben"
@@ -24220,6 +24303,9 @@ msgstr "Aktualisiere den Host-Dienst auf beiden Computern und versuche es erneut
 
 msgid "Update the host service on this device and try again."
 msgstr "Aktualisiere den Host-Dienst auf diesem Gerät und versuche es erneut."
+
+msgid "Update the host service to manage session rules and automatic cleanup."
+msgstr "Aktualisiere den Host-Dienst, um Sitzungsregeln und automatische Bereinigung zu verwalten."
 
 msgid "Update the setup guide"
 msgstr "Aktualisiere die Einrichtungsanleitung"

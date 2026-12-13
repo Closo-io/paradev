@@ -2516,6 +2516,9 @@ msgstr "Đang thêm vào hàng đợi…"
 msgid "Adding..."
 msgstr "Đang thêm..."
 
+msgid "Additional naming rules"
+msgstr "Quy tắc đặt tên bổ sung"
+
 msgid "Address Comments with Agent"
 msgstr "Xử lý bình luận bằng agent"
 
@@ -3295,6 +3298,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Ứng tuyển"
 
+msgid "Apply selected"
+msgstr "Áp dụng mục đã chọn"
+
 msgid "Apply to all unavailable sessions"
 msgstr "Áp dụng cho tất cả phiên không khả dụng"
 
@@ -3672,6 +3678,9 @@ msgstr "Tự động lưu"
 msgid "Auto top-up"
 msgstr "Tự động nạp thêm"
 
+msgid "Auto-fix mode"
+msgstr "Chế độ tự động sửa"
+
 msgid "Auto-run on new tab"
 msgstr "Tự chạy khi mở tab mới"
 
@@ -3695,6 +3704,9 @@ msgstr "Tự động hóa tác vụ"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Tự động thiết lập workspace cho {projectName}"
+
+msgid "Automatic"
+msgstr "Tự động"
 
 msgid "Automation"
 msgstr "Tự động hóa"
@@ -4201,6 +4213,9 @@ msgstr "Đi kèm với ứng dụng Paradev trên thiết bị này."
 msgid "Bundled with the Paradev app on this device. Updates with the app."
 msgstr "Đi kèm với ứng dụng Paradev trên thiết bị này. Cập nhật cùng với ứng dụng."
 
+msgid "Business prefix"
+msgstr "Tiền tố doanh nghiệp"
+
 msgid "Button — sizes"
 msgstr "Nút — kích thước"
 
@@ -4669,6 +4684,12 @@ msgstr "Kiểm tra cập nhật..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Theo dõi agent của bạn từ bất cứ đâu với ứng dụng di động của chúng tôi. Bắt đầu công việc trên máy tính, đám mây hoặc máy từ xa. Có sẵn trình xem PR, diff và trang gốc."
+
+msgid "Check interval (min)"
+msgstr "Khoảng kiểm tra (phút)"
+
+msgid "Check now"
+msgstr "Kiểm tra ngay"
 
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "Theo dõi agent và review công việc của chúng từ iPhone, iPad hoặc Android."
@@ -6292,6 +6313,9 @@ msgstr "Không thể thêm repository"
 msgid "Could not answer the agent"
 msgstr "Không thể trả lời agent"
 
+msgid "Could not apply session fixes"
+msgstr "Không thể áp dụng các bản sửa phiên"
+
 msgid "Could not archive this page"
 msgstr "Không thể lưu trữ trang này"
 
@@ -6545,6 +6569,9 @@ msgstr "Không thể tiếp tục"
 msgid "Could not resume the chat"
 msgstr "Không thể tiếp tục cuộc trò chuyện"
 
+msgid "Could not save session rules"
+msgstr "Không thể lưu quy tắc phiên"
+
 msgid "Could not send"
 msgstr "Không thể gửi"
 
@@ -6610,6 +6637,9 @@ msgstr "Không thể bỏ lưu trữ trang này"
 
 msgid "Could not undo"
 msgstr "Không thể hoàn tác"
+
+msgid "Could not undo session change"
+msgstr "Không thể hoàn tác thay đổi phiên"
 
 msgid "Could not update {name}"
 msgstr "Không thể cập nhật {name}"
@@ -9950,6 +9980,9 @@ msgstr "Sửa các lỗi mới trong web. Tái hiện từng lỗi bằng test v
 
 msgid "Fix production bugs"
 msgstr "Sửa lỗi trên production"
+
+msgid "Fix safe automatically"
+msgstr "Tự động sửa các mục an toàn"
 
 msgid "Fix the failing tests"
 msgstr "Sửa các bài kiểm thử bị lỗi"
@@ -13651,6 +13684,9 @@ msgstr "Cần chạy lại"
 msgid "Needs Action"
 msgstr "Cần xử lý"
 
+msgid "Needs approval"
+msgstr "Cần phê duyệt"
+
 msgid "Needs attention"
 msgstr "Cần chú ý"
 
@@ -14532,6 +14568,12 @@ msgstr "Không có workspace đã lưu"
 
 msgid "No screenshots yet"
 msgstr "Chưa có ảnh chụp màn hình nào"
+
+msgid "No session cleanups recorded yet."
+msgstr "Chưa có lần dọn dẹp phiên nào được ghi."
+
+msgid "No session issues found"
+msgstr "Không tìm thấy vấn đề nào về phiên"
 
 msgid "No sessions"
 msgstr "Không có phiên nào"
@@ -17286,6 +17328,10 @@ msgstr "Các prompt bạn gửi sẽ xuất hiện ở đây."
 msgid "Properties"
 msgstr "Thuộc tính"
 
+#. placeholder {0}: selected.size
+msgid "Proposed fixes ({0} selected)"
+msgstr "Các bản sửa đề xuất (đã chọn {0})"
+
 msgid "Provide either id or slug"
 msgstr "Hãy cung cấp id hoặc slug"
 
@@ -17864,6 +17910,9 @@ msgstr "Ứng dụng gần đây"
 
 msgid "Recent chats"
 msgstr "Cuộc trò chuyện gần đây"
+
+msgid "Recent hygiene changes"
+msgstr "Các thay đổi dọn dẹp phiên gần đây"
 
 msgid "Recent invoices"
 msgstr "Hóa đơn gần đây"
@@ -19257,6 +19306,9 @@ msgstr "Chạy test và review mọi pull request mà bạn được nhờ revie
 msgid "Runs while you sleep"
 msgstr "Chạy cả khi bạn ngủ"
 
+msgid "Safe"
+msgstr "An toàn"
+
 msgid "Same as Switch Workspace"
 msgstr "Giống “Chuyển workspace”"
 
@@ -19325,6 +19377,9 @@ msgstr "Lưu tùy chọn"
 
 msgid "Save profile"
 msgstr "Lưu hồ sơ"
+
+msgid "Save rules"
+msgstr "Lưu quy tắc"
 
 msgid "save the agent"
 msgstr "lưu agent"
@@ -20126,6 +20181,9 @@ msgstr "Phiên"
 msgid "Session {0}"
 msgstr "Phiên {0}"
 
+msgid "Session audit failed"
+msgstr "Kiểm tra phiên thất bại"
+
 msgid "Session cost"
 msgstr "Chi phí phiên"
 
@@ -20143,6 +20201,10 @@ msgstr "Phiên đã kết thúc. Nhấn Enter để mở shell mới."
 
 msgid "Session history"
 msgstr "Lịch sử phiên"
+
+#. placeholder {0}: set.items.length
+msgid "Session hygiene · {0} changes"
+msgstr "Trật tự phiên · {0} thay đổi"
 
 msgctxt "cloud workspace boot"
 msgid "Session limit"
@@ -20162,6 +20224,12 @@ msgstr "Đã đổi tên phiên thành {trimmed}"
 
 msgid "Session resumed ({fromLabel} → {toLabel})"
 msgstr "Đã tiếp tục phiên ({fromLabel} → {toLabel})"
+
+msgid "Session rules & hygiene"
+msgstr "Quy tắc & trật tự phiên"
+
+msgid "Session rules saved"
+msgstr "Đã lưu quy tắc phiên"
 
 msgid "Session snapshots & revert"
 msgstr "Ảnh chụp phiên & hoàn tác"
@@ -21008,6 +21076,9 @@ msgstr "Tuân thủ SOC 2 Type II. Yêu cầu báo cáo của chúng tôi."
 msgid "SOC 2 Type II report"
 msgstr "Báo cáo SOC 2 Type II"
 
+msgid "Some changes could not be undone"
+msgstr "Không thể hoàn tác một số thay đổi"
+
 msgid "Some chat history could not be loaded."
 msgstr "Không thể tải một phần lịch sử trò chuyện."
 
@@ -21678,6 +21749,9 @@ msgstr "Thành công!"
 
 msgid "Successful runs <0>· 7d</0>"
 msgstr "Lần chạy thành công <0>· 7 ngày</0>"
+
+msgid "Suggest only"
+msgstr "Chỉ đề xuất"
 
 msgid "Suggested"
 msgstr "Gợi ý"
@@ -23632,6 +23706,9 @@ msgstr "Hạng cao nhất. Không còn gì để vượt qua."
 msgid "top-level only"
 msgstr "chỉ cấp cao nhất"
 
+msgid "Top-level session map"
+msgstr "Bản đồ phiên cấp cao nhất"
+
 msgid "Topic"
 msgstr "Chủ đề"
 
@@ -23950,6 +24027,9 @@ msgstr "Đang diễn ra"
 msgid "Undo"
 msgstr "Hoàn tác"
 
+msgid "Undo all ({pendingCount})"
+msgstr "Hoàn tác tất cả ({pendingCount})"
+
 msgid "Undo changes"
 msgstr "Hoàn tác thay đổi"
 
@@ -23958,6 +24038,9 @@ msgstr "Hoàn tác các thay đổi tệp trong thẻ này?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Hoàn tác lần lưu trữ workspace hoặc đóng cuộc trò chuyện gần nhất"
+
+msgid "Undone"
+msgstr "Đã hoàn tác"
 
 msgid "Ungroup"
 msgstr "Bỏ nhóm"
@@ -24220,6 +24303,9 @@ msgstr "Hãy cập nhật dịch vụ host trên cả hai máy tính rồi thử
 
 msgid "Update the host service on this device and try again."
 msgstr "Hãy cập nhật dịch vụ host trên thiết bị này rồi thử lại."
+
+msgid "Update the host service to manage session rules and automatic cleanup."
+msgstr "Cập nhật dịch vụ host để quản lý quy tắc phiên và dọn dẹp tự động."
 
 msgid "Update the setup guide"
 msgstr "Cập nhật hướng dẫn thiết lập"

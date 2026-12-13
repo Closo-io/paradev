@@ -2516,6 +2516,9 @@ msgstr "Добавление в очередь…"
 msgid "Adding..."
 msgstr "Добавление..."
 
+msgid "Additional naming rules"
+msgstr "Дополнительные правила именования"
+
 msgid "Address Comments with Agent"
 msgstr "Разобрать комментарии агентом"
 
@@ -3295,6 +3298,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Откликнуться"
 
+msgid "Apply selected"
+msgstr "Применить выбранные"
+
 msgid "Apply to all unavailable sessions"
 msgstr "Применять ко всем недоступным сессиям"
 
@@ -3672,6 +3678,9 @@ msgstr "Автосохранение"
 msgid "Auto top-up"
 msgstr "Автопополнение"
 
+msgid "Auto-fix mode"
+msgstr "Режим автоисправления"
+
 msgid "Auto-run on new tab"
 msgstr "Автозапуск в новой вкладке"
 
@@ -3695,6 +3704,9 @@ msgstr "Автоматизируйте задачи"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Автоматизируйте настройку рабочих областей для {projectName}"
+
+msgid "Automatic"
+msgstr "Автоматически"
 
 msgid "Automation"
 msgstr "Автоматизация"
@@ -4201,6 +4213,9 @@ msgstr "Поставляется вместе с приложением Paradev 
 msgid "Bundled with the Paradev app on this device. Updates with the app."
 msgstr "Поставляется вместе с приложением Paradev на этом устройстве. Обновляется вместе с приложением."
 
+msgid "Business prefix"
+msgstr "Префикс бизнеса"
+
 msgid "Button — sizes"
 msgstr "Кнопка — размеры"
 
@@ -4669,6 +4684,12 @@ msgstr "Проверить обновления..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Следите за агентами откуда угодно в нашем мобильном приложении. Запускайте работу на своём компьютере, в облаке или на удалённой машине. Есть нативный просмотр PR, diff и страниц."
+
+msgid "Check interval (min)"
+msgstr "Интервал проверки (мин)"
+
+msgid "Check now"
+msgstr "Проверить сейчас"
 
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "Следите за агентами и проверяйте их работу с iPhone, iPad или Android."
@@ -6292,6 +6313,9 @@ msgstr "Не удалось добавить репозиторий"
 msgid "Could not answer the agent"
 msgstr "Не удалось ответить агенту"
 
+msgid "Could not apply session fixes"
+msgstr "Не удалось применить исправления сессий"
+
 msgid "Could not archive this page"
 msgstr "Не удалось архивировать эту страницу"
 
@@ -6545,6 +6569,9 @@ msgstr "Не удалось возобновить"
 msgid "Could not resume the chat"
 msgstr "Не удалось продолжить чат"
 
+msgid "Could not save session rules"
+msgstr "Не удалось сохранить правила сессий"
+
 msgid "Could not send"
 msgstr "Не удалось отправить"
 
@@ -6610,6 +6637,9 @@ msgstr "Не удалось разархивировать эту страниц
 
 msgid "Could not undo"
 msgstr "Не удалось отменить"
+
+msgid "Could not undo session change"
+msgstr "Не удалось отменить изменение сессии"
 
 msgid "Could not update {name}"
 msgstr "Не удалось обновить {name}"
@@ -9950,6 +9980,9 @@ msgstr "Исправляй новые ошибки в web. Воспроизве�
 
 msgid "Fix production bugs"
 msgstr "Исправление багов в продакшене"
+
+msgid "Fix safe automatically"
+msgstr "Исправлять безопасное автоматически"
 
 msgid "Fix the failing tests"
 msgstr "Исправить падающие тесты"
@@ -13651,6 +13684,9 @@ msgstr "Требует повтора"
 msgid "Needs Action"
 msgstr "Требует действия"
 
+msgid "Needs approval"
+msgstr "Требует подтверждения"
+
 msgid "Needs attention"
 msgstr "Требует внимания"
 
@@ -14532,6 +14568,12 @@ msgstr "Нет сохранённых рабочих областей"
 
 msgid "No screenshots yet"
 msgstr "Скриншотов пока нет"
+
+msgid "No session cleanups recorded yet."
+msgstr "Пока нет записей о наведении порядка."
+
+msgid "No session issues found"
+msgstr "Проблем в сессиях не найдено"
 
 msgid "No sessions"
 msgstr "Сессий нет"
@@ -17286,6 +17328,10 @@ msgstr "Отправленные промпты появятся здесь."
 msgid "Properties"
 msgstr "Свойства"
 
+#. placeholder {0}: selected.size
+msgid "Proposed fixes ({0} selected)"
+msgstr "Предложенные исправления (выбрано: {0})"
+
 msgid "Provide either id or slug"
 msgstr "Укажите id или slug"
 
@@ -17864,6 +17910,9 @@ msgstr "Недавние приложения"
 
 msgid "Recent chats"
 msgstr "Недавние чаты"
+
+msgid "Recent hygiene changes"
+msgstr "Последние изменения порядка в сессиях"
 
 msgid "Recent invoices"
 msgstr "Недавние счета"
@@ -19257,6 +19306,9 @@ msgstr "Запускает тесты и проверяет каждый pull re
 msgid "Runs while you sleep"
 msgstr "Работает, пока вы спите"
 
+msgid "Safe"
+msgstr "Безопасно"
+
 msgid "Same as Switch Workspace"
 msgstr "То же, что «Сменить рабочую область»"
 
@@ -19325,6 +19377,9 @@ msgstr "Сохранить настройки"
 
 msgid "Save profile"
 msgstr "Сохранить профиль"
+
+msgid "Save rules"
+msgstr "Сохранить правила"
 
 msgid "save the agent"
 msgstr "сохранить агента"
@@ -20126,6 +20181,9 @@ msgstr "Сессия"
 msgid "Session {0}"
 msgstr "Сессия {0}"
 
+msgid "Session audit failed"
+msgstr "Ошибка аудита сессий"
+
 msgid "Session cost"
 msgstr "Стоимость сеанса"
 
@@ -20143,6 +20201,10 @@ msgstr "Сеанс завершён. Нажмите Enter, чтобы запус
 
 msgid "Session history"
 msgstr "История сессий"
+
+#. placeholder {0}: set.items.length
+msgid "Session hygiene · {0} changes"
+msgstr "Порядок в сессиях · изменений: {0}"
 
 msgctxt "cloud workspace boot"
 msgid "Session limit"
@@ -20162,6 +20224,12 @@ msgstr "Сессия переименована в {trimmed}"
 
 msgid "Session resumed ({fromLabel} → {toLabel})"
 msgstr "Сессия возобновлена ({fromLabel} → {toLabel})"
+
+msgid "Session rules & hygiene"
+msgstr "Правила и порядок в сессиях"
+
+msgid "Session rules saved"
+msgstr "Правила сессий сохранены"
 
 msgid "Session snapshots & revert"
 msgstr "Снимки сессий и откат"
@@ -21008,6 +21076,9 @@ msgstr "Соответствие SOC 2 Type II. Запросите отчёт."
 msgid "SOC 2 Type II report"
 msgstr "Отчёт SOC 2 Type II"
 
+msgid "Some changes could not be undone"
+msgstr "Некоторые изменения не удалось отменить"
+
 msgid "Some chat history could not be loaded."
 msgstr "Не удалось загрузить часть истории чатов."
 
@@ -21678,6 +21749,9 @@ msgstr "Успешно!"
 
 msgid "Successful runs <0>· 7d</0>"
 msgstr "Успешные запуски <0>· 7 дн.</0>"
+
+msgid "Suggest only"
+msgstr "Только предлагать"
 
 msgid "Suggested"
 msgstr "Предложения"
@@ -23632,6 +23706,9 @@ msgstr "Высший уровень. Больше нечего брать."
 msgid "top-level only"
 msgstr "только верхний уровень"
 
+msgid "Top-level session map"
+msgstr "Карта верхнеуровневых сессий"
+
 msgid "Topic"
 msgstr "Тема"
 
@@ -23950,6 +24027,9 @@ msgstr "Идёт"
 msgid "Undo"
 msgstr "Отменить"
 
+msgid "Undo all ({pendingCount})"
+msgstr "Отменить все ({pendingCount})"
+
 msgid "Undo changes"
 msgstr "Отменить изменения"
 
@@ -23958,6 +24038,9 @@ msgstr "Отменить изменения файлов в этой карто�
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Отменить последнюю архивацию рабочей области или закрытие чатов"
+
+msgid "Undone"
+msgstr "Отменено"
 
 msgid "Ungroup"
 msgstr "Убрать из группы"
@@ -24220,6 +24303,9 @@ msgstr "Обновите службу хоста на обоих компьют�
 
 msgid "Update the host service on this device and try again."
 msgstr "Обновите службу хоста на этом устройстве и повторите попытку."
+
+msgid "Update the host service to manage session rules and automatic cleanup."
+msgstr "Обновите host-service, чтобы управлять правилами сессий и автоматической очисткой."
 
 msgid "Update the setup guide"
 msgstr "Обнови руководство по настройке"

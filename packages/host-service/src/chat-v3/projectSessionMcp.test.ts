@@ -179,6 +179,11 @@ describe("project session MCP tools", () => {
 			"delegate_task",
 			"send_session_message",
 			"read_session",
+			"get_session_rules",
+			"update_session_rules",
+			"audit_session_structure",
+			"apply_session_fixes",
+			"undo_session_change",
 		]);
 
 		const listed = (await (

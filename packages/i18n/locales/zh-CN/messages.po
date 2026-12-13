@@ -2516,6 +2516,9 @@ msgstr "正在加入队列…"
 msgid "Adding..."
 msgstr "正在添加..."
 
+msgid "Additional naming rules"
+msgstr "附加命名规则"
+
 msgid "Address Comments with Agent"
 msgstr "用智能体处理评论"
 
@@ -3295,6 +3298,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "申请"
 
+msgid "Apply selected"
+msgstr "应用所选"
+
 msgid "Apply to all unavailable sessions"
 msgstr "应用到所有不可用的会话"
 
@@ -3672,6 +3678,9 @@ msgstr "自动保存"
 msgid "Auto top-up"
 msgstr "自动充值"
 
+msgid "Auto-fix mode"
+msgstr "自动修复模式"
+
 msgid "Auto-run on new tab"
 msgstr "新建标签页时自动运行"
 
@@ -3695,6 +3704,9 @@ msgstr "自动化任务"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "为{projectName}自动化工作区初始化"
+
+msgid "Automatic"
+msgstr "自动"
 
 msgid "Automation"
 msgstr "自动化"
@@ -4201,6 +4213,9 @@ msgstr "随此设备上的 Paradev 应用一起提供。"
 msgid "Bundled with the Paradev app on this device. Updates with the app."
 msgstr "随此设备上的 Paradev 应用一起提供，并随应用一起更新。"
 
+msgid "Business prefix"
+msgstr "业务前缀"
+
 msgid "Button — sizes"
 msgstr "Button — 尺寸"
 
@@ -4669,6 +4684,12 @@ msgstr "检查更新..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "用我们的移动应用随时随地查看智能体。在你的电脑、云端或远程机器上开始工作。内置原生的 PR、diff 和页面查看器。"
+
+msgid "Check interval (min)"
+msgstr "检查间隔（分钟）"
+
+msgid "Check now"
+msgstr "立即检查"
 
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "在 iPhone、iPad 或 Android 上查看智能体并审查它们的工作。"
@@ -6292,6 +6313,9 @@ msgstr "无法添加仓库"
 msgid "Could not answer the agent"
 msgstr "无法回复智能体"
 
+msgid "Could not apply session fixes"
+msgstr "无法应用会话修复"
+
 msgid "Could not archive this page"
 msgstr "无法归档此页面"
 
@@ -6545,6 +6569,9 @@ msgstr "无法继续"
 msgid "Could not resume the chat"
 msgstr "无法继续聊天"
 
+msgid "Could not save session rules"
+msgstr "无法保存会话规则"
+
 msgid "Could not send"
 msgstr "无法发送"
 
@@ -6610,6 +6637,9 @@ msgstr "无法取消归档此页面"
 
 msgid "Could not undo"
 msgstr "无法撤销"
+
+msgid "Could not undo session change"
+msgstr "无法撤销会话更改"
 
 msgid "Could not update {name}"
 msgstr "无法更新 {name}"
@@ -9950,6 +9980,9 @@ msgstr "修复 web 中的新错误。每个错误都用测试复现，并开一�
 
 msgid "Fix production bugs"
 msgstr "修复生产环境的缺陷"
+
+msgid "Fix safe automatically"
+msgstr "自动修复安全项"
 
 msgid "Fix the failing tests"
 msgstr "修复失败的测试"
@@ -13651,6 +13684,9 @@ msgstr "需要重试"
 msgid "Needs Action"
 msgstr "需要处理"
 
+msgid "Needs approval"
+msgstr "需要批准"
+
 msgid "Needs attention"
 msgstr "需要处理"
 
@@ -14532,6 +14568,12 @@ msgstr "没有已保存的工作区"
 
 msgid "No screenshots yet"
 msgstr "暂无截图"
+
+msgid "No session cleanups recorded yet."
+msgstr "尚未记录会话清理。"
+
+msgid "No session issues found"
+msgstr "未发现会话问题"
 
 msgid "No sessions"
 msgstr "没有会话"
@@ -17286,6 +17328,10 @@ msgstr "你提交过的提示词会显示在这里。"
 msgid "Properties"
 msgstr "属性"
 
+#. placeholder {0}: selected.size
+msgid "Proposed fixes ({0} selected)"
+msgstr "建议的修复（已选 {0} 项）"
+
 msgid "Provide either id or slug"
 msgstr "请提供id或slug"
 
@@ -17864,6 +17910,9 @@ msgstr "最近使用的应用"
 
 msgid "Recent chats"
 msgstr "最近的聊天"
+
+msgid "Recent hygiene changes"
+msgstr "最近的会话整理更改"
 
 msgid "Recent invoices"
 msgstr "最近的账单"
@@ -19257,6 +19306,9 @@ msgstr "运行测试，并评审每个请你评审的 pull request。"
 msgid "Runs while you sleep"
 msgstr "你睡觉时也在运行"
 
+msgid "Safe"
+msgstr "安全"
+
 msgid "Same as Switch Workspace"
 msgstr "与“切换工作区”相同"
 
@@ -19325,6 +19377,9 @@ msgstr "保存偏好设置"
 
 msgid "Save profile"
 msgstr "保存资料"
+
+msgid "Save rules"
+msgstr "保存规则"
 
 msgid "save the agent"
 msgstr "保存智能体"
@@ -20126,6 +20181,9 @@ msgstr "会话"
 msgid "Session {0}"
 msgstr "会话{0}"
 
+msgid "Session audit failed"
+msgstr "会话审计失败"
+
 msgid "Session cost"
 msgstr "会话费用"
 
@@ -20143,6 +20201,10 @@ msgstr "会话已结束。按 Enter 启动新的 Shell。"
 
 msgid "Session history"
 msgstr "会话历史"
+
+#. placeholder {0}: set.items.length
+msgid "Session hygiene · {0} changes"
+msgstr "会话整理 · {0} 项更改"
 
 msgctxt "cloud workspace boot"
 msgid "Session limit"
@@ -20162,6 +20224,12 @@ msgstr "会话已重命名为 {trimmed}"
 
 msgid "Session resumed ({fromLabel} → {toLabel})"
 msgstr "会话已恢复（{fromLabel} → {toLabel}）"
+
+msgid "Session rules & hygiene"
+msgstr "会话规则与整理"
+
+msgid "Session rules saved"
+msgstr "会话规则已保存"
 
 msgid "Session snapshots & revert"
 msgstr "会话快照与回退"
@@ -21008,6 +21076,9 @@ msgstr "已通过SOC 2 Type II合规。可索取报告。"
 msgid "SOC 2 Type II report"
 msgstr "SOC 2 Type II报告"
 
+msgid "Some changes could not be undone"
+msgstr "部分更改无法撤销"
+
 msgid "Some chat history could not be loaded."
 msgstr "部分聊天历史无法加载。"
 
@@ -21678,6 +21749,9 @@ msgstr "成功！"
 
 msgid "Successful runs <0>· 7d</0>"
 msgstr "成功运行 <0>· 7天</0>"
+
+msgid "Suggest only"
+msgstr "仅建议"
 
 msgid "Suggested"
 msgstr "推荐"
@@ -23632,6 +23706,9 @@ msgstr "最高等级。没有更多可以达成的了。"
 msgid "top-level only"
 msgstr "仅顶层消息"
 
+msgid "Top-level session map"
+msgstr "顶层会话地图"
+
 msgid "Topic"
 msgstr "主题"
 
@@ -23950,6 +24027,9 @@ msgstr "进行中"
 msgid "Undo"
 msgstr "撤销"
 
+msgid "Undo all ({pendingCount})"
+msgstr "全部撤销 ({pendingCount})"
+
 msgid "Undo changes"
 msgstr "撤销更改"
 
@@ -23958,6 +24038,9 @@ msgstr "撤销此卡片中的文件更改？"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "撤销上次归档的工作区或关闭的聊天"
+
+msgid "Undone"
+msgstr "已撤销"
 
 msgid "Ungroup"
 msgstr "取消分组"
@@ -24220,6 +24303,9 @@ msgstr "请更新两台电脑上的主机服务，然后重试。"
 
 msgid "Update the host service on this device and try again."
 msgstr "请更新此设备上的主机服务，然后重试。"
+
+msgid "Update the host service to manage session rules and automatic cleanup."
+msgstr "请更新主机服务以管理会话规则和自动清理。"
 
 msgid "Update the setup guide"
 msgstr "更新设置指南"

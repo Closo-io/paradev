@@ -2516,6 +2516,9 @@ msgstr "Toevoegen aan wachtrij…"
 msgid "Adding..."
 msgstr "Toevoegen..."
 
+msgid "Additional naming rules"
+msgstr "Aanvullende naamgevingsregels"
+
 msgid "Address Comments with Agent"
 msgstr "Opmerkingen afhandelen met agent"
 
@@ -3295,6 +3298,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Solliciteer"
 
+msgid "Apply selected"
+msgstr "Geselecteerde toepassen"
+
 msgid "Apply to all unavailable sessions"
 msgstr "Toepassen op alle niet-beschikbare sessies"
 
@@ -3672,6 +3678,9 @@ msgstr "Automatisch opslaan"
 msgid "Auto top-up"
 msgstr "Automatisch bijkopen"
 
+msgid "Auto-fix mode"
+msgstr "Automatische fixmodus"
+
 msgid "Auto-run on new tab"
 msgstr "Automatisch uitvoeren bij nieuw tabblad"
 
@@ -3695,6 +3704,9 @@ msgstr "Taken automatiseren"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Automatiseer het instellen van werkruimtes voor {projectName}"
+
+msgid "Automatic"
+msgstr "Automatisch"
 
 msgid "Automation"
 msgstr "Automatisering"
@@ -4201,6 +4213,9 @@ msgstr "Meegeleverd met de Paradev-app op dit apparaat."
 msgid "Bundled with the Paradev app on this device. Updates with the app."
 msgstr "Meegeleverd met de Paradev-app op dit apparaat. Wordt samen met de app bijgewerkt."
 
+msgid "Business prefix"
+msgstr "Bedrijfsprefix"
+
 msgid "Button — sizes"
 msgstr "Knop — formaten"
 
@@ -4669,6 +4684,12 @@ msgstr "Controleren op updates..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Bekijk je agents overal met onze mobiele app. Start werk op je computer, in de cloud of op een externe machine. Met native weergaven voor PR's, diffs en pages."
+
+msgid "Check interval (min)"
+msgstr "Controle-interval (min)"
+
+msgid "Check now"
+msgstr "Nu controleren"
 
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "Volg agents en beoordeel hun werk vanaf je iPhone, iPad of Android-toestel."
@@ -6292,6 +6313,9 @@ msgstr "Kan repository niet toevoegen"
 msgid "Could not answer the agent"
 msgstr "Kan de agent niet antwoorden"
 
+msgid "Could not apply session fixes"
+msgstr "Sessiecorrecties konden niet worden toegepast"
+
 msgid "Could not archive this page"
 msgstr "Kan deze pagina niet archiveren"
 
@@ -6545,6 +6569,9 @@ msgstr "Kan niet hervatten"
 msgid "Could not resume the chat"
 msgstr "Kan de chat niet hervatten"
 
+msgid "Could not save session rules"
+msgstr "Sessieregel kon niet worden opgeslagen"
+
 msgid "Could not send"
 msgstr "Versturen mislukt"
 
@@ -6610,6 +6637,9 @@ msgstr "Kan het archiveren van deze pagina niet ongedaan maken"
 
 msgid "Could not undo"
 msgstr "Ongedaan maken mislukt"
+
+msgid "Could not undo session change"
+msgstr "Sessiewijziging kon niet ongedaan worden gemaakt"
 
 msgid "Could not update {name}"
 msgstr "Kan {name} niet bijwerken"
@@ -9950,6 +9980,9 @@ msgstr "Los nieuwe fouten in web op. Reproduceer elke fout in een test en open e
 
 msgid "Fix production bugs"
 msgstr "Productiebugs oplossen"
+
+msgid "Fix safe automatically"
+msgstr "Veilige fixes automatisch toepassen"
 
 msgid "Fix the failing tests"
 msgstr "Mislukte tests oplossen"
@@ -13651,6 +13684,9 @@ msgstr "Moet opnieuw worden geprobeerd"
 msgid "Needs Action"
 msgstr "Actie nodig"
 
+msgid "Needs approval"
+msgstr "Goedkeuring nodig"
+
 msgid "Needs attention"
 msgstr "Vraagt aandacht"
 
@@ -14532,6 +14568,12 @@ msgstr "Geen opgeslagen werkruimtes"
 
 msgid "No screenshots yet"
 msgstr "Nog geen screenshots"
+
+msgid "No session cleanups recorded yet."
+msgstr "Nog geen sessieopschoningen geregistreerd."
+
+msgid "No session issues found"
+msgstr "Geen sessieproblemen gevonden"
 
 msgid "No sessions"
 msgstr "Geen sessies"
@@ -17286,6 +17328,10 @@ msgstr "Prompts die je verstuurt verschijnen hier."
 msgid "Properties"
 msgstr "Eigenschappen"
 
+#. placeholder {0}: selected.size
+msgid "Proposed fixes ({0} selected)"
+msgstr "Voorgestelde fixes ({0} geselecteerd)"
+
 msgid "Provide either id or slug"
 msgstr "Geef een id of een slug op"
 
@@ -17864,6 +17910,9 @@ msgstr "Recente apps"
 
 msgid "Recent chats"
 msgstr "Recente chats"
+
+msgid "Recent hygiene changes"
+msgstr "Recente sessie-opschoningen"
 
 msgid "Recent invoices"
 msgstr "Recente facturen"
@@ -19257,6 +19306,9 @@ msgstr "Draait de tests en reviewt elke pull request waarvoor je review wordt ge
 msgid "Runs while you sleep"
 msgstr "Draait terwijl je slaapt"
 
+msgid "Safe"
+msgstr "Veilig"
+
 msgid "Same as Switch Workspace"
 msgstr "Hetzelfde als ‘Van werkruimte wisselen’"
 
@@ -19325,6 +19377,9 @@ msgstr "Voorkeuren opslaan"
 
 msgid "Save profile"
 msgstr "Profiel opslaan"
+
+msgid "Save rules"
+msgstr "Regels opslaan"
 
 msgid "save the agent"
 msgstr "de agent opslaan"
@@ -20126,6 +20181,9 @@ msgstr "Sessie"
 msgid "Session {0}"
 msgstr "Sessie {0}"
 
+msgid "Session audit failed"
+msgstr "Sessieaudit mislukt"
+
 msgid "Session cost"
 msgstr "Sessiekosten"
 
@@ -20143,6 +20201,10 @@ msgstr "Sessie beëindigd. Druk op Enter om een nieuwe shell te starten."
 
 msgid "Session history"
 msgstr "Sessiegeschiedenis"
+
+#. placeholder {0}: set.items.length
+msgid "Session hygiene · {0} changes"
+msgstr "Sessieorde · {0} wijzigingen"
 
 msgctxt "cloud workspace boot"
 msgid "Session limit"
@@ -20162,6 +20224,12 @@ msgstr "Sessienaam gewijzigd in {trimmed}"
 
 msgid "Session resumed ({fromLabel} → {toLabel})"
 msgstr "Sessie hervat ({fromLabel} → {toLabel})"
+
+msgid "Session rules & hygiene"
+msgstr "Sessieregels & orde"
+
+msgid "Session rules saved"
+msgstr "Sessieregel opgeslagen"
 
 msgid "Session snapshots & revert"
 msgstr "Sessiesnapshots en terugdraaien"
@@ -21008,6 +21076,9 @@ msgstr "SOC 2 Type II-compliant. Vraag ons rapport aan."
 msgid "SOC 2 Type II report"
 msgstr "SOC 2 Type II-rapport"
 
+msgid "Some changes could not be undone"
+msgstr "Sommige wijzigingen konden niet ongedaan worden gemaakt"
+
 msgid "Some chat history could not be loaded."
 msgstr "Een deel van de chatgeschiedenis kon niet worden geladen."
 
@@ -21678,6 +21749,9 @@ msgstr "Gelukt!"
 
 msgid "Successful runs <0>· 7d</0>"
 msgstr "Geslaagde uitvoeringen <0>· 7d</0>"
+
+msgid "Suggest only"
+msgstr "Alleen voorstellen"
 
 msgid "Suggested"
 msgstr "Suggesties"
@@ -23632,6 +23706,9 @@ msgstr "Hoogste niveau. Er valt niets meer te halen."
 msgid "top-level only"
 msgstr "alleen hoofdniveau"
 
+msgid "Top-level session map"
+msgstr "Kaart van sessies op het hoogste niveau"
+
 msgid "Topic"
 msgstr "Onderwerp"
 
@@ -23950,6 +24027,9 @@ msgstr "Gaande"
 msgid "Undo"
 msgstr "Ongedaan maken"
 
+msgid "Undo all ({pendingCount})"
+msgstr "Alles ongedaan maken ({pendingCount})"
+
 msgid "Undo changes"
 msgstr "Wijzigingen ongedaan maken"
 
@@ -23958,6 +24038,9 @@ msgstr "De bestandswijzigingen in deze kaart ongedaan maken?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Laatst gearchiveerde werkruimte of gesloten chats ongedaan maken"
+
+msgid "Undone"
+msgstr "Ongedaan gemaakt"
 
 msgid "Ungroup"
 msgstr "Groepering opheffen"
@@ -24220,6 +24303,9 @@ msgstr "Werk de hostservice op beide computers bij en probeer het opnieuw."
 
 msgid "Update the host service on this device and try again."
 msgstr "Werk de hostservice op dit apparaat bij en probeer het opnieuw."
+
+msgid "Update the host service to manage session rules and automatic cleanup."
+msgstr "Werk de hostservice bij om sessieregel en automatische opschoning te beheren."
 
 msgid "Update the setup guide"
 msgstr "Werk de installatiehandleiding bij"
