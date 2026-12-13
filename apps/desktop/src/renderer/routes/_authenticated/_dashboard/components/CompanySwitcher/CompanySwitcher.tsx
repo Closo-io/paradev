@@ -10,11 +10,20 @@ import {
 	DropdownMenuTrigger,
 } from "@superset/ui/dropdown-menu";
 import { toast } from "@superset/ui/sonner";
+import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef } from "react";
-import { LuBuilding2, LuCheck, LuChevronDown, LuPlus } from "react-icons/lu";
+import {
+	LuBuilding2,
+	LuCheck,
+	LuChevronDown,
+	LuCircleHelp,
+	LuPlay,
+	LuPlus,
+} from "react-icons/lu";
 import { useZoomFactor } from "renderer/hooks/useZoomFactor";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
+import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
@@ -25,14 +34,28 @@ export function CompanySwitcher() {
 	const { t } = useLingui();
 	const navigate = useNavigate();
 	const { activeOrganizationId, switchOrganization } = useCollections();
-	const { activeOrganizationId: hostOrgId } = useLocalHostService();
+	const { activeOrganizationId: hostOrgId, activeHostUrl } =
+		useLocalHostService();
 	const { workspaces } = useHostWorkspaces();
 	const utils = cloudTrpc.useUtils();
+	const activeOrgId = activeOrganizationId ?? hostOrgId;
 	const organizations = cloudTrpc.organization.list.useQuery(undefined, {
 		placeholderData: (previousData) => previousData,
 	});
 	const activity = cloudTrpc.organization.activitySummary.useQuery(undefined, {
 		refetchInterval: 10_000,
+		placeholderData: (previousData) => previousData,
+	});
+	const localActivity = useQuery({
+		queryKey: ["host-activity-summary", activeHostUrl],
+		queryFn: () => {
+			if (!activeHostUrl) throw new Error("No active host");
+			return getHostServiceClientByUrl(
+				activeHostUrl,
+			).sessions.activitySummary.query();
+		},
+		enabled: Boolean(activeHostUrl && activeOrgId),
+		refetchInterval: 5_000,
 		placeholderData: (previousData) => previousData,
 	});
 	const seedDefaults = cloudTrpc.organization.seedDefaults.useMutation({
@@ -67,19 +90,28 @@ export function CompanySwitcher() {
 			string,
 			ReturnType<typeof computeOrgActivityBadge>
 		> = {};
-		for (const [orgId, summary] of Object.entries(
-			activity.data?.summaries ?? {},
-		)) {
+		for (const org of organizations.data ?? []) {
+			const summary = activity.data?.summaries?.[org.id];
 			const live =
-				orgId === (activeOrganizationId ?? hostOrgId)
+				org.id === activeOrgId
 					? workspaces.map((workspace) => ({
 							id: workspace.id,
 						}))
 					: [];
-			result[orgId] = mergeOrgActivity(summary, live);
+			result[org.id] = mergeOrgActivity(
+				summary,
+				live,
+				org.id === activeOrgId ? localActivity.data : undefined,
+			);
 		}
 		return result;
-	}, [activity.data, workspaces, activeOrganizationId, hostOrgId]);
+	}, [
+		activity.data,
+		organizations.data,
+		workspaces,
+		activeOrgId,
+		localActivity.data,
+	]);
 
 	const orgs = organizations.data ?? [];
 	const activeOrg = orgs.find((org) => org.id === activeOrganizationId);
@@ -122,7 +154,7 @@ export function CompanySwitcher() {
 			className="flex shrink-0 items-center gap-1 pr-1"
 			style={{ zoom: 1 / zoomFactor }}
 		>
-			<div className="hidden items-center gap-1 md:flex">
+			<div className="hidden items-center gap-1.5 px-1 md:flex">
 				{orgs.slice(0, 6).map((org) => {
 					const badge = badges[org.id];
 					return (
@@ -179,9 +211,22 @@ export function CompanySwitcher() {
 									{org.name.charAt(0).toUpperCase()}
 								</span>
 								<span className="min-w-0 flex-1 truncate">{org.name}</span>
+								{badge && badge.running > 0 && (
+									<span
+										className="flex items-center gap-0.5 rounded-full bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-medium text-sky-600 tabular-nums dark:text-sky-400"
+										title={t({ message: `${badge.running} running` })}
+									>
+										<LuPlay className="size-2.5 fill-current" />
+										{badge.running}
+									</span>
+								)}
 								{badge && badge.needsInput > 0 && (
-									<span className="rounded-full bg-amber-500/15 px-1.5 text-[10px] font-medium text-amber-600 dark:text-amber-400">
-										{t({ message: `${badge.needsInput} waiting` })}
+									<span
+										className="flex items-center gap-0.5 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 tabular-nums dark:text-amber-400"
+										title={t({ message: `${badge.needsInput} needs input` })}
+									>
+										<LuCircleHelp className="size-2.5" />
+										{badge.needsInput}
 									</span>
 								)}
 								{org.id === activeOrganizationId && (

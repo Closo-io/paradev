@@ -6,6 +6,8 @@ export interface DefaultCompanySeed {
 	legacyNames?: readonly string[];
 	taskTracker: CompanyTaskTracker;
 	grayTheme: boolean;
+	brandColor: string;
+	brandIcon: string;
 }
 
 export const DEFAULT_COMPANY_SEEDS: readonly DefaultCompanySeed[] = [
@@ -14,6 +16,8 @@ export const DEFAULT_COMPANY_SEEDS: readonly DefaultCompanySeed[] = [
 		name: "Closo",
 		taskTracker: "openproject",
 		grayTheme: false,
+		brandColor: "#5865f2",
+		brandIcon: "building-office",
 	},
 	{
 		slug: "allpaypayz",
@@ -21,6 +25,8 @@ export const DEFAULT_COMPANY_SEEDS: readonly DefaultCompanySeed[] = [
 		legacyNames: ["allpaypayz"],
 		taskTracker: "openproject",
 		grayTheme: false,
+		brandColor: "#ff3d00",
+		brandIcon: "credit-card",
 	},
 	{
 		slug: "ai-integra",
@@ -28,12 +34,16 @@ export const DEFAULT_COMPANY_SEEDS: readonly DefaultCompanySeed[] = [
 		legacyNames: ["AI Integra"],
 		taskTracker: "superset",
 		grayTheme: false,
+		brandColor: "#11877e",
+		brandIcon: "users-three",
 	},
 	{
 		slug: "personal",
 		name: "Personal",
 		taskTracker: "superset",
 		grayTheme: true,
+		brandColor: "#6b7280",
+		brandIcon: "folder-simple",
 	},
 ];
 

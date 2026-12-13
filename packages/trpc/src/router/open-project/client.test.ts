@@ -84,6 +84,27 @@ describe("OpenProject client", () => {
 		});
 	});
 
+	test("routes API calls through internalBaseUrl while keeping public task URLs", async () => {
+		const urls: string[] = [];
+		const client = createOpenProjectClient({
+			baseUrl: "https://op.closo.io",
+			internalBaseUrl: "http://op-gateway:8080/",
+			token: "tok",
+			authType: "api_key",
+			fetchImpl: async (url) => {
+				urls.push(String(url));
+				return jsonResponse({
+					id: 42,
+					subject: "Deploy",
+					_embedded: { status: { id: 2, name: "Open", isClosed: false } },
+				});
+			},
+		});
+		const task = await client.getWorkPackage(42);
+		expect(urls).toEqual(["http://op-gateway:8080/api/v3/work_packages/42"]);
+		expect(task.url).toBe("https://op.closo.io/work_packages/42");
+	});
+
 	test("maps 401, 404, and network failures to clear TRPC errors", async () => {
 		const unauthorized = createOpenProjectClient({
 			baseUrl: "https://op.closo.io",
