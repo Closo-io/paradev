@@ -152,6 +152,8 @@ export const sessionChangeItems = sqliteTable(
 		sessionTitleSnapshot: text("session_title_snapshot"),
 		action: text("action").$type<SessionChangeAction>().notNull(),
 		reason: text("reason").notNull(),
+		reasonCode: text("reason_code"),
+		reasonParamsJson: text("reason_params_json"),
 		beforeJson: text("before_json").notNull(),
 		afterJson: text("after_json").notNull(),
 		undoneAt: integer("undone_at"),
