@@ -7,7 +7,7 @@ import { and, eq, ne } from "drizzle-orm";
 import { env } from "@/env";
 import { exitOAuthFlow, STATE_COOKIES } from "@/lib/integrations/oauthFlow";
 import { resolveCallback } from "@/lib/integrations/resolveCallback";
-import { githubApp } from "../octokit";
+import { GITHUB_APP_NOT_CONFIGURED, getGithubApp } from "../octokit";
 import { redirectCallback } from "../utils/redirectCallback";
 import { saveInstallation } from "./utils/saveInstallation";
 
@@ -42,10 +42,13 @@ export async function GET(request: Request) {
 	}
 	const installationId = params.installation_id;
 
+	const app = getGithubApp();
+	if (!app) {
+		return Response.json({ error: GITHUB_APP_NOT_CONFIGURED }, { status: 503 });
+	}
+
 	try {
-		const octokit = await githubApp.getInstallationOctokit(
-			Number(installationId),
-		);
+		const octokit = await app.getInstallationOctokit(Number(installationId));
 
 		const installationResult = await octokit
 			.request("GET /app/installations/{installation_id}", {

@@ -9,7 +9,7 @@ import * as orgMember from "@/lib/integrations/requireOrgMember";
 import { stub } from "../../../../../test/stub";
 import { GET as callback } from "../callback/route";
 import * as persistence from "../callback/utils/saveInstallation";
-import { githubApp } from "../octokit";
+import * as octokitModule from "../octokit";
 import { GET as install } from "./route";
 
 stub(orgMember, {
@@ -22,14 +22,16 @@ stub(orgMember, {
 stub(syncPolicy, { organizationSyncsNow: async () => true });
 stub(dbUtils, { findOrgMembership: async () => ({ role: "admin" }) });
 stub(db.query.githubInstallations, { findFirst: async () => undefined });
-stub(githubApp, {
-	getInstallationOctokit: async () => ({
-		request: async () => ({
-			data: {
-				id: 123,
-				account: { login: "test-org", type: "Organization" },
-				permissions: {},
-			},
+stub(octokitModule, {
+	getGithubApp: () => ({
+		getInstallationOctokit: async () => ({
+			request: async () => ({
+				data: {
+					id: 123,
+					account: { login: "test-org", type: "Organization" },
+					permissions: {},
+				},
+			}),
 		}),
 	}),
 });

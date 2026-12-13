@@ -9,7 +9,7 @@ import { subDays } from "date-fns";
 import { and, eq, ne } from "drizzle-orm";
 import { z } from "zod";
 import { env } from "@/env";
-import { githubApp } from "../octokit";
+import { GITHUB_APP_NOT_CONFIGURED, getGithubApp } from "../octokit";
 
 const bodySchema = z.object({
 	organizationId: z.string().uuid(),
@@ -47,8 +47,13 @@ export async function POST(request: Request) {
 		return Response.json({ error: "Installation not found" }, { status: 404 });
 	}
 
+	const app = getGithubApp();
+	if (!app) {
+		return Response.json({ error: GITHUB_APP_NOT_CONFIGURED }, { status: 503 });
+	}
+
 	try {
-		const octokit = await githubApp.getInstallationOctokit(
+		const octokit = await app.getInstallationOctokit(
 			Number(installation.installationId),
 		);
 
