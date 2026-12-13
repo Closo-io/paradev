@@ -12606,9 +12606,6 @@ msgstr "Načítání"
 msgid "Loading and in-flight activity indicators"
 msgstr "Indikátory načítání a probíhající aktivity"
 
-msgid "Loading automations…"
-msgstr "Načítání automatizací…"
-
 msgid "Loading changes..."
 msgstr "Načítám změny..."
 
@@ -12651,6 +12648,9 @@ msgstr "Načítám issue…"
 msgid "Loading issues…"
 msgstr "Načítám issues…"
 
+msgid "Loading Linear…"
+msgstr "Načítání Linearu…"
+
 msgid "Loading link preview"
 msgstr "Načítání náhledu odkazu"
 
@@ -12666,6 +12666,9 @@ msgstr "Načítám další…"
 msgid "Loading OpenProject…"
 msgstr "Načítání OpenProject…"
 
+msgid "Loading page…"
+msgstr "Načítání stránky…"
+
 msgid "Loading plans"
 msgstr "Načítání tarifů"
 
@@ -12680,9 +12683,6 @@ msgstr "Načítám pull request…"
 
 msgid "Loading pull requests…"
 msgstr "Načítám pull requesty…"
-
-msgid "Loading recent messages…"
-msgstr "Načítání posledních zpráv…"
 
 msgid "Loading repositories"
 msgstr "Načítám repozitáře"

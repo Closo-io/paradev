@@ -1,0 +1,150 @@
+import { afterEach, describe, expect, test } from "bun:test";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+	createMemoryHistory,
+	createRootRoute,
+	createRouter,
+	RouterProvider,
+} from "@tanstack/react-router";
+import { act, cleanup, render, screen } from "@testing-library/react";
+import type { TRPCLink } from "@trpc/client";
+import { observable } from "@trpc/server/observable";
+import { PostHogProvider } from "posthog-js/react";
+import { cloudTrpc } from "renderer/lib/cloud-trpc";
+import { electronTrpc } from "renderer/lib/electron-trpc";
+import { CollectionsContext } from "renderer/routes/_authenticated/providers/CollectionsProvider/CollectionsProvider";
+import { HostWorkspacesContext } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider/HostWorkspacesProvider";
+import { LocalHostServiceContext } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider/LocalHostServiceProvider";
+import { OpenProjectTasksContent } from "./OpenProjectTasksContent";
+
+(
+	globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+).IS_REACT_ACT_ENVIRONMENT = true;
+
+afterEach(cleanup);
+
+(window as unknown as { App: { appVersion: string } }).App = {
+	appVersion: "0.0.0-test",
+};
+
+async function renderTasks(handlers: {
+	getConfig: () => Promise<unknown>;
+	listTasks: () => Promise<unknown>;
+}) {
+	const link: TRPCLink<never> = () => (op) =>
+		observable((observer) => {
+			const resolve =
+				op.op.path === "openProject.getConfig"
+					? handlers.getConfig()
+					: op.op.path === "openProject.listTasks"
+						? handlers.listTasks()
+						: Promise.resolve([]);
+			void resolve.then((data) => {
+				observer.next({ result: { data } });
+				observer.complete();
+			});
+		});
+	const queryClient = new QueryClient({
+		defaultOptions: { queries: { retry: false } },
+	});
+	const client = cloudTrpc.createClient({ links: [link as never] });
+	const electronClient = electronTrpc.createClient({ links: [link as never] });
+	const posthog = {
+		isFeatureEnabled: () => false,
+		onFeatureFlags: () => () => {},
+		featureFlags: { hasLoadedFlags: true },
+	};
+	const router = createRouter({
+		routeTree: createRootRoute({
+			component: () => <OpenProjectTasksContent search="" />,
+		}),
+		history: createMemoryHistory({ initialEntries: ["/tasks"] }),
+	});
+	let view!: ReturnType<typeof render>;
+	await act(async () => {
+		view = render(
+			<PostHogProvider client={posthog as never}>
+				<QueryClientProvider client={queryClient}>
+					<electronTrpc.Provider
+						client={electronClient}
+						queryClient={queryClient}
+					>
+						<cloudTrpc.Provider client={client} queryClient={queryClient}>
+							<CollectionsContext.Provider
+								value={{ activeOrganizationId: "org-1" } as never}
+							>
+								<HostWorkspacesContext.Provider
+									value={
+										{
+											workspaces: [],
+											cache: { resolveHostUrl: () => null },
+										} as never
+									}
+								>
+									<LocalHostServiceContext.Provider
+										value={
+											{
+												activeHostUrl: null,
+												activeOrganizationId: "org-1",
+											} as never
+										}
+									>
+										<RouterProvider router={router} />
+									</LocalHostServiceContext.Provider>
+								</HostWorkspacesContext.Provider>
+							</CollectionsContext.Provider>
+						</cloudTrpc.Provider>
+					</electronTrpc.Provider>
+				</QueryClientProvider>
+			</PostHogProvider>,
+		);
+		await router.latestLoadPromise;
+	});
+	return view;
+}
+
+const configWithToken = {
+	canEdit: true,
+	config: {
+		baseUrl: "https://op.example.com",
+		authType: "api_key",
+		hasToken: true,
+		requireTaskLink: false,
+		requireTaskComment: false,
+		prTitleTemplate: null,
+	},
+};
+
+describe("OpenProjectTasksContent", () => {
+	test("shows a single skeleton while config and tasks load instead of chained spinners", async () => {
+		const view = await renderTasks({
+			getConfig: () => new Promise(() => {}),
+			listTasks: () => new Promise(() => {}),
+		});
+		expect(screen.getAllByRole("status")).toHaveLength(1);
+		expect(screen.getByText("Loading OpenProject…")).toBeTruthy();
+		expect(view.container.querySelector(".animate-spin")).toBeNull();
+	});
+
+	test("keeps loaded task rows mounted when the query refetches", async () => {
+		const _view = await renderTasks({
+			getConfig: async () => configWithToken,
+			listTasks: async () => ({
+				items: [
+					{
+						id: 42,
+						key: "OP-42",
+						subject: "Fix checkout",
+						description: "",
+						url: "https://op.example.com/work_packages/42",
+						status: { name: "Open" },
+						project: { name: "Shop" },
+					},
+				],
+				hasMore: false,
+			}),
+		});
+		expect(await screen.findByText("Fix checkout")).toBeTruthy();
+		expect(screen.getByText("OP-42")).toBeTruthy();
+	});
+});

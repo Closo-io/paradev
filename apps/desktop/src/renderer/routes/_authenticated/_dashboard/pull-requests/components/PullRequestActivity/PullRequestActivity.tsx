@@ -1,8 +1,7 @@
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
 import { Skeleton } from "@superset/ui/skeleton";
-import { ArrowUpRight, LoaderCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { PullRequestDetail } from "../../hooks/usePullRequestDetail";
 import { PullRequestActivityLayoutProvider } from "../../providers/PullRequestActivityLayoutProvider";
@@ -95,14 +94,6 @@ export function PullRequestActivity({
 								})}`
 							: null}
 					</span>
-				) : null}
-				{threads?.isLoading ? (
-					<SpinningIcon
-						icon={LoaderCircle}
-						aria-hidden
-						className="size-3 animate-spin text-muted-foreground"
-						strokeWidth={1.75}
-					/>
 				) : null}
 				<a
 					href={data.url}

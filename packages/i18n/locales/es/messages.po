@@ -12606,9 +12606,6 @@ msgstr "Cargando"
 msgid "Loading and in-flight activity indicators"
 msgstr "Indicadores de carga y de actividad en curso"
 
-msgid "Loading automations…"
-msgstr "Cargando automatizaciones…"
-
 msgid "Loading changes..."
 msgstr "Cargando los cambios..."
 
@@ -12651,6 +12648,9 @@ msgstr "Cargando issue…"
 msgid "Loading issues…"
 msgstr "Cargando issues…"
 
+msgid "Loading Linear…"
+msgstr "Cargando Linear…"
+
 msgid "Loading link preview"
 msgstr "Cargando la vista previa del enlace"
 
@@ -12666,6 +12666,9 @@ msgstr "Cargando más…"
 msgid "Loading OpenProject…"
 msgstr "Cargando OpenProject…"
 
+msgid "Loading page…"
+msgstr "Cargando página…"
+
 msgid "Loading plans"
 msgstr "Cargando planes"
 
@@ -12680,9 +12683,6 @@ msgstr "Cargando pull request…"
 
 msgid "Loading pull requests…"
 msgstr "Cargando pull requests…"
-
-msgid "Loading recent messages…"
-msgstr "Cargando mensajes recientes…"
 
 msgid "Loading repositories"
 msgstr "Cargando repositorios"

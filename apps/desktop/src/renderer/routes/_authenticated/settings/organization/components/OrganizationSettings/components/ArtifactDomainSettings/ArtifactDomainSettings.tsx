@@ -13,7 +13,9 @@ export function ArtifactDomainSettings() {
 	const { t } = useLingui();
 	const organizationId = useActiveOrganizationId();
 	const utils = cloudTrpc.useUtils();
-	const query = cloudTrpc.organizationProfile.get.useQuery();
+	const query = cloudTrpc.organizationProfile.get.useQuery(undefined, {
+		placeholderData: (previous) => previous,
+	});
 	const update = cloudTrpc.organizationProfile.update.useMutation({
 		onSuccess: async () => {
 			await utils.organizationProfile.get.invalidate();
@@ -71,7 +73,11 @@ export function ArtifactDomainSettings() {
 						disabled={invalid || update.isPending}
 						onClick={() => update.mutate({ artifactDomain: trimmed || null })}
 					>
-						<Trans>Save artifact domain</Trans>
+						{update.isPending ? (
+							<Trans>Saving…</Trans>
+						) : (
+							<Trans>Save artifact domain</Trans>
+						)}
 					</Button>
 				</div>
 			)}

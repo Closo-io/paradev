@@ -1,6 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { Badge } from "@superset/ui/badge";
 import { Button } from "@superset/ui/button";
+import { Skeleton } from "@superset/ui/skeleton";
 import { useQuery } from "@tanstack/react-query";
 import { Bot, MessageSquare } from "lucide-react";
 import { useMemo } from "react";
@@ -10,6 +11,7 @@ import type {
 	ProjectSession,
 	SessionProject,
 } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionProjects";
+import { isLeadSessionTitle } from "renderer/routes/_authenticated/_dashboard/workspaces/utils/buildWorkspacesOverview";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 
 type MessagePreview = {
@@ -66,9 +68,17 @@ export function ProjectLeadReport({
 }) {
 	const { activeHostUrl } = useLocalHostService();
 	const { openProjectLead, pendingProjectId } = useOpenProjectLead();
-	const lead = project.leadSessionId
-		? sessions.find((session) => session.sessionId === project.leadSessionId)
-		: undefined;
+	const lead =
+		(project.leadSessionId
+			? sessions.find((session) => session.sessionId === project.leadSessionId)
+			: undefined) ??
+		sessions.find(
+			(session) =>
+				!session.parentSessionId &&
+				session.relationType !== "archive" &&
+				(session.sessionKind ?? "dialog") === "dialog" &&
+				isLeadSessionTitle(session.title),
+		);
 
 	const historyQuery = useQuery({
 		queryKey: ["lead-history", activeHostUrl, lead?.scopeId, lead?.sessionId],
@@ -81,6 +91,7 @@ export function ProjectLeadReport({
 			});
 		},
 		enabled: Boolean(activeHostUrl && lead),
+		placeholderData: (previous) => previous,
 		staleTime: 10_000,
 	});
 
@@ -140,9 +151,10 @@ export function ProjectLeadReport({
 					</div>
 
 					{historyQuery.isLoading ? (
-						<p className="text-xs text-muted-foreground">
-							<Trans>Loading recent messages…</Trans>
-						</p>
+						<div className="flex flex-col gap-2">
+							<Skeleton className="h-14 w-full rounded-md" />
+							<Skeleton className="h-14 w-full rounded-md" />
+						</div>
 					) : messages.length === 0 ? (
 						<p className="flex items-center gap-2 text-xs text-muted-foreground">
 							<MessageSquare className="size-3.5" />

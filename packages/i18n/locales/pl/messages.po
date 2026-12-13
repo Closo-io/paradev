@@ -12606,9 +12606,6 @@ msgstr "Wczytywanie"
 msgid "Loading and in-flight activity indicators"
 msgstr "Wskaźniki ładowania i trwającej aktywności"
 
-msgid "Loading automations…"
-msgstr "Ładowanie automatyzacji…"
-
 msgid "Loading changes..."
 msgstr "Wczytywanie zmian..."
 
@@ -12651,6 +12648,9 @@ msgstr "Wczytywanie zgłoszenia…"
 msgid "Loading issues…"
 msgstr "Wczytywanie zgłoszeń…"
 
+msgid "Loading Linear…"
+msgstr "Wczytywanie Linear…"
+
 msgid "Loading link preview"
 msgstr "Wczytywanie podglądu linku"
 
@@ -12666,6 +12666,9 @@ msgstr "Wczytywanie kolejnych…"
 msgid "Loading OpenProject…"
 msgstr "Ładowanie OpenProject…"
 
+msgid "Loading page…"
+msgstr "Wczytywanie strony…"
+
 msgid "Loading plans"
 msgstr "Wczytywanie planów"
 
@@ -12680,9 +12683,6 @@ msgstr "Wczytywanie pull requesta…"
 
 msgid "Loading pull requests…"
 msgstr "Wczytywanie pull requestów…"
-
-msgid "Loading recent messages…"
-msgstr "Ładowanie ostatnich wiadomości…"
 
 msgid "Loading repositories"
 msgstr "Wczytywanie repozytoriów"

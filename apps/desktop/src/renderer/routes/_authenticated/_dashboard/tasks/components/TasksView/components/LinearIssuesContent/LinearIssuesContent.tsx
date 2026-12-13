@@ -11,6 +11,7 @@ import {
 import type { ViewMode } from "../../../../stores/tasks-filter-state";
 import type { LinearIssue } from "../../../../utils/linearIssueTypes";
 import { LinearCTA } from "../LinearCTA";
+import { TasksListSkeleton } from "../TasksListSkeleton";
 import { LinearIssueBoard } from "./components/LinearIssueBoard";
 import { LinearIssueRow } from "./components/LinearIssueRow";
 import {
@@ -56,7 +57,16 @@ export function LinearIssuesContent({
 		return () => observer.disconnect();
 	}, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
-	if (connection.isLoading) return null;
+	if (connection.isLoading) {
+		return (
+			<div className="flex h-full min-h-0 flex-col overflow-hidden">
+				<div className="flex h-10 shrink-0 items-center border-b bg-muted/30 px-4 text-xs text-muted-foreground">
+					<Trans>Loading Linear…</Trans>
+				</div>
+				<TasksListSkeleton />
+			</div>
+		);
+	}
 	if (!isConnected) {
 		return <LinearCTA needsReconnect={!!connection.data?.needsReconnect} />;
 	}
@@ -115,15 +125,7 @@ export function LinearIssuesContent({
 					</Button>
 				</div>
 			) : isLoading ? (
-				<div className="flex flex-1 items-center justify-center gap-2 p-8 text-muted-foreground">
-					<SpinningIcon
-						icon={LuRefreshCw}
-						className="size-4 animate-spin motion-reduce:animate-none"
-					/>
-					<span className="text-sm">
-						<Trans>Loading issues…</Trans>
-					</span>
-				</div>
+				<TasksListSkeleton />
 			) : issues.length === 0 ? (
 				<div className="flex flex-1 items-center justify-center p-8">
 					<span className="text-sm text-muted-foreground">

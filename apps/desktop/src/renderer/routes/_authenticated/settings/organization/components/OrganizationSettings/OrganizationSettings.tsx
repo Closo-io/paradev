@@ -136,6 +136,7 @@ export function OrganizationSettings({
 			refetchInterval: isConnectingLinear
 				? LINEAR_CONNECT_POLL_INTERVAL_MS
 				: false,
+			placeholderData: (previous) => previous,
 		});
 
 	const organization = organizations?.find(
@@ -179,7 +180,10 @@ export function OrganizationSettings({
 	);
 
 	const { data: membersData, isPending: membersPending } =
-		cloudTrpc.organization.listMembers.useQuery({ includeDeactivated: true });
+		cloudTrpc.organization.listMembers.useQuery(
+			{ includeDeactivated: true },
+			{ placeholderData: (previous) => previous },
+		);
 	const {
 		limit: seatLimit,
 		used: seatsUsed,

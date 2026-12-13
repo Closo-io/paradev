@@ -12606,9 +12606,6 @@ msgstr "Laden"
 msgid "Loading and in-flight activity indicators"
 msgstr "Laad- en activiteitsindicatoren"
 
-msgid "Loading automations…"
-msgstr "Automatiseringen laden…"
-
 msgid "Loading changes..."
 msgstr "Wijzigingen laden..."
 
@@ -12651,6 +12648,9 @@ msgstr "Issue laden…"
 msgid "Loading issues…"
 msgstr "Issues laden…"
 
+msgid "Loading Linear…"
+msgstr "Linear laden…"
+
 msgid "Loading link preview"
 msgstr "Linkvoorbeeld laden"
 
@@ -12666,6 +12666,9 @@ msgstr "Meer laden…"
 msgid "Loading OpenProject…"
 msgstr "OpenProject laden…"
 
+msgid "Loading page…"
+msgstr "Pagina laden…"
+
 msgid "Loading plans"
 msgstr "Abonnementen laden"
 
@@ -12680,9 +12683,6 @@ msgstr "Pull request laden…"
 
 msgid "Loading pull requests…"
 msgstr "Pull requests laden…"
-
-msgid "Loading recent messages…"
-msgstr "Recente berichten laden…"
 
 msgid "Loading repositories"
 msgstr "Repository's laden"

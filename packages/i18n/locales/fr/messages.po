@@ -12606,9 +12606,6 @@ msgstr "Chargement"
 msgid "Loading and in-flight activity indicators"
 msgstr "Indicateurs de chargement et d'activité en cours"
 
-msgid "Loading automations…"
-msgstr "Chargement des automatisations…"
-
 msgid "Loading changes..."
 msgstr "Chargement des modifications..."
 
@@ -12651,6 +12648,9 @@ msgstr "Chargement de l'issue…"
 msgid "Loading issues…"
 msgstr "Chargement des issues…"
 
+msgid "Loading Linear…"
+msgstr "Chargement de Linear…"
+
 msgid "Loading link preview"
 msgstr "Chargement de l’aperçu du lien"
 
@@ -12666,6 +12666,9 @@ msgstr "Chargement…"
 msgid "Loading OpenProject…"
 msgstr "Chargement d'OpenProject…"
 
+msgid "Loading page…"
+msgstr "Chargement de la page…"
+
 msgid "Loading plans"
 msgstr "Chargement des forfaits"
 
@@ -12680,9 +12683,6 @@ msgstr "Chargement de la pull request…"
 
 msgid "Loading pull requests…"
 msgstr "Chargement des pull requests…"
-
-msgid "Loading recent messages…"
-msgstr "Chargement des derniers messages…"
 
 msgid "Loading repositories"
 msgstr "Chargement des dépôts"
