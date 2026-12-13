@@ -1,5 +1,40 @@
 import { describe, expect, test } from "bun:test";
-import { hasInFlightRowWrite, planExternalSync } from "./useSidebarDnd";
+import {
+	canDropSessionWorkspaceInContainer,
+	hasInFlightRowWrite,
+	planExternalSync,
+	SESSIONS_CONTAINER,
+} from "./useSidebarDnd";
+
+describe("canDropSessionWorkspaceInContainer", () => {
+	test("allows standalone sessions into folders and home, not other repos", () => {
+		const folders = new Set(["folder-1"]);
+		expect(
+			canDropSessionWorkspaceInContainer(
+				SESSIONS_CONTAINER,
+				"folder-1",
+				folders,
+			),
+		).toBe(true);
+		expect(
+			canDropSessionWorkspaceInContainer(
+				SESSIONS_CONTAINER,
+				SESSIONS_CONTAINER,
+				folders,
+			),
+		).toBe(true);
+		expect(
+			canDropSessionWorkspaceInContainer(
+				SESSIONS_CONTAINER,
+				"repo-project",
+				folders,
+			),
+		).toBe(false);
+		expect(
+			canDropSessionWorkspaceInContainer("repo-project", "folder-1", folders),
+		).toBe(false);
+	});
+});
 
 const dropped = new Set(["a", "b"]);
 

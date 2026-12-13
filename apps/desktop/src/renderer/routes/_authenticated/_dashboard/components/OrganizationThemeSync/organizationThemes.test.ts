@@ -3,8 +3,10 @@ import { CLOSO_DEFAULT_PROFILE } from "@superset/shared/organization-profile";
 import { useThemeStore } from "renderer/stores/theme/store";
 import { DEFAULT_THEME_ID } from "shared/themes";
 import {
+	applyThemeMode,
 	buildOrganizationThemes,
 	organizationThemeId,
+	resolveThemeMode,
 	shouldApplyOrganizationPair,
 	syncOrganizationThemes,
 } from "./organizationThemes";
@@ -67,6 +69,22 @@ describe("organizationThemes", () => {
 		expect(state.activeThemeId).toBe("system");
 	});
 
+	test("re-applies Closo when switching back from an unbranded organization", () => {
+		const otherOrg = "22222222-0000-4000-8000-000000000000";
+		syncOrganizationThemes(useThemeStore, ORG, CLOSO_DEFAULT_PROFILE.themes);
+		syncOrganizationThemes(useThemeStore, otherOrg, {});
+		expect(useThemeStore.getState().systemDarkThemeId).toBe("dark");
+
+		expect(
+			syncOrganizationThemes(useThemeStore, ORG, CLOSO_DEFAULT_PROFILE.themes),
+		).toBe(true);
+		const state = useThemeStore.getState();
+		expect(state.systemDarkThemeId).toBe(organizationThemeId(ORG, "dark"));
+		expect(state.systemLightThemeId).toBe(organizationThemeId(ORG, "light"));
+		expect(state.activeThemeId).toBe("system");
+		expect(state.activeTheme?.ui.primary).toBe("#5865f2");
+	});
+
 	test("keeps a manually chosen non-org theme instead of overriding it", () => {
 		useThemeStore.setState({ activeThemeId: "custom-editorial" });
 		syncOrganizationThemes(useThemeStore, ORG, CLOSO_DEFAULT_PROFILE.themes);
@@ -95,5 +113,53 @@ describe("organizationThemes", () => {
 		expect(
 			shouldApplyOrganizationPair({ ...base, activeThemeId: "nord" }),
 		).toBe(false);
+	});
+
+	test("cycles Light, Dark, and Auto within the active Closo pair", () => {
+		syncOrganizationThemes(useThemeStore, ORG, CLOSO_DEFAULT_PROFILE.themes);
+		const lightId = organizationThemeId(ORG, "light");
+		const darkId = organizationThemeId(ORG, "dark");
+
+		applyThemeMode(useThemeStore, "light", ORG);
+		let state = useThemeStore.getState();
+		expect(state.activeThemeId).toBe(lightId);
+		expect(state.activeTheme?.ui.primary).toBe("#5865f2");
+		expect(resolveThemeMode({ activeThemeId: state.activeThemeId })).toBe(
+			"light",
+		);
+
+		applyThemeMode(useThemeStore, "dark", ORG);
+		state = useThemeStore.getState();
+		expect(state.activeThemeId).toBe(darkId);
+		expect(state.systemLightThemeId).toBe(lightId);
+		expect(resolveThemeMode({ activeThemeId: state.activeThemeId })).toBe(
+			"dark",
+		);
+
+		applyThemeMode(useThemeStore, "auto", ORG);
+		state = useThemeStore.getState();
+		expect(state.activeThemeId).toBe("system");
+		expect(state.systemLightThemeId).toBe(lightId);
+		expect(state.systemDarkThemeId).toBe(darkId);
+		expect(resolveThemeMode({ activeThemeId: state.activeThemeId })).toBe(
+			"auto",
+		);
+	});
+
+	test("falls back to built-in light and dark when the organization has no brand theme", () => {
+		syncOrganizationThemes(useThemeStore, ORG, {});
+		applyThemeMode(useThemeStore, "light", ORG);
+		expect(useThemeStore.getState().activeThemeId).toBe("light");
+		applyThemeMode(useThemeStore, "dark", ORG);
+		expect(useThemeStore.getState().activeThemeId).toBe("dark");
+	});
+
+	test("keeps an explicit Light or Dark choice across organization profile refetches", () => {
+		syncOrganizationThemes(useThemeStore, ORG, CLOSO_DEFAULT_PROFILE.themes);
+		applyThemeMode(useThemeStore, "light", ORG);
+		syncOrganizationThemes(useThemeStore, ORG, CLOSO_DEFAULT_PROFILE.themes);
+		expect(useThemeStore.getState().activeThemeId).toBe(
+			organizationThemeId(ORG, "light"),
+		);
 	});
 });

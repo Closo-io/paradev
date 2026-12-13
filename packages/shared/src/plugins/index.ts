@@ -734,10 +734,12 @@ export function desiredPluginMcpServers(
 }
 
 export function pluginConnectorSlug(name: string): string | undefined {
-	const extension = firstPartyManifest(name)?.extensions?.superset as
-		| { connector?: { slug: string } }
-		| undefined;
-	return extension?.connector?.slug;
+	const manifest = firstPartyManifest(name);
+	if (!manifest || !("extensions" in manifest)) return undefined;
+	const superset = manifest.extensions?.superset;
+	if (!superset || !("connector" in superset)) return undefined;
+	const slug = superset.connector?.slug;
+	return typeof slug === "string" ? slug : undefined;
 }
 
 export function getPluginByName(name: string): PluginCatalogEntry | undefined {

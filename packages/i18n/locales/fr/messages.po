@@ -8441,6 +8441,9 @@ msgstr "Déposer pour joindre"
 msgid "Drop to import"
 msgstr "Déposer pour importer"
 
+msgid "Drop to move to project"
+msgstr "Déposez pour déplacer vers le projet"
+
 msgid "Drop to pin"
 msgstr "Déposer pour épingler"
 
@@ -9343,6 +9346,10 @@ msgstr "Échec de la déconnexion. Veuillez réessayer."
 
 msgid "Failed to move automation"
 msgstr "Impossible de déplacer l’automatisation"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to move session to project: {0}"
+msgstr "Impossible de déplacer la session vers le projet : {0}"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
@@ -22724,6 +22731,15 @@ msgstr "Fichier de thème trop volumineux"
 
 msgid "Theme Preview Card"
 msgstr "Theme Preview Card"
+
+msgid "Theme: Auto"
+msgstr "Thème : automatique"
+
+msgid "Theme: Dark"
+msgstr "Thème : sombre"
+
+msgid "Theme: Light"
+msgstr "Thème : clair"
 
 msgid "Themes"
 msgstr "Thèmes"

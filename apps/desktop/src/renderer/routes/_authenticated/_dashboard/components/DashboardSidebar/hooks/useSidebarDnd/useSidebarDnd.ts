@@ -93,6 +93,18 @@ const workspaceIdsOf = (ids: UniqueIdentifier[]): ReadonlySet<string> =>
 export const PINNED_CONTAINER = "pinned";
 export const SESSIONS_CONTAINER = "sessions";
 
+export function canDropSessionWorkspaceInContainer(
+	home: string | null,
+	targetContainer: string,
+	folderProjectIds: ReadonlySet<string>,
+): boolean {
+	return (
+		targetContainer === PINNED_CONTAINER ||
+		targetContainer === home ||
+		(home === SESSIONS_CONTAINER && folderProjectIds.has(targetContainer))
+	);
+}
+
 export const dropZoneId = (container: string) => `${DROP_ZONE}${container}`;
 const parseDropZoneId = (id: UniqueIdentifier): string | null => {
 	const s = String(id);
@@ -423,6 +435,10 @@ interface UseSidebarDndOptions {
 	/** The Sessions lane, shaped like a project's children (rows + folders). */
 	sessionChildren: DashboardSidebarProjectChild[];
 	onReorderProjects: (projectIds: string[]) => void;
+	onMoveSessionToProject?: (
+		workspaceId: string,
+		projectId: string,
+	) => undefined | Promise<unknown>;
 	/**
 	 * True while a filter hides projects: the rendered project list is a
 	 * subset of the manual order, so committing a drop would rewrite tabOrder
@@ -446,6 +462,7 @@ export function useSidebarDnd({
 	pinnedWorkspaces,
 	sessionChildren,
 	onReorderProjects,
+	onMoveSessionToProject,
 	projectDragDisabled = false,
 	childDragDisabled = false,
 }: UseSidebarDndOptions) {
@@ -539,6 +556,15 @@ export function useSidebarDnd({
 
 	const projectIds = useMemo(
 		() => new Set(projects.map((project) => project.id)),
+		[projects],
+	);
+	const folderProjectIds = useMemo(
+		() =>
+			new Set(
+				projects
+					.filter((project) => project.kind === "folder")
+					.map((project) => project.id),
+			),
 		[projects],
 	);
 
@@ -873,7 +899,13 @@ export function useSidebarDnd({
 						const container =
 							parseDropZoneId(candidate.id) ??
 							containerByIdRef.current.get(candidate.id);
-						return container === PINNED_CONTAINER || container === home;
+						return container != null
+							? canDropSessionWorkspaceInContainer(
+									home,
+									container,
+									folderProjectIds,
+								)
+							: false;
 					},
 				);
 
@@ -898,7 +930,7 @@ export function useSidebarDnd({
 
 			return closestCenter(args);
 		},
-		[typeOf, projectIds, workspacesById],
+		[typeOf, projectIds, folderProjectIds, workspacesById],
 	);
 
 	// ── Persistence ──────────────────────────────────────────────────
@@ -951,6 +983,16 @@ export function useSidebarDnd({
 				return;
 			}
 
+			if (folderProjectIds.has(container) && onMoveSessionToProject) {
+				for (const workspaceId of workspaceIds) {
+					if (workspacesById.get(workspaceId)?.projectId !== null) continue;
+					Promise.resolve(onMoveSessionToProject(workspaceId, container)).catch(
+						() => {},
+					);
+				}
+				return;
+			}
+
 			// Dropped outside the Pinned section: clear the pin so the row lands
 			// where the commit below places it instead of snapping back.
 			for (const workspaceId of workspaceIds) {
@@ -962,6 +1004,8 @@ export function useSidebarDnd({
 		},
 		[
 			workspacesById,
+			folderProjectIds,
+			onMoveSessionToProject,
 			reorderPinnedWorkspaces,
 			setWorkspacePinned,
 			commitContainerToDb,

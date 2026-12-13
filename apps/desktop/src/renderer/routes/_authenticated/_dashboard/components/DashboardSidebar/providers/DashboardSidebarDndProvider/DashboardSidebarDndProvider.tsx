@@ -8,6 +8,7 @@ import { type ReactNode, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { DashboardSidebarProjectSection } from "../../components/DashboardSidebarProjectSection";
 import { SidebarDragOverlay } from "../../components/SidebarDragOverlay";
+import { useMoveSessionToProject } from "../../hooks/useMoveSessionToProject";
 import {
 	SidebarDndContextProvider,
 	useSidebarDnd,
@@ -57,6 +58,7 @@ export function DashboardSidebarDndProvider({
 	isChildDragDisabled = false,
 	children,
 }: DashboardSidebarDndProviderProps) {
+	const moveSessionToProject = useMoveSessionToProject();
 	const {
 		sensors,
 		measuring,
@@ -70,6 +72,7 @@ export function DashboardSidebarDndProvider({
 		pinnedWorkspaces,
 		sessionChildren,
 		onReorderProjects,
+		onMoveSessionToProject: moveSessionToProject,
 		projectDragDisabled: isProjectDragDisabled,
 		childDragDisabled: isChildDragDisabled,
 	});

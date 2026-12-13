@@ -8,6 +8,7 @@ import {
 	members,
 	organizationProfiles,
 	organizations,
+	subscriptions,
 	taskSequences,
 	teamMembers,
 	teams,
@@ -33,12 +34,14 @@ import { CLOSO_DEFAULT_PROFILE } from "@superset/shared/organization-profile";
 import { TRPCError, type TRPCRouterRecord } from "@trpc/server";
 import { and, desc, eq, inArray, isNull, ne, sql } from "drizzle-orm";
 import { z } from "zod";
+import { env } from "../../env";
 import { withAuthUserErrors } from "../../lib/auth-user-error";
 import { isMember, organizationOrFirst } from "../../lib/cloud-guards";
 import { userConnection } from "../../lib/connectors";
 import { generateImagePathname, uploadImage } from "../../lib/upload";
 import { personProcedure, publicProcedure, userError } from "../../trpc";
 import { verifyOrgAdmin, verifyOrgMembership } from "../integration/utils";
+import { seedProfileForOrganization } from "../organization-profile/organization-profile";
 import { requireActiveOrgMembership } from "../utils/active-org";
 import { organizationMembersRouter } from "./members";
 
@@ -806,15 +809,30 @@ export const organizationRouter = {
 		const existingMemberships = await db
 			.select({
 				organizationId: members.organizationId,
+				name: organizations.name,
 				slug: organizations.slug,
 			})
 			.from(members)
 			.innerJoin(organizations, eq(organizations.id, members.organizationId))
 			.where(eq(members.userId, userId));
-		const existingSlugs = new Set(existingMemberships.map((row) => row.slug));
+		const existingBySlug = new Map(
+			existingMemberships.map((row) => [row.slug, row]),
+		);
 
 		for (const seed of DEFAULT_COMPANY_SEEDS) {
-			if (existingSlugs.has(seed.slug)) continue;
+			const existing = existingBySlug.get(seed.slug);
+			if (existing) {
+				if (
+					existing.name !== seed.name &&
+					seed.legacyNames?.includes(existing.name)
+				) {
+					await db
+						.update(organizations)
+						.set({ name: seed.name })
+						.where(eq(organizations.id, existing.organizationId));
+				}
+				continue;
+			}
 			const taken = await db.query.organizations.findFirst({
 				where: eq(organizations.slug, seed.slug),
 				columns: { id: true },
@@ -834,10 +852,20 @@ export const organizationRouter = {
 				userId,
 				role: "owner",
 			});
-			if (seed.useClosoTheme) {
+			if (env.NODE_ENV === "development") {
+				await db.insert(subscriptions).values({
+					plan: "pro",
+					referenceId: created.id,
+					status: "active",
+				});
+			}
+			const seedProfile = seed.grayTheme
+				? null
+				: seedProfileForOrganization(seed.slug);
+			if (seedProfile) {
 				await db.insert(organizationProfiles).values({
 					organizationId: created.id,
-					...CLOSO_DEFAULT_PROFILE,
+					...seedProfile,
 					updatedByUserId: userId,
 				});
 			} else if (

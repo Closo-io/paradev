@@ -8441,6 +8441,9 @@ msgstr "Přetažením přiložíte"
 msgid "Drop to import"
 msgstr "Přetažením naimportujete"
 
+msgid "Drop to move to project"
+msgstr "Přetáhnutím přesunete do projektu"
+
 msgid "Drop to pin"
 msgstr "Přetažením připnete"
 
@@ -9343,6 +9346,10 @@ msgstr "Nepodařilo se odhlásit. Zkuste to prosím znovu."
 
 msgid "Failed to move automation"
 msgstr "Automatizaci se nepodařilo přesunout"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to move session to project: {0}"
+msgstr "Nepodařilo se přesunout relaci do projektu: {0}"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
@@ -22724,6 +22731,15 @@ msgstr "Soubor motivu je příliš velký"
 
 msgid "Theme Preview Card"
 msgstr "Karta náhledu motivu"
+
+msgid "Theme: Auto"
+msgstr "Motiv: automaticky"
+
+msgid "Theme: Dark"
+msgstr "Motiv: tmavý"
+
+msgid "Theme: Light"
+msgstr "Motiv: světlý"
 
 msgid "Themes"
 msgstr "Motivy"

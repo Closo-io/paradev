@@ -8441,6 +8441,9 @@ msgstr "Zum Anhängen ablegen"
 msgid "Drop to import"
 msgstr "Zum Importieren ablegen"
 
+msgid "Drop to move to project"
+msgstr "Zum Verschieben in Projekt ablegen"
+
 msgid "Drop to pin"
 msgstr "Zum Anheften ablegen"
 
@@ -9343,6 +9346,10 @@ msgstr "Abmelden fehlgeschlagen. Bitte versuche es erneut."
 
 msgid "Failed to move automation"
 msgstr "Automatisierung konnte nicht verschoben werden"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to move session to project: {0}"
+msgstr "Sitzung konnte nicht in Projekt verschoben werden: {0}"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
@@ -22724,6 +22731,15 @@ msgstr "Theme-Datei zu groß"
 
 msgid "Theme Preview Card"
 msgstr "Theme Preview Card"
+
+msgid "Theme: Auto"
+msgstr "Design: Automatisch"
+
+msgid "Theme: Dark"
+msgstr "Design: Dunkel"
+
+msgid "Theme: Light"
+msgstr "Design: Hell"
 
 msgid "Themes"
 msgstr "Themes"

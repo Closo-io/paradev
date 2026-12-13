@@ -72,10 +72,17 @@ export function TitleBar() {
 				.catch((error: unknown) => {
 					console.warn("[TitleBar] window controls overlay not updated", error);
 				});
-		setTitleBarOverlayColor((ui) =>
-			shellFrameColor(ui.background, ui.foreground),
+		const themedFrame = getComputedStyle(document.documentElement)
+			.getPropertyValue("--shell-frame")
+			.trim();
+		setTitleBarOverlayColor(
+			(ui) => themedFrame || shellFrameColor(ui.background, ui.foreground),
 		);
-		setOverlay(shellFrameColor(background, foreground), foreground, ROW_HEIGHT);
+		setOverlay(
+			themedFrame || shellFrameColor(background, foreground),
+			foreground,
+			ROW_HEIGHT,
+		);
 		return () => {
 			setTitleBarOverlayColor(null);
 			setOverlay(background, foreground, TITLE_BAR_OVERLAY_HEIGHT);

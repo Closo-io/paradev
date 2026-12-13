@@ -13,6 +13,7 @@ import { useRunAfterMenuClose } from "@superset/ui/hooks/use-run-after-menu-clos
 import {
 	LuArrowUp,
 	LuCpu,
+	LuFolderInput,
 	LuFolderPlus,
 	LuFolderSymlink,
 } from "react-icons/lu";
@@ -23,12 +24,49 @@ import {
 	WorkspaceMenuItems,
 	type WorkspaceMenuState,
 } from "renderer/routes/_authenticated/_dashboard/components/WorkspaceMenuItems";
+import { useSessionProjects } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionProjects";
 import type {
 	MovableWorkspace,
 	WorkspaceMoveDirection,
 } from "renderer/routes/_authenticated/_dashboard/hooks/useWorkspaceMoveDirections";
+import { useMoveSessionToProject } from "../../../../hooks/useMoveSessionToProject";
 import { useDashboardSidebarHoverActions } from "../../../../providers/DashboardSidebarHoverProvider";
 import { MoveToGroupItems } from "./components/MoveToGroupItems";
+
+function MoveToSessionProjectItems({
+	workspaceId,
+	runAfterClose,
+}: {
+	workspaceId: string;
+	runAfterClose: (action: () => void) => void;
+}) {
+	const projectsQuery = useSessionProjects();
+	const moveToProject = useMoveSessionToProject();
+	const projects = projectsQuery.data ?? [];
+	if (projects.length === 0) return null;
+	return (
+		<ContextMenuSub>
+			<ContextMenuSubTrigger>
+				<LuFolderInput className="size-4 mr-2" />
+				<Trans>Move to project</Trans>
+			</ContextMenuSubTrigger>
+			<ContextMenuSubContent>
+				{projects.map((project) => (
+					<ContextMenuItem
+						key={project.id}
+						onSelect={() =>
+							runAfterClose(() => {
+								void moveToProject(workspaceId, project.id);
+							})
+						}
+					>
+						{project.name}
+					</ContextMenuItem>
+				))}
+			</ContextMenuSubContent>
+		</ContextMenuSub>
+	);
+}
 
 interface DashboardSidebarWorkspaceContextMenuProps
 	extends Omit<WorkspaceMenuState, "isCloudWorkspace">,
@@ -138,24 +176,38 @@ export function DashboardSidebarWorkspaceContextMenu({
 						</>
 					}
 					afterMoveItems={
-						isCloudWorkspace && (
+						(isLocalWorkspace && projectId === null && !isPinned) ||
+						isCloudWorkspace ? (
 							<>
-								<ContextMenuSeparator />
-								<ContextMenuSub>
-									<ContextMenuSubTrigger>
-										<LuCpu className="size-4 mr-2" />
-										<Trans>Machine size</Trans>
-									</ContextMenuSubTrigger>
-									<ContextMenuSubContent className="min-w-64">
-										<MachineSizeMenuItems
+								{isLocalWorkspace && projectId === null && !isPinned && (
+									<>
+										<ContextMenuSeparator />
+										<MoveToSessionProjectItems
 											workspaceId={workspaceId}
-											menu="context"
 											runAfterClose={runAfterClose}
 										/>
-									</ContextMenuSubContent>
-								</ContextMenuSub>
+									</>
+								)}
+								{isCloudWorkspace && (
+									<>
+										<ContextMenuSeparator />
+										<ContextMenuSub>
+											<ContextMenuSubTrigger>
+												<LuCpu className="size-4 mr-2" />
+												<Trans>Machine size</Trans>
+											</ContextMenuSubTrigger>
+											<ContextMenuSubContent className="min-w-64">
+												<MachineSizeMenuItems
+													workspaceId={workspaceId}
+													menu="context"
+													runAfterClose={runAfterClose}
+												/>
+											</ContextMenuSubContent>
+										</ContextMenuSub>
+									</>
+								)}
 							</>
-						)
+						) : null
 					}
 				/>
 			</ContextMenuContent>

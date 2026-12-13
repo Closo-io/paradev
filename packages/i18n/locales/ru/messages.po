@@ -8441,6 +8441,9 @@ msgstr "Перетащите, чтобы прикрепить"
 msgid "Drop to import"
 msgstr "Перетащите, чтобы импортировать"
 
+msgid "Drop to move to project"
+msgstr "Отпустите, чтобы переместить в проект"
+
 msgid "Drop to pin"
 msgstr "Перетащите, чтобы закрепить"
 
@@ -9343,6 +9346,10 @@ msgstr "Не удалось выйти. Попробуйте ещё раз."
 
 msgid "Failed to move automation"
 msgstr "Не удалось переместить автоматизацию"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to move session to project: {0}"
+msgstr "Не удалось переместить сессию в проект: {0}"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
@@ -22724,6 +22731,15 @@ msgstr "Файл темы слишком большой"
 
 msgid "Theme Preview Card"
 msgstr "Карточка предпросмотра темы"
+
+msgid "Theme: Auto"
+msgstr "Тема: как в системе"
+
+msgid "Theme: Dark"
+msgstr "Тема: тёмная"
+
+msgid "Theme: Light"
+msgstr "Тема: светлая"
 
 msgid "Themes"
 msgstr "Темы"

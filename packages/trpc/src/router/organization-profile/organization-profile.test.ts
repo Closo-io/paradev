@@ -2,7 +2,11 @@ import { beforeEach, describe, expect, test } from "bun:test";
 import { db } from "@superset/db/client";
 import { organizationProfiles } from "@superset/db/schema";
 import * as dbUtils from "@superset/db/utils";
-import { CLOSO_DEFAULT_PROFILE } from "@superset/shared/organization-profile";
+import {
+	APPZ_DEFAULT_PROFILE,
+	CLOSO_DEFAULT_PROFILE,
+	INTEGRA_DEFAULT_PROFILE,
+} from "@superset/shared/organization-profile";
 import { stub } from "../../../test/stub";
 import * as realtime from "../../lib/realtime";
 
@@ -78,6 +82,17 @@ describe("organizationProfile", () => {
 		const result = await callerFor().organizationProfile.get();
 		expect(result.profile).toEqual(CLOSO_DEFAULT_PROFILE);
 		expect(result.profile?.tabs[0]?.id).toBe("atlas");
+	});
+
+	test("serves the Appz and Integra seeds for default company slugs", async () => {
+		slug = "allpaypayz";
+		expect((await callerFor().organizationProfile.get()).profile).toEqual(
+			APPZ_DEFAULT_PROFILE,
+		);
+		slug = "ai-integra";
+		expect((await callerFor().organizationProfile.get()).profile).toEqual(
+			INTEGRA_DEFAULT_PROFILE,
+		);
 	});
 
 	test("a member cannot update the profile", async () => {

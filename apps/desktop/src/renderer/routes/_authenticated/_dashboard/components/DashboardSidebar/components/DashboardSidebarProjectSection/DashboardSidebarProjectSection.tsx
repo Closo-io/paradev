@@ -197,6 +197,7 @@ export function DashboardSidebarProjectSection({
 				<DashboardSidebarExpandedProjectContent
 					containerId={project.id}
 					projectId={project.id}
+					isFolder={isFolder}
 					workspaceShortcutLabels={workspaceShortcutLabels}
 					onWorkspaceHover={onWorkspaceHover}
 					onDeleteSection={deleteSection}
