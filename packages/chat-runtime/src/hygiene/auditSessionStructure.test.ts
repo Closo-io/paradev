@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import type { ChatSessionRow } from "../db";
 import {
 	auditSessionStructure,
+	isMapRootTitle,
 	parseProjectMap,
 } from "./auditSessionStructure";
 
@@ -172,6 +173,96 @@ describe("auditSessionStructure", () => {
 		expect(proposals.find((p) => p.sessionId === "stub")).toMatchObject({
 			action: "archive",
 			risk: "safe",
+		});
+	});
+
+	test("parses the real Closo markdown table into 13 projects with repositories", () => {
+		const table = `
+| Сессия | За что отвечает | Код и файлы | id |
+|---|---|---|---|
+| closo: Серверы и релизы | Серверы и контейнеры, сервер выкладок, релизы dev → прод, доступы и SSO | \`infra-kb\`, \`closo-monitoring\` | \`local_126c\` |
+| closo: Продукт и MCP | Агент и кабинет, бэкенд и ML, MCP, Temporal | \`closo-app-backend\`, \`closo-app-frontend\` | \`local_2d79\` |
+| closo: Сайт и дизайн | closo.io и CMS, дизайн-система, редизайн | \`closo-marketing-frontend\`, репозиторий дизайн-системы | \`local_231f\` |
+| closo: Языки и переводы | Грузинский и другие языки во всех сервисах, реестр языков | реестр \`locales.json\`, i18n в репозиториях | \`local_e970\` |
+| closo: Маркетинг | Аудитория, реклама, SEO, соцсети | \`marketing-research\`, SMM-планнер | \`local_62a6\` |
+| closo: Платежи | Платёжные провайдеры, заявки и переписка с ними | \`legal-works\`, тексты заявок | \`local_d856\` |
+| closo: Клиенты и поддержка | Деск support.closo.io, запросы клиентов | helpdesk-vm, админка | \`local_9906\` |
+| closo: Leads и Insights | leads.closo.io и insights.closo.io | leads-vm | \`local_4687\` |
+| closo: Тесты и качество | Автотесты, qa.closo.io | \`closo-qa\` | \`local_651c\` |
+| closo: Юрлицо и бренд | Товарный знак, LLC в Грузии | документы по знаку и LLC | \`local_ac63\` |
+| closo: Атлас и ClickUp | Атлас компании, задачи ClickUp | Атлас, \`clickup-reorg\` | \`local_0d30\` |
+| closo: Протокол KNIT | Помощник на сайте | \`closo-assistant\` | \`local_cd82\` |
+| closo: Карта сессий | Порядок в сессиях | Этот раздел | \`local_2b20\` |
+`;
+		const entries = parseProjectMap(table);
+		expect(entries).toHaveLength(13);
+		expect(isMapRootTitle("closo: Серверы и релизы", entries)).toBe(true);
+		expect(isMapRootTitle("closo: Другая задача", entries)).toBe(false);
+		const payments = entries.find((e) => e.label === "closo: Платежи");
+		expect(payments?.repositories).toEqual(["legal-works"]);
+		expect(payments?.keywords).not.toContain("которые");
+		const languages = entries.find(
+			(e) => e.label === "closo: Языки и переводы",
+		);
+		expect(languages?.repositories).not.toContain("locales.json");
+		expect(languages?.repositories).not.toContain("i18n");
+		const mapRoot = entries.find((e) => e.label === "closo: Карта сессий");
+		expect(mapRoot?.repositories).toEqual([]);
+	});
+
+	test("reparents a root with legal-works under closo: Платежи and never moves map roots", () => {
+		const table = `
+| Сессия | За что отвечает | Код и файлы | id |
+|---|---|---|---|
+| closo: Серверы и релизы | Серверы и выкладка | \`infra-kb\` | \`local_1\` |
+| closo: Платежи | Платёжные провайдеры | \`legal-works\` | \`local_2\` |
+`;
+		const proposals = auditSessionStructure({
+			projectId: "project-1",
+			rules: { mapMarkdown: table },
+			sessions: [
+				row("infra", { title: "closo: Серверы и релизы" }),
+				row("payments", { title: "closo: Платежи" }),
+				row("loose-legal", {
+					title: "Проверка договора",
+					repositoryPaths: ["/Users/u/legal-works"],
+				}),
+			],
+		});
+		expect(proposals.find((p) => p.sessionId === "loose-legal")).toMatchObject({
+			action: "reparent",
+			suggestedParentId: "payments",
+			risk: "safe",
+			reasonCode: "reparent_map_repo",
+		});
+		expect(
+			proposals.some(
+				(p) => p.sessionId === "payments" && p.action === "reparent",
+			),
+		).toBe(false);
+		expect(
+			proposals.some((p) => p.sessionId === "infra" && p.action === "reparent"),
+		).toBe(false);
+	});
+
+	test("ignores customTitle and titles up to 60 chars, and marks longer titles needs_approval", () => {
+		const proposals = auditSessionStructure({
+			projectId: "project-1",
+			sessions: [
+				row("custom-52", {
+					title: "x".repeat(80),
+					customTitle: "К".repeat(52),
+				}),
+				row("plain-52", { title: "З".repeat(52) }),
+				row("plain-80", { title: "Я".repeat(80) }),
+			],
+		});
+		expect(proposals.some((p) => p.sessionId === "custom-52")).toBe(false);
+		expect(proposals.some((p) => p.sessionId === "plain-52")).toBe(false);
+		expect(proposals.find((p) => p.sessionId === "plain-80")).toMatchObject({
+			action: "rename",
+			risk: "needs_approval",
+			reasonCode: "shorten_title",
 		});
 	});
 });

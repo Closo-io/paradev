@@ -6,7 +6,10 @@ import { Button } from "@superset/ui/button";
 import { toast } from "@superset/ui/sonner";
 import { cn } from "@superset/ui/utils";
 import { Archive, FolderInput, Pencil, Undo2 } from "lucide-react";
-import { useSessionHygieneActions } from "renderer/hooks/useSessionHygiene";
+import {
+	formatHygieneReason,
+	useSessionHygieneActions,
+} from "renderer/hooks/useSessionHygiene";
 
 export type HygieneChangeItem = {
 	id: string;
@@ -14,6 +17,8 @@ export type HygieneChangeItem = {
 	sessionTitleSnapshot: string | null;
 	action: "rename" | "reparent" | "archive" | "unarchive";
 	reason: string;
+	reasonCode?: string | null;
+	reasonParamsJson?: string | null;
 	beforeJson: string;
 	afterJson: string;
 	undoneAt: number | null;
@@ -117,7 +122,7 @@ export function SessionHygieneChangesList({
 							) : null}
 						</div>
 						<p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">
-							{item.reason}
+							{formatHygieneReason(item)}
 						</p>
 					</div>
 					{item.undoneAt === null ? (

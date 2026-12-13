@@ -23,25 +23,47 @@ const rulesPatchSchema = z.object({
 });
 export type SessionRulesPatch = z.infer<typeof rulesPatchSchema>;
 
-function extractSessionMapFromClaudeMd(markdown: string): string {
+function extractSessionMapFromClaudeMd(
+	markdown: string,
+	preferredBusiness?: string,
+): string {
 	const lines = markdown.split(/\r?\n/);
-	const start = lines.findIndex((line) =>
-		/^#{1,4}\s+.*(карта\s+сесси|session\s+map|дерево\s+сесси|иерархи[яи]\s+сесси)/i.test(
-			line.trim(),
-		),
-	);
+	const starts: number[] = [];
+	for (let index = 0; index < lines.length; index++) {
+		const line = lines[index] ?? "";
+		if (
+			/^#{1,4}\s+.*(карта\s+сесси|session\s+map|дерево\s+сесси|иерархи[яи]\s+сесси)/i.test(
+				line.trim(),
+			)
+		) {
+			starts.push(index);
+		}
+	}
+	if (starts.length === 0) return "";
+	const preferred = preferredBusiness?.trim().toLowerCase();
+	const start =
+		(preferred
+			? starts.find((index) =>
+					(lines[index] ?? "").toLowerCase().includes(preferred),
+				)
+			: undefined) ??
+		starts[0] ??
+		-1;
 	if (start === -1) return "";
 	const collected: string[] = [];
 	for (let index = start + 1; index < lines.length; index++) {
 		const line = lines[index] ?? "";
 		if (/^#{1,3}\s+/.test(line)) break;
 		collected.push(line);
-		if (collected.length > 120) break;
+		if (collected.length > 150) break;
 	}
 	return collected.join("\n").trim();
 }
 
-function readProjectClaudeMap(projectPath: string): string {
+function readProjectClaudeMap(
+	projectPath: string,
+	preferredBusiness?: string,
+): string {
 	for (const relative of ["CLAUDE.md", ".claude/CLAUDE.md"]) {
 		const candidate = join(projectPath, relative);
 		try {
@@ -52,6 +74,7 @@ function readProjectClaudeMap(projectPath: string): string {
 				continue;
 			const section = extractSessionMapFromClaudeMd(
 				readFileSync(candidate, "utf-8"),
+				preferredBusiness,
 			);
 			if (section) return section;
 		} catch {}
@@ -86,7 +109,10 @@ export function getSessionRules(ctx: HostServiceContext, projectId: string) {
 	if (stored) return { ...stored, isDefault: false };
 
 	const roots = requireChatRuntime(ctx)
-		.db.select({ title: chatSessionsLocal.title })
+		.db.select({
+			title: chatSessionsLocal.title,
+			customTitle: chatSessionsLocal.customTitle,
+		})
 		.from(chatSessionsLocal)
 		.where(
 			and(
@@ -94,29 +120,36 @@ export function getSessionRules(ctx: HostServiceContext, projectId: string) {
 				isNull(chatSessionsLocal.parentSessionId),
 				ne(chatSessionsLocal.relationType, "archive"),
 				ne(chatSessionsLocal.sessionKind, "agent_run"),
+				ne(chatSessionsLocal.sessionKind, "project_lead"),
+				eq(chatSessionsLocal.closedByUser, false),
 			),
 		)
 		.orderBy(asc(chatSessionsLocal.updatedAt))
 		.all();
-	const labels = [
-		...new Set(
-			roots
-				.map((row) => row.title?.split(":")[0]?.trim())
-				.filter((label): label is string =>
-					Boolean(label && label.length <= 40),
-				),
-		),
-	];
+	const titles = roots
+		.map((row) => (row.customTitle ?? row.title)?.trim())
+		.filter((title): title is string => Boolean(title));
+	const prefixCounts = new Map<string, number>();
+	for (const title of titles) {
+		const match = title.match(/^([^:\s][^:]{0,23}):/);
+		const prefix = match?.[1]?.trim();
+		if (prefix) prefixCounts.set(prefix, (prefixCounts.get(prefix) ?? 0) + 1);
+	}
+	const businessPrefix =
+		[...prefixCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
 	const repoNote = project.repositoryPaths.length
 		? ` (repos: ${project.repositoryPaths.map((path) => path.split("/").at(-1)).join(", ")})`
 		: "";
-	const generatedMap = labels
-		.map((label) => `- ${label}: ${repoNote}`)
+	const generatedMap = titles
+		.map((title) => `- ${title}${repoNote}`)
 		.join("\n");
-	const claudeMap = readProjectClaudeMap(project.path);
+	const claudeMap = readProjectClaudeMap(
+		project.path,
+		businessPrefix || project.name,
+	);
 	return {
 		projectId,
-		businessPrefix: "",
+		businessPrefix,
 		mapMarkdown: claudeMap || generatedMap,
 		customInstructions: "",
 		autoFixMode: "auto_safe" as SessionAutoFixMode,

@@ -8780,6 +8780,9 @@ msgstr "Puste polecenie"
 msgid "Empty project"
 msgstr "Pusty projekt"
 
+msgid "Empty test or technical stub without messages or children"
+msgstr "Pusty szkic testowy lub techniczny bez wiadomości i podsesji"
+
 msgid "Emulator"
 msgstr "Emulator"
 
@@ -10533,6 +10536,9 @@ msgstr "Nadaj mu nazwę i powiedz, do czego służy."
 
 msgid "Give me an example"
 msgstr "Podaj przykład"
+
+msgid "Give the session a clear title from its first task"
+msgstr "Nadaj sesji czytelny tytuł na podstawie pierwszego zadania"
 
 msgid "Give your key a descriptive name to remember where it's used."
 msgstr "Nadaj kluczowi opisową nazwę, aby pamiętać, gdzie jest używany."
@@ -13057,6 +13063,12 @@ msgstr "Zachowaj istniejące wzorce"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Dopasuj skróty do oznaczeń na klawiaturze (np. ⌘Z zawsze zadziała na klawiszu opisanym „Z” — fizycznie KeyY na QWERTZ). Gdy wyłączone, skróty są przypisane do pozycji fizycznych klawiszy i ignorują bieżące źródło wprowadzania."
 
+msgid "Matches top-level project {mapLabel} by keywords"
+msgstr "Pasuje do projektu najwyższego poziomu {mapLabel} po słowach kluczowych"
+
+msgid "Matches top-level project {mapLabel} by repository"
+msgstr "Pasuje do projektu najwyższego poziomu {mapLabel} po repozytorium"
+
 msgid "Max"
 msgstr "Maks."
 
@@ -13714,6 +13726,9 @@ msgstr "Nerd Fonts"
 
 msgid "Nest under session"
 msgstr "Zagnieźdź pod sesją"
+
+msgid "Nesting exceeds {maxDepth} levels; lift under {targetTitle}"
+msgstr "Zagnieżdżenie przekracza {maxDepth} poziomy; podnieś pod {targetTitle}"
 
 msgid "Network"
 msgstr "Sieć"
@@ -16446,6 +16461,12 @@ msgstr "Katalog nadrzędny"
 msgid "Parent directory on {hostName}"
 msgstr "Katalog nadrzędny na {hostName}"
 
+msgid "Parent is archived or missing; move under {targetTitle}"
+msgstr "Rodzic jest zarchiwizowany lub brak go; przenieś pod {targetTitle}"
+
+msgid "Parent is archived or missing; promote to root"
+msgstr "Rodzic jest zarchiwizowany lub brak go; promuj do katalogu głównego"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "Po części zapis, po części zakład. Dwa pierwsze punkty już się dzieją. Reszta jest opisana na tyle konkretnie, że da się w niej pomylić."
 
@@ -18419,6 +18440,9 @@ msgstr "Zastąp wszystkie"
 
 msgid "Replace custom audio"
 msgstr "Zamień własny dźwięk"
+
+msgid "Replace raw or placeholder title"
+msgstr "Zastąp surowy lub tymczasowy tytuł"
 
 msgid "Replace this agent's launch settings with the current bundled configuration."
 msgstr "Zastąp ustawienia uruchamiania tego agenta bieżącą konfiguracją dołączoną do aplikacji."
@@ -20495,6 +20519,9 @@ msgstr "Krótkie omówienia"
 
 msgid "Shortcut already in use"
 msgstr "Skrót jest już używany"
+
+msgid "Shorten title to {maxTitleLength} characters"
+msgstr "Skróć tytuł do {maxTitleLength} znaków"
 
 msgid "Show"
 msgstr "Pokaż"

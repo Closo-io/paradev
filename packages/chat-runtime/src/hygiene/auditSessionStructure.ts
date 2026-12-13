@@ -5,9 +5,27 @@ import {
 } from "../projection/sessionCanonicalization";
 
 export const DEFAULT_MAX_SESSION_TITLE_LENGTH = 45;
+export const DEFAULT_SHORTEN_TITLE_THRESHOLD = 60;
 export const DEFAULT_MAX_SESSION_DEPTH = 3;
 
 export type SessionAuditRisk = "safe" | "needs_approval";
+
+export type SessionAuditReasonCode =
+	| "archive_empty_stub"
+	| "reparent_orphan"
+	| "lift_depth"
+	| "reparent_map_repo"
+	| "reparent_map_keyword"
+	| "rename_placeholder"
+	| "rename_untitled"
+	| "shorten_title";
+
+export type SessionAuditReasonParams = {
+	targetTitle?: string;
+	maxTitleLength?: number;
+	maxDepth?: number;
+	mapLabel?: string;
+};
 
 export type SessionAuditProposal = {
 	sessionId: string;
@@ -17,6 +35,8 @@ export type SessionAuditProposal = {
 	currentParentId?: string | null;
 	suggestedParentId?: string | null;
 	reason: string;
+	reasonCode: SessionAuditReasonCode;
+	reasonParams?: SessionAuditReasonParams;
 	confidence: number;
 	risk: SessionAuditRisk;
 };
@@ -31,6 +51,54 @@ const UUID_TITLE_PATTERN =
 	/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const TEST_TITLE_PATTERN = /^(тест|test|test chat|новый чат|new chat)$/i;
 
+const MAP_KEYWORD_STOP_WORDS = new Set([
+	"которые",
+	"которая",
+	"который",
+	"которое",
+	"сервисах",
+	"сервисы",
+	"другие",
+	"других",
+	"этот",
+	"эта",
+	"это",
+	"раздел",
+	"всех",
+	"всего",
+	"только",
+	"работа",
+	"работы",
+	"материалы",
+	"документы",
+	"роадмап",
+	"which",
+	"that",
+	"with",
+	"from",
+	"this",
+	"other",
+	"others",
+	"services",
+	"service",
+	"tasks",
+	"materials",
+	"roadmap",
+]);
+
+const NON_REPO_TOKENS = new Set([
+	"i18n",
+	"l10n",
+	"locales",
+	"repos",
+	"repo",
+	"this",
+	"section",
+]);
+
+const FILE_EXTENSION_PATTERN =
+	/\.(?:md|markdown|json|ya?ml|toml|ts|tsx|js|jsx|mjs|cjs|py|sql|txt|csv|xml|html|css|sh|env|lock)$/i;
+
 export function isUnhelpfulSessionTitle(
 	title: string | null | undefined,
 ): boolean {
@@ -43,9 +111,81 @@ export function isUnhelpfulSessionTitle(
 	);
 }
 
+function extractKeywords(text: string): string[] {
+	return [
+		...new Set(
+			text
+				.toLowerCase()
+				.split(/[^\p{L}\p{N}_-]+/u)
+				.map((word) => word.trim())
+				.filter(
+					(word) => word.length >= 4 && !MAP_KEYWORD_STOP_WORDS.has(word),
+				),
+		),
+	];
+}
+
+function extractRepositories(text: string): string[] {
+	const backticked = [...text.matchAll(/`([^`]+)`/g)].map(
+		(match) => match[1] ?? "",
+	);
+	const candidates = [
+		...backticked,
+		...text.replace(/`[^`]+`/g, " ").split(/[\s,;()]+/),
+	];
+	const repos: string[] = [];
+	for (const raw of candidates) {
+		let token = raw.trim().replace(/^["'*]+|["'*]+$/g, "");
+		if (!token || FILE_EXTENSION_PATTERN.test(token)) continue;
+		if (token.includes("/")) token = token.split("/")[0] ?? token;
+		const normalized = token.toLowerCase();
+		if (
+			!/^[a-z0-9][a-z0-9._-]*$/.test(normalized) ||
+			!/[a-z]/.test(normalized) ||
+			NON_REPO_TOKENS.has(normalized)
+		) {
+			continue;
+		}
+		repos.push(normalized);
+	}
+	return [...new Set(repos)];
+}
+
+function parseTableRow(rawLine: string): string[] | null {
+	const trimmed = rawLine.trim();
+	if (!trimmed.startsWith("|") || !trimmed.endsWith("|")) return null;
+	if (/^\|[\s\-:|]+\|$/.test(trimmed)) return null;
+	return trimmed
+		.slice(1, -1)
+		.split("|")
+		.map((cell) => cell.trim());
+}
+
 export function parseProjectMap(markdown: string): ProjectMapEntry[] {
 	const entries: ProjectMapEntry[] = [];
+	const seenLabels = new Set<string>();
+	const pushEntry = (entry: ProjectMapEntry) => {
+		const key = entry.label.trim().toLowerCase();
+		if (!key || seenLabels.has(key)) return;
+		seenLabels.add(key);
+		entries.push(entry);
+	};
+
 	for (const rawLine of markdown.split(/\r?\n/)) {
+		const cells = parseTableRow(rawLine);
+		if (cells) {
+			const [rawLabel = "", scope = "", code = ""] = cells;
+			if (/^(сессия|session|название|name)$/i.test(rawLabel)) continue;
+			const label = rawLabel.replace(/\*\*/g, "").replace(/`/g, "").trim();
+			if (!label || label.length > 80 || cells.length < 2) continue;
+			pushEntry({
+				label,
+				keywords: extractKeywords(scope),
+				repositories: extractRepositories(code),
+			});
+			continue;
+		}
+
 		const bullet = rawLine.trim().match(/^[-*]\s+(.+)$/);
 		if (!bullet) continue;
 		const content = (bullet[1] ?? "")
@@ -55,24 +195,17 @@ export function parseProjectMap(markdown: string): ProjectMapEntry[] {
 		const colon = content.indexOf(":");
 		if (colon <= 0) continue;
 		const label = content.slice(0, colon).trim();
-		if (!label || label.length > 40) continue;
+		if (!label || label.length > 80) continue;
 		const rest = content.slice(colon + 1);
 		const repoMatch = rest.match(/repos?(?:itories)?\s*:\s*([^;)]+)/i);
 		const repositories = repoMatch
-			? (repoMatch[1] ?? "")
-					.split(/[,\s]+/)
-					.map((repo) => repo.trim().toLowerCase())
-					.filter(Boolean)
+			? extractRepositories(repoMatch[1] ?? "")
 			: [];
-		const keywords = rest
-			.replace(/repos?(?:itories)?\s*:[^;)]+/gi, " ")
-			.split(/[\s,;.()/:]+/)
-			.map((word) => word.trim().toLowerCase())
-			.filter((word) => word.length >= 4);
-		entries.push({
+		const scope = rest.replace(/repos?(?:itories)?\s*:[^;)]+/gi, " ");
+		pushEntry({
 			label,
-			keywords: [...new Set(keywords)],
-			repositories: [...new Set(repositories)],
+			keywords: extractKeywords(scope),
+			repositories,
 		});
 	}
 	return entries;
@@ -126,15 +259,19 @@ export function deriveSessionTitle(
 	return shortenSessionTitle(candidate) ?? candidate;
 }
 
-function isMapRootTitle(
-	title: string | null,
+export function isMapRootTitle(
+	title: string | null | undefined,
 	entries: readonly ProjectMapEntry[],
 ): boolean {
-	if (!title) return false;
-	const prefix = title.split(":")[0]?.trim().toLowerCase();
-	return Boolean(
-		prefix && entries.some((entry) => entry.label.toLowerCase() === prefix),
-	);
+	const normalized = title?.trim().toLowerCase();
+	if (!normalized) return false;
+	return entries.some((entry) => {
+		const label = entry.label.trim().toLowerCase();
+		return (
+			label === normalized ||
+			(!label.includes(":") && normalized.startsWith(`${label}:`))
+		);
+	});
 }
 
 function matchMapEntry(
@@ -177,6 +314,7 @@ export function auditSessionStructure(input: {
 	};
 	leadSessionId?: string | null;
 	maxTitleLength?: number;
+	shortenThreshold?: number;
 	maxDepth?: number;
 	firstMessageOf?: (row: ChatSessionRow) => string | null;
 	hasUserMessages?: (row: ChatSessionRow) => boolean;
@@ -184,6 +322,10 @@ export function auditSessionStructure(input: {
 	const { sessions, leadSessionId } = input;
 	const maxTitleLength =
 		input.maxTitleLength ?? DEFAULT_MAX_SESSION_TITLE_LENGTH;
+	const shortenThreshold = Math.max(
+		input.shortenThreshold ?? DEFAULT_SHORTEN_TITLE_THRESHOLD,
+		maxTitleLength,
+	);
 	const maxDepth = input.maxDepth ?? DEFAULT_MAX_SESSION_DEPTH;
 	const { rows } = canonicalizeSessionFamilies(sessions, { leadSessionId });
 	const byId = new Map(rows.map((row) => [row.sessionId, row]));
@@ -203,8 +345,19 @@ export function auditSessionStructure(input: {
 	const mapEntries = parseProjectMap(input.rules?.mapMarkdown ?? "");
 	const rootByLabel = new Map<string, ChatSessionRow>();
 	for (const root of roots) {
-		const prefix = root.title?.split(":")[0]?.trim().toLowerCase();
-		if (prefix && !rootByLabel.has(prefix)) rootByLabel.set(prefix, root);
+		const fullTitle = root.title?.trim().toLowerCase();
+		if (!fullTitle) continue;
+		if (!rootByLabel.has(fullTitle)) rootByLabel.set(fullTitle, root);
+		for (const entry of mapEntries) {
+			const label = entry.label.trim().toLowerCase();
+			if (
+				!label.includes(":") &&
+				fullTitle.startsWith(`${label}:`) &&
+				!rootByLabel.has(label)
+			) {
+				rootByLabel.set(label, root);
+			}
+		}
 	}
 
 	const depthOf = (row: ChatSessionRow): number => {
@@ -236,6 +389,7 @@ export function auditSessionStructure(input: {
 				currentTitle,
 				reason:
 					"Empty test or technical stub session without messages or children",
+				reasonCode: "archive_empty_stub",
 				confidence: 0.98,
 				risk: "safe",
 			});
@@ -248,19 +402,32 @@ export function auditSessionStructure(input: {
 		if (row.parentSessionId && (!parent || parent.relationType === "archive")) {
 			const match = matchMapEntry(row, mapEntries);
 			const targetRoot = match
-				? rootByLabel.get(match.entry.label.toLowerCase())
+				? rootByLabel.get(match.entry.label.trim().toLowerCase())
 				: undefined;
+			const isMapTarget = isMapRootTitle(currentTitle, mapEntries);
+			const useTarget = targetRoot && !isMapTarget;
 			proposals.push({
 				sessionId: row.sessionId,
 				action: "reparent",
 				currentTitle,
 				currentParentId: row.parentSessionId,
-				suggestedParentId: targetRoot?.sessionId ?? null,
-				reason: targetRoot
+				suggestedParentId: useTarget ? targetRoot.sessionId : null,
+				reason: useTarget
 					? `Parent session is archived or missing; move under "${targetRoot.title}"`
 					: "Parent session is archived or missing; promote to root",
-				confidence: targetRoot ? 0.9 : 0.8,
-				risk: match?.risk === "needs_approval" ? "needs_approval" : "safe",
+				reasonCode: "reparent_orphan",
+				...(useTarget
+					? {
+							reasonParams: {
+								targetTitle: targetRoot.title ?? "",
+							},
+						}
+					: {}),
+				confidence: useTarget ? 0.9 : 0.8,
+				risk:
+					match?.risk === "needs_approval" && useTarget
+						? "needs_approval"
+						: "safe",
 			});
 			continue;
 		}
@@ -282,6 +449,11 @@ export function auditSessionStructure(input: {
 					currentParentId: row.parentSessionId,
 					suggestedParentId: current.sessionId,
 					reason: `Nesting exceeds ${maxDepth} levels; lift under "${current.title ?? current.sessionId}"`,
+					reasonCode: "lift_depth",
+					reasonParams: {
+						maxDepth,
+						targetTitle: current.title ?? current.sessionId,
+					},
 					confidence: 0.95,
 					risk: "safe",
 				});
@@ -292,7 +464,7 @@ export function auditSessionStructure(input: {
 		if (!row.parentSessionId && !isMapRootTitle(currentTitle, mapEntries)) {
 			const match = matchMapEntry(row, mapEntries);
 			const targetRoot = match
-				? rootByLabel.get(match.entry.label.toLowerCase())
+				? rootByLabel.get(match.entry.label.trim().toLowerCase())
 				: undefined;
 			if (match && targetRoot && targetRoot.sessionId !== row.sessionId) {
 				proposals.push({
@@ -302,6 +474,11 @@ export function auditSessionStructure(input: {
 					currentParentId: null,
 					suggestedParentId: targetRoot.sessionId,
 					reason: `Matches top-level project "${match.entry.label}" by ${match.risk === "safe" ? "repository" : "keywords"}`,
+					reasonCode:
+						match.risk === "safe"
+							? "reparent_map_repo"
+							: "reparent_map_keyword",
+					reasonParams: { mapLabel: match.entry.label },
 					confidence: match.risk === "safe" ? 0.95 : 0.75,
 					risk: match.risk,
 				});
@@ -319,9 +496,7 @@ export function auditSessionStructure(input: {
 				(row.repositoryPaths[0]
 					? deriveSessionTitle(
 							`Обновить ${repoBasename(row.repositoryPaths[0])}`,
-							{
-								parentTitle,
-							},
+							{ parentTitle },
 						)
 					: null);
 			if (suggestedTitle && suggestedTitle !== currentTitle) {
@@ -333,11 +508,16 @@ export function auditSessionStructure(input: {
 					reason: currentTitle
 						? `Replace raw or placeholder title "${currentTitle}"`
 						: "Give the session a clear title from its first task",
+					reasonCode: currentTitle ? "rename_placeholder" : "rename_untitled",
 					confidence: 0.9,
 					risk: "safe",
 				});
 			}
-		} else if (currentTitle) {
+		} else if (
+			currentTitle &&
+			currentTitle.length > shortenThreshold &&
+			!row.customTitle?.trim()
+		) {
 			const shortened = shortenSessionTitle(currentTitle, maxTitleLength);
 			if (shortened) {
 				proposals.push({
@@ -345,9 +525,11 @@ export function auditSessionStructure(input: {
 					action: "rename",
 					currentTitle,
 					suggestedTitle: shortened,
-					reason: `Shorten title to ${maxTitleLength} characters`,
-					confidence: 0.92,
-					risk: "safe",
+					reason: `Shorten title longer than ${shortenThreshold} characters to ${maxTitleLength}`,
+					reasonCode: "shorten_title",
+					reasonParams: { maxTitleLength },
+					confidence: 0.8,
+					risk: "needs_approval",
 				});
 			}
 		}

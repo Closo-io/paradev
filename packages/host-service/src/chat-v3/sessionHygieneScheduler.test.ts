@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { ChatRuntime } from "@superset/chat-runtime";
 import {
+	chatJournal,
 	chatSessionsLocal,
 	FakeHarness,
 	sessionChangeSets,
@@ -108,8 +109,24 @@ describe("SessionHygieneScheduler", () => {
 				projectId,
 				epoch: "e1",
 				status: "idle",
-				title: `Инфра: ${"очень длинное название задачи про выкладку ".repeat(3)}`,
+				title: "Continue the work from a previous chat…",
 				updatedAt: 1,
+			})
+			.run();
+		runtime.db
+			.insert(chatJournal)
+			.values({
+				sessionId: "long-title",
+				epoch: "e1",
+				seq: 0,
+				ts: 1,
+				eventJson: JSON.stringify({
+					type: "item",
+					item: {
+						kind: "user_message",
+						content: [{ type: "text", text: "Проверить релиз API" }],
+					},
+				}),
 			})
 			.run();
 		const scheduler = new SessionHygieneScheduler({
@@ -128,7 +145,8 @@ describe("SessionHygieneScheduler", () => {
 					.some((set) => set.actor === "automation"),
 			);
 			const row = runtime.sessions.get("long-title");
-			expect(row?.customTitle?.length).toBeLessThanOrEqual(45);
+			expect(row?.customTitle).toBeTruthy();
+			expect(row?.customTitle).not.toContain("Continue the work");
 		} finally {
 			scheduler.dispose();
 		}

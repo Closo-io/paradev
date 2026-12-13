@@ -8780,6 +8780,9 @@ msgstr "빈 명령"
 msgid "Empty project"
 msgstr "빈 프로젝트"
 
+msgid "Empty test or technical stub without messages or children"
+msgstr "메시지와 하위 세션이 없는 빈 테스트 또는 기술 초안"
+
 msgid "Emulator"
 msgstr "에뮬레이터"
 
@@ -10533,6 +10536,9 @@ msgstr "이름을 지정하고 용도를 알려 주세요."
 
 msgid "Give me an example"
 msgstr "예시를 보여주세요"
+
+msgid "Give the session a clear title from its first task"
+msgstr "첫 번째 작업에서 세션에 명확한 제목 지정"
 
 msgid "Give your key a descriptive name to remember where it's used."
 msgstr "어디에 사용하는 키인지 알 수 있도록 설명이 담긴 이름을 지정하세요."
@@ -13057,6 +13063,12 @@ msgstr "기존 패턴을 따라 주세요"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "키보드에 인쇄된 문자에 맞춰 단축키를 매핑합니다(예: ⌘Z는 항상 \"Z\"라고 적힌 키에서 동작하며, QWERTZ에서는 물리 키 KeyY입니다). 끄면 단축키가 물리적 키 위치에 고정되며 현재 입력 소스를 무시합니다."
 
+msgid "Matches top-level project {mapLabel} by keywords"
+msgstr "키워드로 최상위 프로젝트 {mapLabel}와 일치"
+
+msgid "Matches top-level project {mapLabel} by repository"
+msgstr "저장소로 최상위 프로젝트 {mapLabel}와 일치"
+
 msgid "Max"
 msgstr "최대"
 
@@ -13714,6 +13726,9 @@ msgstr "Nerd Fonts"
 
 msgid "Nest under session"
 msgstr "세션 아래로 중첩"
+
+msgid "Nesting exceeds {maxDepth} levels; lift under {targetTitle}"
+msgstr "중첩이 {maxDepth}단계를 초과함. {targetTitle} 아래로 이동"
 
 msgid "Network"
 msgstr "네트워크"
@@ -16446,6 +16461,12 @@ msgstr "상위 디렉터리"
 msgid "Parent directory on {hostName}"
 msgstr "{hostName}의 상위 디렉터리"
 
+msgid "Parent is archived or missing; move under {targetTitle}"
+msgstr "상위 세션이 보관되었거나 없음. {targetTitle} 아래로 이동"
+
+msgid "Parent is archived or missing; promote to root"
+msgstr "상위 세션이 보관되었거나 없음. 루트로 승격"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "일부는 기록이고 일부는 베팅입니다. 앞의 두 항목은 이미 일어나고 있습니다. 나머지는 틀릴 수 있을 만큼 구체적으로 적었습니다."
 
@@ -18419,6 +18440,9 @@ msgstr "모두 바꾸기"
 
 msgid "Replace custom audio"
 msgstr "사용자 지정 오디오 교체"
+
+msgid "Replace raw or placeholder title"
+msgstr "원시 제목 또는 자리 표시자 바꾸기"
 
 msgid "Replace this agent's launch settings with the current bundled configuration."
 msgstr "이 에이전트의 실행 설정을 현재 번들된 구성으로 바꿉니다."
@@ -20495,6 +20519,9 @@ msgstr "짧은 둘러보기"
 
 msgid "Shortcut already in use"
 msgstr "이미 사용 중인 단축키"
+
+msgid "Shorten title to {maxTitleLength} characters"
+msgstr "제목을 {maxTitleLength}자로 줄이기"
 
 msgid "Show"
 msgstr "표시"

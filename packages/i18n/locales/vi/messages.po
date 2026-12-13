@@ -8780,6 +8780,9 @@ msgstr "Lệnh trống"
 msgid "Empty project"
 msgstr "Dự án trống"
 
+msgid "Empty test or technical stub without messages or children"
+msgstr "Bản nháp thử nghiệm hoặc kỹ thuật trống không có tin nhắn hay phiên con"
+
 msgid "Emulator"
 msgstr "Trình giả lập"
 
@@ -10533,6 +10536,9 @@ msgstr "Đặt tên và cho biết nó dùng để làm gì."
 
 msgid "Give me an example"
 msgstr "Cho tôi một ví dụ"
+
+msgid "Give the session a clear title from its first task"
+msgstr "Đặt cho phiên tiêu đề rõ ràng từ tác vụ đầu tiên"
 
 msgid "Give your key a descriptive name to remember where it's used."
 msgstr "Đặt tên gợi nhớ để biết khóa này dùng ở đâu."
@@ -13057,6 +13063,12 @@ msgstr "Bám theo mẫu hiện có"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Khớp phím tắt với ký tự in trên bàn phím của bạn (ví dụ ⌘Z luôn kích hoạt ở phím có nhãn \"Z\" — tức phím vật lý KeyY trên QWERTZ). Khi tắt, phím tắt gắn với vị trí phím vật lý và bỏ qua nguồn nhập hiện tại."
 
+msgid "Matches top-level project {mapLabel} by keywords"
+msgstr "Khớp với dự án cấp cao {mapLabel} theo từ khóa"
+
+msgid "Matches top-level project {mapLabel} by repository"
+msgstr "Khớp với dự án cấp cao {mapLabel} theo kho lưu trữ"
+
 msgid "Max"
 msgstr "Tối đa"
 
@@ -13714,6 +13726,9 @@ msgstr "Nerd Fonts"
 
 msgid "Nest under session"
 msgstr "Lồng dưới phiên"
+
+msgid "Nesting exceeds {maxDepth} levels; lift under {targetTitle}"
+msgstr "Lồng nhau quá {maxDepth} cấp; nâng lên dưới {targetTitle}"
 
 msgid "Network"
 msgstr "Mạng"
@@ -16446,6 +16461,12 @@ msgstr "Thư mục cha"
 msgid "Parent directory on {hostName}"
 msgstr "Thư mục cha trên {hostName}"
 
+msgid "Parent is archived or missing; move under {targetTitle}"
+msgstr "Cha đã lưu trữ hoặc bị thiếu; chuyển sang dưới {targetTitle}"
+
+msgid "Parent is archived or missing; promote to root"
+msgstr "Cha đã lưu trữ hoặc bị thiếu; nâng lên gốc"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "Một phần là ghi nhận, một phần là đặt cược. Hai mục đầu đang diễn ra. Phần còn lại được nêu đủ cụ thể để có thể sai."
 
@@ -18419,6 +18440,9 @@ msgstr "Thay thế tất cả"
 
 msgid "Replace custom audio"
 msgstr "Thay âm thanh riêng"
+
+msgid "Replace raw or placeholder title"
+msgstr "Thay thế tiêu đề thô hoặc giữ chỗ"
 
 msgid "Replace this agent's launch settings with the current bundled configuration."
 msgstr "Thay cài đặt khởi chạy của agent này bằng cấu hình đi kèm hiện tại."
@@ -20495,6 +20519,9 @@ msgstr "Hướng dẫn ngắn"
 
 msgid "Shortcut already in use"
 msgstr "Phím tắt đã được dùng"
+
+msgid "Shorten title to {maxTitleLength} characters"
+msgstr "Rút ngắn tiêu đề còn {maxTitleLength} ký tự"
 
 msgid "Show"
 msgstr "Hiện"

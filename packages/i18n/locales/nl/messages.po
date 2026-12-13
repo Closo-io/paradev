@@ -8780,6 +8780,9 @@ msgstr "Leeg commando"
 msgid "Empty project"
 msgstr "Leeg project"
 
+msgid "Empty test or technical stub without messages or children"
+msgstr "Leeg test- of technisch concept zonder berichten of subsessies"
+
 msgid "Emulator"
 msgstr "Emulator"
 
@@ -10533,6 +10536,9 @@ msgstr "Geef hem een naam en zeg waarvoor hij is."
 
 msgid "Give me an example"
 msgstr "Geef een voorbeeld"
+
+msgid "Give the session a clear title from its first task"
+msgstr "Geef de sessie een duidelijke titel op basis van de eerste taak"
 
 msgid "Give your key a descriptive name to remember where it's used."
 msgstr "Geef je sleutel een duidelijke naam zodat je weet waar hij wordt gebruikt."
@@ -13057,6 +13063,12 @@ msgstr "Volg bestaande patronen"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Koppel sneltoetsen aan de opschriften op je toetsenbord (bijv. ⌘Z werkt altijd op de toets met \"Z\" — fysiek KeyY op QWERTZ). Staat dit uit, dan zijn sneltoetsen aan fysieke toetsposities gekoppeld en negeren ze de huidige invoerbron."
 
+msgid "Matches top-level project {mapLabel} by keywords"
+msgstr "Komt overeen met topniveauproject {mapLabel} via trefwoorden"
+
+msgid "Matches top-level project {mapLabel} by repository"
+msgstr "Komt overeen met topniveauproject {mapLabel} via repository"
+
 msgid "Max"
 msgstr "Max"
 
@@ -13714,6 +13726,9 @@ msgstr "Nerd Fonts"
 
 msgid "Nest under session"
 msgstr "Onder sessie nesten"
+
+msgid "Nesting exceeds {maxDepth} levels; lift under {targetTitle}"
+msgstr "Nesting groter dan {maxDepth} niveaus; optillen onder {targetTitle}"
 
 msgid "Network"
 msgstr "Netwerk"
@@ -16446,6 +16461,12 @@ msgstr "Bovenliggende map"
 msgid "Parent directory on {hostName}"
 msgstr "Bovenliggende map op {hostName}"
 
+msgid "Parent is archived or missing; move under {targetTitle}"
+msgstr "Ouder is gearchiveerd of ontbreekt; verplaatsen onder {targetTitle}"
+
+msgid "Parent is archived or missing; promote to root"
+msgstr "Ouder is gearchiveerd of ontbreekt; promoveren naar root"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "Deels verslag, deels weddenschap. De eerste twee punten gebeuren al. De rest staat concreet genoeg om ongelijk over te krijgen."
 
@@ -18419,6 +18440,9 @@ msgstr "Alles vervangen"
 
 msgid "Replace custom audio"
 msgstr "Eigen audio vervangen"
+
+msgid "Replace raw or placeholder title"
+msgstr "Vervang ruwe of tijdelijke titel"
 
 msgid "Replace this agent's launch settings with the current bundled configuration."
 msgstr "Vervang de startinstellingen van deze agent door de meegeleverde configuratie."
@@ -20495,6 +20519,9 @@ msgstr "Korte rondleidingen"
 
 msgid "Shortcut already in use"
 msgstr "Sneltoets al in gebruik"
+
+msgid "Shorten title to {maxTitleLength} characters"
+msgstr "Titel inkorten tot {maxTitleLength} tekens"
 
 msgid "Show"
 msgstr "Tonen"

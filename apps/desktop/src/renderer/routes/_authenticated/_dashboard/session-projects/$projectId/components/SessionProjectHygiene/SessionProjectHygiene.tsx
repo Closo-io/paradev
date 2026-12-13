@@ -20,6 +20,7 @@ import { ListChecks, RefreshCw, Save } from "lucide-react";
 import { useEffect, useState } from "react";
 import { SessionHygieneChangesList } from "renderer/components/SessionHygieneChangesList";
 import {
+	formatHygieneReason,
 	isUnsupportedHygieneHost,
 	type SessionAuditProposal,
 	type SessionRulesDraft,
@@ -198,7 +199,7 @@ export function SessionProjectHygiene({ projectId }: { projectId: string }) {
 											</Badge>
 										</div>
 										<p className="text-[11px] text-muted-foreground">
-											{proposal.reason}
+											{formatHygieneReason(proposal)}
 										</p>
 									</div>
 								</li>

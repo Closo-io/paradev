@@ -17,6 +17,26 @@ const proposalSchema = z.object({
 	currentParentId: z.string().min(1).nullable().optional(),
 	suggestedParentId: z.string().min(1).nullable().optional(),
 	reason: z.string().min(1),
+	reasonCode: z
+		.enum([
+			"archive_empty_stub",
+			"reparent_orphan",
+			"lift_depth",
+			"reparent_map_repo",
+			"reparent_map_keyword",
+			"rename_placeholder",
+			"rename_untitled",
+			"shorten_title",
+		])
+		.optional(),
+	reasonParams: z
+		.object({
+			targetTitle: z.string().optional(),
+			maxTitleLength: z.number().int().optional(),
+			maxDepth: z.number().int().optional(),
+			mapLabel: z.string().optional(),
+		})
+		.optional(),
 	confidence: z.number().min(0).max(1),
 	risk: z.enum(["safe", "needs_approval"]),
 });

@@ -8780,6 +8780,9 @@ msgstr "Пустая команда"
 msgid "Empty project"
 msgstr "Пустой проект"
 
+msgid "Empty test or technical stub without messages or children"
+msgstr "Пустой тестовый или технический черновик без сообщений и дочерних сессий"
+
 msgid "Emulator"
 msgstr "Эмулятор"
 
@@ -10533,6 +10536,9 @@ msgstr "Дайте ему имя и скажите, для чего он нуж�
 
 msgid "Give me an example"
 msgstr "Приведи пример"
+
+msgid "Give the session a clear title from its first task"
+msgstr "Дать сессии понятное название по первой задаче"
 
 msgid "Give your key a descriptive name to remember where it's used."
 msgstr "Дайте ключу понятное название, чтобы помнить, где он используется."
@@ -13057,6 +13063,12 @@ msgstr "Следуй существующим шаблонам"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Привязывать сочетания к обозначениям на вашей клавиатуре (например, ⌘Z всегда срабатывает на клавише с надписью «Z» — физическая KeyY на QWERTZ). Когда выключено, сочетания привязаны к физическим позициям клавиш и не зависят от текущего источника ввода."
 
+msgid "Matches top-level project {mapLabel} by keywords"
+msgstr "Совпадает с проектом верхнего уровня {mapLabel} по ключевым словам"
+
+msgid "Matches top-level project {mapLabel} by repository"
+msgstr "Совпадает с проектом верхнего уровня {mapLabel} по репозиторию"
+
 msgid "Max"
 msgstr "Макс."
 
@@ -13714,6 +13726,9 @@ msgstr "Nerd Fonts"
 
 msgid "Nest under session"
 msgstr "Вложить под сессию"
+
+msgid "Nesting exceeds {maxDepth} levels; lift under {targetTitle}"
+msgstr "Вложенность больше {maxDepth} уровней; поднять под {targetTitle}"
 
 msgid "Network"
 msgstr "Сеть"
@@ -16446,6 +16461,12 @@ msgstr "Родительская папка"
 msgid "Parent directory on {hostName}"
 msgstr "Родительская папка на {hostName}"
 
+msgid "Parent is archived or missing; move under {targetTitle}"
+msgstr "Родитель в архиве или отсутствует; перенести под {targetTitle}"
+
+msgid "Parent is archived or missing; promote to root"
+msgstr "Родитель в архиве или отсутствует; сделать корневой"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "Отчасти хроника, отчасти ставка. Первые два пункта уже происходят. Остальное сформулировано достаточно конкретно, чтобы в нём можно было ошибиться."
 
@@ -18419,6 +18440,9 @@ msgstr "Заменить все"
 
 msgid "Replace custom audio"
 msgstr "Заменить свой звук"
+
+msgid "Replace raw or placeholder title"
+msgstr "Заменить служебное или сырое название"
 
 msgid "Replace this agent's launch settings with the current bundled configuration."
 msgstr "Заменить настройки запуска этого агента текущей встроенной конфигурацией."
@@ -20495,6 +20519,9 @@ msgstr "Короткие обзоры"
 
 msgid "Shortcut already in use"
 msgstr "Сочетание уже используется"
+
+msgid "Shorten title to {maxTitleLength} characters"
+msgstr "Сократить название до {maxTitleLength} знаков"
 
 msgid "Show"
 msgstr "Показать"
