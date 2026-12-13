@@ -8780,6 +8780,9 @@ msgstr "空のコマンド"
 msgid "Empty project"
 msgstr "空のプロジェクト"
 
+msgid "Empty test or technical stub without messages or children"
+msgstr "メッセージも子セッションもない空のテスト・技術的ドラフト"
+
 msgid "Emulator"
 msgstr "エミュレータ"
 
@@ -10533,6 +10536,9 @@ msgstr "名前を付けて、何のためのものか伝えてください。"
 
 msgid "Give me an example"
 msgstr "例を挙げて"
+
+msgid "Give the session a clear title from its first task"
+msgstr "最初のタスクからセッションに分かりやすいタイトルを付ける"
 
 msgid "Give your key a descriptive name to remember where it's used."
 msgstr "どこで使うキーか分かる名前を付けてください。"
@@ -13057,6 +13063,12 @@ msgstr "既存のパターンに合わせて"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "ショートカットをキーボードの刻印に合わせます(例: ⌘Zは常に「Z」と刻印されたキーで発火 — QWERTZでは物理KeyY)。オフの場合、ショートカットは物理キー位置に固定され、現在の入力ソースを無視します。"
 
+msgid "Matches top-level project {mapLabel} by keywords"
+msgstr "キーワードで上位プロジェクト {mapLabel} と一致"
+
+msgid "Matches top-level project {mapLabel} by repository"
+msgstr "リポジトリで上位プロジェクト {mapLabel} と一致"
+
 msgid "Max"
 msgstr "最大"
 
@@ -13714,6 +13726,9 @@ msgstr "Nerd Fonts"
 
 msgid "Nest under session"
 msgstr "セッションの下にネスト"
+
+msgid "Nesting exceeds {maxDepth} levels; lift under {targetTitle}"
+msgstr "ネストが {maxDepth} レベルを超えています。{targetTitle} の下へ移動"
 
 msgid "Network"
 msgstr "ネットワーク"
@@ -16446,6 +16461,12 @@ msgstr "親ディレクトリ"
 msgid "Parent directory on {hostName}"
 msgstr "{hostName}上の親ディレクトリ"
 
+msgid "Parent is archived or missing; move under {targetTitle}"
+msgstr "親がアーカイブ済みまたは存在しません。{targetTitle} の下へ移動"
+
+msgid "Parent is archived or missing; promote to root"
+msgstr "親がアーカイブ済みまたは存在しません。ルートへ昇格"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "半分は記録、半分は賭けです。最初の2項目はすでに起きています。残りは、外れたと判定できる程度に具体的に書いてあります。"
 
@@ -18419,6 +18440,9 @@ msgstr "すべて置き換える"
 
 msgid "Replace custom audio"
 msgstr "カスタム音声を置き換え"
+
+msgid "Replace raw or placeholder title"
+msgstr "生のタイトルまたはプレースホルダーを置き換える"
 
 msgid "Replace this agent's launch settings with the current bundled configuration."
 msgstr "このエージェントの起動設定を現在のバンドル構成に置き換えます。"
@@ -20495,6 +20519,9 @@ msgstr "短い解説動画"
 
 msgid "Shortcut already in use"
 msgstr "ショートカットは使用中です"
+
+msgid "Shorten title to {maxTitleLength} characters"
+msgstr "タイトルを {maxTitleLength} 文字に短縮"
 
 msgid "Show"
 msgstr "表示"

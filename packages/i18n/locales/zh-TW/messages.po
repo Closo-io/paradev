@@ -8780,6 +8780,9 @@ msgstr "空命令"
 msgid "Empty project"
 msgstr "空白專案"
 
+msgid "Empty test or technical stub without messages or children"
+msgstr "沒有訊息或子工作階段的空測試或技術草稿"
+
 msgid "Emulator"
 msgstr "模擬器"
 
@@ -10533,6 +10536,9 @@ msgstr "給它取個名字，並說明它的用途。"
 
 msgid "Give me an example"
 msgstr "給我一個範例"
+
+msgid "Give the session a clear title from its first task"
+msgstr "根據首個任務為工作階段設定清晰標題"
 
 msgid "Give your key a descriptive name to remember where it's used."
 msgstr "給金鑰起一個描述性的名稱，方便記住它用在哪裡。"
@@ -13057,6 +13063,12 @@ msgstr "沿用現有模式"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "讓快速鍵匹配鍵盤上的標籤（例如⌘Z始終觸發標有「Z」的按鍵——在QWERTZ上是物理KeyY）。關閉後，快速鍵錨定在物理按鍵位置，忽略目前輸入源。"
 
+msgid "Matches top-level project {mapLabel} by keywords"
+msgstr "按關鍵字比對頂層專案 {mapLabel}"
+
+msgid "Matches top-level project {mapLabel} by repository"
+msgstr "按儲存庫比對頂層專案 {mapLabel}"
+
 msgid "Max"
 msgstr "最大"
 
@@ -13714,6 +13726,9 @@ msgstr "Nerd Fonts"
 
 msgid "Nest under session"
 msgstr "巢狀到工作階段下"
+
+msgid "Nesting exceeds {maxDepth} levels; lift under {targetTitle}"
+msgstr "巢狀超過 {maxDepth} 層；提升至 {targetTitle} 下"
 
 msgid "Network"
 msgstr "網路"
@@ -16446,6 +16461,12 @@ msgstr "父目錄"
 msgid "Parent directory on {hostName}"
 msgstr "{hostName}上的父目錄"
 
+msgid "Parent is archived or missing; move under {targetTitle}"
+msgstr "父工作階段已封存或缺失；移至 {targetTitle} 下"
+
+msgid "Parent is archived or missing; promote to root"
+msgstr "父工作階段已封存或缺失；提升為根工作階段"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "一半是記錄，一半是下注。前兩條已經在發生。其餘的寫得足夠具體，足以被證明是錯的。"
 
@@ -18419,6 +18440,9 @@ msgstr "全部替換"
 
 msgid "Replace custom audio"
 msgstr "替換自訂音訊"
+
+msgid "Replace raw or placeholder title"
+msgstr "替換原始或暫置標題"
 
 msgid "Replace this agent's launch settings with the current bundled configuration."
 msgstr "用目前內建配置替換此代理程式的啟動設定。"
@@ -20495,6 +20519,9 @@ msgstr "簡短演示"
 
 msgid "Shortcut already in use"
 msgstr "快速鍵已被使用"
+
+msgid "Shorten title to {maxTitleLength} characters"
+msgstr "將標題縮短至 {maxTitleLength} 個字元"
 
 msgid "Show"
 msgstr "顯示"

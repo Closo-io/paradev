@@ -3,7 +3,6 @@ import {
 	type ChatSessionRow,
 	chatJournal,
 	chatSessionsLocal,
-	type SessionAuditProposal,
 	type SessionChangeActor,
 	sessionChangeItems,
 	sessionChangeSets,
@@ -32,6 +31,26 @@ const proposalSchema = z.object({
 	currentParentId: z.string().min(1).nullable().optional(),
 	suggestedParentId: z.string().min(1).nullable().optional(),
 	reason: z.string().min(1),
+	reasonCode: z
+		.enum([
+			"archive_empty_stub",
+			"reparent_orphan",
+			"lift_depth",
+			"reparent_map_repo",
+			"reparent_map_keyword",
+			"rename_placeholder",
+			"rename_untitled",
+			"shorten_title",
+		])
+		.optional(),
+	reasonParams: z
+		.object({
+			targetTitle: z.string().optional(),
+			maxTitleLength: z.number().int().optional(),
+			maxDepth: z.number().int().optional(),
+			mapLabel: z.string().optional(),
+		})
+		.optional(),
 	confidence: z.number().min(0).max(1),
 	risk: z.enum(["safe", "needs_approval"]),
 });
@@ -138,7 +157,7 @@ export async function applySessionFixes(
 	ctx: HostServiceContext,
 	input: {
 		projectId: string;
-		proposals: readonly SessionAuditProposal[];
+		proposals: readonly z.infer<typeof proposalSchema>[];
 		actor: SessionChangeActor;
 		summary?: string;
 	},
@@ -273,6 +292,10 @@ export async function applySessionFixes(
 				sessionId: proposal.sessionId,
 				action: proposal.action,
 				reason: proposal.reason,
+				reasonCode: proposal.reasonCode ?? null,
+				reasonParamsJson: proposal.reasonParams
+					? JSON.stringify(proposal.reasonParams)
+					: null,
 				before,
 				after,
 			};
@@ -286,6 +309,8 @@ export async function applySessionFixes(
 						resolveSessionTitle(chat.db, row) ?? row.sessionId,
 					action: item.action,
 					reason: item.reason,
+					reasonCode: item.reasonCode,
+					reasonParamsJson: item.reasonParamsJson,
 					beforeJson: JSON.stringify(before),
 					afterJson: JSON.stringify(after),
 					undoneAt: null,

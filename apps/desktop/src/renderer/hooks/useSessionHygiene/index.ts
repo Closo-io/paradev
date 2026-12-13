@@ -1,3 +1,4 @@
+export { formatHygieneReason } from "./formatHygieneReason";
 export {
 	isUnsupportedHygieneHost,
 	type SessionAuditProposal,

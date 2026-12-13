@@ -684,6 +684,8 @@ const TOOLS = [
 							currentParentId: { type: ["string", "null"] },
 							suggestedParentId: { type: ["string", "null"] },
 							reason: { type: "string" },
+							reasonCode: { type: "string" },
+							reasonParams: { type: "object" },
 							confidence: { type: "number" },
 							risk: { type: "string", enum: ["safe", "needs_approval"] },
 						},

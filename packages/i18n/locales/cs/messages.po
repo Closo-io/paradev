@@ -8780,6 +8780,9 @@ msgstr "Prázdný příkaz"
 msgid "Empty project"
 msgstr "Prázdný projekt"
 
+msgid "Empty test or technical stub without messages or children"
+msgstr "Prázdný testovací nebo technický návrh bez zpráv a podrelací"
+
 msgid "Emulator"
 msgstr "Emulátor"
 
@@ -10533,6 +10536,9 @@ msgstr "Dejte mu jméno a řekněte, k čemu slouží."
 
 msgid "Give me an example"
 msgstr "Uveď příklad"
+
+msgid "Give the session a clear title from its first task"
+msgstr "Dejte relaci jasný název podle prvního úkolu"
 
 msgid "Give your key a descriptive name to remember where it's used."
 msgstr "Pojmenujte klíč popisně, ať víte, kde se používá."
@@ -13057,6 +13063,12 @@ msgstr "Dodrž stávající vzory"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Přiřadit zkratky k popiskům na vaší klávesnici (např. ⌘Z se vždy spustí na klávese označené „Z“ — fyzicky KeyY na QWERTZ). Když je vypnuto, zkratky se vážou k fyzickým pozicím kláves a ignorují aktuální vstupní zdroj."
 
+msgid "Matches top-level project {mapLabel} by keywords"
+msgstr "Odpovídá projektu nejvyšší úrovně {mapLabel} podle klíčových slov"
+
+msgid "Matches top-level project {mapLabel} by repository"
+msgstr "Odpovídá projektu nejvyšší úrovně {mapLabel} podle repozitáře"
+
 msgid "Max"
 msgstr "Max"
 
@@ -13714,6 +13726,9 @@ msgstr "Nerd Fonts"
 
 msgid "Nest under session"
 msgstr "Vnořit pod relaci"
+
+msgid "Nesting exceeds {maxDepth} levels; lift under {targetTitle}"
+msgstr "Vnoření přesahuje {maxDepth} úrovní; zvednout pod {targetTitle}"
 
 msgid "Network"
 msgstr "Síť"
@@ -16446,6 +16461,12 @@ msgstr "Nadřazený adresář"
 msgid "Parent directory on {hostName}"
 msgstr "Nadřazený adresář na {hostName}"
 
+msgid "Parent is archived or missing; move under {targetTitle}"
+msgstr "Rodič je v archivu nebo chybí; přesunout pod {targetTitle}"
+
+msgid "Parent is archived or missing; promote to root"
+msgstr "Rodič je v archivu nebo chybí; povýšit na kořen"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "Zčásti záznam, zčásti sázka. První dvě položky se už dějí. Zbytek je popsaný dost konkrétně na to, abychom se v něm mohli mýlit."
 
@@ -18419,6 +18440,9 @@ msgstr "Nahradit vše"
 
 msgid "Replace custom audio"
 msgstr "Nahradit vlastní zvuk"
+
+msgid "Replace raw or placeholder title"
+msgstr "Nahradit surový nebo dočasný název"
 
 msgid "Replace this agent's launch settings with the current bundled configuration."
 msgstr "Nahradit nastavení spouštění tohoto agenta aktuální dodávanou konfigurací."
@@ -20495,6 +20519,9 @@ msgstr "Krátké návody"
 
 msgid "Shortcut already in use"
 msgstr "Zkratka se už používá"
+
+msgid "Shorten title to {maxTitleLength} characters"
+msgstr "Zkrátit název na {maxTitleLength} znaků"
 
 msgid "Show"
 msgstr "Zobrazit"

@@ -8780,6 +8780,9 @@ msgstr "空命令"
 msgid "Empty project"
 msgstr "空项目"
 
+msgid "Empty test or technical stub without messages or children"
+msgstr "没有消息或子会话的空测试或技术草稿"
+
 msgid "Emulator"
 msgstr "模拟器"
 
@@ -10533,6 +10536,9 @@ msgstr "给它起个名字，并说明它的用途。"
 
 msgid "Give me an example"
 msgstr "给我一个示例"
+
+msgid "Give the session a clear title from its first task"
+msgstr "根据首个任务为会话设置清晰标题"
 
 msgid "Give your key a descriptive name to remember where it's used."
 msgstr "给密钥起一个描述性的名称，方便记住它用在哪里。"
@@ -13057,6 +13063,12 @@ msgstr "沿用现有模式"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "让快捷键匹配键盘上的标签（例如⌘Z始终触发标有“Z”的按键——在QWERTZ上是物理KeyY）。关闭后，快捷键锚定在物理按键位置，忽略当前输入源。"
 
+msgid "Matches top-level project {mapLabel} by keywords"
+msgstr "按关键词匹配顶层项目 {mapLabel}"
+
+msgid "Matches top-level project {mapLabel} by repository"
+msgstr "按仓库匹配顶层项目 {mapLabel}"
+
 msgid "Max"
 msgstr "最大"
 
@@ -13714,6 +13726,9 @@ msgstr "Nerd Fonts"
 
 msgid "Nest under session"
 msgstr "嵌套到会话下"
+
+msgid "Nesting exceeds {maxDepth} levels; lift under {targetTitle}"
+msgstr "嵌套超过 {maxDepth} 层；提升至 {targetTitle} 下"
 
 msgid "Network"
 msgstr "网络"
@@ -16446,6 +16461,12 @@ msgstr "父目录"
 msgid "Parent directory on {hostName}"
 msgstr "{hostName}上的父目录"
 
+msgid "Parent is archived or missing; move under {targetTitle}"
+msgstr "父会话已归档或缺失；移至 {targetTitle} 下"
+
+msgid "Parent is archived or missing; promote to root"
+msgstr "父会话已归档或缺失；提升为根会话"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "一半是记录，一半是下注。前两条已经在发生。其余的写得足够具体，足以被证明是错的。"
 
@@ -18419,6 +18440,9 @@ msgstr "全部替换"
 
 msgid "Replace custom audio"
 msgstr "替换自定义音频"
+
+msgid "Replace raw or placeholder title"
+msgstr "替换原始或占位标题"
 
 msgid "Replace this agent's launch settings with the current bundled configuration."
 msgstr "用当前内置配置替换此智能体的启动设置。"
@@ -20495,6 +20519,9 @@ msgstr "简短演示"
 
 msgid "Shortcut already in use"
 msgstr "快捷键已被使用"
+
+msgid "Shorten title to {maxTitleLength} characters"
+msgstr "将标题缩短至 {maxTitleLength} 个字符"
 
 msgid "Show"
 msgstr "显示"
