@@ -10,7 +10,7 @@ import { and, eq, ne } from "drizzle-orm";
 import { z } from "zod";
 import { liftSuspension } from "@/lib/github/suspension";
 import { verifyQstashRequest } from "@/lib/verifyQstash";
-import { githubApp } from "../../octokit";
+import { GITHUB_APP_NOT_CONFIGURED, getGithubApp } from "../../octokit";
 
 const payloadSchema = z.object({
 	installationDbId: z.string().uuid(),
@@ -53,10 +53,15 @@ export async function POST(request: Request) {
 		);
 	}
 
+	const app = getGithubApp();
+	if (!app) {
+		return Response.json({ error: GITHUB_APP_NOT_CONFIGURED }, { status: 503 });
+	}
+
 	try {
 		await liftSuspension(installation);
 
-		const octokit = await githubApp.getInstallationOctokit(
+		const octokit = await app.getInstallationOctokit(
 			Number(installation.installationId),
 		);
 

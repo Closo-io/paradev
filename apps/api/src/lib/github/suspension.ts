@@ -1,7 +1,7 @@
 import { db } from "@superset/db/client";
 import { githubInstallations } from "@superset/db/schema";
 import { eq } from "drizzle-orm";
-import { githubApp } from "@/app/api/github/octokit";
+import { getGithubApp } from "@/app/api/github/octokit";
 
 export type SuspendOutcome = "suspended" | "gone" | "rate_limited" | "failed";
 
@@ -13,9 +13,11 @@ export async function suspendInstallation(installation: {
 	id: string;
 	installationId: string;
 }): Promise<SuspendOutcome> {
+	const app = getGithubApp();
+	if (!app) return "failed";
 	const installationId = Number(installation.installationId);
 	try {
-		await githubApp.octokit.request(
+		await app.octokit.request(
 			"PUT /app/installations/{installation_id}/suspended",
 			{ installation_id: installationId },
 		);
@@ -53,7 +55,9 @@ export async function appPlacedSuspension(installation: {
 	id: string;
 	installationId: string;
 }): Promise<boolean> {
-	const { data: remote } = await githubApp.octokit.request(
+	const app = getGithubApp();
+	if (!app) return false;
+	const { data: remote } = await app.octokit.request(
 		"GET /app/installations/{installation_id}",
 		{ installation_id: Number(installation.installationId) },
 	);
@@ -71,8 +75,10 @@ export async function liftSuspension(installation: {
 	id: string;
 	installationId: string;
 }): Promise<boolean> {
+	const app = getGithubApp();
+	if (!app) return false;
 	if (!(await appPlacedSuspension(installation))) return false;
-	await githubApp.octokit.request(
+	await app.octokit.request(
 		"DELETE /app/installations/{installation_id}/suspended",
 		{ installation_id: Number(installation.installationId) },
 	);
