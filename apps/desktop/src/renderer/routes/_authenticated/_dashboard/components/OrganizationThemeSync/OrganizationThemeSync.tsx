@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { runThemeWave } from "renderer/lib/theme-transition";
+import { runThemeColorTransition } from "renderer/lib/theme-transition";
 import { useThemeStore } from "renderer/stores/theme/store";
 import { useOrganizationProfile } from "../../hooks/useOrganizationProfile";
 import {
@@ -19,7 +19,7 @@ export function OrganizationThemeSync() {
 			previousOrgRef.current !== null &&
 			previousOrgRef.current !== organizationId
 		) {
-			runThemeWave();
+			runThemeColorTransition();
 		}
 		previousOrgRef.current = organizationId;
 		if (isLoading) {

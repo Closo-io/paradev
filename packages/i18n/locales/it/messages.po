@@ -6380,6 +6380,9 @@ msgstr "Impossibile caricare gli agenti da {0}"
 msgid "Could not load billing."
 msgstr "Impossibile caricare la fatturazione."
 
+msgid "Could not load chat history"
+msgstr "Impossibile caricare la cronologia della chat"
+
 msgid "Could not load environments"
 msgstr "Impossibile caricare gli ambienti"
 
@@ -12612,6 +12615,9 @@ msgstr "Caricamento delle modifiche..."
 msgid "Loading chat"
 msgstr "Caricamento della chat"
 
+msgid "Loading chat history…"
+msgstr "Caricamento della cronologia della chat…"
+
 msgid "Loading comments…"
 msgstr "Caricamento dei commenti…"
 
@@ -12638,9 +12644,6 @@ msgstr "Caricamento dei dettagli GitHub"
 
 msgid "Loading groups…"
 msgstr "Caricamento dei gruppi…"
-
-msgid "Loading history…"
-msgstr "Caricamento cronologia…"
 
 msgid "Loading issue…"
 msgstr "Caricamento della issue…"
@@ -14288,6 +14291,9 @@ msgstr "Nessun metodo di merge consentito"
 msgid "No merged pull requests."
 msgstr "Nessuna pull request unita."
 
+msgid "No messages in this chat yet"
+msgstr "Nessun messaggio in questa chat per ora"
+
 msgid "No messages yet"
 msgstr "Ancora nessun messaggio"
 
@@ -14495,6 +14501,9 @@ msgstr "Nessun ruolo fa per me. Devo comunque contattarvi?"
 
 msgid "No runs yet"
 msgstr "Nessuna esecuzione"
+
+msgid "No saved messages yet. Write the first message or click Start to begin the conversation."
+msgstr "Nessun messaggio salvato per ora. Scrivi il primo messaggio o clicca su Avvia per iniziare la conversazione."
 
 msgid "No saved workspaces"
 msgstr "Nessun workspace salvato"
@@ -21271,6 +21280,9 @@ msgstr "Star guadagnate al giorno"
 msgid "Stars gained per week"
 msgstr "Star guadagnate a settimana"
 
+msgid "Start"
+msgstr "Avvia"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Inizio"
@@ -22673,6 +22685,9 @@ msgstr "L'esecuzione è stata saltata perché questo dispositivo non è connesso
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "La stessa app funziona in modo nativo su iPad, in verticale e in orizzontale."
 
+msgid "The saved transcript could not be read. Try again or start a new chat."
+msgstr "Impossibile leggere la trascrizione salvata. Riprova o avvia una nuova chat."
+
 msgid "The scorecard"
 msgstr "La scheda di valutazione"
 
@@ -22791,6 +22806,9 @@ msgstr "Tema: chiaro"
 
 msgid "Themes"
 msgstr "Temi"
+
+msgid "There is no saved history here. Write a message below and the agent will start from a clean slate."
+msgstr "Qui non c’è cronologia salvata. Scrivi un messaggio qui sotto e l’agente partirà da zero."
 
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Non c'è abbastanza spazio libero su disco per installare {name}. Libera spazio e riprova."
@@ -25330,6 +25348,9 @@ msgstr "Scrivi un commento"
 
 msgid "Write a comment…"
 msgstr "Scrivi un commento…"
+
+msgid "Write a message"
+msgstr "Scrivi un messaggio"
 
 msgid "Write a message first"
 msgstr "Scrivi prima un messaggio"

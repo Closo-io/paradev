@@ -6380,6 +6380,9 @@ msgstr "Agenten von {0} konnten nicht geladen werden"
 msgid "Could not load billing."
 msgstr "Abrechnung konnte nicht geladen werden."
 
+msgid "Could not load chat history"
+msgstr "Chatverlauf konnte nicht geladen werden"
+
 msgid "Could not load environments"
 msgstr "Umgebungen konnten nicht geladen werden"
 
@@ -12612,6 +12615,9 @@ msgstr "Änderungen werden geladen..."
 msgid "Loading chat"
 msgstr "Chat wird geladen"
 
+msgid "Loading chat history…"
+msgstr "Chatverlauf wird geladen…"
+
 msgid "Loading comments…"
 msgstr "Kommentare werden geladen…"
 
@@ -12638,9 +12644,6 @@ msgstr "GitHub-Details werden geladen"
 
 msgid "Loading groups…"
 msgstr "Gruppen werden geladen…"
-
-msgid "Loading history…"
-msgstr "Verlauf wird geladen…"
 
 msgid "Loading issue…"
 msgstr "Issue wird geladen…"
@@ -14288,6 +14291,9 @@ msgstr "Keine Merge-Methode erlaubt"
 msgid "No merged pull requests."
 msgstr "Keine zusammengeführten Pull Requests."
 
+msgid "No messages in this chat yet"
+msgstr "In diesem Chat gibt es noch keine Nachrichten"
+
 msgid "No messages yet"
 msgstr "Noch keine Nachrichten"
 
@@ -14495,6 +14501,9 @@ msgstr "Keine Stelle passt zu mir. Soll ich mich trotzdem melden?"
 
 msgid "No runs yet"
 msgstr "Noch keine Läufe"
+
+msgid "No saved messages yet. Write the first message or click Start to begin the conversation."
+msgstr "Noch keine gespeicherten Nachrichten. Schreibe die erste Nachricht oder klicke auf Start, um das Gespräch zu beginnen."
 
 msgid "No saved workspaces"
 msgstr "Keine gespeicherten Arbeitsbereiche"
@@ -21271,6 +21280,9 @@ msgstr "Neue Stars pro Tag"
 msgid "Stars gained per week"
 msgstr "Neue Stars pro Woche"
 
+msgid "Start"
+msgstr "Start"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Start"
@@ -22673,6 +22685,9 @@ msgstr "Der Lauf wurde übersprungen, weil dieses Gerät nicht mit dem Paradev-R
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "Dieselbe App läuft nativ auf dem iPad, im Hoch- und im Querformat."
 
+msgid "The saved transcript could not be read. Try again or start a new chat."
+msgstr "Das gespeicherte Transkript konnte nicht gelesen werden. Versuche es erneut oder starte einen neuen Chat."
+
 msgid "The scorecard"
 msgstr "Der Scorecard"
 
@@ -22791,6 +22806,9 @@ msgstr "Design: Hell"
 
 msgid "Themes"
 msgstr "Themes"
+
+msgid "There is no saved history here. Write a message below and the agent will start from a clean slate."
+msgstr "Hier ist kein Verlauf gespeichert. Schreibe unten eine Nachricht, und der Agent beginnt mit einem leeren Blatt."
 
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Es ist nicht genug Speicherplatz frei, um {name} zu installieren. Gib etwas Speicherplatz frei und versuche es erneut."
@@ -25330,6 +25348,9 @@ msgstr "Kommentar schreiben"
 
 msgid "Write a comment…"
 msgstr "Kommentar schreiben…"
+
+msgid "Write a message"
+msgstr "Nachricht schreiben"
 
 msgid "Write a message first"
 msgstr "Schreib zuerst eine Nachricht"

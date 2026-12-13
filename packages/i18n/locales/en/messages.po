@@ -6380,6 +6380,9 @@ msgstr "Could not load agents from {0}"
 msgid "Could not load billing."
 msgstr "Could not load billing."
 
+msgid "Could not load chat history"
+msgstr "Could not load chat history"
+
 msgid "Could not load environments"
 msgstr "Could not load environments"
 
@@ -12612,6 +12615,9 @@ msgstr "Loading changes..."
 msgid "Loading chat"
 msgstr "Loading chat"
 
+msgid "Loading chat history…"
+msgstr "Loading chat history…"
+
 msgid "Loading comments…"
 msgstr "Loading comments…"
 
@@ -12638,9 +12644,6 @@ msgstr "Loading GitHub details"
 
 msgid "Loading groups…"
 msgstr "Loading groups…"
-
-msgid "Loading history…"
-msgstr "Loading history…"
 
 msgid "Loading issue…"
 msgstr "Loading issue…"
@@ -14288,6 +14291,9 @@ msgstr "No merge method allowed"
 msgid "No merged pull requests."
 msgstr "No merged pull requests."
 
+msgid "No messages in this chat yet"
+msgstr "No messages in this chat yet"
+
 msgid "No messages yet"
 msgstr "No messages yet"
 
@@ -14495,6 +14501,9 @@ msgstr "No role fits me. Should I still reach out?"
 
 msgid "No runs yet"
 msgstr "No runs yet"
+
+msgid "No saved messages yet. Write the first message or click Start to begin the conversation."
+msgstr "No saved messages yet. Write the first message or click Start to begin the conversation."
 
 msgid "No saved workspaces"
 msgstr "No saved workspaces"
@@ -21271,6 +21280,9 @@ msgstr "Stars gained per day"
 msgid "Stars gained per week"
 msgstr "Stars gained per week"
 
+msgid "Start"
+msgstr "Start"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Start"
@@ -22673,6 +22685,9 @@ msgstr "The run was skipped because this device isn't connected to the Paradev r
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "The same app runs natively on iPad, in portrait and landscape."
 
+msgid "The saved transcript could not be read. Try again or start a new chat."
+msgstr "The saved transcript could not be read. Try again or start a new chat."
+
 msgid "The scorecard"
 msgstr "The scorecard"
 
@@ -22791,6 +22806,9 @@ msgstr "Theme: Light"
 
 msgid "Themes"
 msgstr "Themes"
+
+msgid "There is no saved history here. Write a message below and the agent will start from a clean slate."
+msgstr "There is no saved history here. Write a message below and the agent will start from a clean slate."
 
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "There isn't enough free disk space to install {name}. Free up some space and try again."
@@ -25330,6 +25348,9 @@ msgstr "Write a comment"
 
 msgid "Write a comment…"
 msgstr "Write a comment…"
+
+msgid "Write a message"
+msgstr "Write a message"
 
 msgid "Write a message first"
 msgstr "Write a message first"

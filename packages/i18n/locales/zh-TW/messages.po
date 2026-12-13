@@ -6380,6 +6380,9 @@ msgstr "無法從{0}載入代理程式"
 msgid "Could not load billing."
 msgstr "無法載入帳單。"
 
+msgid "Could not load chat history"
+msgstr "無法載入聊天記錄"
+
 msgid "Could not load environments"
 msgstr "無法載入環境"
 
@@ -12612,6 +12615,9 @@ msgstr "正在載入更改..."
 msgid "Loading chat"
 msgstr "正在載入聊天"
 
+msgid "Loading chat history…"
+msgstr "正在載入聊天記錄…"
+
 msgid "Loading comments…"
 msgstr "正在載入評論…"
 
@@ -12638,9 +12644,6 @@ msgstr "正在載入 GitHub 詳細資料"
 
 msgid "Loading groups…"
 msgstr "正在載入群組…"
-
-msgid "Loading history…"
-msgstr "正在載入歷史記錄…"
 
 msgid "Loading issue…"
 msgstr "正在載入議題…"
@@ -14288,6 +14291,9 @@ msgstr "沒有可用的合併方式"
 msgid "No merged pull requests."
 msgstr "沒有已合併的拉取請求。"
 
+msgid "No messages in this chat yet"
+msgstr "此聊天中還沒有訊息"
+
 msgid "No messages yet"
 msgstr "還沒有訊息"
 
@@ -14495,6 +14501,9 @@ msgstr "沒有適合我的職位，還可以聯絡你們嗎？"
 
 msgid "No runs yet"
 msgstr "還沒有執行過"
+
+msgid "No saved messages yet. Write the first message or click Start to begin the conversation."
+msgstr "尚無已儲存的訊息。寫下第一則訊息或點擊「開始」以開始對話。"
 
 msgid "No saved workspaces"
 msgstr "沒有已儲存的工作區"
@@ -21271,6 +21280,9 @@ msgstr "每日新增星標"
 msgid "Stars gained per week"
 msgstr "每週新增星標"
 
+msgid "Start"
+msgstr "開始"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "開始日期"
@@ -22673,6 +22685,9 @@ msgstr "這次執行被跳過了，因為此裝置沒有連線到Paradev中繼�
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "同一個應用程式在 iPad 上原生執行，支援直向和橫向。"
 
+msgid "The saved transcript could not be read. Try again or start a new chat."
+msgstr "無法讀取已儲存的對話記錄。請重試或開始新的聊天。"
+
 msgid "The scorecard"
 msgstr "評分表"
 
@@ -22791,6 +22806,9 @@ msgstr "主題：淺色"
 
 msgid "Themes"
 msgstr "主題"
+
+msgid "There is no saved history here. Write a message below and the agent will start from a clean slate."
+msgstr "這裡沒有儲存的記錄。在下方寫下訊息，助手將從零開始。"
 
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "磁碟空間不足，無法安裝 {name}。請釋出一些空間後再試一次。"
@@ -25330,6 +25348,9 @@ msgstr "撰寫留言"
 
 msgid "Write a comment…"
 msgstr "寫下評論…"
+
+msgid "Write a message"
+msgstr "寫訊息"
 
 msgid "Write a message first"
 msgstr "請先輸入訊息"

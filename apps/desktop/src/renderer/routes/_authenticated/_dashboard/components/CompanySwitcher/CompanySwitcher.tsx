@@ -28,9 +28,12 @@ export function CompanySwitcher() {
 	const { activeOrganizationId: hostOrgId } = useLocalHostService();
 	const { workspaces } = useHostWorkspaces();
 	const utils = cloudTrpc.useUtils();
-	const organizations = cloudTrpc.organization.list.useQuery();
+	const organizations = cloudTrpc.organization.list.useQuery(undefined, {
+		placeholderData: (previousData) => previousData,
+	});
 	const activity = cloudTrpc.organization.activitySummary.useQuery(undefined, {
 		refetchInterval: 10_000,
+		placeholderData: (previousData) => previousData,
 	});
 	const seedDefaults = cloudTrpc.organization.seedDefaults.useMutation({
 		onSuccess: async () => {
@@ -80,7 +83,22 @@ export function CompanySwitcher() {
 
 	const orgs = organizations.data ?? [];
 	const activeOrg = orgs.find((org) => org.id === activeOrganizationId);
-	if (orgs.length === 0 && !seedDefaults.isPending) return null;
+	if (orgs.length === 0) {
+		return (
+			<div
+				aria-hidden="true"
+				className="flex shrink-0 animate-pulse items-center gap-1 pr-1 motion-reduce:animate-none"
+				style={{ zoom: 1 / zoomFactor }}
+			>
+				<div className="hidden items-center gap-1 md:flex">
+					{[0, 1, 2].map((slot) => (
+						<div key={slot} className="size-7 rounded-md bg-muted" />
+					))}
+				</div>
+				<div className="h-8 w-24 rounded-md bg-muted" />
+			</div>
+		);
+	}
 
 	const openWithSwitch = async (
 		orgId: string,

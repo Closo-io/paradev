@@ -6380,6 +6380,9 @@ msgstr "{0}からエージェントを読み込めませんでした"
 msgid "Could not load billing."
 msgstr "請求情報を読み込めませんでした。"
 
+msgid "Could not load chat history"
+msgstr "チャット履歴を読み込めませんでした"
+
 msgid "Could not load environments"
 msgstr "環境を読み込めませんでした"
 
@@ -12612,6 +12615,9 @@ msgstr "変更を読み込み中..."
 msgid "Loading chat"
 msgstr "チャットを読み込み中"
 
+msgid "Loading chat history…"
+msgstr "チャット履歴を読み込み中…"
+
 msgid "Loading comments…"
 msgstr "コメントを読み込み中…"
 
@@ -12638,9 +12644,6 @@ msgstr "GitHubの詳細を読み込み中"
 
 msgid "Loading groups…"
 msgstr "グループを読み込み中…"
-
-msgid "Loading history…"
-msgstr "履歴を読み込み中…"
 
 msgid "Loading issue…"
 msgstr "Issueを読み込み中…"
@@ -14288,6 +14291,9 @@ msgstr "利用できるマージ方法がありません"
 msgid "No merged pull requests."
 msgstr "マージ済みのプルリクエストはありません。"
 
+msgid "No messages in this chat yet"
+msgstr "このチャットにはまだメッセージがありません"
+
 msgid "No messages yet"
 msgstr "メッセージはまだありません"
 
@@ -14495,6 +14501,9 @@ msgstr "合うポジションがありません。それでも連絡してよい
 
 msgid "No runs yet"
 msgstr "実行はまだありません"
+
+msgid "No saved messages yet. Write the first message or click Start to begin the conversation."
+msgstr "保存されたメッセージはまだありません。最初のメッセージを書くか、「開始」をクリックして会話を始めましょう。"
 
 msgid "No saved workspaces"
 msgstr "保存されたワークスペースはありません"
@@ -21271,6 +21280,9 @@ msgstr "1日あたりの獲得スター"
 msgid "Stars gained per week"
 msgstr "1週間あたりの獲得スター"
 
+msgid "Start"
+msgstr "開始"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "開始日"
@@ -22673,6 +22685,9 @@ msgstr "このデバイスがParadevリレーに接続されていないため�
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "同じアプリが iPad でネイティブに動作し、縦向きにも横向きにも対応します。"
 
+msgid "The saved transcript could not be read. Try again or start a new chat."
+msgstr "保存されたトランスクリプトを読み取れませんでした。もう一度試すか、新しいチャットを開始してください。"
+
 msgid "The scorecard"
 msgstr "スコアカード"
 
@@ -22791,6 +22806,9 @@ msgstr "テーマ: ライト"
 
 msgid "Themes"
 msgstr "テーマ"
+
+msgid "There is no saved history here. Write a message below and the agent will start from a clean slate."
+msgstr "ここには保存された履歴がありません。下にメッセージを書くと、エージェントは白紙の状態から始めます。"
 
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "{name} をインストールするための空きディスク容量が足りません。空き容量を確保して、もう一度お試しください。"
@@ -25330,6 +25348,9 @@ msgstr "コメントを書く"
 
 msgid "Write a comment…"
 msgstr "コメントを入力…"
+
+msgid "Write a message"
+msgstr "メッセージを書く"
 
 msgid "Write a message first"
 msgstr "先にメッセージを入力してください"

@@ -6380,6 +6380,9 @@ msgstr "Kan agents van {0} niet laden"
 msgid "Could not load billing."
 msgstr "Facturering kon niet worden geladen."
 
+msgid "Could not load chat history"
+msgstr "Kan chatgeschiedenis niet laden"
+
 msgid "Could not load environments"
 msgstr "Kan omgevingen niet laden"
 
@@ -12612,6 +12615,9 @@ msgstr "Wijzigingen laden..."
 msgid "Loading chat"
 msgstr "Chat laden"
 
+msgid "Loading chat history…"
+msgstr "Chatgeschiedenis laden…"
+
 msgid "Loading comments…"
 msgstr "Opmerkingen laden…"
 
@@ -12638,9 +12644,6 @@ msgstr "GitHub-details laden"
 
 msgid "Loading groups…"
 msgstr "Groepen laden…"
-
-msgid "Loading history…"
-msgstr "Geschiedenis laden…"
 
 msgid "Loading issue…"
 msgstr "Issue laden…"
@@ -14288,6 +14291,9 @@ msgstr "Geen merge-methode toegestaan"
 msgid "No merged pull requests."
 msgstr "Geen gemergede pull requests."
 
+msgid "No messages in this chat yet"
+msgstr "Nog geen berichten in deze chat"
+
 msgid "No messages yet"
 msgstr "Nog geen berichten"
 
@@ -14495,6 +14501,9 @@ msgstr "Geen enkele vacature past bij mij. Moet ik toch contact opnemen?"
 
 msgid "No runs yet"
 msgstr "Nog geen runs"
+
+msgid "No saved messages yet. Write the first message or click Start to begin the conversation."
+msgstr "Nog geen opgeslagen berichten. Schrijf het eerste bericht of klik op Start om het gesprek te beginnen."
 
 msgid "No saved workspaces"
 msgstr "Geen opgeslagen werkruimtes"
@@ -21271,6 +21280,9 @@ msgstr "Nieuwe sterren per dag"
 msgid "Stars gained per week"
 msgstr "Nieuwe sterren per week"
 
+msgid "Start"
+msgstr "Start"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Start"
@@ -22673,6 +22685,9 @@ msgstr "De run is overgeslagen omdat dit apparaat niet met de Paradev-relay verb
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "Dezelfde app draait native op iPad, staand en liggend."
 
+msgid "The saved transcript could not be read. Try again or start a new chat."
+msgstr "Het opgeslagen transcript kon niet worden gelezen. Probeer het opnieuw of start een nieuwe chat."
+
 msgid "The scorecard"
 msgstr "De scorekaart"
 
@@ -22791,6 +22806,9 @@ msgstr "Thema: licht"
 
 msgid "Themes"
 msgstr "Thema's"
+
+msgid "There is no saved history here. Write a message below and the agent will start from a clean slate."
+msgstr "Hier is geen geschiedenis opgeslagen. Schrijf hieronder een bericht en de agent begint met een schone lei."
 
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Er is niet genoeg vrije schijfruimte om {name} te installeren. Maak ruimte vrij en probeer het opnieuw."
@@ -25330,6 +25348,9 @@ msgstr "Schrijf een reactie"
 
 msgid "Write a comment…"
 msgstr "Schrijf een opmerking…"
+
+msgid "Write a message"
+msgstr "Bericht schrijven"
 
 msgid "Write a message first"
 msgstr "Schrijf eerst een bericht"

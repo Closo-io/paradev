@@ -6374,6 +6374,9 @@ msgstr "Не вдалося завантажити агентів з {0}"
 msgid "Could not load billing."
 msgstr "Не вдалося завантажити дані про оплату."
 
+msgid "Could not load chat history"
+msgstr "Не вдалося завантажити історію чату"
+
 msgid "Could not load environments"
 msgstr "Не вдалося завантажити середовища"
 
@@ -12606,6 +12609,9 @@ msgstr "Завантаження змін..."
 msgid "Loading chat"
 msgstr "Завантаження чату"
 
+msgid "Loading chat history…"
+msgstr "Завантаження історії чату…"
+
 msgid "Loading comments…"
 msgstr "Завантаження коментарів…"
 
@@ -12632,9 +12638,6 @@ msgstr "Завантаження даних GitHub"
 
 msgid "Loading groups…"
 msgstr "Завантаження груп…"
-
-msgid "Loading history…"
-msgstr "Завантажуємо історію…"
 
 msgid "Loading issue…"
 msgstr "Завантаження issue…"
@@ -14282,6 +14285,9 @@ msgstr "Немає дозволеного способу злиття"
 msgid "No merged pull requests."
 msgstr "Немає злитих пул-реквестів."
 
+msgid "No messages in this chat yet"
+msgstr "У цьому чаті поки немає повідомлень"
+
 msgid "No messages yet"
 msgstr "Повідомлень ще немає"
 
@@ -14489,6 +14495,9 @@ msgstr "Мені не підходить жодна роль. Чи варто в
 
 msgid "No runs yet"
 msgstr "Запусків ще немає"
+
+msgid "No saved messages yet. Write the first message or click Start to begin the conversation."
+msgstr "Збережених повідомлень ще немає. Напишіть перше повідомлення або натисніть «Почати», щоб розпочати розмову."
 
 msgid "No saved workspaces"
 msgstr "Немає збережених робочих просторів"
@@ -21265,6 +21274,9 @@ msgstr "Нових зірок за день"
 msgid "Stars gained per week"
 msgstr "Нових зірок за тиждень"
 
+msgid "Start"
+msgstr "Почати"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Початок"
@@ -22667,6 +22679,9 @@ msgstr "Запуск пропущено, бо цей пристрій не пі�
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "Той самий застосунок працює нативно на iPad у книжковій та альбомній орієнтації."
 
+msgid "The saved transcript could not be read. Try again or start a new chat."
+msgstr "Не вдалося прочитати збережений діалог. Спробуйте ще раз або створіть новий чат."
+
 msgid "The scorecard"
 msgstr "Таблиця оцінок"
 
@@ -22785,6 +22800,9 @@ msgstr "Тема: світла"
 
 msgid "Themes"
 msgstr "Теми"
+
+msgid "There is no saved history here. Write a message below and the agent will start from a clean slate."
+msgstr "Тут немає збереженої історії. Напишіть повідомлення внизу — агент почне роботу з чистого аркуша."
 
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Недостатньо вільного місця на диску, щоб установити {name}. Звільніть місце й спробуйте ще раз."
@@ -25324,6 +25342,9 @@ msgstr "Напишіть коментар"
 
 msgid "Write a comment…"
 msgstr "Напишіть коментар…"
+
+msgid "Write a message"
+msgstr "Написати повідомлення"
 
 msgid "Write a message first"
 msgstr "Спершу напишіть повідомлення"

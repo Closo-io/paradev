@@ -6380,6 +6380,9 @@ msgstr "{0} üzerinden ajanlar yüklenemedi"
 msgid "Could not load billing."
 msgstr "Faturalandırma yüklenemedi."
 
+msgid "Could not load chat history"
+msgstr "Sohbet geçmişi yüklenemedi"
+
 msgid "Could not load environments"
 msgstr "Ortamlar yüklenemedi"
 
@@ -12612,6 +12615,9 @@ msgstr "Değişiklikler yükleniyor..."
 msgid "Loading chat"
 msgstr "Sohbet yükleniyor"
 
+msgid "Loading chat history…"
+msgstr "Sohbet geçmişi yükleniyor…"
+
 msgid "Loading comments…"
 msgstr "Yorumlar yükleniyor…"
 
@@ -12638,9 +12644,6 @@ msgstr "GitHub ayrıntıları yükleniyor"
 
 msgid "Loading groups…"
 msgstr "Gruplar yükleniyor…"
-
-msgid "Loading history…"
-msgstr "Geçmiş yükleniyor…"
 
 msgid "Loading issue…"
 msgstr "Issue yükleniyor…"
@@ -14288,6 +14291,9 @@ msgstr "İzin verilen birleştirme yöntemi yok"
 msgid "No merged pull requests."
 msgstr "Birleştirilmiş pull request yok."
 
+msgid "No messages in this chat yet"
+msgstr "Bu sohbette henüz mesaj yok"
+
 msgid "No messages yet"
 msgstr "Henüz mesaj yok"
 
@@ -14495,6 +14501,9 @@ msgstr "Bana uyan bir pozisyon yok. Yine de iletişime geçmeli miyim?"
 
 msgid "No runs yet"
 msgstr "Henüz çalıştırma yok"
+
+msgid "No saved messages yet. Write the first message or click Start to begin the conversation."
+msgstr "Henüz kaydedilmiş mesaj yok. İlk mesajı yazın veya sohbete başlamak için Başlat'a tıklayın."
 
 msgid "No saved workspaces"
 msgstr "Kayıtlı çalışma alanı yok"
@@ -21271,6 +21280,9 @@ msgstr "Gün başına kazanılan yıldız"
 msgid "Stars gained per week"
 msgstr "Hafta başına kazanılan yıldız"
 
+msgid "Start"
+msgstr "Başlat"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Başlangıç"
@@ -22673,6 +22685,9 @@ msgstr "Bu cihaz Paradev rölesine bağlı olmadığı için çalıştırma atla
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "Aynı uygulama iPad'de yerel olarak, dikey ve yatay modda çalışır."
 
+msgid "The saved transcript could not be read. Try again or start a new chat."
+msgstr "Kaydedilen döküm okunamadı. Tekrar deneyin veya yeni bir sohbet başlatın."
+
 msgid "The scorecard"
 msgstr "Puan tablosu"
 
@@ -22791,6 +22806,9 @@ msgstr "Tema: Açık"
 
 msgid "Themes"
 msgstr "Temalar"
+
+msgid "There is no saved history here. Write a message below and the agent will start from a clean slate."
+msgstr "Burada kaydedilmiş geçmiş yok. Aşağıya bir mesaj yazın, asistan sıfırdan başlasın."
 
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "{name} kurmak için yeterli boş disk alanı yok. Biraz yer açıp yeniden deneyin."
@@ -25330,6 +25348,9 @@ msgstr "Yorum yaz"
 
 msgid "Write a comment…"
 msgstr "Bir yorum yazın…"
+
+msgid "Write a message"
+msgstr "Mesaj yaz"
 
 msgid "Write a message first"
 msgstr "Önce bir mesaj yazın"
