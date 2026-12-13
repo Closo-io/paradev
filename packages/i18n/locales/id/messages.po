@@ -3295,6 +3295,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Lamar"
 
+msgid "Apply to all unavailable sessions"
+msgstr "Terapkan ke semua sesi yang tidak tersedia"
+
 msgid "Approve edits"
 msgstr "Setujui suntingan"
 
@@ -4837,6 +4840,9 @@ msgstr "Pilih server MCP untuk pesan ini"
 
 msgid "Choose one"
 msgstr "Pilih salah satu"
+
+msgid "Choose provider"
+msgstr "Pilih penyedia"
 
 msgid "Choose the model"
 msgstr "Pilih model"
@@ -7451,6 +7457,12 @@ msgstr "Gambar kustom"
 
 msgid "Custom integrations"
 msgstr "Integrasi khusus"
+
+msgid "Custom model id"
+msgstr "ID model kustom"
+
+msgid "Custom model…"
+msgstr "Model kustom…"
 
 msgid "Custom prefix"
 msgstr "Prefix kustom"
@@ -16957,6 +16969,9 @@ msgstr "Tekan sebuah tombol…"
 msgid "Press coverage"
 msgstr "Liputan media"
 
+msgid "Press Enter to use this model id with the selected provider."
+msgstr "Tekan Enter untuk menggunakan ID model ini dengan penyedia yang dipilih."
+
 msgid "Press esc to pick a different element."
 msgstr "Tekan esc untuk memilih elemen lain."
 
@@ -17273,6 +17288,9 @@ msgstr "Properti"
 
 msgid "Provide either id or slug"
 msgstr "Berikan id atau slug"
+
+msgid "Provider {agentLabel} is unavailable"
+msgstr "Penyedia {agentLabel} tidak tersedia"
 
 msgid "Provider changed: {fromLabel} → {toLabel}"
 msgstr "Penyedia diubah: {fromLabel} → {toLabel}"
@@ -21758,6 +21776,9 @@ msgstr "Ganti organisasi atau masuk lagi untuk memulai ulang layanan host."
 msgid "Switch plan"
 msgstr "Ganti paket"
 
+msgid "Switch provider"
+msgstr "Ganti penyedia"
+
 msgid "Switch sign-in"
 msgstr "Ganti sesi masuk"
 
@@ -22532,6 +22553,9 @@ msgstr "Unggahan gambar kedaluwarsa — lampirkan lagi"
 msgid "The install stopped responding."
 msgstr "Pemasangan berhenti merespons."
 
+msgid "The installed version of this provider is too old for chat. Pick a replacement and this chat's history will carry over to it."
+msgstr "Versi penyedia yang terpasang terlalu lama untuk chat. Pilih pengganti dan riwayat chat ini akan dibawa ke sana."
+
 msgid "The job description shifts. Engineers stop being typists with taste and become dispatchers with taste: decomposing work, routing it to fleets, arbitrating conflicts between agents that both touched the same module."
 msgstr "Deskripsi pekerjaannya bergeser. Engineer berhenti menjadi juru ketik berselera dan menjadi pengatur lalu lintas berselera: memecah pekerjaan, mengarahkannya ke armada agen, menengahi konflik antara agen yang sama-sama menyentuh modul yang sama."
 
@@ -23185,6 +23209,12 @@ msgstr "Proyek ini masih memakai config.json lama. File itu tetap berfungsi; kon
 
 msgid "This project's host is offline"
 msgstr "Host proyek ini sedang offline"
+
+msgid "This provider is turned off in the model picker. Pick a replacement and this chat's history will carry over to it."
+msgstr "Penyedia ini dinonaktifkan di pemilih model. Pilih pengganti dan riwayat chat ini akan dibawa ke sana."
+
+msgid "This provider isn't installed on this machine. Pick a replacement and this chat's history will carry over to it."
+msgstr "Penyedia ini tidak terpasang di komputer ini. Pilih pengganti dan riwayat chat ini akan dibawa ke sana."
 
 msgid "This pull request has no GitHub access to act through."
 msgstr "Pull request ini tidak memiliki akses GitHub untuk bertindak."
@@ -23892,6 +23922,9 @@ msgstr "Tidak tersedia"
 msgctxt "plugin access"
 msgid "Unavailable"
 msgstr "Tidak tersedia"
+
+msgid "Unavailable sessions switch to:"
+msgstr "Sesi yang tidak tersedia beralih ke:"
 
 msgid "Uncached input"
 msgstr "Input tanpa cache"

@@ -29,6 +29,7 @@ import {
 import {
 	LuCheck,
 	LuLoaderCircle,
+	LuPencil,
 	LuSearch,
 	LuSettings2,
 	LuStar,
@@ -37,6 +38,7 @@ import {
 	getPresetIcon,
 	useIsDarkTheme,
 } from "renderer/assets/app-icons/preset-icons";
+import { useProviderFallbackStore } from "renderer/stores/provider-fallback";
 import { MENU_ROW_CLASS } from "../../../../constants";
 import {
 	type FavoriteModel,
@@ -44,6 +46,7 @@ import {
 } from "../../hooks/useFavoriteModels";
 import { useVisibleProviders } from "../../hooks/useVisibleProviders";
 import type { AgentSwitcher } from "../../types";
+import { isDefaultVisibleProvider } from "../../utils/providerVisibility";
 
 type Row = {
 	presetId: string;
@@ -71,6 +74,36 @@ function scrollSelectedTabIntoView(tab: HTMLButtonElement | null) {
 	});
 }
 
+function FallbackProviderRow() {
+	const fallback = useProviderFallbackStore((state) => state.fallback);
+	const clearFallback = useProviderFallbackStore(
+		(state) => state.clearFallback,
+	);
+	if (!fallback) return null;
+	return (
+		<div className="flex items-center justify-between gap-2 px-2 py-1 text-[11px] text-muted-foreground">
+			<span className="min-w-0 truncate">
+				<Trans>Unavailable sessions switch to:</Trans>{" "}
+				<span className="text-foreground">
+					{fallback.presetId}
+					{fallback.modelId ? ` · ${fallback.modelId}` : ""}
+				</span>
+			</span>
+			<button
+				className="shrink-0 cursor-pointer rounded px-1 py-0.5 hover:bg-foreground/[0.07] hover:text-foreground"
+				onClick={(event) => {
+					event.preventDefault();
+					event.stopPropagation();
+					clearFallback();
+				}}
+				type="button"
+			>
+				<Trans>Reset</Trans>
+			</button>
+		</div>
+	);
+}
+
 export function ModelPanel({
 	agentSwitcher,
 	visibleAgents,
@@ -94,6 +127,9 @@ export function ModelPanel({
 	const [tab, setTab] = useState(currentPresetId);
 	const [provider, setProvider] = useState("");
 	const [showAllModels, setShowAllModels] = useState(false);
+	const [customOpen, setCustomOpen] = useState(false);
+	const [customId, setCustomId] = useState("");
+	const customRef = useRef<HTMLInputElement>(null);
 	const { favorites, toggle } = useFavoriteModels();
 	const { visiblePresetIds, setProviderVisible } = useVisibleProviders();
 	const shownAgents = visibleAgents ?? agentSwitcher?.agents ?? [];
@@ -128,7 +164,7 @@ export function ModelPanel({
 			(entry) => entry.presetId === presetId,
 		);
 		if (presetId === currentPresetId && model) {
-			return model.options.map((option) => ({
+			const listed = model.options.map((option) => ({
 				...agent?.models.find((entry) => entry.id === option.id),
 				...option,
 				...(option.id === DEFAULT_ALIAS_MODEL_ID
@@ -139,6 +175,17 @@ export function ModelPanel({
 					: {}),
 				presetId,
 			}));
+			if (
+				model.currentValue &&
+				!listed.some((row) => row.id === model.currentValue)
+			) {
+				listed.push({
+					presetId,
+					id: model.currentValue,
+					label: model.currentValue,
+				});
+			}
+			return listed;
 		}
 		const models =
 			presetId === currentPresetId
@@ -271,6 +318,15 @@ export function ModelPanel({
 		setProvider("");
 		setQuery("");
 	};
+	useEffect(() => {
+		if (customOpen) customRef.current?.focus();
+	}, [customOpen]);
+	const submitCustomModel = () => {
+		const id = customId.trim();
+		if (!id) return;
+		if (tab === currentPresetId) onPick(id);
+		else agentSwitcher?.onSwitch(tab, { id, label: id });
+	};
 	const cycleTab = (direction: 1 | -1) => {
 		const index = tabs.findIndex((entry) => entry.presetId === tab);
 		const target = index + direction;
@@ -284,6 +340,14 @@ export function ModelPanel({
 	// Tab walks the agent tabs instead of leaving the menu; mod+digit picks a
 	// row; a letter typed while a hovered row holds focus still reaches search.
 	const onPanelKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+		if (event.target === customRef.current) {
+			if (event.key === "Tab") {
+				event.preventDefault();
+				event.stopPropagation();
+				cycleTab(event.shiftKey ? -1 : 1);
+			}
+			return;
+		}
 		if (event.key === "Tab") {
 			if (tabs.length === 0 && !onLeave) return;
 			event.preventDefault();
@@ -520,6 +584,47 @@ export function ModelPanel({
 						{t({ message: "Show all models" })}
 					</DropdownMenuItem>
 				) : null}
+				<DropdownMenuItem
+					className={cn(MENU_ROW_CLASS, "text-muted-foreground")}
+					onSelect={(event) => {
+						event.preventDefault();
+						setCustomOpen((open) => !open);
+					}}
+				>
+					<LuPencil className="size-3.5" />
+					<span className="flex-1">
+						<Trans>Custom model…</Trans>
+					</span>
+				</DropdownMenuItem>
+				{customOpen ? (
+					<div className="px-1 pb-1">
+						<input
+							aria-label={t({ message: "Custom model id" })}
+							className="h-8 w-full rounded-md border bg-background px-2 font-mono text-[12px] text-foreground outline-none placeholder:text-muted-foreground/60 focus:border-foreground/40"
+							onChange={(event) => setCustomId(event.target.value)}
+							onKeyDown={(event) => {
+								event.stopPropagation();
+								if (event.key === "Enter") {
+									event.preventDefault();
+									submitCustomModel();
+								} else if (event.key === "Escape") {
+									event.preventDefault();
+									setCustomOpen(false);
+									searchRef.current?.focus();
+								}
+							}}
+							placeholder="gpt-6.3-astra"
+							ref={customRef}
+							type="text"
+							value={customId}
+						/>
+						<p className="px-1 pt-1 text-[11px] text-muted-foreground/70">
+							<Trans>
+								Press Enter to use this model id with the selected provider.
+							</Trans>
+						</p>
+					</div>
+				) : null}
 			</div>
 			{tabAgent?.loading && !runtimeModels ? (
 				<div className="flex h-7 shrink-0 items-center gap-1.5 px-2.5 text-[11px] text-muted-foreground/70">
@@ -529,6 +634,7 @@ export function ModelPanel({
 			) : null}
 			{agentSwitcher && agentSwitcher.agents.length > 0 ? (
 				<div className="shrink-0 border-t p-1">
+					<FallbackProviderRow />
 					<DropdownMenuSub>
 						<DropdownMenuSubTrigger
 							className={cn(MENU_ROW_CLASS, "text-muted-foreground")}
@@ -543,9 +649,7 @@ export function ModelPanel({
 								{(agentSwitcher.agents ?? []).map((entry) => {
 									const checked =
 										visiblePresetIds === null
-											? entry.presetId === "kimi" ||
-												entry.presetId === "kimi-acp" ||
-												entry.presetId === "kimi-code"
+											? isDefaultVisibleProvider(entry.presetId, entry.iconId)
 											: visiblePresetIds.includes(entry.presetId);
 									return (
 										<DropdownMenuCheckboxItem

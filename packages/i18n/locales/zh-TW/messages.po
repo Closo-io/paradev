@@ -3295,6 +3295,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "應徵"
 
+msgid "Apply to all unavailable sessions"
+msgstr "套用至所有無法使用的工作階段"
+
 msgid "Approve edits"
 msgstr "批准編輯"
 
@@ -4837,6 +4840,9 @@ msgstr "為這則訊息選擇MCP伺服器"
 
 msgid "Choose one"
 msgstr "請選擇"
+
+msgid "Choose provider"
+msgstr "選擇供應商"
 
 msgid "Choose the model"
 msgstr "選擇模型"
@@ -7451,6 +7457,12 @@ msgstr "自訂圖片"
 
 msgid "Custom integrations"
 msgstr "定製整合"
+
+msgid "Custom model id"
+msgstr "自訂模型 ID"
+
+msgid "Custom model…"
+msgstr "自訂模型…"
 
 msgid "Custom prefix"
 msgstr "自訂字首"
@@ -16957,6 +16969,9 @@ msgstr "請按一個鍵…"
 msgid "Press coverage"
 msgstr "媒體報導"
 
+msgid "Press Enter to use this model id with the selected provider."
+msgstr "按下 Enter 即可使用所選供應商的此模型 ID。"
+
 msgid "Press esc to pick a different element."
 msgstr "按 esc 可重新選擇其他元素。"
 
@@ -17273,6 +17288,9 @@ msgstr "屬性"
 
 msgid "Provide either id or slug"
 msgstr "請提供id或slug"
+
+msgid "Provider {agentLabel} is unavailable"
+msgstr "供應商 {agentLabel} 無法使用"
 
 msgid "Provider changed: {fromLabel} → {toLabel}"
 msgstr "供應商已變更：{fromLabel} → {toLabel}"
@@ -21758,6 +21776,9 @@ msgstr "請切換組織或重新登入以重啟主機服務。"
 msgid "Switch plan"
 msgstr "切換方案"
 
+msgid "Switch provider"
+msgstr "切換供應商"
+
 msgid "Switch sign-in"
 msgstr "切換登入"
 
@@ -22532,6 +22553,9 @@ msgstr "圖片上傳已過期 — 請重新附加"
 msgid "The install stopped responding."
 msgstr "安裝已停止回應。"
 
+msgid "The installed version of this provider is too old for chat. Pick a replacement and this chat's history will carry over to it."
+msgstr "已安裝的此供應商版本過舊，無法用於聊天。選擇替代供應商後，此聊天的記錄將一併移轉。"
+
 msgid "The job description shifts. Engineers stop being typists with taste and become dispatchers with taste: decomposing work, routing it to fleets, arbitrating conflicts between agents that both touched the same module."
 msgstr "崗位描述變了。工程師不再是有品味的打字員，而成了有品味的排程員：拆解工作、分派給代理程式叢集、在兩個改了同一個模組的代理程式之間做裁決。"
 
@@ -23185,6 +23209,12 @@ msgstr "此專案仍在使用舊的 config.json。它仍可正常運作；轉換
 
 msgid "This project's host is offline"
 msgstr "此專案的主機已離線"
+
+msgid "This provider is turned off in the model picker. Pick a replacement and this chat's history will carry over to it."
+msgstr "此供應商已在模型選擇器中關閉。選擇替代供應商後，此聊天的記錄將一併移轉。"
+
+msgid "This provider isn't installed on this machine. Pick a replacement and this chat's history will carry over to it."
+msgstr "此電腦尚未安裝此供應商。選擇替代供應商後，此聊天的記錄將一併移轉。"
 
 msgid "This pull request has no GitHub access to act through."
 msgstr "沒有可用於處理此拉取請求的 GitHub 存取權限。"
@@ -23892,6 +23922,9 @@ msgstr "不可用"
 msgctxt "plugin access"
 msgid "Unavailable"
 msgstr "不可用"
+
+msgid "Unavailable sessions switch to:"
+msgstr "無法使用的工作階段將切換至："
 
 msgid "Uncached input"
 msgstr "未快取輸入"

@@ -3289,6 +3289,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Подати заявку"
 
+msgid "Apply to all unavailable sessions"
+msgstr "Застосувати до всіх недоступних сесій"
+
 msgid "Approve edits"
 msgstr "Схвалювати редагування"
 
@@ -4831,6 +4834,9 @@ msgstr "Виберіть MCP-сервери для цього повідомле
 
 msgid "Choose one"
 msgstr "Виберіть варіант"
+
+msgid "Choose provider"
+msgstr "Вибрати провайдер"
 
 msgid "Choose the model"
 msgstr "Виберіть модель"
@@ -7445,6 +7451,12 @@ msgstr "Власне зображення"
 
 msgid "Custom integrations"
 msgstr "Індивідуальні інтеграції"
+
+msgid "Custom model id"
+msgstr "ID власної моделі"
+
+msgid "Custom model…"
+msgstr "Власна модель…"
 
 msgid "Custom prefix"
 msgstr "Власний префікс"
@@ -16951,6 +16963,9 @@ msgstr "Натисніть клавішу…"
 msgid "Press coverage"
 msgstr "Публікації в пресі"
 
+msgid "Press Enter to use this model id with the selected provider."
+msgstr "Натисніть Enter, щоб використати цей ID моделі з вибраним провайдером."
+
 msgid "Press esc to pick a different element."
 msgstr "Натисніть esc, щоб вибрати інший елемент."
 
@@ -17267,6 +17282,9 @@ msgstr "Властивості"
 
 msgid "Provide either id or slug"
 msgstr "Укажіть id або slug"
+
+msgid "Provider {agentLabel} is unavailable"
+msgstr "Провайдер {agentLabel} недоступний"
 
 msgid "Provider changed: {fromLabel} → {toLabel}"
 msgstr "Провайдера змінено: {fromLabel} → {toLabel}"
@@ -21752,6 +21770,9 @@ msgstr "Змініть організацію або ввійдіть знову
 msgid "Switch plan"
 msgstr "Змінити тариф"
 
+msgid "Switch provider"
+msgstr "Перемкнути провайдер"
+
 msgid "Switch sign-in"
 msgstr "Змінити вхід"
 
@@ -22526,6 +22547,9 @@ msgstr "Термін дії завантаженого зображення ми
 msgid "The install stopped responding."
 msgstr "Встановлення перестало відповідати."
 
+msgid "The installed version of this provider is too old for chat. Pick a replacement and this chat's history will carry over to it."
+msgstr "Встановлена версія цього провайдера застаріла для чата. Виберіть заміну — історія цього чата перенесеться до неї."
+
 msgid "The job description shifts. Engineers stop being typists with taste and become dispatchers with taste: decomposing work, routing it to fleets, arbitrating conflicts between agents that both touched the same module."
 msgstr "Суть професії змінюється. Інженери перестають бути друкарями зі смаком і стають диспетчерами зі смаком: розбивають роботу на частини, розподіляють її між флотами агентів, розв'язують конфлікти між агентами, які змінили той самий модуль."
 
@@ -23179,6 +23203,12 @@ msgstr "Цей проєкт досі використовує старіший c
 
 msgid "This project's host is offline"
 msgstr "Хост цього проєкту офлайн"
+
+msgid "This provider is turned off in the model picker. Pick a replacement and this chat's history will carry over to it."
+msgstr "Цей провайдер вимкнено у виборі моделей. Виберіть заміну — історія цього чата перенесеться до неї."
+
+msgid "This provider isn't installed on this machine. Pick a replacement and this chat's history will carry over to it."
+msgstr "Цей провайдер не встановлено на цій машині. Виберіть заміну — історія цього чата перенесеться до неї."
 
 msgid "This pull request has no GitHub access to act through."
 msgstr "Для цього пул-реквесту немає доступу до GitHub, через який можна виконувати дії."
@@ -23886,6 +23916,9 @@ msgstr "Недоступно"
 msgctxt "plugin access"
 msgid "Unavailable"
 msgstr "Недоступний"
+
+msgid "Unavailable sessions switch to:"
+msgstr "Для недоступних сесій:"
 
 msgid "Uncached input"
 msgstr "Некешований ввід"

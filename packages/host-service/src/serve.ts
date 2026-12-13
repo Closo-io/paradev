@@ -136,6 +136,7 @@ async function main(): Promise<void> {
 				env.SUPERSET_HOST_RUN_MODE === "sandbox"
 					? "*"
 					: (env.CORS_ORIGINS ?? []),
+			mcpBaseUrl: `http://127.0.0.1:${env.PORT}`,
 			browserBridge: resolveBrowserBridgeFromEnv(env),
 		},
 		providers: {

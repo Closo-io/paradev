@@ -12,9 +12,12 @@ export function currentModelLabel(option: SessionConfigOption | undefined) {
 	const current = option?.options.find(
 		(entry) => entry.id === option.currentValue,
 	);
-	return current?.id === DEFAULT_ALIAS_MODEL_ID && current.description
-		? current.description
-		: current?.label;
+	if (current) {
+		return current.id === DEFAULT_ALIAS_MODEL_ID && current.description
+			? current.description
+			: current.label;
+	}
+	return option?.currentValue || undefined;
 }
 
 export function configOptionLabels(configOptions: SessionConfigOption[]) {

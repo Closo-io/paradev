@@ -105,6 +105,8 @@ export interface CreateAppOptions {
 		 * so a wildcard grants no ambient authority.
 		 */
 		allowedOrigins: string | string[];
+		/** Loopback origin agents use to reach the host's project-sessions MCP endpoint. */
+		mcpBaseUrl?: string;
 		/** Loopback surface for driving desktop browser panes; desktop-only. */
 		browserBridge?: BrowserBridgeConfig;
 	};
@@ -373,6 +375,8 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 		api,
 		dbPath: config.dbPath,
 		agents: createChatAgentBridge(chatAgentContext),
+		sessionContext: chatAgentContext,
+		...(config.mcpBaseUrl ? { mcpBaseUrl: config.mcpBaseUrl } : {}),
 		onSessionChanged: ({ scopeId, occurredAt }) =>
 			eventBus.broadcastChatSessionsChanged({
 				workspaceId: scopeId,

@@ -62,6 +62,7 @@ function binaryNames(binary: string, platform: NodeJS.Platform): string[] {
 export interface ResolveAgentBinaryOptions {
 	platform?: NodeJS.Platform;
 	homeDir?: string;
+	env?: NodeJS.ProcessEnv;
 	isExecutable?: (filePath: string) => boolean;
 }
 
@@ -78,16 +79,80 @@ export interface AgentBinary {
  */
 const WELL_KNOWN_HOME_BIN_DIRS: Readonly<Record<string, readonly string[]>> = {
 	kimi: [".kimi-code/bin"],
+	codex: [
+		".local/bin",
+		".npm-global/bin",
+		".volta/bin",
+		".fnm/aliases/default/bin",
+	],
 };
+
+const SYSTEM_FALLBACK_BIN_DIRS = ["/opt/homebrew/bin", "/usr/local/bin"];
+const CHATGPT_CODEX_BIN = "Contents/Resources/codex-cli/bin";
+
+function chatGptAppBinDirs(
+	platform: NodeJS.Platform,
+	homeDir: string,
+	env: NodeJS.ProcessEnv,
+): string[] {
+	if (platform === "darwin") {
+		return [
+			path.join("/Applications/ChatGPT.app", CHATGPT_CODEX_BIN),
+			path.join(homeDir, "Applications/ChatGPT.app", CHATGPT_CODEX_BIN),
+		];
+	}
+	if (platform === "win32") {
+		const roots = [
+			env.LOCALAPPDATA
+				? path.win32.join(env.LOCALAPPDATA, "Programs", "ChatGPT")
+				: null,
+			env.ProgramFiles ? path.win32.join(env.ProgramFiles, "ChatGPT") : null,
+			env.ProgramW6432 ? path.win32.join(env.ProgramW6432, "ChatGPT") : null,
+		];
+		return roots
+			.filter((root): root is string => Boolean(root))
+			.map((root) => path.win32.join(root, CHATGPT_CODEX_BIN));
+	}
+	return [];
+}
+
+export function wellKnownAgentBinaryCandidates(
+	binary: string,
+	options: Omit<ResolveAgentBinaryOptions, "isExecutable"> = {},
+): string[] {
+	const platform = options.platform ?? process.platform;
+	const homeDir = options.homeDir ?? resolveUserHomeDir();
+	const env = options.env ?? process.env;
+	const dirs = [
+		...(binary === "codex" ? chatGptAppBinDirs(platform, homeDir, env) : []),
+		...(WELL_KNOWN_HOME_BIN_DIRS[binary] ?? []).map((relDir) =>
+			path.join(homeDir, relDir),
+		),
+		...(env.NVM_BIN ? [env.NVM_BIN] : []),
+		...SYSTEM_FALLBACK_BIN_DIRS,
+	];
+	const names = binaryNames(binary, platform);
+	const joinPath = platform === "win32" ? path.win32.join : path.join;
+	return dirs
+		.filter((dir) => !isWrapperBinDir(dir, homeDir))
+		.flatMap((dir) => names.map((name) => joinPath(dir, name)));
+}
 
 /** User-level CLI install dirs outside the default PATH (e.g. Kimi Code's bundled CLI). */
 export function wellKnownAgentBinDirs(
 	homeDir: string = resolveUserHomeDir(),
 ): string[] {
-	return Object.values(WELL_KNOWN_HOME_BIN_DIRS)
-		.flat()
-		.map((relDir) => path.join(homeDir, relDir))
-		.filter((dir) => existsSync(dir));
+	return [
+		...new Set(
+			Object.keys(WELL_KNOWN_HOME_BIN_DIRS)
+				.flatMap((binary) =>
+					wellKnownAgentBinaryCandidates(binary, { homeDir }).map((candidate) =>
+						path.dirname(candidate),
+					),
+				)
+				.filter((dir) => existsSync(dir)),
+		),
+	];
 }
 
 export function resolveAgentBinary(
@@ -105,12 +170,8 @@ export function resolveAgentBinary(
 			if (isExecutable(candidate)) return { path: candidate, source: "path" };
 		}
 	}
-	const homeDir = options.homeDir ?? resolveUserHomeDir();
-	for (const relDir of WELL_KNOWN_HOME_BIN_DIRS[binary] ?? []) {
-		for (const name of binaryNames(binary, platform)) {
-			const candidate = path.join(homeDir, relDir, name);
-			if (isExecutable(candidate)) return { path: candidate, source: "path" };
-		}
+	for (const candidate of wellKnownAgentBinaryCandidates(binary, options)) {
+		if (isExecutable(candidate)) return { path: candidate, source: "path" };
 	}
 	if (!isManagedCodingAgent(binary)) return null;
 	const managed = managedAgentBinaryPath(binary);

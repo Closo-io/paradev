@@ -38,6 +38,10 @@ import { buildChatAgentEnv } from "./agentEnv";
 import type { ChatAgentBridge } from "./chatAgentBridge";
 import { type ClosedMidTurnChat, createClosedMidTurn } from "./closedMidTurn";
 import { createGitCheckpoints } from "./gitCheckpoints";
+import {
+	PROJECT_SESSIONS_MCP_PATH,
+	ProjectSessionMcpService,
+} from "./projectSessionMcp";
 import { createAttachmentResolver } from "./resolveAttachment";
 import { createResolveCwd } from "./resolveCwd";
 import {
@@ -76,6 +80,7 @@ function harnessRegistry(
 	agents: ChatAgentBridge | undefined,
 	resolveAttachment: ResolveAttachment,
 	api?: ApiClient,
+	mcp?: ProjectSessionMcpService,
 ): HarnessRegistry {
 	const entries: [string, HarnessFactory][] = [
 		[
@@ -130,13 +135,14 @@ function harnessRegistry(
 					},
 				}),
 		],
-		...acpHarnessEntries(db, resolveAttachment, agents, api),
+		...acpHarnessEntries(db, resolveAttachment, agents, api, mcp),
 	];
 	return new Map(entries);
 }
 
 export type ChatV3Mount = {
 	runtime(): ChatRuntime;
+	mcp: ProjectSessionMcpService;
 	/** The runtime, without creating chat.db on a host that has never had a chat. */
 	existingRuntime(): ChatRuntime | null;
 	closeScope(scopeId: string): Promise<void>;
@@ -157,10 +163,18 @@ export function createChatV3Mount(options: {
 	api: ApiClient;
 	dbPath: string;
 	agents?: ChatAgentBridge;
+	sessionContext: ConstructorParameters<
+		typeof ProjectSessionMcpService
+	>[0]["ctx"];
+	mcpBaseUrl?: string;
 	onSessionChanged?: (change: ChatSessionChange) => void;
 	onAppend?: (envelope: DurableEnvelope) => void;
 }): ChatV3Mount {
 	let built: ChatRuntime | null = null;
+	const mcp = new ProjectSessionMcpService({
+		ctx: options.sessionContext,
+		...(options.mcpBaseUrl ? { baseUrl: options.mcpBaseUrl } : {}),
+	});
 	const markerPath = join(
 		dirname(options.dbPath),
 		HOST_CHAT_RESUME_MARKER_FILE,
@@ -224,6 +238,7 @@ export function createChatV3Mount(options: {
 					report: reportAttachmentResolveFailure,
 				}),
 				options.api,
+				mcp,
 			),
 			observer,
 			checkpoints: createGitCheckpoints(),
@@ -241,6 +256,7 @@ export function createChatV3Mount(options: {
 
 	return {
 		runtime,
+		mcp,
 		existingRuntime: () =>
 			built ??
 			(existsSync(join(dirname(options.dbPath), CHAT_DB_FILENAME))
@@ -316,6 +332,10 @@ export function registerChatV3Routes(options: {
 	streamPath?: string;
 }): void {
 	const resolveCwd = createResolveCwd(options.db);
+
+	options.app.post(PROJECT_SESSIONS_MCP_PATH, (c) =>
+		options.mount.mcp.handleHttp(c.req.raw),
+	);
 
 	const endpoint = options.trpcPath ?? CHAT_V3_TRPC_PATH;
 	// Built on first request, not at registration: touching `runtime()` here

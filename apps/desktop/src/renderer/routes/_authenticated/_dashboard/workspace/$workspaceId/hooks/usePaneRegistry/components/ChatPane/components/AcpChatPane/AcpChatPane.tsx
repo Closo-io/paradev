@@ -24,6 +24,8 @@ import { useHostChatPresets } from "renderer/hooks/useHostChatSupport";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { electronQueryClient } from "renderer/providers/ElectronTRPCProvider";
+import { useVisibleProviders } from "renderer/routes/_authenticated/components/AgentComposer/components/ModelPicker/hooks/useVisibleProviders";
+import type { AgentChoice } from "renderer/routes/_authenticated/components/AgentComposer/components/ModelPicker/types";
 import {
 	isCodingAgentId,
 	useAgentInstallRunning,
@@ -31,6 +33,7 @@ import {
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { isUnrestrictedMode } from "renderer/routes/_authenticated/utils/isUnrestrictedMode";
 import { useChatTurnSnapshotsEnabled } from "renderer/stores/chat-turn-snapshots";
+import { useProviderFallbackStore } from "renderer/stores/provider-fallback";
 import { StoredChatTranscript } from "../../../../../../components/StoredChatTranscript";
 import type { OpenFile } from "../../../../../../types";
 import { saveLastChatAgent } from "../../../../../../utils/lastChatAgent";
@@ -70,6 +73,10 @@ import {
 	StoppedChatBanner,
 	stoppedBannerKind,
 } from "./components/StoppedChatBanner";
+import {
+	type ProviderReplacement,
+	UnavailableProviderCard,
+} from "./components/UnavailableProviderCard";
 import { useChatSessionLiveness } from "./hooks/useChatSessionLiveness";
 import { useCloudLaunchHold } from "./hooks/useCloudLaunchHold";
 import { useLocalStoredChatSnapshot } from "./hooks/useLocalStoredChatSnapshot";
@@ -82,6 +89,7 @@ import { closeChatForAccountSwitch } from "./utils/closeChatForAccountSwitch";
 import { createWhenReachable } from "./utils/createWhenReachable";
 import { loadUnsentPrompts } from "./utils/loadUnsentPrompts";
 import { missingCodingAgent } from "./utils/missingCodingAgent";
+import { resolveProviderAvailability } from "./utils/providerAvailability";
 import {
 	type SessionInfo,
 	sessionInfoFromState,
@@ -131,6 +139,7 @@ export function AcpChatPane({
 	onSessionCreated,
 	onSwitchAgent,
 	onProviderSwitchHandled,
+	onProviderSwitched,
 	onOpenForkedChat,
 	onRewound,
 	pendingPrompts,
@@ -184,6 +193,11 @@ export function AcpChatPane({
 	) => void;
 	onOpenAgentChat?: (target: AgentSwitchTarget) => void;
 	onProviderSwitchHandled?: () => void;
+	onProviderSwitched?: (target: {
+		presetId: string;
+		label: string;
+		model: { id: string; label: string } | null;
+	}) => void;
 	onOpenForkedChat?: (fork: { sessionId: string; terminalId: string }) => void;
 	onRewound?: (prompt: string) => void;
 	pendingProviderSwitch?: {
@@ -221,10 +235,25 @@ export function AcpChatPane({
 		(config) => config.id === agent?.id,
 	)?.label;
 	const harness = acpHarnessForPreset(agent?.id);
+	const isLocalHost = Boolean(localHostUrl) && hostUrl === localHostUrl;
+	const { visiblePresetIds } = useVisibleProviders();
+	const fallback = useProviderFallbackStore((state) => state.fallback);
+	const setFallback = useProviderFallbackStore((state) => state.setFallback);
+	const codexStatus = electronTrpc.codingAgents.status.useQuery(
+		{ agent: "codex" },
+		{ enabled: isLocalHost && agent?.id === "codex" },
+	);
+	const availability = resolveProviderAvailability({
+		presetId: agent?.id,
+		visiblePresetIds,
+		...(codexStatus.data ? { localBinary: codexStatus.data } : {}),
+		onThisMachine: isLocalHost,
+	});
 	const [failure, setFailure] = useState<string | null>(null);
 	const [resumeArmed, setResumeArmed] = useState(false);
 	const [transitioning, setTransitioning] = useState(false);
 	const [transitionError, setTransitionError] = useState<string | null>(null);
+	const [switchingProvider, setSwitchingProvider] = useState(false);
 	const [heldFirstPrompt, setHeldFirstPrompt] = useState<UserContent[] | null>(
 		null,
 	);
@@ -385,9 +414,23 @@ export function AcpChatPane({
 	// Resuming when there is a session to resume, and a plain new one when the
 	// pane was opened straight onto the chat and no agent has run yet.
 	useEffect(() => {
-		if (sessionId || attaching.current || !harness) return;
+		if (
+			sessionId ||
+			attaching.current ||
+			!harness ||
+			availability.unavailable ||
+			availability.checking
+		)
+			return;
 		void start(harness, agentSessionId);
-	}, [sessionId, harness, agentSessionId, start]);
+	}, [
+		sessionId,
+		harness,
+		agentSessionId,
+		start,
+		availability.unavailable,
+		availability.checking,
+	]);
 
 	// The agent copies the session whole — `session/fork` takes no truncation
 	// point — so where it was clicked from makes no difference to the branch.
@@ -462,6 +505,161 @@ export function AcpChatPane({
 		[agentConfigs],
 	);
 	const presetIds = useHostChatPresets(configuredChatPresetIds);
+	const sessionDead = stored?.session?.status === "dead";
+	const sessionStopped =
+		stored !== undefined && stored !== null && !stored.live;
+	const localSnapshot = useLocalStoredChatSnapshot(
+		workspaceId,
+		sessionId,
+		Boolean(sessionId && (sessionStopped || sessionDead || failure !== null)),
+	);
+	const replacementAgents = useMemo<AgentChoice[]>(
+		() =>
+			presetIds.map((presetId) => {
+				const config = agentConfigs?.find(
+					(entry) => entry.presetId === presetId,
+				);
+				const catalog = modelCatalogs[config?.id ?? ""];
+				return {
+					presetId,
+					label: config?.label ?? presetId,
+					runtimeModels: true,
+					loading: catalog?.loading,
+					onLoad: catalog?.load,
+					models:
+						catalog?.models ?? getAgentModelSupport(presetId)?.models ?? [],
+				};
+			}),
+		[presetIds, agentConfigs, modelCatalogs],
+	);
+	const autoFallbackRef = useRef<string | null>(null);
+	const switchToReplacement = useCallback(
+		async (replacement: ProviderReplacement, applyToAll: boolean) => {
+			const targetHarness = acpHarnessForPreset(replacement.presetId);
+			if (!targetHarness || switchingProvider) return;
+			if (applyToAll) {
+				setFallback({
+					presetId: replacement.presetId,
+					modelId: replacement.model?.id ?? null,
+				});
+			}
+			if (!sessionId) {
+				onSwitchAgent?.({
+					presetId: replacement.presetId,
+					label: replacement.label,
+					model: replacement.model,
+					modeId: undefined,
+					handoffPrompt: null,
+				});
+				return;
+			}
+			setSwitchingProvider(true);
+			setTransitionError(null);
+			try {
+				const fromLabel = agentLabel ?? agent?.id ?? harness ?? "Agent";
+				const snapshot = storedSnapshot ?? localSnapshot;
+				const transcript = snapshot
+					? buildChatHandoffTranscript(
+							deriveTimeline(snapshot),
+							snapshot,
+							fromLabel,
+						)
+					: "";
+				const context = transcript.trim()
+					? buildChatSessionHandoffPrompt({
+							transcript,
+							sourceAgentLabel: fromLabel,
+						})
+					: undefined;
+				const toLabel = replacement.label;
+				const notice = t({
+					message: `Provider changed: ${fromLabel} → ${toLabel}`,
+				});
+				await wiring.transport.transitionSession({
+					commandId: crypto.randomUUID(),
+					workspaceId,
+					sessionId,
+					harness: targetHarness,
+					kind: "provider_switch",
+					notice,
+					...(context ? { context } : {}),
+					...(replacement.model ? { modelId: replacement.model.id } : {}),
+				});
+				for (const content of pendingPrompts) {
+					await wiring.transport.prompt({
+						commandId: crypto.randomUUID(),
+						sessionId,
+						clientId: crypto.randomUUID(),
+						content,
+					});
+				}
+				if (pendingPrompts.length > 0) onPendingPromptsSent();
+				onProviderSwitched?.(replacement);
+				checkSession();
+				void electronQueryClient.invalidateQueries({
+					queryKey: ["project-sessions"],
+				});
+			} catch (error) {
+				if (mounted.current) {
+					setTransitionError(
+						errorMessage(error, t({ message: "Unknown error" })),
+					);
+				}
+			} finally {
+				if (mounted.current) setSwitchingProvider(false);
+			}
+		},
+		[
+			agent?.id,
+			agentLabel,
+			checkSession,
+			harness,
+			localSnapshot,
+			onPendingPromptsSent,
+			onProviderSwitched,
+			onSwitchAgent,
+			pendingPrompts,
+			sessionId,
+			setFallback,
+			storedSnapshot,
+			switchingProvider,
+			t,
+			wiring.transport,
+			workspaceId,
+		],
+	);
+	useEffect(() => {
+		if (
+			!availability.unavailable ||
+			!fallback ||
+			!sessionId ||
+			fallback.presetId === agent?.id ||
+			autoFallbackRef.current === sessionId
+		)
+			return;
+		const target = replacementAgents.find(
+			(choice) => choice.presetId === fallback.presetId,
+		);
+		if (!target) return;
+		autoFallbackRef.current = sessionId;
+		void switchToReplacement(
+			{
+				presetId: target.presetId,
+				label: target.label,
+				model: fallback.modelId
+					? { id: fallback.modelId, label: fallback.modelId }
+					: null,
+			},
+			false,
+		);
+	}, [
+		agent?.id,
+		availability.unavailable,
+		fallback,
+		replacementAgents,
+		sessionId,
+		switchToReplacement,
+	]);
 	const agentSwitch = useMemo(() => {
 		if (!agent || !onSwitchAgent) return undefined;
 		if (!presetIds.includes(agent.id)) return undefined;
@@ -538,14 +736,6 @@ export function AcpChatPane({
 		};
 	}, [presetIds, agent, agentConfigs, modelCatalogs, onSwitchAgent, sessionId]);
 
-	const sessionDead = stored?.session?.status === "dead";
-	const sessionStopped =
-		stored !== undefined && stored !== null && !stored.live;
-	const localSnapshot = useLocalStoredChatSnapshot(
-		workspaceId,
-		sessionId,
-		Boolean(sessionId && (sessionStopped || sessionDead || failure !== null)),
-	);
 	// A stopped or dead chat has not lost anything: the agent session it was
 	// bound to can be loaded again. Dead means the agent exited or failed to
 	// start, and a later attempt may get past either. Reopening a pane should
@@ -1113,6 +1303,44 @@ export function AcpChatPane({
 				sessionLive={stored?.live === true}
 				onCheckSession={checkSession}
 				onArrived={moveArrived}
+			/>
+		);
+	}
+
+	if (availability.unavailable && !stored?.live) {
+		const historySnapshot = storedSnapshot ?? localSnapshot;
+		return (
+			<DraftChat
+				draftKey={draftKey}
+				composerHidden
+				getOpenFilePaths={getOpenFilePaths}
+				isActive={isActive}
+				onOpenHistory={onOpenHistory}
+				onQueue={onQueuePrompt}
+				queued={pendingPrompts}
+				transcript={
+					<div className="flex min-h-0 flex-1 flex-col">
+						{sessionId && hasMeaningfulChatHistory(historySnapshot) ? (
+							<StoredChatTranscript
+								chatId={sessionId}
+								pending={pendingPrompts}
+								snapshot={historySnapshot}
+							/>
+						) : null}
+						<UnavailableProviderCard
+							agentLabel={agentLabel ?? agent?.id ?? t({ message: "Agent" })}
+							applying={switchingProvider}
+							agents={replacementAgents}
+							currentPresetId={agent?.id}
+							error={transitionError}
+							onConfirm={(replacement, applyToAll) =>
+								void switchToReplacement(replacement, applyToAll)
+							}
+							reason={availability.reason ?? "missing"}
+						/>
+					</div>
+				}
+				workspaceId={workspaceId}
 			/>
 		);
 	}

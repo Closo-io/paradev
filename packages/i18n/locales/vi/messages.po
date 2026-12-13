@@ -3295,6 +3295,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Ứng tuyển"
 
+msgid "Apply to all unavailable sessions"
+msgstr "Áp dụng cho tất cả phiên không khả dụng"
+
 msgid "Approve edits"
 msgstr "Duyệt chỉnh sửa"
 
@@ -4837,6 +4840,9 @@ msgstr "Chọn server MCP cho tin nhắn này"
 
 msgid "Choose one"
 msgstr "Chọn một"
+
+msgid "Choose provider"
+msgstr "Chọn nhà cung cấp"
 
 msgid "Choose the model"
 msgstr "Chọn mô hình"
@@ -7451,6 +7457,12 @@ msgstr "Ảnh tùy chỉnh"
 
 msgid "Custom integrations"
 msgstr "Tích hợp tùy chỉnh"
+
+msgid "Custom model id"
+msgstr "ID mô hình tùy chỉnh"
+
+msgid "Custom model…"
+msgstr "Mô hình tùy chỉnh…"
 
 msgid "Custom prefix"
 msgstr "Tiền tố tùy chỉnh"
@@ -16957,6 +16969,9 @@ msgstr "Nhấn một phím…"
 msgid "Press coverage"
 msgstr "Báo chí đưa tin"
 
+msgid "Press Enter to use this model id with the selected provider."
+msgstr "Nhấn Enter để dùng ID mô hình này với nhà cung cấp đã chọn."
+
 msgid "Press esc to pick a different element."
 msgstr "Nhấn esc để chọn phần tử khác."
 
@@ -17273,6 +17288,9 @@ msgstr "Thuộc tính"
 
 msgid "Provide either id or slug"
 msgstr "Hãy cung cấp id hoặc slug"
+
+msgid "Provider {agentLabel} is unavailable"
+msgstr "Nhà cung cấp {agentLabel} không khả dụng"
 
 msgid "Provider changed: {fromLabel} → {toLabel}"
 msgstr "Đã đổi nhà cung cấp: {fromLabel} → {toLabel}"
@@ -21758,6 +21776,9 @@ msgstr "Hãy chuyển tổ chức hoặc đăng nhập lại để khởi độn
 msgid "Switch plan"
 msgstr "Đổi gói"
 
+msgid "Switch provider"
+msgstr "Đổi nhà cung cấp"
+
 msgid "Switch sign-in"
 msgstr "Đổi đăng nhập"
 
@@ -22532,6 +22553,9 @@ msgstr "Lượt tải lên hình ảnh đã hết hạn — hãy đính kèm l�
 msgid "The install stopped responding."
 msgstr "Quá trình cài đặt đã ngừng phản hồi."
 
+msgid "The installed version of this provider is too old for chat. Pick a replacement and this chat's history will carry over to it."
+msgstr "Phiên bản đã cài của nhà cung cấp này quá cũ cho trò chuyện. Hãy chọn bản thay thế, lịch sử trò chuyện này sẽ được chuyển sang."
+
 msgid "The job description shifts. Engineers stop being typists with taste and become dispatchers with taste: decomposing work, routing it to fleets, arbitrating conflicts between agents that both touched the same module."
 msgstr "Mô tả công việc thay đổi. Kỹ sư thôi làm thợ gõ phím có gu và trở thành người điều phối có gu: chia nhỏ công việc, phân về các đội agent, phân xử xung đột giữa những agent cùng chạm vào một module."
 
@@ -23185,6 +23209,12 @@ msgstr "Dự án này vẫn dùng config.json cũ. Nó vẫn hoạt động; hã
 
 msgid "This project's host is offline"
 msgstr "Host của dự án này đang ngoại tuyến"
+
+msgid "This provider is turned off in the model picker. Pick a replacement and this chat's history will carry over to it."
+msgstr "Nhà cung cấp này đang bị tắt trong bộ chọn mô hình. Hãy chọn bản thay thế, lịch sử trò chuyện này sẽ được chuyển sang."
+
+msgid "This provider isn't installed on this machine. Pick a replacement and this chat's history will carry over to it."
+msgstr "Nhà cung cấp này chưa được cài trên máy này. Hãy chọn bản thay thế, lịch sử trò chuyện này sẽ được chuyển sang."
 
 msgid "This pull request has no GitHub access to act through."
 msgstr "Không có quyền truy cập GitHub để thao tác với pull request này."
@@ -23892,6 +23922,9 @@ msgstr "Không khả dụng"
 msgctxt "plugin access"
 msgid "Unavailable"
 msgstr "Không khả dụng"
+
+msgid "Unavailable sessions switch to:"
+msgstr "Các phiên không khả dụng chuyển sang:"
 
 msgid "Uncached input"
 msgstr "Đầu vào chưa cache"

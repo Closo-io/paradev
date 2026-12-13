@@ -3295,6 +3295,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Postular"
 
+msgid "Apply to all unavailable sessions"
+msgstr "Aplicar a todas las sesiones no disponibles"
+
 msgid "Approve edits"
 msgstr "Aprobar ediciones"
 
@@ -4837,6 +4840,9 @@ msgstr "Elige servidores MCP para este mensaje"
 
 msgid "Choose one"
 msgstr "Elige una"
+
+msgid "Choose provider"
+msgstr "Elegir proveedor"
 
 msgid "Choose the model"
 msgstr "Elegir el modelo"
@@ -7451,6 +7457,12 @@ msgstr "Imagen personalizada"
 
 msgid "Custom integrations"
 msgstr "Integraciones a medida"
+
+msgid "Custom model id"
+msgstr "ID de modelo personalizado"
+
+msgid "Custom model…"
+msgstr "Modelo personalizado…"
 
 msgid "Custom prefix"
 msgstr "Prefijo personalizado"
@@ -16957,6 +16969,9 @@ msgstr "Pulsa una tecla…"
 msgid "Press coverage"
 msgstr "Cobertura en prensa"
 
+msgid "Press Enter to use this model id with the selected provider."
+msgstr "Pulsa Intro para usar este ID de modelo con el proveedor seleccionado."
+
 msgid "Press esc to pick a different element."
 msgstr "Pulsa esc para elegir otro elemento."
 
@@ -17273,6 +17288,9 @@ msgstr "Propiedades"
 
 msgid "Provide either id or slug"
 msgstr "Proporciona id o slug"
+
+msgid "Provider {agentLabel} is unavailable"
+msgstr "El proveedor {agentLabel} no está disponible"
 
 msgid "Provider changed: {fromLabel} → {toLabel}"
 msgstr "Proveedor cambiado: {fromLabel} → {toLabel}"
@@ -21758,6 +21776,9 @@ msgstr "Cambia de organización o vuelve a iniciar sesión para reiniciar el ser
 msgid "Switch plan"
 msgstr "Cambiar de plan"
 
+msgid "Switch provider"
+msgstr "Cambiar de proveedor"
+
 msgid "Switch sign-in"
 msgstr "Cambiar de sesión"
 
@@ -22532,6 +22553,9 @@ msgstr "La subida de la imagen expiró — adjúntala de nuevo"
 msgid "The install stopped responding."
 msgstr "La instalación dejó de responder."
 
+msgid "The installed version of this provider is too old for chat. Pick a replacement and this chat's history will carry over to it."
+msgstr "La versión instalada de este proveedor es demasiado antigua para el chat. Elige un sustituto y el historial de este chat se trasladará a él."
+
 msgid "The job description shifts. Engineers stop being typists with taste and become dispatchers with taste: decomposing work, routing it to fleets, arbitrating conflicts between agents that both touched the same module."
 msgstr "La descripción del puesto cambia. Los ingenieros dejan de ser mecanógrafos con criterio y pasan a ser despachadores con criterio: descomponen el trabajo, lo enrutan a flotas y arbitran conflictos entre agentes que tocaron el mismo módulo."
 
@@ -23185,6 +23209,12 @@ msgstr "Este proyecto aún usa el antiguo config.json. Sigue funcionando; convi�
 
 msgid "This project's host is offline"
 msgstr "El host de este proyecto está sin conexión"
+
+msgid "This provider is turned off in the model picker. Pick a replacement and this chat's history will carry over to it."
+msgstr "Este proveedor está desactivado en el selector de modelos. Elige un sustituto y el historial de este chat se trasladará a él."
+
+msgid "This provider isn't installed on this machine. Pick a replacement and this chat's history will carry over to it."
+msgstr "Este proveedor no está instalado en este equipo. Elige un sustituto y el historial de este chat se trasladará a él."
 
 msgid "This pull request has no GitHub access to act through."
 msgstr "Esta pull request no tiene acceso a GitHub a través del cual actuar."
@@ -23892,6 +23922,9 @@ msgstr "No disponible"
 msgctxt "plugin access"
 msgid "Unavailable"
 msgstr "No disponible"
+
+msgid "Unavailable sessions switch to:"
+msgstr "Las sesiones no disponibles cambian a:"
 
 msgid "Uncached input"
 msgstr "Entrada sin caché"
