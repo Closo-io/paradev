@@ -5958,6 +5958,12 @@ msgstr "Konteks"
 msgid "Context Menu"
 msgstr "Menu Konteks"
 
+msgid "Context restored"
+msgstr "Konteks dipulihkan"
+
+msgid "Context restored · {messageCount} messages"
+msgstr "Konteks dipulihkan · {messageCount} pesan"
+
 msgid "Context window"
 msgstr "Jendela konteks"
 
@@ -9048,6 +9054,10 @@ msgstr "Bentangkan grup"
 
 msgid "Expand project"
 msgstr "Bentangkan proyek"
+
+#. placeholder {0}: node.children.length
+msgid "Expand sub-sessions ({0})"
+msgstr "Luaskan sub-sesi ({0})"
 
 msgid "Expand the right pane to fill the window, or restore it"
 msgstr "Perluas panel kanan hingga memenuhi jendela, atau pulihkan"
@@ -22087,6 +22097,9 @@ msgstr "Proses teknis agen dan alur kerja di dalam obrolan ini. Hanya-baca; buka
 
 msgid "Technical interview"
 msgstr "Wawancara teknis"
+
+msgid "Technical sessions"
+msgstr "Sesi teknis"
 
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "Minta agen mana pun memakai CLI <0>superset</0> untuk menjalankan workspace, run tugas, atau mengelola otomatisasi."

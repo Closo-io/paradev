@@ -75,7 +75,7 @@ export function ChatPaneTitle({
 	const data = context.pane.data as ChatPaneData;
 	const chatKey = data.terminalId;
 	const paneId = context.pane.id;
-	const chatName = context.pane.titleOverride ?? data.chatTitle;
+	const titleOverride = context.pane.titleOverride;
 	const { activeHostUrl } = useLocalHostService();
 	const queryClient = useQueryClient();
 	const sessionTitleQuery = useQuery({
@@ -96,7 +96,8 @@ export function ChatPaneTitle({
 		staleTime: 10_000,
 	});
 	const sessionTitle = sessionTitleQuery.data?.session?.title?.trim();
-	const title = chatName || sessionTitle || t({ message: "Chat" });
+	const title =
+		titleOverride ?? sessionTitle ?? data.chatTitle ?? t({ message: "Chat" });
 	const isStopped =
 		sessionTitleQuery.data?.session?.closedByUser === true ||
 		sessionTitleQuery.data?.session?.status === "dead";
@@ -316,7 +317,7 @@ export function ChatPaneTitle({
 			{renaming && (
 				<StopHeaderEvents>
 					<RenameDialog
-						name={chatName ?? sessionTitle ?? ""}
+						name={titleOverride ?? sessionTitle ?? ""}
 						title={t({ message: "Rename chat" })}
 						description={t({
 							message: "Leave it empty to go back to the default name.",

@@ -25,6 +25,7 @@ import {
 	ListTree,
 	Pencil,
 	Play,
+	Settings2,
 	Sparkles,
 	Square,
 } from "lucide-react";
@@ -43,6 +44,7 @@ import {
 	useProjectSessions,
 	useSessionProjects,
 } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionProjects";
+import { partitionTechnicalStubSessions } from "renderer/routes/_authenticated/_dashboard/utils/isTechnicalStubSession";
 import {
 	buildSessionTree,
 	paginateSessionChildren,
@@ -145,8 +147,11 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 			),
 		[sessions, leadSessionId],
 	);
-	const activeRoots = useMemo(
-		() => roots.filter((node) => node.relationType !== "archive"),
+	const { visible: activeRoots, technical: technicalRoots } = useMemo(
+		() =>
+			partitionTechnicalStubSessions(
+				roots.filter((node) => node.relationType !== "archive"),
+			),
 		[roots],
 	);
 	const archivedRoots = useMemo(
@@ -154,6 +159,7 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 		[roots],
 	);
 	const [showArchive, setShowArchive] = useState(false);
+	const [showTechnical, setShowTechnical] = useState(false);
 	const sessionsById = useMemo(
 		() => new Map(sessions.map((row) => [row.sessionId, row])),
 		[sessions],
@@ -682,6 +688,25 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 				variant="sidebar"
 			/>
 			{activeRoots.map((root) => renderNode(root))}
+			{technicalRoots.length > 0 && (
+				<div className="mt-1 border-t border-border/50 pt-1">
+					<button
+						type="button"
+						onClick={() => setShowTechnical((value) => !value)}
+						className="mx-2 flex h-6 w-[calc(100%-1rem)] items-center gap-1.5 rounded-sm px-1 text-[11px] text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
+					>
+						<ChevronRight
+							className={cn(
+								"size-3 transition-transform",
+								showTechnical && "rotate-90",
+							)}
+						/>
+						<Settings2 className="size-3" />
+						<Trans>Technical sessions</Trans> ({technicalRoots.length})
+					</button>
+					{showTechnical && technicalRoots.map((root) => renderNode(root))}
+				</div>
+			)}
 			{archivedRoots.length > 0 && (
 				<div className="mt-1 border-t border-border/50 pt-1">
 					<button

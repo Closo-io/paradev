@@ -251,12 +251,22 @@ export function ChatPane({
 							});
 							return;
 						}
+						const switchingProvider = data.agent?.id !== presetId;
 						ctx.actions.updateData(
 							restartedChatPaneData(data, {
 								agent: { id: presetId },
 								chatTitle: data.chatTitle ?? label,
-								...(model ? { chatModelId: model.id } : {}),
-								...(modeId ? { chatModeId: modeId } : {}),
+								...(model
+									? { chatModelId: model.id }
+									: switchingProvider
+										? { chatModelId: undefined }
+										: {}),
+								...(modeId
+									? { chatModeId: modeId }
+									: switchingProvider
+										? { chatModeId: undefined }
+										: {}),
+								...(switchingProvider ? { chatEffortId: undefined } : {}),
 								...(handoffPrompt ? { pendingPrompt: handoffPrompt } : {}),
 							}),
 						);

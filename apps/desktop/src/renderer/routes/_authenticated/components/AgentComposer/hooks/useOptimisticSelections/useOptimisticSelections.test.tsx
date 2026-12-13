@@ -35,13 +35,19 @@ test("the settled value takes over once it moves off the picked-against one", ()
 	expect(hook.result.current.shown("effort")).toBe("low");
 });
 
-test("a pick the agent never echoes reverts after the settle delay", async () => {
-	const hook = renderHook(() => useOptimisticSelections({ mode: "ask" }, 20));
+test("a pick the agent has not echoed yet stays selected across slow resumes", async () => {
+	const hook = renderHook(
+		({ sessionId, mode }: { sessionId: string; mode: string }) =>
+			useOptimisticSelections({ mode }, sessionId),
+		{ initialProps: { sessionId: "s1", mode: "ask" } },
+	);
 	act(() => hook.result.current.select("mode", "auto", () => {}));
 	expect(hook.result.current.shown("mode")).toBe("auto");
 
 	await act(() => settle(40));
+	expect(hook.result.current.shown("mode")).toBe("auto");
 
+	hook.rerender({ sessionId: "s2", mode: "ask" });
 	expect(hook.result.current.shown("mode")).toBe("ask");
 });
 

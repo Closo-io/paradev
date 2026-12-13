@@ -5958,6 +5958,12 @@ msgstr "Contexto"
 msgid "Context Menu"
 msgstr "Menú contextual"
 
+msgid "Context restored"
+msgstr "Contexto restaurado"
+
+msgid "Context restored · {messageCount} messages"
+msgstr "Contexto restaurado · {messageCount} mensajes"
+
 msgid "Context window"
 msgstr "Ventana de contexto"
 
@@ -9048,6 +9054,10 @@ msgstr "Expandir grupo"
 
 msgid "Expand project"
 msgstr "Expandir el proyecto"
+
+#. placeholder {0}: node.children.length
+msgid "Expand sub-sessions ({0})"
+msgstr "Expandir subsesiones ({0})"
 
 msgid "Expand the right pane to fill the window, or restore it"
 msgstr "Expandir el panel derecho para llenar la ventana, o restaurarlo"
@@ -22087,6 +22097,9 @@ msgstr "Ejecuciones técnicas de agentes y flujos de trabajo en este chat. Solo 
 
 msgid "Technical interview"
 msgstr "Entrevista técnica"
+
+msgid "Technical sessions"
+msgstr "Sesiones técnicas"
 
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "Pide a cualquier agente que use la CLI <0>superset</0> para crear espacios de trabajo, ejecutar tareas o gestionar automatizaciones."

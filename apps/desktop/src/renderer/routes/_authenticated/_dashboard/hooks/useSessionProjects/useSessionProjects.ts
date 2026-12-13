@@ -12,6 +12,7 @@ export type SessionProject = SessionProjectRow;
 export type ProjectSession = ChatSessionRow & {
 	runCount?: number;
 	live?: boolean;
+	hasUserMessages?: boolean;
 };
 
 export function useSessionProjects() {

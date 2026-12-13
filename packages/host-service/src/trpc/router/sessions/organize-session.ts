@@ -1,6 +1,7 @@
 import {
 	chatJournal,
 	chatSessionsLocal,
+	computeHasUserMessagesForStubCandidates,
 	sessionProjects,
 } from "@superset/chat-runtime";
 import { and, eq, isNull, or, sql } from "drizzle-orm";
@@ -131,21 +132,25 @@ export const listSessionsByProject = queryProcedure
 					: [],
 			),
 		);
-		return rows
-			.filter(
-				(row) =>
-					!superseded.has(row.sessionId) ||
-					row.sessionId === project?.leadSessionId,
-			)
-			.map((row) => {
-				const live = chat.live.get(row.sessionId);
-				return {
-					...row,
-					live: live !== null && live.state.status !== "dead",
-					title: resolveSessionTitle(chat.db, row),
-					runCount: runCounts.get(row.sessionId) ?? 0,
-				};
-			});
+		const visibleRows = rows.filter(
+			(row) =>
+				!superseded.has(row.sessionId) ||
+				row.sessionId === project?.leadSessionId,
+		);
+		const stubUserMessageFlags = computeHasUserMessagesForStubCandidates(
+			chat.db,
+			visibleRows,
+		);
+		return visibleRows.map((row, index) => {
+			const live = chat.live.get(row.sessionId);
+			return {
+				...row,
+				live: live !== null && live.state.status !== "dead",
+				title: resolveSessionTitle(chat.db, row),
+				runCount: runCounts.get(row.sessionId) ?? 0,
+				hasUserMessages: stubUserMessageFlags[index],
+			};
+		});
 	});
 
 export const listRuns = queryProcedure

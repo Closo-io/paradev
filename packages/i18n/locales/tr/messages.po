@@ -5958,6 +5958,12 @@ msgstr "Bağlam"
 msgid "Context Menu"
 msgstr "Bağlam menüsü"
 
+msgid "Context restored"
+msgstr "Bağlam geri yüklendi"
+
+msgid "Context restored · {messageCount} messages"
+msgstr "Bağlam geri yüklendi · {messageCount} mesaj"
+
 msgid "Context window"
 msgstr "Bağlam penceresi"
 
@@ -9048,6 +9054,10 @@ msgstr "Grubu genişlet"
 
 msgid "Expand project"
 msgstr "Projeyi genişlet"
+
+#. placeholder {0}: node.children.length
+msgid "Expand sub-sessions ({0})"
+msgstr "Alt oturumları genişlet ({0})"
 
 msgid "Expand the right pane to fill the window, or restore it"
 msgstr "Sağ paneli pencereyi dolduracak şekilde genişlet veya geri yükle"
@@ -22087,6 +22097,9 @@ msgstr "Bu sohbetteki teknik ajan ve iş akışı çalıştırmaları. Salt okun
 
 msgid "Technical interview"
 msgstr "Teknik mülakat"
+
+msgid "Technical sessions"
+msgstr "Teknik oturumlar"
 
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "Çalışma alanı açmak, görev çalıştırmak veya otomasyonları yönetmek için herhangi bir ajana <0>superset</0> CLI'yi kullanmasını söyleyin."

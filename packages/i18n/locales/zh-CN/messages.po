@@ -5958,6 +5958,12 @@ msgstr "上下文"
 msgid "Context Menu"
 msgstr "右键菜单"
 
+msgid "Context restored"
+msgstr "已恢复上下文"
+
+msgid "Context restored · {messageCount} messages"
+msgstr "已恢复上下文 · {messageCount} 条消息"
+
 msgid "Context window"
 msgstr "上下文窗口"
 
@@ -9048,6 +9054,10 @@ msgstr "展开分组"
 
 msgid "Expand project"
 msgstr "展开项目"
+
+#. placeholder {0}: node.children.length
+msgid "Expand sub-sessions ({0})"
+msgstr "展开子会话 ({0})"
 
 msgid "Expand the right pane to fill the window, or restore it"
 msgstr "将右侧面板扩展至整个窗口，或恢复原状"
@@ -22087,6 +22097,9 @@ msgstr "此聊天中的技术性代理和工作流运行。只读；可在标签
 
 msgid "Technical interview"
 msgstr "技术面试"
+
+msgid "Technical sessions"
+msgstr "技术性会话"
 
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "让任意智能体用<0>superset</0> CLI来创建工作区、运行任务或管理自动化。"

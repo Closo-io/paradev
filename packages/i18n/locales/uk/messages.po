@@ -5952,6 +5952,12 @@ msgstr "Контекст"
 msgid "Context Menu"
 msgstr "Контекстне меню"
 
+msgid "Context restored"
+msgstr "Контекст відновлено"
+
+msgid "Context restored · {messageCount} messages"
+msgstr "Контекст відновлено · {messageCount} повідомлень"
+
 msgid "Context window"
 msgstr "Контекстне вікно"
 
@@ -9042,6 +9048,10 @@ msgstr "Розгорнути групу"
 
 msgid "Expand project"
 msgstr "Розгорнути проєкт"
+
+#. placeholder {0}: node.children.length
+msgid "Expand sub-sessions ({0})"
+msgstr "Розгорнути підсесії ({0})"
 
 msgid "Expand the right pane to fill the window, or restore it"
 msgstr "Розгорнути праву панель на все вікно або відновити її"
@@ -22081,6 +22091,9 @@ msgstr "Технічні запуски агентів і workflow у цьому
 
 msgid "Technical interview"
 msgstr "Технічна співбесіда"
+
+msgid "Technical sessions"
+msgstr "Технічні сесії"
 
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "Попросіть будь-якого агента використати CLI <0>superset</0>, щоб створювати робочі простори, запускати завдання або керувати автоматизаціями."
