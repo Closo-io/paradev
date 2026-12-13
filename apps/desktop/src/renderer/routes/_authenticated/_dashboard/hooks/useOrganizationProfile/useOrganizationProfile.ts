@@ -6,6 +6,8 @@ export function useOrganizationProfile() {
 	const query = cloudTrpc.organizationProfile.get.useQuery(undefined, {
 		enabled: Boolean(organizationId),
 		staleTime: 5 * 60_000,
+		queryKeyHashFn: (queryKey) =>
+			JSON.stringify([...queryKey, organizationId ?? "none"]),
 	});
 	return {
 		organizationId,
