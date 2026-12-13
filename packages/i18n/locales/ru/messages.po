@@ -6380,6 +6380,9 @@ msgstr "Не удалось загрузить агентов с {0}"
 msgid "Could not load billing."
 msgstr "Не удалось загрузить данные об оплате."
 
+msgid "Could not load chat history"
+msgstr "Не удалось загрузить историю чата"
+
 msgid "Could not load environments"
 msgstr "Не удалось загрузить окружения"
 
@@ -12612,6 +12615,9 @@ msgstr "Загрузка изменений..."
 msgid "Loading chat"
 msgstr "Загрузка чата"
 
+msgid "Loading chat history…"
+msgstr "Загрузка истории чата…"
+
 msgid "Loading comments…"
 msgstr "Загрузка комментариев…"
 
@@ -12638,9 +12644,6 @@ msgstr "Загрузка сведений из GitHub"
 
 msgid "Loading groups…"
 msgstr "Загрузка групп…"
-
-msgid "Loading history…"
-msgstr "Загружаем историю…"
 
 msgid "Loading issue…"
 msgstr "Загрузка задачи…"
@@ -14288,6 +14291,9 @@ msgstr "Ни один способ слияния не разрешён"
 msgid "No merged pull requests."
 msgstr "Нет объединённых пул-реквестов."
 
+msgid "No messages in this chat yet"
+msgstr "В этом чате пока нет сообщений"
+
 msgid "No messages yet"
 msgstr "Сообщений пока нет"
 
@@ -14495,6 +14501,9 @@ msgstr "Мне не подходит ни одна вакансия. Стоит 
 
 msgid "No runs yet"
 msgstr "Запусков пока нет"
+
+msgid "No saved messages yet. Write the first message or click Start to begin the conversation."
+msgstr "Сохранённых сообщений нет. Напишите первое сообщение или нажмите «Начать», чтобы начать диалог."
 
 msgid "No saved workspaces"
 msgstr "Нет сохранённых рабочих областей"
@@ -21271,6 +21280,9 @@ msgstr "Звёзд в день"
 msgid "Stars gained per week"
 msgstr "Звёзд в неделю"
 
+msgid "Start"
+msgstr "Начать"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Начало"
@@ -22673,6 +22685,9 @@ msgstr "Запуск пропущен: это устройство не подк
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "То же приложение работает на iPad нативно, в портретной и альбомной ориентации."
 
+msgid "The saved transcript could not be read. Try again or start a new chat."
+msgstr "Не удалось прочитать сохранённый диалог. Попробуйте ещё раз или создайте новый чат."
+
 msgid "The scorecard"
 msgstr "Таблица оценок"
 
@@ -22791,6 +22806,9 @@ msgstr "Тема: светлая"
 
 msgid "Themes"
 msgstr "Темы"
+
+msgid "There is no saved history here. Write a message below and the agent will start from a clean slate."
+msgstr "Здесь нет сохранённой истории. Напишите сообщение внизу — агент начнёт работу с чистого листа."
 
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Недостаточно свободного места на диске для установки {name}. Освободите место и повторите попытку."
@@ -25330,6 +25348,9 @@ msgstr "Написать комментарий"
 
 msgid "Write a comment…"
 msgstr "Напишите комментарий…"
+
+msgid "Write a message"
+msgstr "Написать сообщение"
 
 msgid "Write a message first"
 msgstr "Сначала напишите сообщение"

@@ -41,4 +41,20 @@ describe("StoppedChatBanner", () => {
 		expect(view.container.textContent).toContain("This chat was stopped");
 		expect(view.getByText("Resume")).toBeTruthy();
 	});
+
+	test("offers Start and honest copy when the chat has no saved history", () => {
+		const view = render(
+			<StoppedChatBanner
+				kind="host_restarted"
+				hasHistory={false}
+				onNewChat={() => {}}
+				onResume={() => {}}
+			/>,
+		);
+		expect(view.container.textContent?.includes("No saved messages yet")).toBe(
+			true,
+		);
+		expect(view.getByText("Start")).toBeTruthy();
+		expect(view.queryByText("Continue")).toBeNull();
+	});
 });

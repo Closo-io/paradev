@@ -6380,6 +6380,9 @@ msgstr "Tidak bisa memuat agen dari {0}"
 msgid "Could not load billing."
 msgstr "Tidak dapat memuat penagihan."
 
+msgid "Could not load chat history"
+msgstr "Tidak dapat memuat riwayat obrolan"
+
 msgid "Could not load environments"
 msgstr "Tidak dapat memuat environment"
 
@@ -12612,6 +12615,9 @@ msgstr "Memuat perubahan..."
 msgid "Loading chat"
 msgstr "Memuat obrolan"
 
+msgid "Loading chat history…"
+msgstr "Memuat riwayat obrolan…"
+
 msgid "Loading comments…"
 msgstr "Memuat komentar…"
 
@@ -12638,9 +12644,6 @@ msgstr "Memuat detail GitHub"
 
 msgid "Loading groups…"
 msgstr "Memuat grup…"
-
-msgid "Loading history…"
-msgstr "Memuat riwayat…"
 
 msgid "Loading issue…"
 msgstr "Memuat issue…"
@@ -14288,6 +14291,9 @@ msgstr "Tidak ada metode merge yang diizinkan"
 msgid "No merged pull requests."
 msgstr "Tidak ada pull request yang di-merge."
 
+msgid "No messages in this chat yet"
+msgstr "Belum ada pesan di obrolan ini"
+
 msgid "No messages yet"
 msgstr "Belum ada pesan"
 
@@ -14495,6 +14501,9 @@ msgstr "Tidak ada posisi yang cocok untuk saya. Apakah saya tetap boleh menghubu
 
 msgid "No runs yet"
 msgstr "Belum ada run"
+
+msgid "No saved messages yet. Write the first message or click Start to begin the conversation."
+msgstr "Belum ada pesan tersimpan. Tulis pesan pertama atau klik Mulai untuk memulai percakapan."
 
 msgid "No saved workspaces"
 msgstr "Tidak ada workspace tersimpan"
@@ -21271,6 +21280,9 @@ msgstr "Star yang didapat per hari"
 msgid "Stars gained per week"
 msgstr "Star yang didapat per minggu"
 
+msgid "Start"
+msgstr "Mulai"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Mulai"
@@ -22673,6 +22685,9 @@ msgstr "Run dilewati karena perangkat ini tidak terhubung ke relay Paradev. Otom
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "Aplikasi yang sama berjalan native di iPad, dalam mode potret dan lanskap."
 
+msgid "The saved transcript could not be read. Try again or start a new chat."
+msgstr "Transkrip tersimpan tidak dapat dibaca. Coba lagi atau mulai obrolan baru."
+
 msgid "The scorecard"
 msgstr "Kartu skor"
 
@@ -22791,6 +22806,9 @@ msgstr "Tema: Terang"
 
 msgid "Themes"
 msgstr "Tema"
+
+msgid "There is no saved history here. Write a message below and the agent will start from a clean slate."
+msgstr "Tidak ada riwayat tersimpan di sini. Tulis pesan di bawah dan agen akan memulai dari awal."
 
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Ruang disk tidak cukup untuk memasang {name}. Kosongkan sebagian ruang, lalu coba lagi."
@@ -25330,6 +25348,9 @@ msgstr "Tulis komentar"
 
 msgid "Write a comment…"
 msgstr "Tulis komentar…"
+
+msgid "Write a message"
+msgstr "Tulis pesan"
 
 msgid "Write a message first"
 msgstr "Tulis pesan terlebih dahulu"

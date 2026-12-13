@@ -1,7 +1,7 @@
 export {
-	buildThemeWaveBackground,
 	prefersReducedMotion,
-	runThemeWave,
-	THEME_WAVE_DURATION_MS,
-	THEME_WAVE_EASING,
+	runThemeColorTransition,
+	THEME_TRANSITION_CLASS,
+	THEME_TRANSITION_CLEANUP_MS,
+	THEME_TRANSITION_DURATION_MS,
 } from "./theme-transition";

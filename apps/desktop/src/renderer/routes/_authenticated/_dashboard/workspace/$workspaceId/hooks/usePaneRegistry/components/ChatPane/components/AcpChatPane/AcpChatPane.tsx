@@ -59,6 +59,10 @@ import type { StartFailure } from "../../../ChatSession/utils/startFailure";
 import { useForkChat } from "../../hooks/useForkChat";
 import { AcpRecovery } from "./components/AcpRecovery";
 import { AgentMissingCard } from "./components/AgentMissingCard";
+import {
+	ChatHistoryState,
+	hasMeaningfulChatHistory,
+} from "./components/ChatHistoryState";
 import { CloudLaunchStatus } from "./components/CloudLaunchStatus";
 import { DraftChat } from "./components/DraftChat";
 import { MoveProgress } from "./components/MoveProgress";
@@ -1216,6 +1220,23 @@ export function AcpChatPane({
 		const waitingForFirstMessage = Boolean(
 			(resumeArmed || pendingProviderSwitch) && !transitioning,
 		);
+		const startConversation = () => {
+			setResumeArmed(true);
+		};
+		const retryHistory = () => {
+			setFailure(null);
+			void queryClient.invalidateQueries({
+				queryKey: [
+					"local-stored-chat-snapshot",
+					localHostUrl,
+					workspaceId,
+					sessionId,
+				],
+			});
+			void queryClient.invalidateQueries({
+				queryKey: ["stored-chat-snapshot", sessionId],
+			});
+		};
 		return (
 			<DraftChat
 				draftKey={draftKey}
@@ -1228,8 +1249,9 @@ export function AcpChatPane({
 								closedByUser: stored?.session?.closedByUser,
 							})}
 							detail={failure ?? stored?.lastError}
+							hasHistory={hasMeaningfulChatHistory(historySnapshot)}
 							onNewChat={startFresh}
-							onResume={() => setResumeArmed(true)}
+							onResume={startConversation}
 						/>
 					)
 				}
@@ -1258,19 +1280,15 @@ export function AcpChatPane({
 					) : undefined
 				}
 				transcript={
-					historySnapshot ? (
-						<StoredChatTranscript
-							chatId={sessionId}
-							pending={heldFirstPrompt ? [heldFirstPrompt] : []}
-							snapshot={historySnapshot}
-						/>
-					) : (
-						<div className="flex min-h-0 flex-1 items-center justify-center text-xs text-muted-foreground">
-							{historySnapshot === undefined ? (
-								<Trans>Loading history…</Trans>
-							) : null}
-						</div>
-					)
+					<ChatHistoryState
+						chatId={sessionId}
+						lost={lost}
+						onNewChat={startFresh}
+						onRetry={retryHistory}
+						onStart={startConversation}
+						pending={heldFirstPrompt ? [heldFirstPrompt] : []}
+						snapshot={historySnapshot}
+					/>
 				}
 				workspaceId={workspaceId}
 			/>

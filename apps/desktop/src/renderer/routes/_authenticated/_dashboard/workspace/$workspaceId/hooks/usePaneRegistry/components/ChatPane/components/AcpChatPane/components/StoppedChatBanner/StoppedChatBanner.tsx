@@ -17,11 +17,13 @@ export function stoppedBannerKind(input: {
 export function StoppedChatBanner({
 	kind,
 	detail,
+	hasHistory = true,
 	onNewChat,
 	onResume,
 }: {
 	kind: StoppedBannerKind;
 	detail?: string | null;
+	hasHistory?: boolean;
 	onNewChat: () => void;
 	onResume: () => void;
 }) {
@@ -35,6 +37,11 @@ export function StoppedChatBanner({
 					<Trans>
 						This chat continued in a terminal. History is read-only here.
 					</Trans>
+				) : !hasHistory ? (
+					<Trans>
+						No saved messages yet. Write the first message or click Start to
+						begin the conversation.
+					</Trans>
 				) : kind === "user_stopped" ? (
 					<Trans>This chat was stopped. You can read the full history.</Trans>
 				) : (
@@ -43,7 +50,7 @@ export function StoppedChatBanner({
 						click Continue to pick up where you left off.
 					</Trans>
 				)}
-				{detail && kind !== "host_restarted" && (
+				{detail && kind !== "host_restarted" && hasHistory && (
 					<div className="mt-0.5 truncate font-mono text-[10px] text-muted-foreground/60">
 						{detail}
 					</div>
@@ -57,7 +64,9 @@ export function StoppedChatBanner({
 				)}
 				{kind !== "continued_in_terminal" && (
 					<Button onClick={onResume} size="sm">
-						{kind === "host_restarted" ? (
+						{!hasHistory ? (
+							<Trans>Start</Trans>
+						) : kind === "host_restarted" ? (
 							<Trans>Continue</Trans>
 						) : (
 							<Trans>Resume</Trans>

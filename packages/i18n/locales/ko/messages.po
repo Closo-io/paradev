@@ -6380,6 +6380,9 @@ msgstr "{0}에서 에이전트를 불러오지 못했습니다"
 msgid "Could not load billing."
 msgstr "결제 정보를 불러올 수 없습니다."
 
+msgid "Could not load chat history"
+msgstr "채팅 기록을 불러올 수 없습니다"
+
 msgid "Could not load environments"
 msgstr "환경을 불러오지 못했습니다"
 
@@ -12612,6 +12615,9 @@ msgstr "변경 사항을 불러오는 중..."
 msgid "Loading chat"
 msgstr "채팅 불러오는 중"
 
+msgid "Loading chat history…"
+msgstr "채팅 기록 불러오는 중…"
+
 msgid "Loading comments…"
 msgstr "댓글 불러오는 중…"
 
@@ -12638,9 +12644,6 @@ msgstr "GitHub 세부 정보 불러오는 중"
 
 msgid "Loading groups…"
 msgstr "그룹 불러오는 중…"
-
-msgid "Loading history…"
-msgstr "기록 불러오는 중…"
 
 msgid "Loading issue…"
 msgstr "이슈 불러오는 중…"
@@ -14288,6 +14291,9 @@ msgstr "허용된 머지 방식 없음"
 msgid "No merged pull requests."
 msgstr "머지된 풀 리퀘스트가 없습니다."
 
+msgid "No messages in this chat yet"
+msgstr "이 채팅에는 아직 메시지가 없습니다"
+
 msgid "No messages yet"
 msgstr "아직 메시지가 없습니다"
 
@@ -14495,6 +14501,9 @@ msgstr "맞는 포지션이 없어요. 그래도 연락해도 될까요?"
 
 msgid "No runs yet"
 msgstr "아직 실행 기록이 없습니다"
+
+msgid "No saved messages yet. Write the first message or click Start to begin the conversation."
+msgstr "저장된 메시지가 아직 없습니다. 첫 메시지를 작성하거나 시작을 클릭해 대화를 시작하세요."
 
 msgid "No saved workspaces"
 msgstr "저장된 워크스페이스가 없습니다"
@@ -21271,6 +21280,9 @@ msgstr "하루에 늘어난 스타"
 msgid "Stars gained per week"
 msgstr "한 주에 늘어난 스타"
 
+msgid "Start"
+msgstr "시작"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "시작일"
@@ -22673,6 +22685,9 @@ msgstr "이 기기가 Paradev 릴레이에 연결되어 있지 않아 실행을 
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "같은 앱이 iPad에서 네이티브로 실행되며 세로와 가로 방향을 모두 지원합니다."
 
+msgid "The saved transcript could not be read. Try again or start a new chat."
+msgstr "저장된 대화 내용을 읽을 수 없습니다. 다시 시도하거나 새 채팅을 시작하세요."
+
 msgid "The scorecard"
 msgstr "성적표"
 
@@ -22791,6 +22806,9 @@ msgstr "테마: 라이트"
 
 msgid "Themes"
 msgstr "테마"
+
+msgid "There is no saved history here. Write a message below and the agent will start from a clean slate."
+msgstr "여기에는 저장된 기록이 없습니다. 아래에 메시지를 작성하면 에이전트가 새로 시작합니다."
 
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "{name}을(를) 설치할 디스크 공간이 부족합니다. 공간을 확보한 후 다시 시도하세요."
@@ -25330,6 +25348,9 @@ msgstr "댓글 작성"
 
 msgid "Write a comment…"
 msgstr "댓글을 작성하세요…"
+
+msgid "Write a message"
+msgstr "메시지 작성"
 
 msgid "Write a message first"
 msgstr "먼저 메시지를 작성하세요"

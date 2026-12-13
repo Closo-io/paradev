@@ -10,7 +10,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { HiCheck } from "react-icons/hi2";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
-import { runThemeWave } from "renderer/lib/theme-transition";
+import { runThemeColorTransition } from "renderer/lib/theme-transition";
 import {
 	applyThemeMode,
 	type ThemeMode,
@@ -77,7 +77,7 @@ export function RailThemeModeButton() {
 					<DropdownMenuItem
 						key={option.mode}
 						onSelect={() => {
-							runThemeWave();
+							runThemeColorTransition();
 							applyThemeMode(useThemeStore, option.mode, organizationId);
 						}}
 					>

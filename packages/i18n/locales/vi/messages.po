@@ -6380,6 +6380,9 @@ msgstr "Không thể tải agent từ {0}"
 msgid "Could not load billing."
 msgstr "Không thể tải thông tin thanh toán."
 
+msgid "Could not load chat history"
+msgstr "Không thể tải lịch sử trò chuyện"
+
 msgid "Could not load environments"
 msgstr "Không thể tải environment"
 
@@ -12612,6 +12615,9 @@ msgstr "Đang tải thay đổi..."
 msgid "Loading chat"
 msgstr "Đang tải cuộc trò chuyện"
 
+msgid "Loading chat history…"
+msgstr "Đang tải lịch sử trò chuyện…"
+
 msgid "Loading comments…"
 msgstr "Đang tải bình luận…"
 
@@ -12638,9 +12644,6 @@ msgstr "Đang tải chi tiết từ GitHub"
 
 msgid "Loading groups…"
 msgstr "Đang tải nhóm…"
-
-msgid "Loading history…"
-msgstr "Đang tải lịch sử…"
 
 msgid "Loading issue…"
 msgstr "Đang tải issue…"
@@ -14288,6 +14291,9 @@ msgstr "Không có phương thức merge nào được phép"
 msgid "No merged pull requests."
 msgstr "Không có pull request nào đã merge."
 
+msgid "No messages in this chat yet"
+msgstr "Chưa có tin nhắn nào trong cuộc trò chuyện này"
+
 msgid "No messages yet"
 msgstr "Chưa có tin nhắn nào"
 
@@ -14495,6 +14501,9 @@ msgstr "Không có vị trí nào phù hợp với tôi. Tôi có nên liên h�
 
 msgid "No runs yet"
 msgstr "Chưa có lần chạy nào"
+
+msgid "No saved messages yet. Write the first message or click Start to begin the conversation."
+msgstr "Chưa có tin nhắn đã lưu. Hãy viết tin nhắn đầu tiên hoặc nhấn Bắt đầu để bắt đầu cuộc trò chuyện."
 
 msgid "No saved workspaces"
 msgstr "Không có workspace đã lưu"
@@ -21271,6 +21280,9 @@ msgstr "Số star tăng mỗi ngày"
 msgid "Stars gained per week"
 msgstr "Số star tăng mỗi tuần"
 
+msgid "Start"
+msgstr "Bắt đầu"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Bắt đầu"
@@ -22673,6 +22685,9 @@ msgstr "Lần chạy bị bỏ qua vì thiết bị này chưa kết nối tới
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "Cùng một ứng dụng chạy native trên iPad, ở cả chế độ dọc và ngang."
 
+msgid "The saved transcript could not be read. Try again or start a new chat."
+msgstr "Không thể đọc bản ghi đã lưu. Hãy thử lại hoặc bắt đầu cuộc trò chuyện mới."
+
 msgid "The scorecard"
 msgstr "Bảng điểm"
 
@@ -22791,6 +22806,9 @@ msgstr "Giao diện: Sáng"
 
 msgid "Themes"
 msgstr "Chủ đề"
+
+msgid "There is no saved history here. Write a message below and the agent will start from a clean slate."
+msgstr "Không có lịch sử đã lưu ở đây. Hãy viết tin nhắn bên dưới và trợ lý sẽ bắt đầu từ đầu."
 
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Không đủ dung lượng ổ đĩa trống để cài đặt {name}. Hãy giải phóng bớt dung lượng rồi thử lại."
@@ -25330,6 +25348,9 @@ msgstr "Viết bình luận"
 
 msgid "Write a comment…"
 msgstr "Viết bình luận…"
+
+msgid "Write a message"
+msgstr "Viết tin nhắn"
 
 msgid "Write a message first"
 msgstr "Hãy viết tin nhắn trước"

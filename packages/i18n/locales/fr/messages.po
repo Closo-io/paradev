@@ -6380,6 +6380,9 @@ msgstr "Impossible de charger les agents depuis {0}"
 msgid "Could not load billing."
 msgstr "Impossible de charger la facturation."
 
+msgid "Could not load chat history"
+msgstr "Impossible de charger l’historique du chat"
+
 msgid "Could not load environments"
 msgstr "Impossible de charger les environnements"
 
@@ -12612,6 +12615,9 @@ msgstr "Chargement des modifications..."
 msgid "Loading chat"
 msgstr "Chargement de la discussion"
 
+msgid "Loading chat history…"
+msgstr "Chargement de l’historique du chat…"
+
 msgid "Loading comments…"
 msgstr "Chargement des commentaires…"
 
@@ -12638,9 +12644,6 @@ msgstr "Chargement des détails GitHub"
 
 msgid "Loading groups…"
 msgstr "Chargement des groupes…"
-
-msgid "Loading history…"
-msgstr "Chargement de l’historique…"
 
 msgid "Loading issue…"
 msgstr "Chargement de l'issue…"
@@ -14288,6 +14291,9 @@ msgstr "Aucune méthode de fusion autorisée"
 msgid "No merged pull requests."
 msgstr "Aucune pull request fusionnée."
 
+msgid "No messages in this chat yet"
+msgstr "Aucun message dans ce chat pour le moment"
+
 msgid "No messages yet"
 msgstr "Aucun message pour l'instant"
 
@@ -14495,6 +14501,9 @@ msgstr "Aucun poste ne me correspond. Dois-je quand même vous contacter ?"
 
 msgid "No runs yet"
 msgstr "Aucune exécution pour l'instant"
+
+msgid "No saved messages yet. Write the first message or click Start to begin the conversation."
+msgstr "Aucun message enregistré pour le moment. Écrivez le premier message ou cliquez sur Démarrer pour commencer la conversation."
 
 msgid "No saved workspaces"
 msgstr "Aucun espace de travail enregistré"
@@ -21271,6 +21280,9 @@ msgstr "Étoiles gagnées par jour"
 msgid "Stars gained per week"
 msgstr "Étoiles gagnées par semaine"
 
+msgid "Start"
+msgstr "Démarrer"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Début"
@@ -22673,6 +22685,9 @@ msgstr "L'exécution a été ignorée car cet appareil n'est pas connecté au re
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "La même app fonctionne nativement sur iPad, en portrait comme en paysage."
 
+msgid "The saved transcript could not be read. Try again or start a new chat."
+msgstr "La transcription enregistrée n’a pas pu être lue. Réessayez ou lancez un nouveau chat."
+
 msgid "The scorecard"
 msgstr "Le bilan"
 
@@ -22791,6 +22806,9 @@ msgstr "Thème : clair"
 
 msgid "Themes"
 msgstr "Thèmes"
+
+msgid "There is no saved history here. Write a message below and the agent will start from a clean slate."
+msgstr "Aucun historique n’est enregistré ici. Écrivez un message ci-dessous et l’agent repartira de zéro."
 
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Il n'y a pas assez d'espace disque libre pour installer {name}. Libérez de l'espace et réessayez."
@@ -25330,6 +25348,9 @@ msgstr "Écrire un commentaire"
 
 msgid "Write a comment…"
 msgstr "Écrire un commentaire…"
+
+msgid "Write a message"
+msgstr "Écrire un message"
 
 msgid "Write a message first"
 msgstr "Écrivez d'abord un message"

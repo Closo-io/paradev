@@ -6380,6 +6380,9 @@ msgstr "Nepodařilo se načíst agenty z {0}"
 msgid "Could not load billing."
 msgstr "Fakturaci se nepodařilo načíst."
 
+msgid "Could not load chat history"
+msgstr "Nelze načíst historii chatu"
+
 msgid "Could not load environments"
 msgstr "Nepodařilo se načíst prostředí"
 
@@ -12612,6 +12615,9 @@ msgstr "Načítám změny..."
 msgid "Loading chat"
 msgstr "Načítání chatu"
 
+msgid "Loading chat history…"
+msgstr "Načítání historie chatu…"
+
 msgid "Loading comments…"
 msgstr "Načítání komentářů…"
 
@@ -12638,9 +12644,6 @@ msgstr "Načítání podrobností z GitHubu"
 
 msgid "Loading groups…"
 msgstr "Načítám skupiny…"
-
-msgid "Loading history…"
-msgstr "Načítání historie…"
 
 msgid "Loading issue…"
 msgstr "Načítám issue…"
@@ -14288,6 +14291,9 @@ msgstr "Není povolena žádná metoda sloučení"
 msgid "No merged pull requests."
 msgstr "Žádné sloučené pull requesty."
 
+msgid "No messages in this chat yet"
+msgstr "V tomto chatu zatím nejsou žádné zprávy"
+
 msgid "No messages yet"
 msgstr "Zatím žádné zprávy"
 
@@ -14495,6 +14501,9 @@ msgstr "Žádná pozice mi nesedí. Mám se i tak ozvat?"
 
 msgid "No runs yet"
 msgstr "Zatím žádné běhy"
+
+msgid "No saved messages yet. Write the first message or click Start to begin the conversation."
+msgstr "Zatím nejsou uložené žádné zprávy. Napište první zprávu nebo klikněte na Start pro zahájení konverzace."
 
 msgid "No saved workspaces"
 msgstr "Žádné uložené pracovní prostory"
@@ -21271,6 +21280,9 @@ msgstr "Získané hvězdy za den"
 msgid "Stars gained per week"
 msgstr "Získané hvězdy za týden"
 
+msgid "Start"
+msgstr "Start"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Začátek"
@@ -22673,6 +22685,9 @@ msgstr "Běh byl přeskočen, protože toto zařízení není připojené k Para
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "Stejná aplikace běží na iPadu nativně, na výšku i na šířku."
 
+msgid "The saved transcript could not be read. Try again or start a new chat."
+msgstr "Uložený přepis se nepodařilo načíst. Zkuste to znovu nebo založte nový chat."
+
 msgid "The scorecard"
 msgstr "Hodnocení"
 
@@ -22791,6 +22806,9 @@ msgstr "Motiv: světlý"
 
 msgid "Themes"
 msgstr "Motivy"
+
+msgid "There is no saved history here. Write a message below and the agent will start from a clean slate."
+msgstr "Zde není uložená žádná historie. Napište zprávu níže a agent začne s čistým listem."
 
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Na disku není dost volného místa pro instalaci {name}. Uvolněte místo a zkuste to znovu."
@@ -25330,6 +25348,9 @@ msgstr "Napsat komentář"
 
 msgid "Write a comment…"
 msgstr "Napište komentář…"
+
+msgid "Write a message"
+msgstr "Napsat zprávu"
 
 msgid "Write a message first"
 msgstr "Nejprve napište zprávu"

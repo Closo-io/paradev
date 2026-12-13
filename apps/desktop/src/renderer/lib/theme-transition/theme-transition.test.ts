@@ -1,28 +1,54 @@
-import { expect, test } from "bun:test";
+import { afterEach, expect, test } from "bun:test";
 import {
-	buildThemeWaveBackground,
 	prefersReducedMotion,
-	runThemeWave,
-	THEME_WAVE_DURATION_MS,
+	runThemeColorTransition,
+	THEME_TRANSITION_CLASS,
+	THEME_TRANSITION_CLEANUP_MS,
+	THEME_TRANSITION_DURATION_MS,
 } from "./theme-transition";
 
-test("theme wave respects reduced motion and stays within the 500-600ms budget", () => {
+afterEach(() => {
+	document.documentElement.classList.remove(THEME_TRANSITION_CLASS);
+});
+
+test("prefersReducedMotion reads the reduced-motion media query", () => {
 	expect(
 		prefersReducedMotion(() => ({ matches: true }) as MediaQueryList),
 	).toBe(true);
 	expect(
 		prefersReducedMotion(() => ({ matches: false }) as MediaQueryList),
 	).toBe(false);
-	expect(THEME_WAVE_DURATION_MS).toBeGreaterThanOrEqual(500);
-	expect(THEME_WAVE_DURATION_MS).toBeLessThanOrEqual(600);
-	const before = document.querySelectorAll('[aria-hidden="true"]').length;
-	runThemeWave();
-	expect(document.querySelectorAll('[aria-hidden="true"]').length).toBe(before);
 });
 
-test("builds a diagonal top-right to bottom-left gradient from theme colors", () => {
-	const background = buildThemeWaveBackground("#ff3d00", "#846cd5", "#0f0d0c");
-	expect(background).toContain("225deg");
-	expect(background).toContain("#ff3d00");
-	expect(background).toContain("#846cd5");
+test("toggles a temporary class on documentElement without creating any fullscreen overlay", async () => {
+	expect(THEME_TRANSITION_DURATION_MS).toBeGreaterThanOrEqual(320);
+	expect(THEME_TRANSITION_DURATION_MS).toBeLessThanOrEqual(400);
+	const childrenBefore = document.body.childElementCount;
+	runThemeColorTransition();
+	expect(
+		document.documentElement.classList.contains(THEME_TRANSITION_CLASS),
+	).toBe(true);
+	expect(document.body.childElementCount).toBe(childrenBefore);
+
+	await new Promise((resolve) =>
+		setTimeout(resolve, THEME_TRANSITION_CLEANUP_MS + 40),
+	);
+	expect(
+		document.documentElement.classList.contains(THEME_TRANSITION_CLASS),
+	).toBe(false);
+});
+
+test("skips the transition entirely when reduced motion is requested", () => {
+	const original = window.matchMedia;
+	window.matchMedia = ((query: string) => ({
+		matches: query.includes("prefers-reduced-motion"),
+	})) as typeof window.matchMedia;
+	try {
+		runThemeColorTransition();
+		expect(
+			document.documentElement.classList.contains(THEME_TRANSITION_CLASS),
+		).toBe(false);
+	} finally {
+		window.matchMedia = original;
+	}
 });
