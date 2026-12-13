@@ -2516,6 +2516,9 @@ msgstr "Kuyruğa ekleniyor…"
 msgid "Adding..."
 msgstr "Ekleniyor..."
 
+msgid "Additional naming rules"
+msgstr "Ek adlandırma kuralları"
+
 msgid "Address Comments with Agent"
 msgstr "Yorumları ajanla ele al"
 
@@ -3295,6 +3298,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Başvur"
 
+msgid "Apply selected"
+msgstr "Seçilenleri uygula"
+
 msgid "Apply to all unavailable sessions"
 msgstr "Tüm kullanılamayan oturumlara uygula"
 
@@ -3672,6 +3678,9 @@ msgstr "Otomatik Kaydetme"
 msgid "Auto top-up"
 msgstr "Otomatik yükleme"
 
+msgid "Auto-fix mode"
+msgstr "Otomatik düzeltme modu"
+
 msgid "Auto-run on new tab"
 msgstr "Yeni sekmede otomatik çalıştır"
 
@@ -3695,6 +3704,9 @@ msgstr "Görevleri otomatikleştirin"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "{projectName} için çalışma alanı kurulumunu otomatikleştirin"
+
+msgid "Automatic"
+msgstr "Otomatik"
 
 msgid "Automation"
 msgstr "Otomasyon"
@@ -4201,6 +4213,9 @@ msgstr "Bu cihazdaki Paradev uygulamasıyla birlikte gelir."
 msgid "Bundled with the Paradev app on this device. Updates with the app."
 msgstr "Bu cihazdaki Paradev uygulamasıyla birlikte gelir. Uygulamayla birlikte güncellenir."
 
+msgid "Business prefix"
+msgstr "İş öneki"
+
 msgid "Button — sizes"
 msgstr "Düğme — boyutlar"
 
@@ -4669,6 +4684,12 @@ msgstr "Güncellemeleri denetle..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Mobil uygulamamızla ajanlarınızı her yerden takip edin. İşi bilgisayarınızda, bulutta veya uzak bir makinede başlatın. Yerel PR, diff ve sayfa görüntüleyicisiyle gelir."
+
+msgid "Check interval (min)"
+msgstr "Kontrol aralığı (dk)"
+
+msgid "Check now"
+msgstr "Şimdi kontrol et"
 
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "Ajanları takip edin ve işlerini iPhone, iPad veya Android'den inceleyin."
@@ -6292,6 +6313,9 @@ msgstr "Depo eklenemedi"
 msgid "Could not answer the agent"
 msgstr "Ajana yanıt verilemedi"
 
+msgid "Could not apply session fixes"
+msgstr "Oturum düzeltmeleri uygulanamadı"
+
 msgid "Could not archive this page"
 msgstr "Bu sayfa arşivlenemedi"
 
@@ -6545,6 +6569,9 @@ msgstr "Devam ettirilemedi"
 msgid "Could not resume the chat"
 msgstr "Sohbete devam edilemedi"
 
+msgid "Could not save session rules"
+msgstr "Oturum kuralları kaydedilemedi"
+
 msgid "Could not send"
 msgstr "Gönderilemedi"
 
@@ -6610,6 +6637,9 @@ msgstr "Bu sayfa arşivden çıkarılamadı"
 
 msgid "Could not undo"
 msgstr "Geri alınamadı"
+
+msgid "Could not undo session change"
+msgstr "Oturum değişikliği geri alınamadı"
 
 msgid "Could not update {name}"
 msgstr "{name} güncellenemedi"
@@ -9950,6 +9980,9 @@ msgstr "web'deki yeni hataları düzelt. Her birini bir testte yeniden üret ve 
 
 msgid "Fix production bugs"
 msgstr "Üretim hatalarını düzelt"
+
+msgid "Fix safe automatically"
+msgstr "Güvenli olanları otomatik düzelt"
 
 msgid "Fix the failing tests"
 msgstr "Başarısız testleri düzelt"
@@ -13651,6 +13684,9 @@ msgstr "Yeniden denenmeli"
 msgid "Needs Action"
 msgstr "İşlem gerekiyor"
 
+msgid "Needs approval"
+msgstr "Onay gerekiyor"
+
 msgid "Needs attention"
 msgstr "İlgi bekliyor"
 
@@ -14532,6 +14568,12 @@ msgstr "Kayıtlı çalışma alanı yok"
 
 msgid "No screenshots yet"
 msgstr "Henüz ekran görüntüsü yok"
+
+msgid "No session cleanups recorded yet."
+msgstr "Henüz oturum temizliği kaydedilmedi."
+
+msgid "No session issues found"
+msgstr "Oturum sorunu bulunamadı"
 
 msgid "No sessions"
 msgstr "Oturum yok"
@@ -17286,6 +17328,10 @@ msgstr "Gönderdiğiniz istemler burada görünecek."
 msgid "Properties"
 msgstr "Özellikler"
 
+#. placeholder {0}: selected.size
+msgid "Proposed fixes ({0} selected)"
+msgstr "Önerilen düzeltmeler ({0} seçildi)"
+
 msgid "Provide either id or slug"
 msgstr "id veya slug değerlerinden birini sağlayın"
 
@@ -17864,6 +17910,9 @@ msgstr "Son uygulamalar"
 
 msgid "Recent chats"
 msgstr "Son sohbetler"
+
+msgid "Recent hygiene changes"
+msgstr "Son oturum düzenleme değişiklikleri"
 
 msgid "Recent invoices"
 msgstr "Son faturalar"
@@ -19257,6 +19306,9 @@ msgstr "Testleri çalıştırır ve incelemeniz istenen her pull request'i incel
 msgid "Runs while you sleep"
 msgstr "Siz uyurken çalışır"
 
+msgid "Safe"
+msgstr "Güvenli"
+
 msgid "Same as Switch Workspace"
 msgstr "“Çalışma alanı değiştir” ile aynı"
 
@@ -19325,6 +19377,9 @@ msgstr "Tercihleri kaydet"
 
 msgid "Save profile"
 msgstr "Profili kaydet"
+
+msgid "Save rules"
+msgstr "Kuralları kaydet"
 
 msgid "save the agent"
 msgstr "ajanı kaydetme"
@@ -20126,6 +20181,9 @@ msgstr "Oturum"
 msgid "Session {0}"
 msgstr "Oturum {0}"
 
+msgid "Session audit failed"
+msgstr "Oturum denetimi başarısız oldu"
+
 msgid "Session cost"
 msgstr "Oturum maliyeti"
 
@@ -20143,6 +20201,10 @@ msgstr "Oturum sona erdi. Yeni bir kabuk başlatmak için Enter tuşuna basın."
 
 msgid "Session history"
 msgstr "Oturum geçmişi"
+
+#. placeholder {0}: set.items.length
+msgid "Session hygiene · {0} changes"
+msgstr "Oturum düzeni · {0} değişiklik"
 
 msgctxt "cloud workspace boot"
 msgid "Session limit"
@@ -20162,6 +20224,12 @@ msgstr "Oturum {trimmed} olarak yeniden adlandırıldı"
 
 msgid "Session resumed ({fromLabel} → {toLabel})"
 msgstr "Oturum sürdürüldü ({fromLabel} → {toLabel})"
+
+msgid "Session rules & hygiene"
+msgstr "Oturum kuralları ve düzeni"
+
+msgid "Session rules saved"
+msgstr "Oturum kuralları kaydedildi"
 
 msgid "Session snapshots & revert"
 msgstr "Oturum anlık görüntüleri ve geri alma"
@@ -21008,6 +21076,9 @@ msgstr "SOC 2 Type II uyumlu. Raporumuzu talep edin."
 msgid "SOC 2 Type II report"
 msgstr "SOC 2 Type II raporu"
 
+msgid "Some changes could not be undone"
+msgstr "Bazı değişiklikler geri alınamadı"
+
 msgid "Some chat history could not be loaded."
 msgstr "Sohbet geçmişinin bir kısmı yüklenemedi."
 
@@ -21678,6 +21749,9 @@ msgstr "Başarılı!"
 
 msgid "Successful runs <0>· 7d</0>"
 msgstr "Başarılı çalıştırmalar <0>· 7g</0>"
+
+msgid "Suggest only"
+msgstr "Yalnızca öner"
 
 msgid "Suggested"
 msgstr "Önerilen"
@@ -23632,6 +23706,9 @@ msgstr "En üst katman. Geçilecek başka bir şey kalmadı."
 msgid "top-level only"
 msgstr "yalnızca üst düzey"
 
+msgid "Top-level session map"
+msgstr "Üst düzey oturum haritası"
+
 msgid "Topic"
 msgstr "Konu"
 
@@ -23950,6 +24027,9 @@ msgstr "Sürüyor"
 msgid "Undo"
 msgstr "Geri al"
 
+msgid "Undo all ({pendingCount})"
+msgstr "Tümünü geri al ({pendingCount})"
+
 msgid "Undo changes"
 msgstr "Değişiklikleri geri al"
 
@@ -23958,6 +24038,9 @@ msgstr "Bu karttaki dosya değişiklikleri geri alınsın mı?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Son arşivlenen çalışma alanını veya kapatılan sohbetleri geri al"
+
+msgid "Undone"
+msgstr "Geri alındı"
 
 msgid "Ungroup"
 msgstr "Gruptan çıkar"
@@ -24220,6 +24303,9 @@ msgstr "Her iki bilgisayardaki host hizmetini güncelleyip yeniden deneyin."
 
 msgid "Update the host service on this device and try again."
 msgstr "Bu cihazdaki host hizmetini güncelleyip yeniden deneyin."
+
+msgid "Update the host service to manage session rules and automatic cleanup."
+msgstr "Oturum kurallarını ve otomatik temizliği yönetmek için host hizmetini güncelleyin."
 
 msgid "Update the setup guide"
 msgstr "Kurulum kılavuzunu güncelle"

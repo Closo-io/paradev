@@ -1,8 +1,14 @@
 export type {
 	ChatSessionRow,
 	JournalRow,
+	SessionAutoFixMode,
+	SessionChangeAction,
+	SessionChangeActor,
+	SessionChangeItemRow,
+	SessionChangeSetRow,
 	SessionKind,
 	SessionProjectRow,
+	SessionProjectRulesRow,
 	SessionRelationType,
 	SyncStateRow,
 } from "./schema";
@@ -12,5 +18,8 @@ export {
 	chatSelections,
 	chatSessionsLocal,
 	chatSyncState,
+	sessionChangeItems,
+	sessionChangeSets,
+	sessionProjectRules,
 	sessionProjects,
 } from "./schema";

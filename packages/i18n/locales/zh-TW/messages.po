@@ -2516,6 +2516,9 @@ msgstr "正在加入佇列…"
 msgid "Adding..."
 msgstr "正在新增..."
 
+msgid "Additional naming rules"
+msgstr "附加命名規則"
+
 msgid "Address Comments with Agent"
 msgstr "用代理程式處理評論"
 
@@ -3295,6 +3298,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "應徵"
 
+msgid "Apply selected"
+msgstr "套用所選"
+
 msgid "Apply to all unavailable sessions"
 msgstr "套用至所有無法使用的工作階段"
 
@@ -3672,6 +3678,9 @@ msgstr "自動儲存"
 msgid "Auto top-up"
 msgstr "自動加值"
 
+msgid "Auto-fix mode"
+msgstr "自動修復模式"
+
 msgid "Auto-run on new tab"
 msgstr "新建分頁時自動執行"
 
@@ -3695,6 +3704,9 @@ msgstr "自動化任務"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "為{projectName}自動化工作區初始化"
+
+msgid "Automatic"
+msgstr "自動"
 
 msgid "Automation"
 msgstr "自動化"
@@ -4201,6 +4213,9 @@ msgstr "隨此裝置上的 Paradev 應用程式一起提供。"
 msgid "Bundled with the Paradev app on this device. Updates with the app."
 msgstr "隨此裝置上的 Paradev 應用程式一起提供，並隨應用程式一起更新。"
 
+msgid "Business prefix"
+msgstr "商業前置詞"
+
 msgid "Button — sizes"
 msgstr "Button — 尺寸"
 
@@ -4669,6 +4684,12 @@ msgstr "檢查更新..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "用我們的行動應用程式隨時隨地查看代理程式。在你的電腦、雲端或遠端機器上開始工作。內建原生的 PR、diff 和頁面檢視器。"
+
+msgid "Check interval (min)"
+msgstr "檢查間隔（分鐘）"
+
+msgid "Check now"
+msgstr "立即檢查"
 
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "在 iPhone、iPad 或 Android 上查看代理程式並審查它們的工作。"
@@ -6292,6 +6313,9 @@ msgstr "無法新增儲存庫"
 msgid "Could not answer the agent"
 msgstr "無法回覆代理程式"
 
+msgid "Could not apply session fixes"
+msgstr "無法套用工作階段修復"
+
 msgid "Could not archive this page"
 msgstr "無法封存此頁面"
 
@@ -6545,6 +6569,9 @@ msgstr "無法繼續"
 msgid "Could not resume the chat"
 msgstr "無法繼續聊天"
 
+msgid "Could not save session rules"
+msgstr "無法儲存工作階段規則"
+
 msgid "Could not send"
 msgstr "無法傳送"
 
@@ -6610,6 +6637,9 @@ msgstr "無法取消封存此頁面"
 
 msgid "Could not undo"
 msgstr "無法撤銷"
+
+msgid "Could not undo session change"
+msgstr "無法復原工作階段變更"
 
 msgid "Could not update {name}"
 msgstr "無法更新 {name}"
@@ -9950,6 +9980,9 @@ msgstr "修正 web 中的新錯誤。每個錯誤都用測試重現，並開一�
 
 msgid "Fix production bugs"
 msgstr "修復正式環境的錯誤"
+
+msgid "Fix safe automatically"
+msgstr "自動修復安全項目"
 
 msgid "Fix the failing tests"
 msgstr "修正失敗的測試"
@@ -13651,6 +13684,9 @@ msgstr "需要重試"
 msgid "Needs Action"
 msgstr "需要處理"
 
+msgid "Needs approval"
+msgstr "需要核准"
+
 msgid "Needs attention"
 msgstr "需要處理"
 
@@ -14532,6 +14568,12 @@ msgstr "沒有已儲存的工作區"
 
 msgid "No screenshots yet"
 msgstr "暫無截圖"
+
+msgid "No session cleanups recorded yet."
+msgstr "尚未記錄工作階段清理。"
+
+msgid "No session issues found"
+msgstr "未發現工作階段問題"
 
 msgid "No sessions"
 msgstr "沒有會話"
@@ -17286,6 +17328,10 @@ msgstr "你提交過的提示詞會顯示在這裡。"
 msgid "Properties"
 msgstr "屬性"
 
+#. placeholder {0}: selected.size
+msgid "Proposed fixes ({0} selected)"
+msgstr "建議的修復（已選 {0} 項）"
+
 msgid "Provide either id or slug"
 msgstr "請提供id或slug"
 
@@ -17864,6 +17910,9 @@ msgstr "最近使用的 App"
 
 msgid "Recent chats"
 msgstr "最近的聊天"
+
+msgid "Recent hygiene changes"
+msgstr "最近的工作階段整理變更"
 
 msgid "Recent invoices"
 msgstr "最近的帳單"
@@ -19257,6 +19306,9 @@ msgstr "執行測試，並審查每個請你審查的 pull request。"
 msgid "Runs while you sleep"
 msgstr "你睡覺時也在執行"
 
+msgid "Safe"
+msgstr "安全"
+
 msgid "Same as Switch Workspace"
 msgstr "與「切換工作區」相同"
 
@@ -19325,6 +19377,9 @@ msgstr "儲存偏好設定"
 
 msgid "Save profile"
 msgstr "儲存個人資料"
+
+msgid "Save rules"
+msgstr "儲存規則"
 
 msgid "save the agent"
 msgstr "儲存代理程式"
@@ -20126,6 +20181,9 @@ msgstr "會話"
 msgid "Session {0}"
 msgstr "會話{0}"
 
+msgid "Session audit failed"
+msgstr "工作階段稽核失敗"
+
 msgid "Session cost"
 msgstr "工作階段費用"
 
@@ -20143,6 +20201,10 @@ msgstr "工作階段已結束。按 Enter 啟動新的 Shell。"
 
 msgid "Session history"
 msgstr "工作階段記錄"
+
+#. placeholder {0}: set.items.length
+msgid "Session hygiene · {0} changes"
+msgstr "工作階段整理 · {0} 項變更"
 
 msgctxt "cloud workspace boot"
 msgid "Session limit"
@@ -20162,6 +20224,12 @@ msgstr "會話已重新命名為 {trimmed}"
 
 msgid "Session resumed ({fromLabel} → {toLabel})"
 msgstr "工作階段已繼續（{fromLabel} → {toLabel}）"
+
+msgid "Session rules & hygiene"
+msgstr "工作階段規則與整理"
+
+msgid "Session rules saved"
+msgstr "工作階段規則已儲存"
 
 msgid "Session snapshots & revert"
 msgstr "會話快照與回退"
@@ -21008,6 +21076,9 @@ msgstr "已通過SOC 2 Type II合規。可索取報告。"
 msgid "SOC 2 Type II report"
 msgstr "SOC 2 Type II報告"
 
+msgid "Some changes could not be undone"
+msgstr "部分變更無法復原"
+
 msgid "Some chat history could not be loaded."
 msgstr "無法載入部分聊天記錄。"
 
@@ -21678,6 +21749,9 @@ msgstr "成功！"
 
 msgid "Successful runs <0>· 7d</0>"
 msgstr "成功執行 <0>· 7天</0>"
+
+msgid "Suggest only"
+msgstr "僅建議"
 
 msgid "Suggested"
 msgstr "推薦"
@@ -23632,6 +23706,9 @@ msgstr "最高等級。沒有更多可以達成的了。"
 msgid "top-level only"
 msgstr "僅頂層訊息"
 
+msgid "Top-level session map"
+msgstr "頂層工作階段地圖"
+
 msgid "Topic"
 msgstr "主題"
 
@@ -23950,6 +24027,9 @@ msgstr "進行中"
 msgid "Undo"
 msgstr "撤銷"
 
+msgid "Undo all ({pendingCount})"
+msgstr "全部復原 ({pendingCount})"
+
 msgid "Undo changes"
 msgstr "撤銷更改"
 
@@ -23958,6 +24038,9 @@ msgstr "撤銷此卡片中的檔案更改？"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "復原上次歸檔的工作區或關閉的聊天"
+
+msgid "Undone"
+msgstr "已復原"
 
 msgid "Ungroup"
 msgstr "取消群組"
@@ -24220,6 +24303,9 @@ msgstr "請更新兩台電腦上的主機服務，然後再試一次。"
 
 msgid "Update the host service on this device and try again."
 msgstr "請更新此裝置上的主機服務，然後再試一次。"
+
+msgid "Update the host service to manage session rules and automatic cleanup."
+msgstr "請更新主機服務以管理工作階段規則和自動清理。"
 
 msgid "Update the setup guide"
 msgstr "更新設定指南"

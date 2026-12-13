@@ -2516,6 +2516,9 @@ msgstr "Menambahkan ke antrean…"
 msgid "Adding..."
 msgstr "Menambahkan..."
 
+msgid "Additional naming rules"
+msgstr "Aturan penamaan tambahan"
+
 msgid "Address Comments with Agent"
 msgstr "Tanggapi Komentar dengan Agen"
 
@@ -3295,6 +3298,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Lamar"
 
+msgid "Apply selected"
+msgstr "Terapkan yang dipilih"
+
 msgid "Apply to all unavailable sessions"
 msgstr "Terapkan ke semua sesi yang tidak tersedia"
 
@@ -3672,6 +3678,9 @@ msgstr "Simpan Otomatis"
 msgid "Auto top-up"
 msgstr "Isi ulang otomatis"
 
+msgid "Auto-fix mode"
+msgstr "Mode perbaikan otomatis"
+
 msgid "Auto-run on new tab"
 msgstr "Jalankan otomatis di tab baru"
 
@@ -3695,6 +3704,9 @@ msgstr "Otomatiskan Tugas"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Otomatiskan penyiapan workspace untuk {projectName}"
+
+msgid "Automatic"
+msgstr "Otomatis"
 
 msgid "Automation"
 msgstr "Otomatisasi"
@@ -4201,6 +4213,9 @@ msgstr "Disertakan bersama aplikasi Paradev di perangkat ini."
 msgid "Bundled with the Paradev app on this device. Updates with the app."
 msgstr "Disertakan bersama aplikasi Paradev di perangkat ini. Diperbarui bersama aplikasi."
 
+msgid "Business prefix"
+msgstr "Awalan bisnis"
+
 msgid "Button — sizes"
 msgstr "Tombol — ukuran"
 
@@ -4669,6 +4684,12 @@ msgstr "Periksa Pembaruan..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Pantau agen Anda dari mana saja dengan aplikasi seluler kami. Mulai pekerjaan di komputer, cloud, atau mesin jarak jauh Anda. Dilengkapi penampil PR, diff, dan halaman native."
+
+msgid "Check interval (min)"
+msgstr "Interval pemeriksaan (menit)"
+
+msgid "Check now"
+msgstr "Periksa sekarang"
 
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "Pantau agen dan tinjau pekerjaan mereka dari iPhone, iPad, atau Android."
@@ -6292,6 +6313,9 @@ msgstr "Tidak dapat menambahkan repositori"
 msgid "Could not answer the agent"
 msgstr "Tidak dapat menjawab agen"
 
+msgid "Could not apply session fixes"
+msgstr "Tidak dapat menerapkan perbaikan sesi"
+
 msgid "Could not archive this page"
 msgstr "Tidak dapat mengarsipkan halaman ini"
 
@@ -6545,6 +6569,9 @@ msgstr "Tidak dapat melanjutkan"
 msgid "Could not resume the chat"
 msgstr "Tidak dapat melanjutkan obrolan"
 
+msgid "Could not save session rules"
+msgstr "Tidak dapat menyimpan aturan sesi"
+
 msgid "Could not send"
 msgstr "Tidak bisa mengirim"
 
@@ -6610,6 +6637,9 @@ msgstr "Tidak dapat membatalkan arsip halaman ini"
 
 msgid "Could not undo"
 msgstr "Tidak bisa mengurungkan"
+
+msgid "Could not undo session change"
+msgstr "Tidak dapat membatalkan perubahan sesi"
 
 msgid "Could not update {name}"
 msgstr "Tidak bisa memperbarui {name}"
@@ -9950,6 +9980,9 @@ msgstr "Perbaiki error baru di web. Reproduksi masing-masing dalam tes dan buka 
 
 msgid "Fix production bugs"
 msgstr "Perbaiki bug produksi"
+
+msgid "Fix safe automatically"
+msgstr "Perbaiki yang aman secara otomatis"
 
 msgid "Fix the failing tests"
 msgstr "Perbaiki tes yang gagal"
@@ -13651,6 +13684,9 @@ msgstr "Perlu dicoba ulang"
 msgid "Needs Action"
 msgstr "Perlu Tindakan"
 
+msgid "Needs approval"
+msgstr "Perlu persetujuan"
+
 msgid "Needs attention"
 msgstr "Perlu perhatian"
 
@@ -14532,6 +14568,12 @@ msgstr "Tidak ada workspace tersimpan"
 
 msgid "No screenshots yet"
 msgstr "Belum ada tangkapan layar"
+
+msgid "No session cleanups recorded yet."
+msgstr "Belum ada pembersihan sesi yang tercatat."
+
+msgid "No session issues found"
+msgstr "Tidak ada masalah sesi yang ditemukan"
 
 msgid "No sessions"
 msgstr "Tidak ada sesi"
@@ -17286,6 +17328,10 @@ msgstr "Prompt yang Anda kirim akan muncul di sini."
 msgid "Properties"
 msgstr "Properti"
 
+#. placeholder {0}: selected.size
+msgid "Proposed fixes ({0} selected)"
+msgstr "Perbaikan yang diusulkan ({0} dipilih)"
+
 msgid "Provide either id or slug"
 msgstr "Berikan id atau slug"
 
@@ -17864,6 +17910,9 @@ msgstr "Aplikasi terbaru"
 
 msgid "Recent chats"
 msgstr "Obrolan terbaru"
+
+msgid "Recent hygiene changes"
+msgstr "Perubahan kebersihan sesi terbaru"
 
 msgid "Recent invoices"
 msgstr "Faktur terbaru"
@@ -19257,6 +19306,9 @@ msgstr "Menjalankan tes dan meninjau setiap pull request yang diminta untuk Anda
 msgid "Runs while you sleep"
 msgstr "Berjalan saat Anda tidur"
 
+msgid "Safe"
+msgstr "Aman"
+
 msgid "Same as Switch Workspace"
 msgstr "Sama seperti “Ganti workspace”"
 
@@ -19325,6 +19377,9 @@ msgstr "Simpan preferensi"
 
 msgid "Save profile"
 msgstr "Simpan profil"
+
+msgid "Save rules"
+msgstr "Simpan aturan"
 
 msgid "save the agent"
 msgstr "menyimpan agen"
@@ -20126,6 +20181,9 @@ msgstr "Sesi"
 msgid "Session {0}"
 msgstr "Sesi {0}"
 
+msgid "Session audit failed"
+msgstr "Audit sesi gagal"
+
 msgid "Session cost"
 msgstr "Biaya sesi"
 
@@ -20143,6 +20201,10 @@ msgstr "Sesi berakhir. Tekan Enter untuk memulai shell baru."
 
 msgid "Session history"
 msgstr "Riwayat sesi"
+
+#. placeholder {0}: set.items.length
+msgid "Session hygiene · {0} changes"
+msgstr "Kerapian sesi · {0} perubahan"
 
 msgctxt "cloud workspace boot"
 msgid "Session limit"
@@ -20162,6 +20224,12 @@ msgstr "Nama sesi diganti menjadi {trimmed}"
 
 msgid "Session resumed ({fromLabel} → {toLabel})"
 msgstr "Sesi dilanjutkan ({fromLabel} → {toLabel})"
+
+msgid "Session rules & hygiene"
+msgstr "Aturan & kerapian sesi"
+
+msgid "Session rules saved"
+msgstr "Aturan sesi disimpan"
 
 msgid "Session snapshots & revert"
 msgstr "Snapshot sesi & pengembalian"
@@ -21008,6 +21076,9 @@ msgstr "Patuh SOC 2 Type II. Minta laporan kami."
 msgid "SOC 2 Type II report"
 msgstr "Laporan SOC 2 Type II"
 
+msgid "Some changes could not be undone"
+msgstr "Beberapa perubahan tidak dapat dibatalkan"
+
 msgid "Some chat history could not be loaded."
 msgstr "Sebagian riwayat obrolan tidak dapat dimuat."
 
@@ -21678,6 +21749,9 @@ msgstr "Berhasil!"
 
 msgid "Successful runs <0>· 7d</0>"
 msgstr "Eksekusi berhasil <0>· 7h</0>"
+
+msgid "Suggest only"
+msgstr "Sarankan saja"
 
 msgid "Suggested"
 msgstr "Disarankan"
@@ -23632,6 +23706,9 @@ msgstr "Tingkat tertinggi. Tidak ada lagi yang perlu dicapai."
 msgid "top-level only"
 msgstr "hanya tingkat atas"
 
+msgid "Top-level session map"
+msgstr "Peta sesi tingkat atas"
+
 msgid "Topic"
 msgstr "Topik"
 
@@ -23950,6 +24027,9 @@ msgstr "Sedang berjalan"
 msgid "Undo"
 msgstr "Undo"
 
+msgid "Undo all ({pendingCount})"
+msgstr "Batalkan semua ({pendingCount})"
+
 msgid "Undo changes"
 msgstr "Batalkan perubahan"
 
@@ -23958,6 +24038,9 @@ msgstr "Batalkan perubahan file di kartu ini?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Batalkan workspace terakhir yang diarsipkan atau chat yang ditutup"
+
+msgid "Undone"
+msgstr "Dibatalkan"
 
 msgid "Ungroup"
 msgstr "Keluarkan dari grup"
@@ -24220,6 +24303,9 @@ msgstr "Perbarui layanan host di kedua komputer, lalu coba lagi."
 
 msgid "Update the host service on this device and try again."
 msgstr "Perbarui layanan host di perangkat ini, lalu coba lagi."
+
+msgid "Update the host service to manage session rules and automatic cleanup."
+msgstr "Perbarui layanan host untuk mengelola aturan sesi dan pembersihan otomatis."
 
 msgid "Update the setup guide"
 msgstr "Perbarui panduan penyiapan"

@@ -19,6 +19,7 @@ import { buildSessionTree } from "renderer/routes/_authenticated/_dashboard/work
 import { ProjectAutomations } from "../ProjectAutomations";
 import { ProjectDashboardHeader } from "../ProjectDashboardHeader";
 import { ProjectLeadReport } from "../ProjectLeadReport";
+import { SessionProjectHygiene } from "../SessionProjectHygiene";
 import { SessionProjectDashboardSkeleton } from "./SessionProjectDashboardSkeleton";
 
 const routeApi = getRouteApi(
@@ -214,6 +215,8 @@ export function SessionProjectDashboard() {
 
 				<div className="flex flex-col gap-4">
 					<ProjectAutomations project={project} sessions={sessions} />
+
+					<SessionProjectHygiene projectId={project.id} />
 
 					<section className="flex flex-col gap-3 rounded-lg border bg-card p-4">
 						<h2 className="flex items-center gap-2 text-sm font-semibold">

@@ -2516,6 +2516,9 @@ msgstr "Adding to queue…"
 msgid "Adding..."
 msgstr "Adding..."
 
+msgid "Additional naming rules"
+msgstr "Additional naming rules"
+
 msgid "Address Comments with Agent"
 msgstr "Address Comments with Agent"
 
@@ -3295,6 +3298,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Apply"
 
+msgid "Apply selected"
+msgstr "Apply selected"
+
 msgid "Apply to all unavailable sessions"
 msgstr "Apply to all unavailable sessions"
 
@@ -3672,6 +3678,9 @@ msgstr "Auto Save"
 msgid "Auto top-up"
 msgstr "Auto top-up"
 
+msgid "Auto-fix mode"
+msgstr "Auto-fix mode"
+
 msgid "Auto-run on new tab"
 msgstr "Auto-run on new tab"
 
@@ -3695,6 +3704,9 @@ msgstr "Automate Tasks"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Automate workspace setup for {projectName}"
+
+msgid "Automatic"
+msgstr "Automatic"
 
 msgid "Automation"
 msgstr "Automation"
@@ -4201,6 +4213,9 @@ msgstr "Bundled with the Paradev app on this device."
 msgid "Bundled with the Paradev app on this device. Updates with the app."
 msgstr "Bundled with the Paradev app on this device. Updates with the app."
 
+msgid "Business prefix"
+msgstr "Business prefix"
+
 msgid "Button — sizes"
 msgstr "Button — sizes"
 
@@ -4669,6 +4684,12 @@ msgstr "Check for Updates..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
+
+msgid "Check interval (min)"
+msgstr "Check interval (min)"
+
+msgid "Check now"
+msgstr "Check now"
 
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "Check on agents and review their work from iPhone, iPad, or Android."
@@ -6292,6 +6313,9 @@ msgstr "Could not add repository"
 msgid "Could not answer the agent"
 msgstr "Could not answer the agent"
 
+msgid "Could not apply session fixes"
+msgstr "Could not apply session fixes"
+
 msgid "Could not archive this page"
 msgstr "Could not archive this page"
 
@@ -6545,6 +6569,9 @@ msgstr "Could not resume"
 msgid "Could not resume the chat"
 msgstr "Could not resume the chat"
 
+msgid "Could not save session rules"
+msgstr "Could not save session rules"
+
 msgid "Could not send"
 msgstr "Could not send"
 
@@ -6610,6 +6637,9 @@ msgstr "Could not unarchive this page"
 
 msgid "Could not undo"
 msgstr "Could not undo"
+
+msgid "Could not undo session change"
+msgstr "Could not undo session change"
 
 msgid "Could not update {name}"
 msgstr "Could not update {name}"
@@ -9950,6 +9980,9 @@ msgstr "Fix new errors in web. Reproduce each one in a test and open a draft pul
 
 msgid "Fix production bugs"
 msgstr "Fix production bugs"
+
+msgid "Fix safe automatically"
+msgstr "Fix safe automatically"
 
 msgid "Fix the failing tests"
 msgstr "Fix the failing tests"
@@ -13651,6 +13684,9 @@ msgstr "Needs a retry"
 msgid "Needs Action"
 msgstr "Needs Action"
 
+msgid "Needs approval"
+msgstr "Needs approval"
+
 msgid "Needs attention"
 msgstr "Needs attention"
 
@@ -14532,6 +14568,12 @@ msgstr "No saved workspaces"
 
 msgid "No screenshots yet"
 msgstr "No screenshots yet"
+
+msgid "No session cleanups recorded yet."
+msgstr "No session cleanups recorded yet."
+
+msgid "No session issues found"
+msgstr "No session issues found"
 
 msgid "No sessions"
 msgstr "No sessions"
@@ -17286,6 +17328,10 @@ msgstr "Prompts you submit will show up here."
 msgid "Properties"
 msgstr "Properties"
 
+#. placeholder {0}: selected.size
+msgid "Proposed fixes ({0} selected)"
+msgstr "Proposed fixes ({0} selected)"
+
 msgid "Provide either id or slug"
 msgstr "Provide either id or slug"
 
@@ -17864,6 +17910,9 @@ msgstr "Recent apps"
 
 msgid "Recent chats"
 msgstr "Recent chats"
+
+msgid "Recent hygiene changes"
+msgstr "Recent hygiene changes"
 
 msgid "Recent invoices"
 msgstr "Recent invoices"
@@ -19257,6 +19306,9 @@ msgstr "Runs the tests and reviews each pull request you're asked to review."
 msgid "Runs while you sleep"
 msgstr "Runs while you sleep"
 
+msgid "Safe"
+msgstr "Safe"
+
 msgid "Same as Switch Workspace"
 msgstr "Same as Switch Workspace"
 
@@ -19325,6 +19377,9 @@ msgstr "Save preferences"
 
 msgid "Save profile"
 msgstr "Save profile"
+
+msgid "Save rules"
+msgstr "Save rules"
 
 msgid "save the agent"
 msgstr "save the agent"
@@ -20126,6 +20181,9 @@ msgstr "Session"
 msgid "Session {0}"
 msgstr "Session {0}"
 
+msgid "Session audit failed"
+msgstr "Session audit failed"
+
 msgid "Session cost"
 msgstr "Session cost"
 
@@ -20143,6 +20201,10 @@ msgstr "Session ended. Press Enter to start a new shell."
 
 msgid "Session history"
 msgstr "Session history"
+
+#. placeholder {0}: set.items.length
+msgid "Session hygiene · {0} changes"
+msgstr "Session hygiene · {0} changes"
 
 msgctxt "cloud workspace boot"
 msgid "Session limit"
@@ -20162,6 +20224,12 @@ msgstr "Session renamed to {trimmed}"
 
 msgid "Session resumed ({fromLabel} → {toLabel})"
 msgstr "Session resumed ({fromLabel} → {toLabel})"
+
+msgid "Session rules & hygiene"
+msgstr "Session rules & hygiene"
+
+msgid "Session rules saved"
+msgstr "Session rules saved"
 
 msgid "Session snapshots & revert"
 msgstr "Session snapshots & revert"
@@ -21008,6 +21076,9 @@ msgstr "SOC 2 Type II compliant. Request our report."
 msgid "SOC 2 Type II report"
 msgstr "SOC 2 Type II report"
 
+msgid "Some changes could not be undone"
+msgstr "Some changes could not be undone"
+
 msgid "Some chat history could not be loaded."
 msgstr "Some chat history could not be loaded."
 
@@ -21678,6 +21749,9 @@ msgstr "Success!"
 
 msgid "Successful runs <0>· 7d</0>"
 msgstr "Successful runs <0>· 7d</0>"
+
+msgid "Suggest only"
+msgstr "Suggest only"
 
 msgid "Suggested"
 msgstr "Suggested"
@@ -23632,6 +23706,9 @@ msgstr "Top tier. Nothing left to clear."
 msgid "top-level only"
 msgstr "top-level only"
 
+msgid "Top-level session map"
+msgstr "Top-level session map"
+
 msgid "Topic"
 msgstr "Topic"
 
@@ -23950,6 +24027,9 @@ msgstr "Underway"
 msgid "Undo"
 msgstr "Undo"
 
+msgid "Undo all ({pendingCount})"
+msgstr "Undo all ({pendingCount})"
+
 msgid "Undo changes"
 msgstr "Undo changes"
 
@@ -23958,6 +24038,9 @@ msgstr "Undo the file changes in this card?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Undo the last archived workspace or closed chats"
+
+msgid "Undone"
+msgstr "Undone"
 
 msgid "Ungroup"
 msgstr "Ungroup"
@@ -24220,6 +24303,9 @@ msgstr "Update the host service on both computers and try again."
 
 msgid "Update the host service on this device and try again."
 msgstr "Update the host service on this device and try again."
+
+msgid "Update the host service to manage session rules and automatic cleanup."
+msgstr "Update the host service to manage session rules and automatic cleanup."
 
 msgid "Update the setup guide"
 msgstr "Update the setup guide"

@@ -2516,6 +2516,9 @@ msgstr "Přidávání do fronty…"
 msgid "Adding..."
 msgstr "Přidávání..."
 
+msgid "Additional naming rules"
+msgstr "Další pravidla pojmenování"
+
 msgid "Address Comments with Agent"
 msgstr "Vyřešit komentáře agentem"
 
@@ -3295,6 +3298,9 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Přihlásit se"
 
+msgid "Apply selected"
+msgstr "Použít vybrané"
+
 msgid "Apply to all unavailable sessions"
 msgstr "Použít pro všechny nedostupné relace"
 
@@ -3672,6 +3678,9 @@ msgstr "Automatické ukládání"
 msgid "Auto top-up"
 msgstr "Automatické dobití"
 
+msgid "Auto-fix mode"
+msgstr "Režim automatické opravy"
+
 msgid "Auto-run on new tab"
 msgstr "Automaticky spustit na nové kartě"
 
@@ -3695,6 +3704,9 @@ msgstr "Automatizujte úkoly"
 
 msgid "Automate workspace setup for {projectName}"
 msgstr "Zautomatizujte nastavení pracovního prostoru pro {projectName}"
+
+msgid "Automatic"
+msgstr "Automaticky"
 
 msgid "Automation"
 msgstr "Automatizace"
@@ -4201,6 +4213,9 @@ msgstr "Součást aplikace Paradev na tomto zařízení."
 msgid "Bundled with the Paradev app on this device. Updates with the app."
 msgstr "Součást aplikace Paradev na tomto zařízení. Aktualizuje se spolu s aplikací."
 
+msgid "Business prefix"
+msgstr "Předpona firmy"
+
 msgid "Button — sizes"
 msgstr "Tlačítko — velikosti"
 
@@ -4669,6 +4684,12 @@ msgstr "Zkontrolovat aktualizace..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Sledujte své agenty odkudkoli v naší mobilní aplikaci. Práci spusťte na svém počítači, v cloudu nebo na vzdáleném stroji. S nativním prohlížečem PR, diffů a stránek."
+
+msgid "Check interval (min)"
+msgstr "Interval kontroly (min)"
+
+msgid "Check now"
+msgstr "Zkontrolovat nyní"
 
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "Sledujte agenty a kontrolujte jejich práci z iPhonu, iPadu nebo Androidu."
@@ -6292,6 +6313,9 @@ msgstr "Repozitář se nepodařilo přidat"
 msgid "Could not answer the agent"
 msgstr "Agentovi se nepodařilo odpovědět"
 
+msgid "Could not apply session fixes"
+msgstr "Opravy relací se nepodařilo použít"
+
 msgid "Could not archive this page"
 msgstr "Tuto stránku se nepodařilo archivovat"
 
@@ -6545,6 +6569,9 @@ msgstr "Pokračování se nezdařilo"
 msgid "Could not resume the chat"
 msgstr "V chatu se nepodařilo pokračovat"
 
+msgid "Could not save session rules"
+msgstr "Pravidla relací se nepodařilo uložit"
+
 msgid "Could not send"
 msgstr "Nepodařilo se odeslat"
 
@@ -6610,6 +6637,9 @@ msgstr "Archivaci této stránky se nepodařilo zrušit"
 
 msgid "Could not undo"
 msgstr "Nepodařilo se vrátit zpět"
+
+msgid "Could not undo session change"
+msgstr "Změnu relace se nepodařilo vrátit zpět"
 
 msgid "Could not update {name}"
 msgstr "{name} se nepodařilo aktualizovat"
@@ -9950,6 +9980,9 @@ msgstr "Opravuj nové chyby ve web. Každou zreprodukuj testem a otevři draft p
 
 msgid "Fix production bugs"
 msgstr "Opravovat produkční chyby"
+
+msgid "Fix safe automatically"
+msgstr "Automaticky opravovat bezpečné"
 
 msgid "Fix the failing tests"
 msgstr "Opravit neúspěšné testy"
@@ -13651,6 +13684,9 @@ msgstr "Vyžaduje opakování"
 msgid "Needs Action"
 msgstr "Vyžaduje akci"
 
+msgid "Needs approval"
+msgstr "Vyžaduje schválení"
+
 msgid "Needs attention"
 msgstr "Vyžaduje pozornost"
 
@@ -14532,6 +14568,12 @@ msgstr "Žádné uložené pracovní prostory"
 
 msgid "No screenshots yet"
 msgstr "Zatím žádné snímky obrazovky"
+
+msgid "No session cleanups recorded yet."
+msgstr "Zatím nejsou zaznamenána žádná úklidová opatření."
+
+msgid "No session issues found"
+msgstr "Nebyly nalezeny žádné problémy relací"
 
 msgid "No sessions"
 msgstr "Žádné relace"
@@ -17286,6 +17328,10 @@ msgstr "Prompty, které odešlete, se objeví tady."
 msgid "Properties"
 msgstr "Vlastnosti"
 
+#. placeholder {0}: selected.size
+msgid "Proposed fixes ({0} selected)"
+msgstr "Navrhované opravy (vybráno: {0})"
+
 msgid "Provide either id or slug"
 msgstr "Zadejte buď id, nebo slug"
 
@@ -17864,6 +17910,9 @@ msgstr "Nedávné aplikace"
 
 msgid "Recent chats"
 msgstr "Nedávné chaty"
+
+msgid "Recent hygiene changes"
+msgstr "Nedávné změny pořádku v relacích"
 
 msgid "Recent invoices"
 msgstr "Poslední faktury"
@@ -19257,6 +19306,9 @@ msgstr "Spustí testy a zreviduje každý pull request, ke kterému vás požád
 msgid "Runs while you sleep"
 msgstr "Běží, i když spíte"
 
+msgid "Safe"
+msgstr "Bezpečné"
+
 msgid "Same as Switch Workspace"
 msgstr "Stejné jako „Přepnout pracovní prostor“"
 
@@ -19325,6 +19377,9 @@ msgstr "Uložit předvolby"
 
 msgid "Save profile"
 msgstr "Uložit profil"
+
+msgid "Save rules"
+msgstr "Uložit pravidla"
 
 msgid "save the agent"
 msgstr "uložit agenta"
@@ -20126,6 +20181,9 @@ msgstr "Relace"
 msgid "Session {0}"
 msgstr "Relace {0}"
 
+msgid "Session audit failed"
+msgstr "Audit relací selhal"
+
 msgid "Session cost"
 msgstr "Cena relace"
 
@@ -20143,6 +20201,10 @@ msgstr "Relace skončila. Stiskněte Enter a spustí se nový shell."
 
 msgid "Session history"
 msgstr "Historie relací"
+
+#. placeholder {0}: set.items.length
+msgid "Session hygiene · {0} changes"
+msgstr "Pořádek v relacích · {0} změn"
 
 msgctxt "cloud workspace boot"
 msgid "Session limit"
@@ -20162,6 +20224,12 @@ msgstr "Relace přejmenována na {trimmed}"
 
 msgid "Session resumed ({fromLabel} → {toLabel})"
 msgstr "Relace obnovena ({fromLabel} → {toLabel})"
+
+msgid "Session rules & hygiene"
+msgstr "Pravidla a pořádek v relacích"
+
+msgid "Session rules saved"
+msgstr "Pravidla relací uložena"
 
 msgid "Session snapshots & revert"
 msgstr "Snímky relace a návrat zpět"
@@ -21008,6 +21076,9 @@ msgstr "V souladu se SOC 2 Type II. Vyžádejte si naši zprávu."
 msgid "SOC 2 Type II report"
 msgstr "Zpráva SOC 2 Type II"
 
+msgid "Some changes could not be undone"
+msgstr "Některé změny se nepodařilo vrátit zpět"
+
 msgid "Some chat history could not be loaded."
 msgstr "Část historie chatů se nepodařilo načíst."
 
@@ -21678,6 +21749,9 @@ msgstr "Hotovo!"
 
 msgid "Successful runs <0>· 7d</0>"
 msgstr "Úspěšná spuštění <0>· 7 d</0>"
+
+msgid "Suggest only"
+msgstr "Pouze navrhovat"
 
 msgid "Suggested"
 msgstr "Návrhy"
@@ -23632,6 +23706,9 @@ msgstr "Nejvyšší úroveň. Není už co pokořit."
 msgid "top-level only"
 msgstr "jen hlavní zprávy"
 
+msgid "Top-level session map"
+msgstr "Mapa relací nejvyšší úrovně"
+
 msgid "Topic"
 msgstr "Téma"
 
@@ -23950,6 +24027,9 @@ msgstr "Probíhá"
 msgid "Undo"
 msgstr "Zpět"
 
+msgid "Undo all ({pendingCount})"
+msgstr "Vrátit vše ({pendingCount})"
+
 msgid "Undo changes"
 msgstr "Vrátit změny"
 
@@ -23958,6 +24038,9 @@ msgstr "Vrátit změny souborů v této kartě?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Vrátit poslední archivaci pracovního prostoru nebo zavření chatů"
+
+msgid "Undone"
+msgstr "Vráceno"
 
 msgid "Ungroup"
 msgstr "Zrušit skupinu"
@@ -24220,6 +24303,9 @@ msgstr "Aktualizujte službu hostitele na obou počítačích a zkuste to znovu.
 
 msgid "Update the host service on this device and try again."
 msgstr "Aktualizujte službu hostitele na tomto zařízení a zkuste to znovu."
+
+msgid "Update the host service to manage session rules and automatic cleanup."
+msgstr "Aktualizujte hostitelskou službu pro správu pravidel relací a automatického úklidu."
 
 msgid "Update the setup guide"
 msgstr "Aktualizuj průvodce nastavením"

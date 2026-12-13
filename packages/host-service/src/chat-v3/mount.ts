@@ -52,6 +52,7 @@ import {
 	resumeUnfinishedChats,
 	writeClosedChats,
 } from "./resumeAfterUpdate";
+import { SessionHygieneScheduler } from "./sessionHygieneScheduler";
 
 const RECORD_DEBOUNCE_MS = 300;
 
@@ -175,6 +176,7 @@ export function createChatV3Mount(options: {
 		ctx: options.sessionContext,
 		...(options.mcpBaseUrl ? { baseUrl: options.mcpBaseUrl } : {}),
 	});
+	const hygiene = new SessionHygieneScheduler({ ctx: options.sessionContext });
 	const markerPath = join(
 		dirname(options.dbPath),
 		HOST_CHAT_RESUME_MARKER_FILE,
@@ -217,6 +219,13 @@ export function createChatV3Mount(options: {
 			const { event } = envelope;
 			if (event.type !== "item" || event.item.kind === "user_message") {
 				recordSoon();
+			}
+			if (
+				(event.type === "item" && event.item.kind === "user_message") ||
+				event.type === "session"
+			) {
+				const projectId = built?.sessions.get(envelope.sessionId)?.projectId;
+				if (projectId) hygiene.scheduleProject(projectId);
 			}
 		},
 		stopped: (sessionId) => {
@@ -316,6 +325,7 @@ export function createChatV3Mount(options: {
 		dispose: async () => {
 			if (recordTimer) clearTimeout(recordTimer);
 			recordTimer = null;
+			hygiene.dispose();
 			const current = built;
 			built = null;
 			await current?.dispose();

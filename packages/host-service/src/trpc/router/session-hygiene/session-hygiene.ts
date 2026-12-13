@@ -1,0 +1,59 @@
+import { z } from "zod";
+import { protectedProcedure, queryProcedure, router } from "../../index";
+import {
+	applySessionFixes,
+	getSessionChangeSet,
+	listSessionChanges,
+	runSessionAudit,
+	undoSessionChangeItem,
+	undoSessionChangeSet,
+} from "./hygiene-service";
+
+const proposalSchema = z.object({
+	sessionId: z.string().min(1),
+	action: z.enum(["rename", "reparent", "archive"]),
+	currentTitle: z.string().nullable(),
+	suggestedTitle: z.string().trim().min(1).max(120).optional(),
+	currentParentId: z.string().min(1).nullable().optional(),
+	suggestedParentId: z.string().min(1).nullable().optional(),
+	reason: z.string().min(1),
+	confidence: z.number().min(0).max(1),
+	risk: z.enum(["safe", "needs_approval"]),
+});
+
+export const sessionHygieneRouter = router({
+	audit: protectedProcedure
+		.input(z.object({ projectId: z.string().min(1) }))
+		.mutation(({ ctx, input }) => runSessionAudit(ctx, input.projectId)),
+	applyFixes: protectedProcedure
+		.input(
+			z.object({
+				projectId: z.string().min(1),
+				proposals: z.array(proposalSchema).min(1).max(50),
+				actor: z.enum(["lead", "automation", "user"]).default("user"),
+				summary: z.string().trim().min(1).max(500).optional(),
+			}),
+		)
+		.mutation(({ ctx, input }) => applySessionFixes(ctx, input)),
+	changes: queryProcedure
+		.input(
+			z.object({
+				projectId: z.string().min(1),
+				limit: z.number().int().positive().max(50).default(10),
+			}),
+		)
+		.query(({ ctx, input }) =>
+			listSessionChanges(ctx, input.projectId, input.limit),
+		),
+	getChangeSet: queryProcedure
+		.input(z.object({ changeSetId: z.string().min(1) }))
+		.query(({ ctx, input }) => getSessionChangeSet(ctx, input.changeSetId)),
+	undoItem: protectedProcedure
+		.input(z.object({ changeItemId: z.string().min(1) }))
+		.mutation(({ ctx, input }) =>
+			undoSessionChangeItem(ctx, input.changeItemId),
+		),
+	undoSet: protectedProcedure
+		.input(z.object({ changeSetId: z.string().min(1) }))
+		.mutation(({ ctx, input }) => undoSessionChangeSet(ctx, input.changeSetId)),
+});
