@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { resolve } from "node:path";
 import {
 	type ChatRuntime,
+	chatSessionsLocal,
 	FakeHarness,
 	type HarnessFactoryOptions,
 	type HarnessStartOptions,
@@ -592,6 +593,66 @@ describe("sessions router", () => {
 		expect(runtime.sessions.get(created.sessionId)).toMatchObject({
 			relationType: "root",
 			parentSessionId: null,
+		});
+	});
+
+	test("listByProject collapses continuation epochs without orphaning children", async () => {
+		const base = {
+			scopeId: WORKSPACE,
+			harness: "claude-acp",
+			harnessSessionId: "native-shared",
+			projectId: "project",
+			epoch: "e1",
+			status: "idle" as const,
+		};
+		runtime.db
+			.insert(chatSessionsLocal)
+			.values([
+				{ ...base, sessionId: "epoch-a", updatedAt: 1 },
+				{
+					...base,
+					sessionId: "epoch-b",
+					parentSessionId: "epoch-a",
+					relationType: "continuation",
+					closedByUser: true,
+					updatedAt: 2,
+				},
+				{
+					...base,
+					sessionId: "epoch-c",
+					parentSessionId: "epoch-b",
+					relationType: "continuation",
+					title: "Temporal: переход",
+					customTitle: "Temporal: переход",
+					updatedAt: 3,
+				},
+				{
+					...base,
+					harnessSessionId: "native-child",
+					sessionId: "child-1",
+					parentSessionId: "epoch-a",
+					relationType: "subagent",
+					title: "Инфра: сервер выкладок",
+					updatedAt: 4,
+				},
+			])
+			.run();
+
+		const rows = await caller.listByProject({ projectId: "project" });
+		expect(rows.map((row) => row.sessionId).sort()).toEqual([
+			"child-1",
+			"epoch-c",
+		]);
+		const canonical = rows.find((row) => row.sessionId === "epoch-c");
+		const child = rows.find((row) => row.sessionId === "child-1");
+		expect(canonical).toMatchObject({
+			title: "Temporal: переход",
+			parentSessionId: null,
+			relationType: "root",
+		});
+		expect(child).toMatchObject({
+			title: "Инфра: сервер выкладок",
+			parentSessionId: "epoch-c",
 		});
 	});
 });
