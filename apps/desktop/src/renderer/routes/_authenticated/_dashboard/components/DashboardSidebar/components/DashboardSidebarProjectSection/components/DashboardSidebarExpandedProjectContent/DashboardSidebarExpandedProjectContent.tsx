@@ -47,6 +47,8 @@ interface DashboardSidebarExpandedProjectContentProps {
 	onDeleteSection: (sectionId: string) => void;
 	onRenameSection: (sectionId: string, name: string) => void;
 	onToggleSectionCollapse: (sectionId: string) => void;
+	/** Folder projects accept standalone chat sessions dragged from the Sessions lane. */
+	isFolder?: boolean;
 }
 
 /**
@@ -64,6 +66,7 @@ export function DashboardSidebarExpandedProjectContent({
 	onDeleteSection,
 	onRenameSection,
 	onToggleSectionCollapse,
+	isFolder = false,
 }: DashboardSidebarExpandedProjectContentProps) {
 	const { t } = useLingui();
 	const {
@@ -92,7 +95,9 @@ export function DashboardSidebarExpandedProjectContent({
 	// A pinned workspace can only return to its home container; when every row
 	// of that container is pinned, the empty list needs an explicit drop target.
 	const dropZoneEligible =
-		flatItems.length === 0 && activeWorkspaceHome === containerId;
+		flatItems.length === 0 &&
+		(activeWorkspaceHome === containerId ||
+			(isFolder && activeWorkspaceHome === SESSIONS_CONTAINER));
 
 	const selectableWorkspaceIds = useMemo(
 		() =>
@@ -193,9 +198,11 @@ export function DashboardSidebarExpandedProjectContent({
 				{dropZoneEligible && (
 					<SidebarDropZone
 						dropZoneId={dropZoneId(containerId)}
-						label={t({
-							message: "Drop to unpin",
-						})}
+						label={
+							isFolder && activeWorkspaceHome === SESSIONS_CONTAINER
+								? t({ message: "Drop to move to project" })
+								: t({ message: "Drop to unpin" })
+						}
 					/>
 				)}
 			</WorkspaceBulkMenuScope>

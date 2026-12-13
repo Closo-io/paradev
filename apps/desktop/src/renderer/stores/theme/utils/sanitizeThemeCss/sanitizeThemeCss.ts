@@ -154,7 +154,10 @@ function supportedValue(value: CssNode): boolean {
 	return supported;
 }
 
-export function sanitizeThemeCss(css: string | undefined): string {
+export function sanitizeThemeCss(
+	css: string | undefined,
+	{ preserveVariables = false }: { preserveVariables?: boolean } = {},
+): string {
 	if (!css || css.length > MAX_THEME_CSS_LENGTH) return "";
 	try {
 		const ast = parse(css, {
@@ -187,10 +190,11 @@ export function sanitizeThemeCss(css: string | undefined): string {
 					list.remove(item);
 					return this.skip;
 				}
-				if (property.startsWith("--"))
+				if (property.startsWith("--") && !preserveVariables)
 					node.property = themeProperty(node.property);
 			}
 			if (
+				!preserveVariables &&
 				node.type === "Identifier" &&
 				ident.decode(node.name).startsWith("--")
 			)

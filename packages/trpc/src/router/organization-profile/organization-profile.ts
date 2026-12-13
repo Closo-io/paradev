@@ -2,8 +2,10 @@ import { db } from "@superset/db/client";
 import { organizationProfiles, organizations } from "@superset/db/schema";
 import { findOrgMembership } from "@superset/db/utils";
 import {
+	APPZ_DEFAULT_PROFILE,
 	CLOSO_DEFAULT_PROFILE,
 	EMPTY_ORGANIZATION_PROFILE,
+	INTEGRA_DEFAULT_PROFILE,
 	type OrganizationProfileData,
 	organizationProfileDataSchema,
 	organizationProfileUpdateSchema,
@@ -26,6 +28,8 @@ export function seedProfileForOrganization(
 	rawSeedJson: string | undefined = env.ORGANIZATION_PROFILE_SEED_JSON,
 ): OrganizationProfileData | null {
 	if (organizationSlug === "closo") return CLOSO_DEFAULT_PROFILE;
+	if (organizationSlug === "allpaypayz") return APPZ_DEFAULT_PROFILE;
+	if (organizationSlug === "ai-integra") return INTEGRA_DEFAULT_PROFILE;
 	if (!rawSeedJson) return null;
 	try {
 		const parsed = organizationProfileDataSchema.safeParse(

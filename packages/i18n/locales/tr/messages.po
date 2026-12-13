@@ -8441,6 +8441,9 @@ msgstr "Eklemek için bırakın"
 msgid "Drop to import"
 msgstr "İçe aktarmak için bırakın"
 
+msgid "Drop to move to project"
+msgstr "Projeye taşımak için bırakın"
+
 msgid "Drop to pin"
 msgstr "Sabitlemek için bırakın"
 
@@ -9343,6 +9346,10 @@ msgstr "Oturum kapatılamadı. Lütfen yeniden deneyin."
 
 msgid "Failed to move automation"
 msgstr "Otomasyon taşınamadı"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to move session to project: {0}"
+msgstr "Oturum projeye taşınamadı: {0}"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
@@ -22724,6 +22731,15 @@ msgstr "Tema dosyası çok büyük"
 
 msgid "Theme Preview Card"
 msgstr "Tema önizleme kartı"
+
+msgid "Theme: Auto"
+msgstr "Tema: Otomatik"
+
+msgid "Theme: Dark"
+msgstr "Tema: Koyu"
+
+msgid "Theme: Light"
+msgstr "Tema: Açık"
 
 msgid "Themes"
 msgstr "Temalar"

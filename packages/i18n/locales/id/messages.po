@@ -8441,6 +8441,9 @@ msgstr "Lepas untuk melampirkan"
 msgid "Drop to import"
 msgstr "Lepas untuk mengimpor"
 
+msgid "Drop to move to project"
+msgstr "Lepaskan untuk memindahkan ke proyek"
+
 msgid "Drop to pin"
 msgstr "Lepas untuk menyematkan"
 
@@ -9343,6 +9346,10 @@ msgstr "Gagal keluar. Silakan coba lagi."
 
 msgid "Failed to move automation"
 msgstr "Gagal memindahkan otomatisasi"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to move session to project: {0}"
+msgstr "Gagal memindahkan sesi ke proyek: {0}"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
@@ -22724,6 +22731,15 @@ msgstr "File tema terlalu besar"
 
 msgid "Theme Preview Card"
 msgstr "Theme Preview Card"
+
+msgid "Theme: Auto"
+msgstr "Tema: Otomatis"
+
+msgid "Theme: Dark"
+msgstr "Tema: Gelap"
+
+msgid "Theme: Light"
+msgstr "Tema: Terang"
 
 msgid "Themes"
 msgstr "Tema"

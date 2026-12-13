@@ -8441,6 +8441,9 @@ msgstr "ドロップして添付"
 msgid "Drop to import"
 msgstr "ドロップしてインポート"
 
+msgid "Drop to move to project"
+msgstr "ドロップしてプロジェクトに移動"
+
 msgid "Drop to pin"
 msgstr "ドロップしてピン留め"
 
@@ -9343,6 +9346,10 @@ msgstr "ログアウトに失敗しました。もう一度お試しください
 
 msgid "Failed to move automation"
 msgstr "オートメーションを移動できませんでした"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to move session to project: {0}"
+msgstr "セッションをプロジェクトに移動できませんでした: {0}"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
@@ -22724,6 +22731,15 @@ msgstr "テーマファイルが大きすぎます"
 
 msgid "Theme Preview Card"
 msgstr "Theme Preview Card"
+
+msgid "Theme: Auto"
+msgstr "テーマ: 自動"
+
+msgid "Theme: Dark"
+msgstr "テーマ: ダーク"
+
+msgid "Theme: Light"
+msgstr "テーマ: ライト"
 
 msgid "Themes"
 msgstr "テーマ"

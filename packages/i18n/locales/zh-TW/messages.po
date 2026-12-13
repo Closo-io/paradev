@@ -8441,6 +8441,9 @@ msgstr "拖放以新增附件"
 msgid "Drop to import"
 msgstr "拖放以匯入"
 
+msgid "Drop to move to project"
+msgstr "拖放以移動到專案"
+
 msgid "Drop to pin"
 msgstr "拖放以固定"
 
@@ -9343,6 +9346,10 @@ msgstr "登出失敗。請重試。"
 
 msgid "Failed to move automation"
 msgstr "無法移動自動化"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to move session to project: {0}"
+msgstr "無法將工作階段移動到專案：{0}"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
@@ -22724,6 +22731,15 @@ msgstr "主題檔案過大"
 
 msgid "Theme Preview Card"
 msgstr "主題預覽卡片"
+
+msgid "Theme: Auto"
+msgstr "主題：跟隨系統"
+
+msgid "Theme: Dark"
+msgstr "主題：深色"
+
+msgid "Theme: Light"
+msgstr "主題：淺色"
 
 msgid "Themes"
 msgstr "主題"

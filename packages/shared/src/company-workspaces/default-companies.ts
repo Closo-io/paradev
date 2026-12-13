@@ -3,8 +3,8 @@ export type CompanyTaskTracker = "superset" | "linear" | "openproject";
 export interface DefaultCompanySeed {
 	slug: string;
 	name: string;
+	legacyNames?: readonly string[];
 	taskTracker: CompanyTaskTracker;
-	useClosoTheme: boolean;
 	grayTheme: boolean;
 }
 
@@ -13,28 +13,26 @@ export const DEFAULT_COMPANY_SEEDS: readonly DefaultCompanySeed[] = [
 		slug: "closo",
 		name: "Closo",
 		taskTracker: "openproject",
-		useClosoTheme: true,
 		grayTheme: false,
 	},
 	{
 		slug: "allpaypayz",
-		name: "allpaypayz",
+		name: "Appz",
+		legacyNames: ["allpaypayz"],
 		taskTracker: "openproject",
-		useClosoTheme: false,
 		grayTheme: false,
 	},
 	{
 		slug: "ai-integra",
-		name: "AI Integra",
+		name: "Integra",
+		legacyNames: ["AI Integra"],
 		taskTracker: "superset",
-		useClosoTheme: false,
 		grayTheme: false,
 	},
 	{
 		slug: "personal",
 		name: "Personal",
 		taskTracker: "superset",
-		useClosoTheme: false,
 		grayTheme: true,
 	},
 ];

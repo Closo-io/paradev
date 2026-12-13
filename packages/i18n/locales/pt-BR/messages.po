@@ -8441,6 +8441,9 @@ msgstr "Solte para anexar"
 msgid "Drop to import"
 msgstr "Solte para importar"
 
+msgid "Drop to move to project"
+msgstr "Solte para mover para o projeto"
+
 msgid "Drop to pin"
 msgstr "Solte para fixar"
 
@@ -9343,6 +9346,10 @@ msgstr "Falha ao sair. Tente novamente."
 
 msgid "Failed to move automation"
 msgstr "Não foi possível mover a automação"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to move session to project: {0}"
+msgstr "Falha ao mover sessão para o projeto: {0}"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
@@ -22724,6 +22731,15 @@ msgstr "Arquivo de tema grande demais"
 
 msgid "Theme Preview Card"
 msgstr "Theme Preview Card"
+
+msgid "Theme: Auto"
+msgstr "Tema: automático"
+
+msgid "Theme: Dark"
+msgstr "Tema: escuro"
+
+msgid "Theme: Light"
+msgstr "Tema: claro"
 
 msgid "Themes"
 msgstr "Temas"

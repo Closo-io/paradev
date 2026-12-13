@@ -8441,6 +8441,9 @@ msgstr "Thả để đính kèm"
 msgid "Drop to import"
 msgstr "Thả để nhập"
 
+msgid "Drop to move to project"
+msgstr "Thả để chuyển sang dự án"
+
 msgid "Drop to pin"
 msgstr "Thả để ghim"
 
@@ -9343,6 +9346,10 @@ msgstr "Không thể đăng xuất. Vui lòng thử lại."
 
 msgid "Failed to move automation"
 msgstr "Không thể chuyển tự động hóa"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to move session to project: {0}"
+msgstr "Không thể chuyển phiên sang dự án: {0}"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
@@ -22724,6 +22731,15 @@ msgstr "Tệp theme quá lớn"
 
 msgid "Theme Preview Card"
 msgstr "Theme Preview Card"
+
+msgid "Theme: Auto"
+msgstr "Giao diện: Tự động"
+
+msgid "Theme: Dark"
+msgstr "Giao diện: Tối"
+
+msgid "Theme: Light"
+msgstr "Giao diện: Sáng"
 
 msgid "Themes"
 msgstr "Chủ đề"

@@ -8441,6 +8441,9 @@ msgstr "Drop to attach"
 msgid "Drop to import"
 msgstr "Drop to import"
 
+msgid "Drop to move to project"
+msgstr "Drop to move to project"
+
 msgid "Drop to pin"
 msgstr "Drop to pin"
 
@@ -9343,6 +9346,10 @@ msgstr "Failed to log out. Please try again."
 
 msgid "Failed to move automation"
 msgstr "Failed to move automation"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to move session to project: {0}"
+msgstr "Failed to move session to project: {0}"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
@@ -22724,6 +22731,15 @@ msgstr "Theme file too large"
 
 msgid "Theme Preview Card"
 msgstr "Theme Preview Card"
+
+msgid "Theme: Auto"
+msgstr "Theme: Auto"
+
+msgid "Theme: Dark"
+msgstr "Theme: Dark"
+
+msgid "Theme: Light"
+msgstr "Theme: Light"
 
 msgid "Themes"
 msgstr "Themes"

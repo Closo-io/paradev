@@ -1,7 +1,28 @@
 import { organizationProfileDataSchema } from "./schema";
+import { buildOrganizationShellCss } from "./shell-css";
 
-const CLOSO_CSS =
-	":root { --font-sans: 'Inter', system-ui, sans-serif; --font-display: 'Sofia Sans', 'Inter', sans-serif; --font-mono: 'JetBrains Mono', ui-monospace, monospace; --radius: 10px; } h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }";
+const CLOSO_CSS = buildOrganizationShellCss({
+	fonts: {
+		sans: "'Inter', system-ui, sans-serif",
+		display: "'Sofia Sans', 'Inter', sans-serif",
+		mono: "'JetBrains Mono', ui-monospace, monospace",
+	},
+	radius: "10px",
+	light: {
+		frame: "#eceeff",
+		sidebar: "#eceeff",
+		selected: "#f7f8ff",
+		fillSelected: "rgba(88, 101, 242, 0.14)",
+		fillHover: "rgba(88, 101, 242, 0.07)",
+	},
+	dark: {
+		frame: "#12141f",
+		sidebar: "#12141f",
+		selected: "#1e2238",
+		fillSelected: "rgba(126, 139, 255, 0.20)",
+		fillHover: "rgba(126, 139, 255, 0.10)",
+	},
+});
 
 export const CLOSO_DEFAULT_PROFILE = organizationProfileDataSchema.parse({
 	themes: {
@@ -36,13 +57,13 @@ export const CLOSO_DEFAULT_PROFILE = organizationProfileDataSchema.parse({
 				border: "rgba(15, 16, 19, 0.09)",
 				input: "rgba(15, 16, 19, 0.16)",
 				ring: "#5865f2",
-				sidebar: "#ffffff",
+				sidebar: "#eceeff",
 				sidebarForeground: "#0f1013",
 				sidebarPrimary: "#5865f2",
 				sidebarPrimaryForeground: "#ffffff",
-				sidebarAccent: "#f3f4f6",
-				sidebarAccentForeground: "#0f1013",
-				sidebarBorder: "rgba(15, 16, 19, 0.09)",
+				sidebarAccent: "#e0e4ff",
+				sidebarAccentForeground: "#3b46b8",
+				sidebarBorder: "rgba(88, 101, 242, 0.14)",
 				sidebarRing: "#5865f2",
 				chart1: "#5865f2",
 				chart2: "#3fb984",
@@ -110,13 +131,13 @@ export const CLOSO_DEFAULT_PROFILE = organizationProfileDataSchema.parse({
 				border: "rgba(255, 255, 255, 0.08)",
 				input: "rgba(255, 255, 255, 0.14)",
 				ring: "#7e8bff",
-				sidebar: "#111113",
+				sidebar: "#12141f",
 				sidebarForeground: "#f3f4f6",
-				sidebarPrimary: "#5865f2",
+				sidebarPrimary: "#7e8bff",
 				sidebarPrimaryForeground: "#ffffff",
-				sidebarAccent: "#1e1f22",
-				sidebarAccentForeground: "#f3f4f6",
-				sidebarBorder: "rgba(255, 255, 255, 0.08)",
+				sidebarAccent: "#1e2238",
+				sidebarAccentForeground: "#c7cdff",
+				sidebarBorder: "rgba(126, 139, 255, 0.14)",
 				sidebarRing: "#7e8bff",
 				chart1: "#7e8bff",
 				chart2: "#3fb984",

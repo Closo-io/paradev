@@ -8441,6 +8441,9 @@ msgstr "Upuść, aby załączyć"
 msgid "Drop to import"
 msgstr "Upuść, aby zaimportować"
 
+msgid "Drop to move to project"
+msgstr "Upuść, aby przenieść do projektu"
+
 msgid "Drop to pin"
 msgstr "Upuść, aby przypiąć"
 
@@ -9343,6 +9346,10 @@ msgstr "Nie udało się wylogować. Spróbuj ponownie."
 
 msgid "Failed to move automation"
 msgstr "Nie udało się przenieść automatyzacji"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to move session to project: {0}"
+msgstr "Nie udało się przenieść sesji do projektu: {0}"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
@@ -22724,6 +22731,15 @@ msgstr "Plik motywu jest za duży"
 
 msgid "Theme Preview Card"
 msgstr "Theme Preview Card"
+
+msgid "Theme: Auto"
+msgstr "Motyw: automatyczny"
+
+msgid "Theme: Dark"
+msgstr "Motyw: ciemny"
+
+msgid "Theme: Light"
+msgstr "Motyw: jasny"
 
 msgid "Themes"
 msgstr "Motywy"

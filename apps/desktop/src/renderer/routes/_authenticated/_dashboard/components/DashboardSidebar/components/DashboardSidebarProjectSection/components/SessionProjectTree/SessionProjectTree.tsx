@@ -23,7 +23,6 @@ import {
 	FolderInput,
 	GitBranch,
 	ListTree,
-	MessageSquare,
 	Pencil,
 	Play,
 	Sparkles,
@@ -57,6 +56,7 @@ import {
 	useSessionTreeCollapseStore,
 } from "renderer/stores/session-tree-collapse";
 import { SessionRenameInput } from "./components/SessionRenameInput";
+import { SessionStatusDot } from "./components/SessionStatusDot";
 
 function repositoryLabel(repositoryPath: string): string {
 	const parts = repositoryPath.split("/").filter(Boolean);
@@ -480,7 +480,7 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 								</button>
 							) : (
 								<span className="flex size-4 shrink-0 items-center justify-center">
-									<MessageSquare className="size-3 text-muted-foreground/70" />
+									<SessionStatusDot session={node} />
 								</span>
 							)}
 							{renamingId === node.sessionId ? (

@@ -60,6 +60,10 @@ import {
 	getDashboardSidebarPullRequestQueryKey,
 	type PullRequestQueryTarget,
 } from "./derivePullRequestQueryTargets";
+import {
+	filterStandaloneSessionRows,
+	organizedWorkspaceIdsFromSessions,
+} from "./filterStandaloneSessionRows";
 import { pickGithubStatus } from "./pickGithubStatus";
 import { createPullRequestRefreshGate } from "./pullRequestRefreshCooldown";
 import { selectPendingInserts } from "./selectPendingInserts";
@@ -819,6 +823,28 @@ export function useDashboardSidebarData() {
 		[visibleSidebarWorkspaces],
 	);
 
+	const folderProjects = sessionProjectsQuery.data;
+	const folderSessionQueries = useQueries({
+		queries: (folderProjects ?? []).map((project) => ({
+			queryKey: ["project-sessions", activeHostUrl, project.id],
+			queryFn: () => {
+				if (!activeHostUrl) throw new Error("No active host");
+				return getHostServiceClientByUrl(
+					activeHostUrl,
+				).sessions.listByProject.query({ projectId: project.id });
+			},
+			enabled: Boolean(activeHostUrl),
+			staleTime: 5_000,
+		})),
+	});
+	const organizedWorkspaceIds = useMemo(
+		() =>
+			organizedWorkspaceIdsFromSessions(
+				folderSessionQueries.map((query) => query.data ?? []),
+			),
+		[folderSessionQueries],
+	);
+
 	// Unpinned sessions render in the top-level Sessions section; pinned
 	// sessions stay in Pinned like any other row.
 	const { sessionRows, projectRows } = useMemo(() => {
@@ -827,8 +853,11 @@ export function useDashboardSidebarData() {
 		for (const row of unpinnedRows) {
 			(row.projectId === null ? sessions : projectScoped).push(row);
 		}
-		return { sessionRows: sessions, projectRows: projectScoped };
-	}, [unpinnedRows]);
+		return {
+			sessionRows: filterStandaloneSessionRows(sessions, organizedWorkspaceIds),
+			projectRows: projectScoped,
+		};
+	}, [unpinnedRows, organizedWorkspaceIds]);
 
 	const computedGroups = useMemo<DashboardSidebarProject[]>(
 		() =>

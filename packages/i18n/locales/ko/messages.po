@@ -8441,6 +8441,9 @@ msgstr "여기에 놓으면 첨부됩니다"
 msgid "Drop to import"
 msgstr "놓아서 가져오기"
 
+msgid "Drop to move to project"
+msgstr "놓아서 프로젝트로 이동"
+
 msgid "Drop to pin"
 msgstr "놓아서 고정"
 
@@ -9343,6 +9346,10 @@ msgstr "로그아웃하지 못했습니다. 다시 시도해 주세요."
 
 msgid "Failed to move automation"
 msgstr "자동화를 이동하지 못했습니다"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to move session to project: {0}"
+msgstr "세션을 프로젝트로 이동하지 못했습니다: {0}"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
@@ -22724,6 +22731,15 @@ msgstr "테마 파일이 너무 큽니다"
 
 msgid "Theme Preview Card"
 msgstr "테마 미리 보기 카드"
+
+msgid "Theme: Auto"
+msgstr "테마: 자동"
+
+msgid "Theme: Dark"
+msgstr "테마: 다크"
+
+msgid "Theme: Light"
+msgstr "테마: 라이트"
 
 msgid "Themes"
 msgstr "테마"

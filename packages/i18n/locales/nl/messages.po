@@ -8441,6 +8441,9 @@ msgstr "Sleep hier om bij te voegen"
 msgid "Drop to import"
 msgstr "Sleep hierheen om te importeren"
 
+msgid "Drop to move to project"
+msgstr "Sleep om naar project te verplaatsen"
+
 msgid "Drop to pin"
 msgstr "Sleep hierheen om vast te zetten"
 
@@ -9343,6 +9346,10 @@ msgstr "Uitloggen mislukt. Probeer het opnieuw."
 
 msgid "Failed to move automation"
 msgstr "Automatisering kon niet worden verplaatst"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to move session to project: {0}"
+msgstr "Kan sessie niet naar project verplaatsen: {0}"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
@@ -22724,6 +22731,15 @@ msgstr "Themabestand te groot"
 
 msgid "Theme Preview Card"
 msgstr "Theme Preview Card"
+
+msgid "Theme: Auto"
+msgstr "Thema: automatisch"
+
+msgid "Theme: Dark"
+msgstr "Thema: donker"
+
+msgid "Theme: Light"
+msgstr "Thema: licht"
 
 msgid "Themes"
 msgstr "Thema's"

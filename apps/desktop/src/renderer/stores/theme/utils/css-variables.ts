@@ -84,9 +84,12 @@ export function updateThemeClass(type: "dark" | "light"): void {
 
 const THEME_CSS_ID = "theme-css";
 
-export function applyThemeCss(css: string | undefined): void {
+export function applyThemeCss(
+	css: string | undefined,
+	options?: { preserveVariables?: boolean },
+): void {
 	document.getElementById(THEME_CSS_ID)?.remove();
-	const sanitizedCss = sanitizeThemeCss(css);
+	const sanitizedCss = sanitizeThemeCss(css, options);
 	if (!sanitizedCss) return;
 
 	const style = document.createElement("style");
