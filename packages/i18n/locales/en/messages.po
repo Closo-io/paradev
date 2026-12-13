@@ -452,6 +452,11 @@ msgstr "{0} → {1} pending"
 msgid "{0} actions"
 msgstr "{0} actions"
 
+#. placeholder {0}: project.activeSessions
+#. placeholder {1}: project.totalSessions
+msgid "{0} active · {1} sessions"
+msgstr "{0} active · {1} sessions"
+
 #. placeholder {0}: account.provider
 msgid "{0} API key"
 msgstr "{0} API key"
@@ -667,6 +672,10 @@ msgstr "{0} wins in {1} turns"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} wins on damage after {1} turns"
+
+#. placeholder {0}: project.workspaces.length
+msgid "{0} workspaces"
+msgstr "{0} workspaces"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2835,6 +2844,10 @@ msgstr "All reviews"
 msgid "All runs"
 msgstr "All runs"
 
+#. placeholder {0}: project.totalSessions
+msgid "All sessions ({0})"
+msgstr "All sessions ({0})"
+
 msgid "All sessions preserved across the upgrade."
 msgstr "All sessions preserved across the upgrade."
 
@@ -2870,6 +2883,10 @@ msgstr "All updates"
 
 msgid "All workspaces"
 msgstr "All workspaces"
+
+#. placeholder {0}: project.workspaces.length
+msgid "All workspaces ({0})"
+msgstr "All workspaces ({0})"
 
 msgid "Allow"
 msgstr "Allow"
@@ -3501,6 +3518,9 @@ msgstr "Assign"
 
 msgid "Assign a lead to coordinate this project's sessions, plan work and report progress here."
 msgstr "Assign a lead to coordinate this project's sessions, plan work and report progress here."
+
+msgid "Assign project lead"
+msgstr "Assign project lead"
 
 msgid "Assign to…"
 msgstr "Assign to…"
@@ -12676,6 +12696,9 @@ msgstr "Loading terminal scripts..."
 msgid "Loading usage history…"
 msgstr "Loading usage history…"
 
+msgid "Loading workspaces…"
+msgstr "Loading workspaces…"
+
 msgid "Loading..."
 msgstr "Loading..."
 
@@ -13386,6 +13409,10 @@ msgstr "Most of software history"
 
 msgid "Move"
 msgstr "Move"
+
+#. placeholder {0}: workspace.name
+msgid "Move {0} to project"
+msgstr "Move {0} to project"
 
 msgid "Move {count} to Group"
 msgstr "Move {count} to Group"
@@ -14406,6 +14433,9 @@ msgstr "No public agent configs yet. This route is ready for future agent config
 msgid "No pull requests found."
 msgstr "No pull requests found."
 
+msgid "No recent sessions"
+msgstr "No recent sessions"
+
 msgid "No release notes at {url}"
 msgstr "No release notes at {url}"
 
@@ -14489,6 +14519,9 @@ msgstr "No sites are signed in"
 
 msgid "No stack frames"
 msgstr "No stack frames"
+
+msgid "No standalone sessions yet. Sessions you start without a project will appear here."
+msgstr "No standalone sessions yet. Sessions you start without a project will appear here."
 
 msgid "No stars in this range."
 msgstr "No stars in this range."
@@ -20096,6 +20129,9 @@ msgstr "Sessions · top {0} by cost"
 
 msgid "Sessions waiting for input"
 msgstr "Sessions waiting for input"
+
+msgid "Sessions without a project"
+msgstr "Sessions without a project"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"

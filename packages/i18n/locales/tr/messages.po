@@ -452,6 +452,11 @@ msgstr "{0} → {1} bekliyor"
 msgid "{0} actions"
 msgstr "{0} eylemleri"
 
+#. placeholder {0}: project.activeSessions
+#. placeholder {1}: project.totalSessions
+msgid "{0} active · {1} sessions"
+msgstr "{0} etkin · {1} oturum"
+
 #. placeholder {0}: account.provider
 msgid "{0} API key"
 msgstr "{0} API anahtarı"
@@ -667,6 +672,10 @@ msgstr "{0}, {1} turda kazanıyor"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{1} turun ardından {0} hasar üstünlüğüyle kazanıyor"
+
+#. placeholder {0}: project.workspaces.length
+msgid "{0} workspaces"
+msgstr "{0} çalışma alanı"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2835,6 +2844,10 @@ msgstr "Tüm incelemeler"
 msgid "All runs"
 msgstr "Tüm çalıştırmalar"
 
+#. placeholder {0}: project.totalSessions
+msgid "All sessions ({0})"
+msgstr "Tüm oturumlar ({0})"
+
 msgid "All sessions preserved across the upgrade."
 msgstr "Yükseltme boyunca tüm oturumlar korundu."
 
@@ -2870,6 +2883,10 @@ msgstr "Tüm güncellemeler"
 
 msgid "All workspaces"
 msgstr "Tüm çalışma alanları"
+
+#. placeholder {0}: project.workspaces.length
+msgid "All workspaces ({0})"
+msgstr "Tüm çalışma alanları ({0})"
 
 msgid "Allow"
 msgstr "İzin ver"
@@ -3501,6 +3518,9 @@ msgstr "Ata"
 
 msgid "Assign a lead to coordinate this project's sessions, plan work and report progress here."
 msgstr "Bu projenin oturumlarını koordine etmesi, işi planlaması ve ilerlemeyi burada raporlaması için bir tech lead atayın."
+
+msgid "Assign project lead"
+msgstr "Proje lideri ata"
 
 msgid "Assign to…"
 msgstr "Şuna ata…"
@@ -12676,6 +12696,9 @@ msgstr "Terminal betikleri yükleniyor..."
 msgid "Loading usage history…"
 msgstr "Kullanım geçmişi yükleniyor…"
 
+msgid "Loading workspaces…"
+msgstr "Çalışma alanları yükleniyor…"
+
 msgid "Loading..."
 msgstr "Yükleniyor..."
 
@@ -13386,6 +13409,10 @@ msgstr "Yazılım tarihinin çoğu"
 
 msgid "Move"
 msgstr "Taşı"
+
+#. placeholder {0}: workspace.name
+msgid "Move {0} to project"
+msgstr "{0} projeye taşı"
 
 msgid "Move {count} to Group"
 msgstr "{count} öğeyi gruba taşı"
@@ -14406,6 +14433,9 @@ msgstr "Henüz herkese açık ajan yapılandırması yok. Bu bölüm gelecekteki
 msgid "No pull requests found."
 msgstr "Pull request bulunamadı."
 
+msgid "No recent sessions"
+msgstr "Son oturum yok"
+
 msgid "No release notes at {url}"
 msgstr "{url} adresinde sürüm notu yok"
 
@@ -14489,6 +14519,9 @@ msgstr "Oturum açılmış site yok"
 
 msgid "No stack frames"
 msgstr "Yığın çerçevesi yok"
+
+msgid "No standalone sessions yet. Sessions you start without a project will appear here."
+msgstr "Henüz bağımsız oturum yok. Proje olmadan başlattığınız oturumlar burada görünür."
 
 msgid "No stars in this range."
 msgstr "Bu aralıkta yıldız yok."
@@ -20096,6 +20129,9 @@ msgstr "Oturumlar · maliyete göre ilk {0}"
 
 msgid "Sessions waiting for input"
 msgstr "Yanıt bekleyen oturumlar"
+
+msgid "Sessions without a project"
+msgstr "Projesiz oturumlar"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"

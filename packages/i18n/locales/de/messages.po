@@ -452,6 +452,11 @@ msgstr "{0} → {1} ausstehend"
 msgid "{0} actions"
 msgstr "Aktionen für {0}"
 
+#. placeholder {0}: project.activeSessions
+#. placeholder {1}: project.totalSessions
+msgid "{0} active · {1} sessions"
+msgstr "{0} aktiv · {1} Sitzungen"
+
 #. placeholder {0}: account.provider
 msgid "{0} API key"
 msgstr "{0}-API-Schlüssel"
@@ -667,6 +672,10 @@ msgstr "{0} gewinnt in {1} Runden"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} gewinnt nach {1} Runden über die Schadenswertung"
+
+#. placeholder {0}: project.workspaces.length
+msgid "{0} workspaces"
+msgstr "{0} Arbeitsbereiche"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2835,6 +2844,10 @@ msgstr "Alle Reviews"
 msgid "All runs"
 msgstr "Alle Ausführungen"
 
+#. placeholder {0}: project.totalSessions
+msgid "All sessions ({0})"
+msgstr "Alle Sitzungen ({0})"
+
 msgid "All sessions preserved across the upgrade."
 msgstr "Alle Sitzungen wurden über das Upgrade hinweg erhalten."
 
@@ -2870,6 +2883,10 @@ msgstr "Alle Updates"
 
 msgid "All workspaces"
 msgstr "Alle Arbeitsbereiche"
+
+#. placeholder {0}: project.workspaces.length
+msgid "All workspaces ({0})"
+msgstr "Alle Arbeitsbereiche ({0})"
 
 msgid "Allow"
 msgstr "Erlauben"
@@ -3501,6 +3518,9 @@ msgstr "Zuweisen"
 
 msgid "Assign a lead to coordinate this project's sessions, plan work and report progress here."
 msgstr "Weise einen Tech Lead zu, um die Sitzungen dieses Projekts zu koordinieren, Arbeit zu planen und Fortschritte hier zu berichten."
+
+msgid "Assign project lead"
+msgstr "Projektleitung zuweisen"
 
 msgid "Assign to…"
 msgstr "Zuweisen an…"
@@ -12676,6 +12696,9 @@ msgstr "Terminal-Skripte werden geladen..."
 msgid "Loading usage history…"
 msgstr "Nutzungsverlauf wird geladen…"
 
+msgid "Loading workspaces…"
+msgstr "Arbeitsbereiche werden geladen…"
+
 msgid "Loading..."
 msgstr "Wird geladen..."
 
@@ -13386,6 +13409,10 @@ msgstr "Der Großteil der Softwaregeschichte"
 
 msgid "Move"
 msgstr "Verschieben"
+
+#. placeholder {0}: workspace.name
+msgid "Move {0} to project"
+msgstr "{0} in Projekt verschieben"
 
 msgid "Move {count} to Group"
 msgstr "{count} in Gruppe verschieben"
@@ -14406,6 +14433,9 @@ msgstr "Noch keine öffentlichen Agenten-Konfigurationen. Diese Seite ist für k
 msgid "No pull requests found."
 msgstr "Keine Pull Requests gefunden."
 
+msgid "No recent sessions"
+msgstr "Keine letzten Sitzungen"
+
 msgid "No release notes at {url}"
 msgstr "Keine Release Notes unter {url}"
 
@@ -14489,6 +14519,9 @@ msgstr "Auf keiner Website angemeldet"
 
 msgid "No stack frames"
 msgstr "Keine Stack-Frames"
+
+msgid "No standalone sessions yet. Sessions you start without a project will appear here."
+msgstr "Noch keine eigenständigen Sitzungen. Ohne Projekt gestartete Sitzungen erscheinen hier."
 
 msgid "No stars in this range."
 msgstr "Keine Stars in diesem Zeitraum."
@@ -20096,6 +20129,9 @@ msgstr "Sitzungen · Top {0} nach Kosten"
 
 msgid "Sessions waiting for input"
 msgstr "Sitzungen warten auf Antwort"
+
+msgid "Sessions without a project"
+msgstr "Sitzungen ohne Projekt"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"

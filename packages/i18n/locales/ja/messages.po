@@ -452,6 +452,11 @@ msgstr "{0} → {1} 保留中"
 msgid "{0} actions"
 msgstr "{0}の操作"
 
+#. placeholder {0}: project.activeSessions
+#. placeholder {1}: project.totalSessions
+msgid "{0} active · {1} sessions"
+msgstr "{0} アクティブ · {1} セッション"
+
 #. placeholder {0}: account.provider
 msgid "{0} API key"
 msgstr "{0} APIキー"
@@ -667,6 +672,10 @@ msgstr "{0}が{1}ターンで勝利"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{1}ターン終了、{0}がダメージ判定で勝利"
+
+#. placeholder {0}: project.workspaces.length
+msgid "{0} workspaces"
+msgstr "{0} ワークスペース"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2835,6 +2844,10 @@ msgstr "すべてのレビュー"
 msgid "All runs"
 msgstr "すべての実行"
 
+#. placeholder {0}: project.totalSessions
+msgid "All sessions ({0})"
+msgstr "すべてのセッション ({0})"
+
 msgid "All sessions preserved across the upgrade."
 msgstr "アップグレード後もすべてのセッションが維持されました。"
 
@@ -2870,6 +2883,10 @@ msgstr "すべてのアップデート"
 
 msgid "All workspaces"
 msgstr "すべてのワークスペース"
+
+#. placeholder {0}: project.workspaces.length
+msgid "All workspaces ({0})"
+msgstr "すべてのワークスペース ({0})"
 
 msgid "Allow"
 msgstr "許可"
@@ -3501,6 +3518,9 @@ msgstr "割り当て"
 
 msgid "Assign a lead to coordinate this project's sessions, plan work and report progress here."
 msgstr "テックリードを割り当てて、このプロジェクトのセッション調整、作業計画、進捗レポートをここで確認できます。"
+
+msgid "Assign project lead"
+msgstr "プロジェクトリードを割り当て"
 
 msgid "Assign to…"
 msgstr "担当者を割り当て…"
@@ -12676,6 +12696,9 @@ msgstr "ターミナルスクリプトを読み込み中..."
 msgid "Loading usage history…"
 msgstr "使用履歴を読み込み中…"
 
+msgid "Loading workspaces…"
+msgstr "ワークスペースを読み込み中…"
+
 msgid "Loading..."
 msgstr "読み込み中..."
 
@@ -13386,6 +13409,10 @@ msgstr "ソフトウェアの歴史のほとんど"
 
 msgid "Move"
 msgstr "移動"
+
+#. placeholder {0}: workspace.name
+msgid "Move {0} to project"
+msgstr "{0} をプロジェクトに移動"
 
 msgid "Move {count} to Group"
 msgstr "{count}件をグループへ移動"
@@ -14406,6 +14433,9 @@ msgstr "公開されているエージェント設定はまだありません。
 msgid "No pull requests found."
 msgstr "プルリクエストが見つかりません。"
 
+msgid "No recent sessions"
+msgstr "最近のセッションはありません"
+
 msgid "No release notes at {url}"
 msgstr "{url} にリリースノートがありません"
 
@@ -14489,6 +14519,9 @@ msgstr "サインイン中のサイトはありません"
 
 msgid "No stack frames"
 msgstr "スタックフレームなし"
+
+msgid "No standalone sessions yet. Sessions you start without a project will appear here."
+msgstr "スタンドアロンのセッションはまだありません。プロジェクトなしで開始したセッションがここに表示されます。"
 
 msgid "No stars in this range."
 msgstr "この期間にスターはありません。"
@@ -20096,6 +20129,9 @@ msgstr "セッション · コスト上位{0}件"
 
 msgid "Sessions waiting for input"
 msgstr "回答待ちのセッション"
+
+msgid "Sessions without a project"
+msgstr "プロジェクトなしのセッション"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"

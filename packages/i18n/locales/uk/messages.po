@@ -446,6 +446,11 @@ msgstr "{0} → {1} в очікуванні"
 msgid "{0} actions"
 msgstr "Дії {0}"
 
+#. placeholder {0}: project.activeSessions
+#. placeholder {1}: project.totalSessions
+msgid "{0} active · {1} sessions"
+msgstr "{0} активних · {1} сесій"
+
 #. placeholder {0}: account.provider
 msgid "{0} API key"
 msgstr "Ключ API {0}"
@@ -661,6 +666,10 @@ msgstr "{0} перемагає (ходів: {1})"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} перемагає за шкодою (ходів: {1})"
+
+#. placeholder {0}: project.workspaces.length
+msgid "{0} workspaces"
+msgstr "{0} робочих областей"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2829,6 +2838,10 @@ msgstr "Усі рев'ю"
 msgid "All runs"
 msgstr "Усі запуски"
 
+#. placeholder {0}: project.totalSessions
+msgid "All sessions ({0})"
+msgstr "Усі сесії ({0})"
+
 msgid "All sessions preserved across the upgrade."
 msgstr "Усі сеанси збережено під час оновлення."
 
@@ -2864,6 +2877,10 @@ msgstr "Усі оновлення"
 
 msgid "All workspaces"
 msgstr "Усі робочі простори"
+
+#. placeholder {0}: project.workspaces.length
+msgid "All workspaces ({0})"
+msgstr "Усі робочі області ({0})"
 
 msgid "Allow"
 msgstr "Дозволити"
@@ -3495,6 +3512,9 @@ msgstr "Призначити"
 
 msgid "Assign a lead to coordinate this project's sessions, plan work and report progress here."
 msgstr "Призначте техліда, щоб він координував сесії проєкту, планував роботу й показував звіти тут."
+
+msgid "Assign project lead"
+msgstr "Призначити керівника проєкту"
 
 msgid "Assign to…"
 msgstr "Призначити…"
@@ -12670,6 +12690,9 @@ msgstr "Завантаження скриптів термінала..."
 msgid "Loading usage history…"
 msgstr "Завантаження історії використання…"
 
+msgid "Loading workspaces…"
+msgstr "Завантаження робочих областей…"
+
 msgid "Loading..."
 msgstr "Завантаження..."
 
@@ -13380,6 +13403,10 @@ msgstr "Майже вся історія розробки ПЗ"
 
 msgid "Move"
 msgstr "Перемістити"
+
+#. placeholder {0}: workspace.name
+msgid "Move {0} to project"
+msgstr "Перемістити {0} в проєкт"
 
 msgid "Move {count} to Group"
 msgstr "Перемістити {count} до групи"
@@ -14400,6 +14427,9 @@ msgstr "Публічних конфігурацій агентів ще нема
 msgid "No pull requests found."
 msgstr "Пул-реквестів не знайдено."
 
+msgid "No recent sessions"
+msgstr "Немає недавніх сесій"
+
 msgid "No release notes at {url}"
 msgstr "Немає нотаток до релізу за адресою {url}"
 
@@ -14483,6 +14513,9 @@ msgstr "Немає сайтів, на яких виконано вхід"
 
 msgid "No stack frames"
 msgstr "Немає кадрів стека"
+
+msgid "No standalone sessions yet. Sessions you start without a project will appear here."
+msgstr "Поки немає окремих сесій. Сесії, запущені без проєкту, з’являться тут."
 
 msgid "No stars in this range."
 msgstr "Немає зірок за цей період."
@@ -20090,6 +20123,9 @@ msgstr "Сеанси · топ-{0} за вартістю"
 
 msgid "Sessions waiting for input"
 msgstr "Сесії, що очікують відповіді"
+
+msgid "Sessions without a project"
+msgstr "Сесії без проєкту"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"

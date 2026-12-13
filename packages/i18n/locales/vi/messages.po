@@ -452,6 +452,11 @@ msgstr "{0} → {1} đang chờ"
 msgid "{0} actions"
 msgstr "Hành động {0}"
 
+#. placeholder {0}: project.activeSessions
+#. placeholder {1}: project.totalSessions
+msgid "{0} active · {1} sessions"
+msgstr "{0} đang hoạt động · {1} phiên"
+
 #. placeholder {0}: account.provider
 msgid "{0} API key"
 msgstr "Khóa API {0}"
@@ -667,6 +672,10 @@ msgstr "{0} thắng sau {1} lượt"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} thắng nhờ sát thương sau {1} lượt"
+
+#. placeholder {0}: project.workspaces.length
+msgid "{0} workspaces"
+msgstr "{0} không gian làm việc"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2835,6 +2844,10 @@ msgstr "Tất cả review"
 msgid "All runs"
 msgstr "Tất cả lần chạy"
 
+#. placeholder {0}: project.totalSessions
+msgid "All sessions ({0})"
+msgstr "Tất cả các phiên ({0})"
+
 msgid "All sessions preserved across the upgrade."
 msgstr "Mọi phiên đều được giữ nguyên qua lần nâng cấp."
 
@@ -2870,6 +2883,10 @@ msgstr "Tất cả cập nhật"
 
 msgid "All workspaces"
 msgstr "Tất cả workspace"
+
+#. placeholder {0}: project.workspaces.length
+msgid "All workspaces ({0})"
+msgstr "Tất cả không gian làm việc ({0})"
 
 msgid "Allow"
 msgstr "Cho phép"
@@ -3501,6 +3518,9 @@ msgstr "Giao"
 
 msgid "Assign a lead to coordinate this project's sessions, plan work and report progress here."
 msgstr "Gán tech lead để điều phối các phiên của dự án này, lập kế hoạch công việc và hiển thị báo cáo tại đây."
+
+msgid "Assign project lead"
+msgstr "Chỉ định người phụ trách dự án"
 
 msgid "Assign to…"
 msgstr "Giao cho…"
@@ -12676,6 +12696,9 @@ msgstr "Đang tải script terminal..."
 msgid "Loading usage history…"
 msgstr "Đang tải lịch sử sử dụng…"
 
+msgid "Loading workspaces…"
+msgstr "Đang tải không gian làm việc…"
+
 msgid "Loading..."
 msgstr "Đang tải..."
 
@@ -13386,6 +13409,10 @@ msgstr "Gần như suốt lịch sử phần mềm"
 
 msgid "Move"
 msgstr "Chuyển"
+
+#. placeholder {0}: workspace.name
+msgid "Move {0} to project"
+msgstr "Chuyển {0} sang dự án"
 
 msgid "Move {count} to Group"
 msgstr "Chuyển {count} vào nhóm"
@@ -14406,6 +14433,9 @@ msgstr "Chưa có cấu hình agent công khai nào. Đường dẫn này đã s
 msgid "No pull requests found."
 msgstr "Không tìm thấy pull request nào."
 
+msgid "No recent sessions"
+msgstr "Không có phiên gần đây"
+
 msgid "No release notes at {url}"
 msgstr "Không có ghi chú phát hành tại {url}"
 
@@ -14489,6 +14519,9 @@ msgstr "Không có trang nào đang đăng nhập"
 
 msgid "No stack frames"
 msgstr "Không có stack frame"
+
+msgid "No standalone sessions yet. Sessions you start without a project will appear here."
+msgstr "Chưa có phiên độc lập nào. Các phiên bạn bắt đầu mà không có dự án sẽ xuất hiện ở đây."
 
 msgid "No stars in this range."
 msgstr "Không có star nào trong khoảng này."
@@ -20096,6 +20129,9 @@ msgstr "Phiên · {0} phiên tốn nhiều nhất"
 
 msgid "Sessions waiting for input"
 msgstr "Phiên đang chờ phản hồi"
+
+msgid "Sessions without a project"
+msgstr "Phiên không có dự án"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"

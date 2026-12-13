@@ -33,10 +33,10 @@ function resetStore() {
 beforeEach(resetStore);
 afterAll(resetStore);
 
-test("defaults workspaces to the list with archived workspaces hidden", () => {
+test("defaults workspaces to the overview with archived workspaces hidden", () => {
 	const state = useWorkspacesFilterStore.getState();
 
-	expect(state.viewMode).toBe("list");
+	expect(state.viewMode).toBe("overview");
 	expect(state.showArchived).toBe(false);
 	expect(state.groupBy).toBe("none");
 	expect(state.orderBy).toBe("activity");
