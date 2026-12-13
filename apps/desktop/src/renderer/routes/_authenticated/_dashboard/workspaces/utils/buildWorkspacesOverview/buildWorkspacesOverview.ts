@@ -1,6 +1,10 @@
 import { resolveProjectIconUrl } from "renderer/hooks/host-projects/resolveProjectIconUrl";
 import type { HostProjectItem } from "renderer/hooks/host-projects/useHostProjects";
-import { organizedWorkspaceIdsFromSessions } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/hooks/useDashboardSidebarData/filterStandaloneSessionRows";
+import {
+	isStandaloneSessionDuplicate,
+	organizedSessionTitlesFromSessions,
+	organizedWorkspaceIdsFromSessions,
+} from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/hooks/useDashboardSidebarData/filterStandaloneSessionRows";
 import type {
 	ProjectSession,
 	SessionProject,
@@ -56,6 +60,16 @@ export function isRootProjectSession(session: ProjectSession): boolean {
 	);
 }
 
+export function isLeadSessionTitle(title: string | null | undefined): boolean {
+	if (!title) return false;
+	const normalized = title.trim().toLowerCase();
+	return (
+		normalized.startsWith("руководитель") ||
+		normalized.startsWith("tech lead") ||
+		normalized.startsWith("project lead")
+	);
+}
+
 function normalizePath(path: string): string {
 	return path.replace(/\/+$/, "");
 }
@@ -73,6 +87,7 @@ export function buildWorkspacesOverview(input: {
 	projectSessions: ReadonlyMap<string, readonly ProjectSession[]>;
 	hostProjects: readonly HostProjectItem[];
 	workspaces: readonly AccessibleV2Workspace[];
+	chatWorkspaceIds?: ReadonlySet<string>;
 	searchQuery?: string;
 	statusFilters?: readonly BoardColumnKey[];
 	selectedProjectIds?: readonly string[];
@@ -86,6 +101,9 @@ export function buildWorkspacesOverview(input: {
 	const organizedWorkspaceIds = organizedWorkspaceIdsFromSessions(
 		allFolderSessions.map((list) => [...list]),
 	);
+	const organizedTitles = organizedSessionTitlesFromSessions(
+		allFolderSessions.map((list) => [...list]),
+	);
 
 	const projects: OverviewProject[] = [];
 	const claimedHostKeys = new Set<string>();
@@ -97,6 +115,9 @@ export function buildWorkspacesOverview(input: {
 				? sessions.find((row) => row.sessionId === folder.leadSessionId)
 				: undefined) ??
 			sessions.find((row) => row.sessionKind === "project_lead") ??
+			sessions.find(
+				(row) => isRootProjectSession(row) && isLeadSessionTitle(row.title),
+			) ??
 			null;
 		const roots = sessions.filter(
 			(row) => isRootProjectSession(row) && row.sessionId !== lead?.sessionId,
@@ -221,7 +242,11 @@ export function buildWorkspacesOverview(input: {
 			if (
 				workspace.projectId !== null ||
 				organizedWorkspaceIds.has(workspace.id) ||
-				seenStandalone.has(workspace.id)
+				seenStandalone.has(workspace.id) ||
+				isStandaloneSessionDuplicate(workspace, {
+					organizedTitles,
+					chatWorkspaceIds: input.chatWorkspaceIds,
+				})
 			) {
 				return false;
 			}

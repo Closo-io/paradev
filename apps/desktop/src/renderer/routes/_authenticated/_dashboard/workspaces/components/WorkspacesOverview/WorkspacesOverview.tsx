@@ -1,8 +1,9 @@
 import { Trans } from "@lingui/react/macro";
-import { useQueries } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useHostProjects } from "renderer/hooks/host-projects/useHostProjects";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+import { activeChatWorkspaceIdsFromSessions } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/hooks/useDashboardSidebarData/filterStandaloneSessionRows";
 import {
 	type ProjectSession,
 	useSessionProjects,
@@ -49,6 +50,23 @@ export function WorkspacesOverview({
 			staleTime: 5_000,
 		})),
 	});
+	const firstFolderId = sessionProjects[0]?.id;
+	const unassignedSessionsQuery = useQuery({
+		queryKey: ["project-sessions", activeHostUrl, firstFolderId, "unassigned"],
+		queryFn: () => {
+			if (!activeHostUrl || !firstFolderId) {
+				throw new Error("No active host or session project");
+			}
+			return getHostServiceClientByUrl(
+				activeHostUrl,
+			).sessions.listByProject.query({
+				projectId: firstFolderId,
+				includeUnassigned: true,
+			});
+		},
+		enabled: Boolean(activeHostUrl && firstFolderId),
+		staleTime: 5_000,
+	});
 	const projectSessions = useMemo(() => {
 		const map = new Map<string, readonly ProjectSession[]>();
 		sessionProjects.forEach((project, index) => {
@@ -56,6 +74,13 @@ export function WorkspacesOverview({
 		});
 		return map;
 	}, [sessionProjects, folderSessionQueries]);
+	const chatWorkspaceIds = useMemo(
+		() =>
+			unassignedSessionsQuery.data
+				? activeChatWorkspaceIdsFromSessions(unassignedSessionsQuery.data)
+				: undefined,
+		[unassignedSessionsQuery.data],
+	);
 
 	const overview = useMemo(
 		() =>
@@ -64,6 +89,7 @@ export function WorkspacesOverview({
 				projectSessions,
 				hostProjects,
 				workspaces,
+				chatWorkspaceIds,
 				searchQuery,
 				statusFilters,
 				selectedProjectIds: projectFilters,
@@ -73,6 +99,7 @@ export function WorkspacesOverview({
 			projectSessions,
 			hostProjects,
 			workspaces,
+			chatWorkspaceIds,
 			searchQuery,
 			statusFilters,
 			projectFilters,
@@ -82,6 +109,7 @@ export function WorkspacesOverview({
 	const loading =
 		!isReady ||
 		sessionProjectsQuery.isLoading ||
+		unassignedSessionsQuery.isLoading ||
 		folderSessionQueries.some((query) => query.isLoading);
 	if (
 		loading &&

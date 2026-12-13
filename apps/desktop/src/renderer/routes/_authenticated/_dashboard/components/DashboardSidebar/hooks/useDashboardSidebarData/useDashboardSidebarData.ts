@@ -61,7 +61,9 @@ import {
 	type PullRequestQueryTarget,
 } from "./derivePullRequestQueryTargets";
 import {
+	activeChatWorkspaceIdsFromSessions,
 	filterStandaloneSessionRows,
+	organizedSessionTitlesFromSessions,
 	organizedWorkspaceIdsFromSessions,
 } from "./filterStandaloneSessionRows";
 import { pickGithubStatus } from "./pickGithubStatus";
@@ -837,12 +839,40 @@ export function useDashboardSidebarData() {
 			staleTime: 5_000,
 		})),
 	});
+	const firstFolderId = folderProjects?.[0]?.id;
+	const unassignedSessionsQuery = useQuery({
+		queryKey: ["project-sessions", activeHostUrl, firstFolderId, "unassigned"],
+		queryFn: () => {
+			if (!activeHostUrl || !firstFolderId) {
+				throw new Error("No active host or session project");
+			}
+			return getHostServiceClientByUrl(
+				activeHostUrl,
+			).sessions.listByProject.query({
+				projectId: firstFolderId,
+				includeUnassigned: true,
+			});
+		},
+		enabled: Boolean(activeHostUrl && firstFolderId),
+		staleTime: 5_000,
+	});
 	const organizedWorkspaceIds = useMemo(
 		() =>
 			organizedWorkspaceIdsFromSessions(
 				folderSessionQueries.map((query) => query.data ?? []),
 			),
 		[folderSessionQueries],
+	);
+	const standaloneDedup = useMemo(
+		() => ({
+			organizedTitles: organizedSessionTitlesFromSessions(
+				folderSessionQueries.map((query) => query.data ?? []),
+			),
+			chatWorkspaceIds: unassignedSessionsQuery.data
+				? activeChatWorkspaceIdsFromSessions(unassignedSessionsQuery.data)
+				: undefined,
+		}),
+		[folderSessionQueries, unassignedSessionsQuery.data],
 	);
 
 	// Unpinned sessions render in the top-level Sessions section; pinned
@@ -854,10 +884,14 @@ export function useDashboardSidebarData() {
 			(row.projectId === null ? sessions : projectScoped).push(row);
 		}
 		return {
-			sessionRows: filterStandaloneSessionRows(sessions, organizedWorkspaceIds),
+			sessionRows: filterStandaloneSessionRows(
+				sessions,
+				organizedWorkspaceIds,
+				standaloneDedup,
+			),
 			projectRows: projectScoped,
 		};
-	}, [unpinnedRows, organizedWorkspaceIds]);
+	}, [unpinnedRows, organizedWorkspaceIds, standaloneDedup]);
 
 	const computedGroups = useMemo<DashboardSidebarProject[]>(
 		() =>

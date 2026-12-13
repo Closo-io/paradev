@@ -172,4 +172,90 @@ describe("buildWorkspacesOverview", () => {
 		expect(result.projects.map((project) => project.name)).toEqual(["Closo"]);
 		expect(result.projects[0]?.recentSessions[0]?.sessionId).toBe("fix-login");
 	});
+
+	test("drops empty migration session shells and title duplicates while keeping real chats and repo workspaces", () => {
+		const _unassignedReal = session("real-free", {
+			projectId: null,
+			scopeId: "ws-real-free",
+			title: "Вопрос по балансу",
+		});
+		const result = buildWorkspacesOverview({
+			sessionProjects: [closoFolder],
+			projectSessions: new Map([
+				[
+					"p-closo",
+					[
+						session("lead-closo", { sessionKind: "project_lead" }),
+						session("atlas", {
+							scopeId: "ws-atlas",
+							title: "  closo: Атлас и ClickUp ",
+						}),
+						session("payments", {
+							scopeId: "ws-payments",
+							title: "closo: Платежи",
+							relationType: "archive",
+						}),
+					],
+				],
+			]),
+			hostProjects: [],
+			workspaces: [
+				{
+					...workspace("ws-atlas-stub", null),
+					name: "closo: Атлас и ClickUp",
+					hostType: "local-device",
+				},
+				{
+					...workspace("ws-payments-stub", null),
+					name: "closo: Платежи",
+					hostType: "local-device",
+				},
+				{
+					...workspace("ws-empty-shell", null),
+					name: "closo-clickup-2",
+					hostType: "local-device",
+				},
+				{
+					...workspace("ws-real-free", null),
+					name: "Вопрос по балансу",
+					hostType: "local-device",
+				},
+				{
+					...workspace("ws-repo", "repo-1"),
+					name: "closo: Платежи",
+					type: "worktree",
+				},
+			],
+			chatWorkspaceIds: new Set(["ws-atlas", "ws-real-free"]),
+		});
+
+		expect(result.standaloneWorkspaces.map((row) => row.id)).toEqual([
+			"ws-real-free",
+		]);
+	});
+
+	test("treats a root session titled like a project lead as the lead instead of offering to assign one", () => {
+		const result = buildWorkspacesOverview({
+			sessionProjects: [{ ...closoFolder, leadSessionId: null }],
+			projectSessions: new Map([
+				[
+					"p-closo",
+					[
+						session("titled-lead", {
+							title: "Руководитель — Closo",
+							updatedAt: 500,
+						}),
+						session("regular", { title: "Fix bug", updatedAt: 300 }),
+					],
+				],
+			]),
+			hostProjects: [],
+			workspaces: [],
+		});
+		const card = result.projects[0];
+		expect(card?.lead?.sessionId).toBe("titled-lead");
+		expect(card?.recentSessions.map((row) => row.sessionId)).toEqual([
+			"regular",
+		]);
+	});
 });

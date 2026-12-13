@@ -47,4 +47,36 @@ describe("standalone session deduplication", () => {
 			{ id: "ws-host", projectId: "repo-project" },
 		]);
 	});
+
+	test("filters duplicate-name and empty migration stubs when chat session data is available", () => {
+		const rows = [
+			{
+				id: "ws-stub",
+				name: "closo: Атлас и ClickUp",
+				projectId: null,
+				type: "session",
+				hostType: "local-device",
+			},
+			{
+				id: "ws-empty",
+				name: "closo-clickup-2",
+				projectId: null,
+				type: "session",
+				hostType: "local-device",
+			},
+			{
+				id: "ws-real",
+				name: "Real standalone chat",
+				projectId: null,
+				type: "session",
+				hostType: "local-device",
+			},
+		];
+		expect(
+			filterStandaloneSessionRows(rows, new Set(), {
+				organizedTitles: new Set(["closo: атлас и clickup"]),
+				chatWorkspaceIds: new Set(["ws-atlas", "ws-real"]),
+			}).map((row) => row.id),
+		).toEqual(["ws-real"]);
+	});
 });
