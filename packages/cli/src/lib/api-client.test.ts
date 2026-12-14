@@ -163,6 +163,28 @@ describe("API HTTP errors through the CLI formatter", () => {
 		const api = createApiClient({ bearer: "fake-stale-token" });
 		expect((await api.user.me.query()).id).toBe("test-user");
 	});
+
+	test("uses the explicit apiUrl option over env, ignoring a trailing slash", async () => {
+		env.SUPERSET_API_URL = "https://api.paradev.com";
+		const requested: { host: string | null } = { host: null };
+		respond = () => Response.json([{ result: { data: { json: null } } }]);
+		server.reload({
+			fetch: (request) => {
+				requested.host = new URL(request.url).host;
+				return respond();
+			},
+		});
+		try {
+			const api = createApiClient({
+				bearer: "host-token",
+				apiUrl: `http://127.0.0.1:${server.port}/`,
+			});
+			await api.user.me.query();
+			expect(requested.host).toBe(`127.0.0.1:${server.port}`);
+		} finally {
+			server.reload({ fetch: () => respond() });
+		}
+	});
 });
 
 async function headerSent(

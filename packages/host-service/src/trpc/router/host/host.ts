@@ -1,6 +1,7 @@
 import os from "node:os";
 import { getHostId, getHostName } from "@superset/shared/host-info";
 import { TRPCError } from "@trpc/server";
+import { env } from "../../../env";
 import {
 	getHostInstallSource,
 	HOST_SERVICE_VERSION,
@@ -122,6 +123,6 @@ export const hostRouter = router({
 				message: "This host has no unexpired API token to give.",
 			});
 		}
-		return { token };
+		return { token, apiUrl: env.SUPERSET_API_URL };
 	}),
 });

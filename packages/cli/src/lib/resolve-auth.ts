@@ -2,12 +2,13 @@ import { CLIError } from "@superset/cli-framework";
 import { readPublicEnv } from "@superset/shared/public-env";
 import { type ApiClient, createApiClient } from "./api-client";
 import {
+	getApiUrl,
 	readConfig,
 	resolveOrganizationId,
 	type SupersetConfig,
 } from "./config";
-import { readApiEnv } from "./env";
-import { readHostApiToken } from "./host-api-token";
+import { env, readApiEnv } from "./env";
+import { readHostApiCredentials } from "./host-api-token";
 import {
 	isAuthFresh,
 	RefreshInProgressError,
@@ -47,15 +48,18 @@ export async function resolveAuth(
 	const overrideKey = apiKeyOption?.trim() || readApiEnv("API_KEY")?.trim();
 	let bearer: string | undefined;
 	let authSource: AuthSource;
-	const hostToken =
-		!overrideKey && useHostToken ? await readHostApiToken() : null;
+	const hostCredentials =
+		!overrideKey && useHostToken ? await readHostApiCredentials() : null;
 
 	if (overrideKey) {
 		bearer = overrideKey;
 		authSource = "override";
-	} else if (hostToken) {
-		bearer = hostToken;
+	} else if (hostCredentials) {
+		bearer = hostCredentials.token;
 		authSource = "host";
+		if (hostCredentials.apiUrl && !readApiEnv("API_URL")?.trim()) {
+			env.SUPERSET_API_URL = hostCredentials.apiUrl;
+		}
 	} else if (config.apiKey?.trim()) {
 		bearer = config.apiKey.trim();
 		authSource = "config";
@@ -92,7 +96,11 @@ export async function resolveAuth(
 	const organizationId = resolveOrganizationId(config);
 	const resolvedConfig: SupersetConfig = { ...config, organizationId };
 
-	const api = createApiClient({ bearer, organizationId });
+	const api = createApiClient({
+		bearer,
+		organizationId,
+		...(authSource === "host" ? { apiUrl: getApiUrl() } : {}),
+	});
 	return { config: resolvedConfig, api, bearer, authSource };
 }
 

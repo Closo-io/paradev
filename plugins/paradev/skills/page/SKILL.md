@@ -344,6 +344,14 @@ If the user's project has a design system, read it first and match it.
 
 ## Publish
 
+Inside a Paradev session (chat or terminal), the `paradev` CLI is already
+authenticated through the workspace's host, even on a self-hosted server. Run
+`paradev pages publish` directly: do not ask the user to run
+`paradev auth login`, do not run it yourself first, and do not ask for
+`PARADEV_API_KEY`. Use `paradev auth whoami` only to diagnose an actual
+failure, and never stop on `Not logged in` while inside a Paradev workspace —
+check the workspace and host instead.
+
 ```bash
 paradev pages publish report.html \
   --title "Q3 pipeline" \

@@ -7,14 +7,20 @@ import { isProcessAlive, readManifest } from "./host/manifest";
 /** Long enough for the host to refresh its token over the network first. */
 const HOST_API_TOKEN_TIMEOUT_MS = 5_000;
 
+export type HostApiCredentials = {
+	token: string;
+	apiUrl: string | null;
+};
+
 /**
- * In a Superset terminal, the API token of the account that runs the
- * workspace's host, so the CLI acts as that account and not its own login.
- * Null outside one, or when the host is down or too old to give one.
+ * In a Paradev terminal, the API token and API URL of the account that runs
+ * the workspace's host, so the CLI acts as that account and not its own login.
+ * `apiUrl` is null when the host predates returning it. Null outside a
+ * workspace, or when the host is down or too old to give a token.
  */
-export async function readHostApiToken(
+export async function readHostApiCredentials(
 	timeoutMs = HOST_API_TOKEN_TIMEOUT_MS,
-): Promise<string | null> {
+): Promise<HostApiCredentials | null> {
 	const organizationId = readPublicEnv("ORGANIZATION_ID")?.trim();
 	if (!organizationId || !readPublicEnv("WORKSPACE_ID")) return null;
 	if (readPublicEnv("SANDBOX_WORKSPACE_ID")) return null;
@@ -32,11 +38,22 @@ export async function readHostApiToken(
 		],
 	});
 	try {
-		const { token } = await host.host.apiToken.query(undefined, {
+		const result = await host.host.apiToken.query(undefined, {
 			signal: AbortSignal.timeout(timeoutMs),
 		});
-		return token;
+		const apiUrl =
+			typeof result.apiUrl === "string" ? result.apiUrl.trim() : "";
+		return {
+			token: result.token,
+			apiUrl: apiUrl ? apiUrl.replace(/\/+$/, "") : null,
+		};
 	} catch {
 		return null;
 	}
+}
+
+export async function readHostApiToken(
+	timeoutMs = HOST_API_TOKEN_TIMEOUT_MS,
+): Promise<string | null> {
+	return (await readHostApiCredentials(timeoutMs))?.token ?? null;
 }
