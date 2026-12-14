@@ -132,9 +132,9 @@ export function PagesListPane({
 		</div>
 	);
 	const emptyMessage = debouncedSearch ? (
-		<Trans>No matching pages</Trans>
+		<Trans>No matching artifacts</Trans>
 	) : (
-		<Trans>No pages yet</Trans>
+		<Trans>No artifacts yet</Trans>
 	);
 	const retryButton = (onRetry: () => void) => (
 		<button

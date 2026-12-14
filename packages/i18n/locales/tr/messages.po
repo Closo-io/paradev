@@ -3471,14 +3471,35 @@ msgstr "Claude Code, Codex ve diğer kodlama ajanlarını paralel çalıştırma
 msgid "Artifact"
 msgstr "Artifact"
 
+msgid "Artifact archived"
+msgstr "Yapıt arşivlendi"
+
+msgid "Artifact deleted"
+msgstr "Yapıt silindi"
+
 msgid "Artifact domain"
 msgstr "Artifact alan adı"
 
 msgid "Artifact domain saved"
 msgstr "Artifact alan adı kaydedildi"
 
+msgid "Artifact duplicated"
+msgstr "Yapıt çoğaltıldı"
+
 msgid "Artifact hosting and OpenProject task tracker for this organization."
 msgstr "Bu organizasyon için yapıt barındırma ve OpenProject görev takibi."
+
+msgid "Artifact unarchived"
+msgstr "Yapıt arşivden çıkarıldı"
+
+msgid "Artifacts"
+msgstr "Yapıtlar"
+
+msgid "Artifacts could not be loaded"
+msgstr "Yapıtlar yüklenemedi"
+
+msgid "Artifacts you archive are kept here."
+msgstr "Arşivlediğiniz yapıtlar burada saklanır."
 
 msgid "As last reported. The host must be online to update."
 msgstr "Son bildirildiği gibi. Güncellemek için ana makine çevrimiçi olmalı."
@@ -3856,6 +3877,9 @@ msgstr "Hakkımızda sayfasına dön"
 msgid "Back to agents"
 msgstr "Ajanlara dön"
 
+msgid "Back to artifacts"
+msgstr "Yapıtlara dön"
+
 msgid "Back to automations"
 msgstr "Otomasyonlara dön"
 
@@ -3885,9 +3909,6 @@ msgstr "Ana sohbete dön"
 
 msgid "Back to OpenProject"
 msgstr "OpenProject'e dön"
-
-msgid "Back to pages"
-msgstr "Sayfalara dön"
 
 msgid "Back to the leaderboard"
 msgstr "Lider tablosuna dön"
@@ -6380,8 +6401,8 @@ msgstr "Ajana yanıt verilemedi"
 msgid "Could not apply session fixes"
 msgstr "Oturum düzeltmeleri uygulanamadı"
 
-msgid "Could not archive this page"
-msgstr "Bu sayfa arşivlenemedi"
+msgid "Could not archive this artifact"
+msgstr "Bu yapıt arşivlenemedi"
 
 msgid "Could not attach files"
 msgstr "Dosyalar eklenemedi"
@@ -6446,6 +6467,9 @@ msgstr "Hesap silinemedi"
 msgid "Could not delete file"
 msgstr "Dosya silinemedi"
 
+msgid "Could not delete this artifact"
+msgstr "Bu yapıt silinemedi"
+
 msgid "Could not delete this page"
 msgstr "Bu sayfa silinemedi"
 
@@ -6457,6 +6481,9 @@ msgstr "{names} indirilemedi."
 
 msgid "Could not download the template. Check your internet connection and try again."
 msgstr "Şablon indirilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin."
+
+msgid "Could not duplicate this artifact"
+msgstr "Bu yapıt çoğaltılamadı"
 
 msgid "Could not duplicate this page"
 msgstr "Bu sayfa çoğaltılamadı"
@@ -6696,8 +6723,8 @@ msgstr "Eşitlenemedi"
 msgid "Could not take a screenshot"
 msgstr "Ekran görüntüsü alınamadı"
 
-msgid "Could not unarchive this page"
-msgstr "Bu sayfa arşivden çıkarılamadı"
+msgid "Could not unarchive this artifact"
+msgstr "Bu yapıt arşivden çıkarılamadı"
 
 msgid "Could not undo"
 msgstr "Geri alınamadı"
@@ -7796,6 +7823,9 @@ msgstr "Yine de sil"
 
 msgid "Delete anyway will skip the teardown script entirely."
 msgstr "Yine de sil, kapatma betiğini tamamen atlar."
+
+msgid "Delete artifact"
+msgstr "Yapıtı sil"
 
 #. placeholder {0}: index + 1
 msgid "Delete command {0}"
@@ -13953,6 +13983,9 @@ msgstr "Yeni ajan oturumları"
 msgid "New agent sessions start in chat instead of the terminal. You can switch any session from its menu."
 msgstr "Yeni ajan oturumları terminal yerine sohbette başlar. Herhangi bir oturumu menüsünden değiştirebilirsiniz."
 
+msgid "New artifact"
+msgstr "Yeni yapıt"
+
 msgid "New automation"
 msgstr "Yeni otomasyon"
 
@@ -14223,14 +14256,20 @@ msgstr "Henüz ajan yok."
 msgid "No API keys yet."
 msgstr "Henüz API anahtarı yok."
 
+msgid "No archived artifacts"
+msgstr "Arşivlenmiş yapıt yok"
+
 msgid "No archived automations"
 msgstr "Arşivlenmiş otomasyon yok"
 
-msgid "No archived pages"
-msgstr "Arşivlenmiş sayfa yok"
-
 msgid "No archived workspaces"
 msgstr "Arşivlenmiş çalışma alanı yok"
+
+msgid "No artifacts match"
+msgstr "Eşleşen yapıt yok"
+
+msgid "No artifacts yet"
+msgstr "Henüz yapıt yok"
 
 msgid "No assignee"
 msgstr "Atanan yok"
@@ -14513,6 +14552,9 @@ msgstr "Eşleşme yok"
 msgid "No matches"
 msgstr "Eşleşme yok"
 
+msgid "No matching artifacts"
+msgstr "Eşleşen yapıt yok"
+
 msgid "No matching issues"
 msgstr "Eşleşen issue yok"
 
@@ -14527,9 +14569,6 @@ msgstr "Eşleşen model yok"
 
 msgid "No matching org members."
 msgstr "Eşleşen kuruluş üyesi yok."
-
-msgid "No matching pages"
-msgstr "Eşleşen sayfa yok"
 
 msgid "No matching pull requests"
 msgstr "Eşleşen pull request yok"
@@ -14599,9 +14638,6 @@ msgstr "Bu hesap için başka bir cihaz ayarlanmamış."
 
 msgid "No own accounts"
 msgstr "Kendi hesabı yok"
-
-msgid "No pages match"
-msgstr "Eşleşen sayfa yok"
 
 msgid "No pages match this filter"
 msgstr "Bu filtreyle eşleşen sayfa yok"
@@ -16364,20 +16400,11 @@ msgstr "Sayfa"
 msgid "Page actions"
 msgstr "Sayfa işlemleri"
 
-msgid "Page archived"
-msgstr "Sayfa arşivlendi"
-
 msgid "Page by you"
 msgstr "Sizin sayfanız"
 
 msgid "Page content is not available"
 msgstr "Sayfa içeriği kullanılamıyor"
-
-msgid "Page deleted"
-msgstr "Sayfa silindi"
-
-msgid "Page duplicated"
-msgstr "Sayfa çoğaltıldı"
 
 msgid "Page has no versions"
 msgstr "Sayfanın sürümü yok"
@@ -16400,9 +16427,6 @@ msgstr "Sayfa bildirimi hız sınırı yapılandırılmamış"
 msgid "Page title"
 msgstr "Sayfa başlığı"
 
-msgid "Page unarchived"
-msgstr "Sayfa arşivden çıkarıldı"
-
 msgid "Pages"
 msgstr "Sayfalar"
 
@@ -16417,9 +16441,6 @@ msgstr "Yanıtları kaydeden sayfalar"
 
 msgid "Pages this agent is watching for comments"
 msgstr "Bu ajanın yorumlar için izlediği sayfalar"
-
-msgid "Pages you archive are kept here."
-msgstr "Arşivlediğiniz sayfalar burada saklanır."
 
 msgid "pagination"
 msgstr "sayfalama"
@@ -19847,6 +19868,9 @@ msgstr "Kanallarda arayın ve paylaşın"
 msgid "Search and write pages"
 msgstr "Sayfalarda arayın ve yazın"
 
+msgid "Search artifacts"
+msgstr "Yapıt ara"
+
 msgid "Search authors…"
 msgstr "Yazar ara…"
 
@@ -22719,6 +22743,9 @@ msgstr "Sayfayı izleyen ajan her yorumu okur. Sayfayı günceller ve konuda yan
 
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "Uygulama {appVersion} sürümünde, ancak başka bir şeyin (muhtemelen eski bir CLI veya başka bir Paradev derlemesi) başlattığı bir ana makine hizmetine bağlı. Yeniden başlatmak onu bu uygulamanın kopyasıyla değiştirir."
+
+msgid "The artifact and its content are removed. Anyone with the link loses access."
+msgstr "Yapıt ve içeriği kaldırılır. Bağlantıya sahip herkes erişimini kaybeder."
 
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "Otomasyon ve çalıştırma geçmişi kaldırılır. Bu işlem geri alınamaz."
@@ -26142,20 +26169,23 @@ msgstr "Hesabınız kuruluşunuz tarafından yönetiliyor. Yeni bir kuruluş olu
 msgid "Your account is not a member of the organization this link is for."
 msgstr "Hesabınız, bu bağlantının ait olduğu kuruluşun üyesi değil."
 
+msgid "Your agent builds an HTML artifact and publishes it to your organization's domain (e.g. artifacts.closo.io) for the team to view and comment on."
+msgstr "Ajanınız bir HTML yapıtı oluşturur ve ekibin görüntüleyip yorumlayabilmesi için kuruluşunuzun alan adında (ör. artifacts.closo.io) yayınlar."
+
 msgid "Your agent can open any page and work through it with superset browser commands. It uses the pane you are watching, so you see every step."
 msgstr "Ajanınız superset browser komutlarıyla herhangi bir sayfayı açıp içinde ilerleyebilir. İzlediğiniz bölmeyi kullandığı için her adımı görürsünüz."
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "Ajanınız ekibinizin incelemesi için tasarımlar ve raporlar yayınlar. Biri yorum yaptığında ajan geri bildirim üzerinde çalışmaya başlar."
 
-msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
-msgstr "Ajanınız tasarımları ve raporları {artifactDomain} üzerinde yayınlar; ekibiniz burada açıp sabitlenmiş yorumlar bırakabilir."
-
-msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
-msgstr "Ajanınız tasarımları ve raporları kuruluşunuzun sayfa alan adında yayınlar; ekibiniz burada açıp sabitlenmiş yorumlar bırakabilir."
-
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "Ajanınız tasarımlar ve raporlar yayınlar. Ekibiniz yorum yapar, ajan işe koyulur."
+
+msgid "Your agent publishes HTML artifacts to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "Ajanınız HTML yapıtlarını {artifactDomain} üzerinde yayınlar; ekibiniz burada açıp sabitlenmiş yorumlar bırakabilir."
+
+msgid "Your agent publishes HTML artifacts to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "Ajanınız HTML yapıtlarını kuruluşunuzun sayfa alan adında yayınlar; ekibiniz burada açıp sabitlenmiş yorumlar bırakabilir."
 
 msgid "Your agent subscriptions and keys"
 msgstr "Ajan abonelikleriniz ve anahtarlarınız"

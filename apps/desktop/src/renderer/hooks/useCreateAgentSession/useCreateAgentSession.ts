@@ -11,6 +11,7 @@ import {
 import { AGENT_STORAGE_KEY } from "renderer/routes/_authenticated/components/DashboardNewWorkspaceModal/components/DashboardNewWorkspaceForm/PromptGroup/types";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { useWorkspaceCreates } from "renderer/stores/workspace-creates";
+import { pickDefaultAgent } from "renderer/utils/agentSelection";
 
 export function useCreateAgentSession() {
 	const { t } = useLingui();
@@ -37,16 +38,14 @@ export function useCreateAgentSession() {
 			toast.error(t({ message: "Host service is not running" }));
 			return false;
 		}
-		const terminalAgents = agents.filter((agent) => agent.id !== "superset");
 		const stored = window.localStorage.getItem(AGENT_STORAGE_KEY);
 		const choice =
-			terminalAgents.find(
+			agents.find(
 				(option) =>
+					option.id !== "superset" &&
 					options.preset !== undefined &&
 					agentLaunchPreset(option) === options.preset,
-			) ??
-			terminalAgents.find((option) => option.id === stored) ??
-			terminalAgents[0];
+			) ?? pickDefaultAgent(agents, stored);
 		const agent = choice?.id;
 		if (!choice || !agent) {
 			toast.error(

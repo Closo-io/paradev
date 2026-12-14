@@ -3471,14 +3471,35 @@ msgstr "Články a zprávy o {productName}, open-source pracovním prostoru pro 
 msgid "Artifact"
 msgstr "Artefakt"
 
+msgid "Artifact archived"
+msgstr "Artefakt archivován"
+
+msgid "Artifact deleted"
+msgstr "Artefakt smazán"
+
 msgid "Artifact domain"
 msgstr "Doména artefaktů"
 
 msgid "Artifact domain saved"
 msgstr "Doména artefaktů uložena"
 
+msgid "Artifact duplicated"
+msgstr "Artefakt duplikován"
+
 msgid "Artifact hosting and OpenProject task tracker for this organization."
 msgstr "Hostování artefaktů a sledování úkolů OpenProject pro tuto organizaci."
+
+msgid "Artifact unarchived"
+msgstr "Artefakt obnoven"
+
+msgid "Artifacts"
+msgstr "Artefakty"
+
+msgid "Artifacts could not be loaded"
+msgstr "Artefakty se nepodařilo načíst"
+
+msgid "Artifacts you archive are kept here."
+msgstr "Artefakty, které archivujete, jsou uloženy zde."
 
 msgid "As last reported. The host must be online to update."
 msgstr "Podle posledního hlášení. Hostitel musí být online, aby se mohl aktualizovat."
@@ -3856,6 +3877,9 @@ msgstr "Zpět na O nás"
 msgid "Back to agents"
 msgstr "Zpět na agenty"
 
+msgid "Back to artifacts"
+msgstr "Zpět na artefakty"
+
 msgid "Back to automations"
 msgstr "Zpět na automatizace"
 
@@ -3885,9 +3909,6 @@ msgstr "Zpět na hlavní chat"
 
 msgid "Back to OpenProject"
 msgstr "Zpět na OpenProject"
-
-msgid "Back to pages"
-msgstr "Zpět na stránky"
 
 msgid "Back to the leaderboard"
 msgstr "Zpět na žebříček"
@@ -6380,8 +6401,8 @@ msgstr "Agentovi se nepodařilo odpovědět"
 msgid "Could not apply session fixes"
 msgstr "Opravy relací se nepodařilo použít"
 
-msgid "Could not archive this page"
-msgstr "Tuto stránku se nepodařilo archivovat"
+msgid "Could not archive this artifact"
+msgstr "Tento artefakt se nepodařilo archivovat"
 
 msgid "Could not attach files"
 msgstr "Soubory se nepodařilo přiložit"
@@ -6446,6 +6467,9 @@ msgstr "Účet se nepodařilo smazat"
 msgid "Could not delete file"
 msgstr "Soubor se nepodařilo smazat"
 
+msgid "Could not delete this artifact"
+msgstr "Tento artefakt se nepodařilo smazat"
+
 msgid "Could not delete this page"
 msgstr "Tuto stránku se nepodařilo smazat"
 
@@ -6457,6 +6481,9 @@ msgstr "Nepodařilo se stáhnout {names}."
 
 msgid "Could not download the template. Check your internet connection and try again."
 msgstr "Šablonu se nepodařilo stáhnout. Zkontrolujte připojení k internetu a zkuste to znovu."
+
+msgid "Could not duplicate this artifact"
+msgstr "Tento artefakt se nepodařilo duplikovat"
 
 msgid "Could not duplicate this page"
 msgstr "Tuto stránku se nepodařilo duplikovat"
@@ -6696,8 +6723,8 @@ msgstr "Synchronizace se nezdařila"
 msgid "Could not take a screenshot"
 msgstr "Nepodařilo se pořídit snímek obrazovky"
 
-msgid "Could not unarchive this page"
-msgstr "Archivaci této stránky se nepodařilo zrušit"
+msgid "Could not unarchive this artifact"
+msgstr "Tento artefakt se nepodařilo obnovit"
 
 msgid "Could not undo"
 msgstr "Nepodařilo se vrátit zpět"
@@ -7796,6 +7823,9 @@ msgstr "Přesto smazat"
 
 msgid "Delete anyway will skip the teardown script entirely."
 msgstr "„Přesto smazat“ teardown skript úplně přeskočí."
+
+msgid "Delete artifact"
+msgstr "Smazat artefakt"
 
 #. placeholder {0}: index + 1
 msgid "Delete command {0}"
@@ -13953,6 +13983,9 @@ msgstr "Nové relace agentů"
 msgid "New agent sessions start in chat instead of the terminal. You can switch any session from its menu."
 msgstr "Nové relace agentů se spustí v chatu místo v terminálu. Každou relaci můžete přepnout v jejím menu."
 
+msgid "New artifact"
+msgstr "Nový artefakt"
+
 msgid "New automation"
 msgstr "Nová automatizace"
 
@@ -14223,14 +14256,20 @@ msgstr "Zatím žádní agenti."
 msgid "No API keys yet."
 msgstr "Zatím žádné API klíče."
 
+msgid "No archived artifacts"
+msgstr "Žádné archivované artefakty"
+
 msgid "No archived automations"
 msgstr "Žádné archivované automatizace"
 
-msgid "No archived pages"
-msgstr "Žádné archivované stránky"
-
 msgid "No archived workspaces"
 msgstr "Žádné archivované pracovní prostory"
+
+msgid "No artifacts match"
+msgstr "Žádné odpovídající artefakty"
+
+msgid "No artifacts yet"
+msgstr "Zatím žádné artefakty"
 
 msgid "No assignee"
 msgstr "Bez řešitele"
@@ -14513,6 +14552,9 @@ msgstr "Žádná shoda"
 msgid "No matches"
 msgstr "Žádné shody"
 
+msgid "No matching artifacts"
+msgstr "Žádné shodné artefakty"
+
 msgid "No matching issues"
 msgstr "Žádné odpovídající issues"
 
@@ -14527,9 +14569,6 @@ msgstr "Žádné odpovídající modely"
 
 msgid "No matching org members."
 msgstr "Žádní odpovídající členové organizace."
-
-msgid "No matching pages"
-msgstr "Žádné odpovídající stránky"
 
 msgid "No matching pull requests"
 msgstr "Žádné odpovídající pull requesty"
@@ -14599,9 +14638,6 @@ msgstr "Pro tento účet není nastavené žádné další zařízení."
 
 msgid "No own accounts"
 msgstr "Žádné vlastní účty"
-
-msgid "No pages match"
-msgstr "Žádná stránka neodpovídá"
 
 msgid "No pages match this filter"
 msgstr "Tomuto filtru neodpovídají žádné stránky"
@@ -16364,20 +16400,11 @@ msgstr "Stránka"
 msgid "Page actions"
 msgstr "Akce stránky"
 
-msgid "Page archived"
-msgstr "Stránka archivována"
-
 msgid "Page by you"
 msgstr "Stránka od vás"
 
 msgid "Page content is not available"
 msgstr "Obsah stránky není dostupný"
-
-msgid "Page deleted"
-msgstr "Stránka smazána"
-
-msgid "Page duplicated"
-msgstr "Stránka duplikována"
 
 msgid "Page has no versions"
 msgstr "Stránka nemá žádné verze"
@@ -16400,9 +16427,6 @@ msgstr "Omezení frekvence hlášení stránek není nastaveno"
 msgid "Page title"
 msgstr "Název stránky"
 
-msgid "Page unarchived"
-msgstr "Archivace stránky zrušena"
-
 msgid "Pages"
 msgstr "Stránky"
 
@@ -16417,9 +16441,6 @@ msgstr "Stránky, které ukládají odpovědi"
 
 msgid "Pages this agent is watching for comments"
 msgstr "Stránky, které tento agent sleduje kvůli komentářům"
-
-msgid "Pages you archive are kept here."
-msgstr "Stránky, které archivujete, zůstávají zde."
 
 msgid "pagination"
 msgstr "stránkování"
@@ -19847,6 +19868,9 @@ msgstr "Hledání a psaní v kanálech"
 msgid "Search and write pages"
 msgstr "Hledání a psaní stránek"
 
+msgid "Search artifacts"
+msgstr "Hledat artefakty"
+
 msgid "Search authors…"
 msgstr "Hledat autory…"
 
@@ -22719,6 +22743,9 @@ msgstr "Agent, který stránku sleduje, čte každý komentář. Aktualizuje str
 
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "Aplikace je ve verzi {appVersion}, ale připojená ke službě hostitele spuštěné něčím jiným, pravděpodobně starší CLI nebo jiným sestavením Paradev. Restart ji nahradí kopií této aplikace."
+
+msgid "The artifact and its content are removed. Anyone with the link loses access."
+msgstr "Artefakt a jeho obsah budou odstraněny. Kdokoli s odkazem ztratí přístup."
 
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "Automatizace a její historie spuštění budou odstraněny. Tuto akci nelze vrátit zpět."
@@ -26142,20 +26169,23 @@ msgstr "Váš účet spravuje vaše organizace. O vytvoření nové organizace p
 msgid "Your account is not a member of the organization this link is for."
 msgstr "Váš účet není členem organizace, pro kterou je tento odkaz."
 
+msgid "Your agent builds an HTML artifact and publishes it to your organization's domain (e.g. artifacts.closo.io) for the team to view and comment on."
+msgstr "Váš agent vytvoří HTML artefakt a publikuje jej na doméně vaší organizace (např. artifacts.closo.io), aby si jej tým mohl prohlédnout a komentovat."
+
 msgid "Your agent can open any page and work through it with superset browser commands. It uses the pane you are watching, so you see every step."
 msgstr "Agent může otevřít libovolnou stránku a projít ji pomocí příkazů superset browser. Používá panel, na který se díváte, takže vidíte každý krok."
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "Váš agent publikuje návrhy a reporty, které tým zkontroluje. Když někdo přidá komentář, agent začne na zpětné vazbě pracovat."
 
-msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
-msgstr "Váš agent publikuje návrhy a zprávy na {artifactDomain}, kde si je váš tým může otevřít a zanechat připnuté komentáře."
-
-msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
-msgstr "Váš agent publikuje návrhy a zprávy na doméně stránek vaší organizace, kde si je váš tým může otevřít a zanechat připnuté komentáře."
-
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "Váš agent publikuje návrhy a reporty. Tým je okomentuje a agent se pustí do práce."
+
+msgid "Your agent publishes HTML artifacts to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "Váš agent publikuje HTML artefakty na {artifactDomain}, kde si je váš tým může otevřít a zanechat připnuté komentáře."
+
+msgid "Your agent publishes HTML artifacts to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "Váš agent publikuje HTML artefakty na doméně stránek vaší organizace, kde si je váš tým může otevřít a zanechat připnuté komentáře."
 
 msgid "Your agent subscriptions and keys"
 msgstr "Vaše předplatná agentů a klíče"

@@ -22,6 +22,7 @@ interface DeletePageDialogProps {
 	versionCount: number;
 	onConfirm: () => Promise<void>;
 	onCloseAutoFocus?: (event: Event) => void;
+	itemLabel?: "page" | "artifact";
 }
 
 export function DeletePageDialog({
@@ -31,9 +32,11 @@ export function DeletePageDialog({
 	versionCount,
 	onConfirm,
 	onCloseAutoFocus,
+	itemLabel = "page",
 }: DeletePageDialogProps) {
 	const { t } = useLingui();
 	const [busy, setBusy] = useState(false);
+	const isArtifact = itemLabel === "artifact";
 
 	const confirm = async () => {
 		setBusy(true);
@@ -44,9 +47,9 @@ export function DeletePageDialog({
 			toast.error(
 				errorMessage(
 					error,
-					t({
-						message: "Could not delete this page",
-					}),
+					isArtifact
+						? t({ message: "Could not delete this artifact" })
+						: t({ message: "Could not delete this page" }),
 				),
 			);
 		} finally {
@@ -72,6 +75,11 @@ export function DeletePageDialog({
 								All {versionCount} versions and their content are removed.
 								Anyone with the link loses access.
 							</Trans>
+						) : isArtifact ? (
+							<Trans>
+								The artifact and its content are removed. Anyone with the link
+								loses access.
+							</Trans>
 						) : (
 							<Trans>
 								The page and its content are removed. Anyone with the link loses
@@ -92,7 +100,13 @@ export function DeletePageDialog({
 							void confirm();
 						}}
 					>
-						{busy ? <Trans>Deleting…</Trans> : <Trans>Delete page</Trans>}
+						{busy ? (
+							<Trans>Deleting…</Trans>
+						) : isArtifact ? (
+							<Trans>Delete artifact</Trans>
+						) : (
+							<Trans>Delete page</Trans>
+						)}
 					</AlertDialogAction>
 				</AlertDialogFooter>
 			</AlertDialogContent>

@@ -33,11 +33,11 @@ export function PullRequestEvidence({
 	return (
 		<section
 			className="flex min-w-0 flex-col gap-2.5"
-			aria-label={t({ message: "Pages" })}
+			aria-label={t({ message: "Artifacts" })}
 		>
 			<div className="flex h-6 items-center">
 				<h2 className="m-0 flex items-center gap-1 text-xs font-normal text-muted-foreground">
-					<Trans>Pages</Trans>
+					<Trans>Artifacts</Trans>
 					{!isPending && totalCount !== undefined ? (
 						<span className="min-w-4 rounded-full bg-muted px-1 text-center tabular-nums">
 							{formatNumber(totalCount)}
@@ -81,7 +81,7 @@ export function PullRequestEvidence({
 							role="alert"
 							className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground"
 						>
-							<Trans>Pages could not be loaded</Trans>
+							<Trans>Artifacts could not be loaded</Trans>
 							<button
 								type="button"
 								onClick={onRetry}

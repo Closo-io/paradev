@@ -134,6 +134,7 @@ function renderList({
 	archived = false,
 	currentUserId = undefined as string | undefined,
 	onTogglePin = mock((_pageId: string) => {}),
+	withAgentPicker = false,
 } = {}) {
 	const queryClient = new QueryClient({
 		defaultOptions: { queries: { retry: false } },
@@ -165,6 +166,21 @@ function renderList({
 				workspaceProjects={
 					new Map([["ws-1", { id: "project-1", name: "Project One" }]])
 				}
+				{...(withAgentPicker
+					? {
+							agentChoices: [
+								{
+									id: "uuid-kimi",
+									label: "Kimi Code",
+									presetId: "kimi",
+									iconId: "kimi",
+								},
+							],
+							selectedAgentId: "uuid-kimi",
+							onSelectedAgentChange: mock(),
+							selectedAgentSupportsChat: true,
+						}
+					: {})}
 				creatingWithAgent={false}
 				onCreateWithAgent={mock()}
 				searchDebounceMs={5}
@@ -351,7 +367,9 @@ describe("PagesList search", () => {
 	test("does not strand typed text in the box when another filter changes", async () => {
 		const { view, settled } = renderList();
 		await settled();
-		const box = view.getByPlaceholderText("Search pages") as HTMLInputElement;
+		const box = view.getByPlaceholderText(
+			"Search artifacts",
+		) as HTMLInputElement;
 
 		await act(async () => {
 			fireEvent.change(box, { target: { value: "quarterly" } });
@@ -371,6 +389,16 @@ describe("PagesList search", () => {
 			expect(onSearchChange).toHaveBeenCalledWith("quarterly"),
 		);
 		expect(onScopeChange).toHaveBeenCalledWith("team");
+	});
+});
+
+describe("PagesList artifacts header", () => {
+	test("titles the section Artifacts and shows the selected chat agent", async () => {
+		const { view, settled } = renderList({ withAgentPicker: true });
+		await settled();
+		expect(view.getByRole("heading", { name: /Artifacts/ })).toBeTruthy();
+		expect(view.getByRole("combobox").textContent).toContain("Kimi Code");
+		expect(view.queryByText("Terminal")).toBeNull();
 	});
 });
 
@@ -479,10 +507,14 @@ describe("PagesList delete", () => {
 		});
 		fireEvent.pointerDown(trigger, { button: 0, pointerType: "mouse" });
 		fireEvent.click(await view.findByRole("menuitem", { name: /Delete/ }));
-		fireEvent.click(await view.findByRole("button", { name: "Delete page" }));
+		fireEvent.click(
+			await view.findByRole("button", { name: "Delete artifact" }),
+		);
 		await waitFor(() => expect(deleteInputs).toEqual([{ id: pageId }]));
 		await waitFor(() =>
-			expect(view.queryByRole("button", { name: "Delete page" })).toBeNull(),
+			expect(
+				view.queryByRole("button", { name: "Delete artifact" }),
+			).toBeNull(),
 		);
 		return onTogglePin;
 	}
@@ -550,7 +582,7 @@ describe("PagesList delete dialog", () => {
 		await waitFor(() => expect(view.queryByRole("alertdialog")).toBeNull());
 		await askToDelete(view, "b");
 		expect(view.getByRole("alertdialog").textContent).toContain("Page b");
-		fireEvent.click(view.getByRole("button", { name: "Delete page" }));
+		fireEvent.click(view.getByRole("button", { name: "Delete artifact" }));
 		await waitFor(() => expect(deleteInputs).toEqual([{ id: "b" }]));
 	});
 
@@ -560,13 +592,13 @@ describe("PagesList delete dialog", () => {
 		};
 		const view = await renderOwnPages(["a"]);
 		await askToDelete(view, "a");
-		fireEvent.click(view.getByRole("button", { name: "Delete page" }));
+		fireEvent.click(view.getByRole("button", { name: "Delete artifact" }));
 		await waitFor(() => expect(deleteInputs).toEqual([{ id: "a" }]));
 		expect(await view.findByText("A publish is in progress")).toBeTruthy();
 		await waitFor(() =>
 			expect(
 				view
-					.getByRole("button", { name: "Delete page" })
+					.getByRole("button", { name: "Delete artifact" })
 					.hasAttribute("disabled"),
 			).toBe(false),
 		);
@@ -582,7 +614,7 @@ describe("PagesList delete dialog", () => {
 			});
 		const view = await renderOwnPages(["a"]);
 		await askToDelete(view, "a");
-		fireEvent.click(view.getByRole("button", { name: "Delete page" }));
+		fireEvent.click(view.getByRole("button", { name: "Delete artifact" }));
 		await waitFor(() =>
 			expect(
 				view.queryByRole("button", { name: "Actions for Page a" }),
@@ -605,7 +637,7 @@ describe("PagesList delete dialog", () => {
 		answerDelete = neverAnswers;
 		const view = await renderOwnPages(["a", "b"]);
 		await askToDelete(view, "a");
-		fireEvent.click(view.getByRole("button", { name: "Delete page" }));
+		fireEvent.click(view.getByRole("button", { name: "Delete artifact" }));
 		await view.findByRole("button", { name: "Deleting…" });
 		fireEvent.keyDown(view.getByRole("alertdialog"), { key: "Escape" });
 		expect(view.getByRole("alertdialog").textContent).toContain("Page a");

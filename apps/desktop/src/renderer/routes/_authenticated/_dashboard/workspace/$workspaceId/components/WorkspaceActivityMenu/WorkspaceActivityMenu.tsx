@@ -833,8 +833,8 @@ export function WorkspaceActivityMenu({
 							</MenuGroup>
 						)}
 						<MenuGroup
-							title={<Trans>Pages</Trans>}
-							addLabel={t({ message: "New page" })}
+							title={<Trans>Artifacts</Trans>}
+							addLabel={t({ message: "New artifact" })}
 							onAdd={() => setComposing(true)}
 						>
 							<div>
@@ -846,7 +846,7 @@ export function WorkspaceActivityMenu({
 												onOpen={handleOpenPage}
 											/>
 										))
-									: emptyRow(<Trans>No pages yet</Trans>)}
+									: emptyRow(<Trans>No artifacts yet</Trans>)}
 							</div>
 						</MenuGroup>
 						{pinned.length > 0 && (

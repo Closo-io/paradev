@@ -94,10 +94,10 @@ export function PagesGrid({
 						<LuArchive className="size-5" />
 					</EmptyMedia>
 					<EmptyTitle>
-						<Trans>No archived pages</Trans>
+						<Trans>No archived artifacts</Trans>
 					</EmptyTitle>
 					<EmptyDescription>
-						<Trans>Pages you archive are kept here.</Trans>
+						<Trans>Artifacts you archive are kept here.</Trans>
 					</EmptyDescription>
 				</EmptyHeader>
 			</Empty>
@@ -117,9 +117,9 @@ export function PagesGrid({
 					</EmptyMedia>
 					<EmptyTitle>
 						{hasFilters ? (
-							<Trans>No pages match</Trans>
+							<Trans>No artifacts match</Trans>
 						) : (
-							<Trans>No pages yet</Trans>
+							<Trans>No artifacts yet</Trans>
 						)}
 					</EmptyTitle>
 					<EmptyDescription>
@@ -127,14 +127,13 @@ export function PagesGrid({
 							<Trans>Try a different search or filter.</Trans>
 						) : artifactDomain ? (
 							<Trans>
-								Your agent publishes designs and reports to {artifactDomain},
-								where your team can open them and leave pinned comments.
+								Your agent publishes HTML artifacts to {artifactDomain}, where
+								your team can open them and leave pinned comments.
 							</Trans>
 						) : (
 							<Trans>
-								Your agent publishes designs and reports to your organization's
-								pages domain, where your team can open them and leave pinned
-								comments.
+								Your agent publishes HTML artifacts to your organization's pages
+								domain, where your team can open them and leave pinned comments.
 							</Trans>
 						)}
 					</EmptyDescription>

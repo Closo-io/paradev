@@ -3465,14 +3465,35 @@ msgstr "Статті й публікації в медіа про {productName},
 msgid "Artifact"
 msgstr "Артефакт"
 
+msgid "Artifact archived"
+msgstr "Артефакт в архіві"
+
+msgid "Artifact deleted"
+msgstr "Артефакт видалено"
+
 msgid "Artifact domain"
 msgstr "Домен артефактів"
 
 msgid "Artifact domain saved"
 msgstr "Домен артефактів збережено"
 
+msgid "Artifact duplicated"
+msgstr "Артефакт дубльовано"
+
 msgid "Artifact hosting and OpenProject task tracker for this organization."
 msgstr "Хостинг артефактів і трекер задач OpenProject для цієї організації."
+
+msgid "Artifact unarchived"
+msgstr "Артефакт повернено з архіву"
+
+msgid "Artifacts"
+msgstr "Артефакти"
+
+msgid "Artifacts could not be loaded"
+msgstr "Не вдалося завантажити артефакти"
+
+msgid "Artifacts you archive are kept here."
+msgstr "Артефакти, які ви архівуєте, зберігаються тут."
 
 msgid "As last reported. The host must be online to update."
 msgstr "За останніми даними. Щоб оновити, хост має бути в мережі."
@@ -3850,6 +3871,9 @@ msgstr "Назад до розділу «Про нас»"
 msgid "Back to agents"
 msgstr "Назад до агентів"
 
+msgid "Back to artifacts"
+msgstr "Назад до артефактів"
+
 msgid "Back to automations"
 msgstr "Назад до автоматизацій"
 
@@ -3879,9 +3903,6 @@ msgstr "Повернутися до основного чату"
 
 msgid "Back to OpenProject"
 msgstr "Назад до OpenProject"
-
-msgid "Back to pages"
-msgstr "Назад до сторінок"
 
 msgid "Back to the leaderboard"
 msgstr "Назад до таблиці лідерів"
@@ -6374,8 +6395,8 @@ msgstr "Не вдалося відповісти агенту"
 msgid "Could not apply session fixes"
 msgstr "Не вдалося застосувати виправлення сесій"
 
-msgid "Could not archive this page"
-msgstr "Не вдалося архівувати цю сторінку"
+msgid "Could not archive this artifact"
+msgstr "Не вдалося архівувати артефакт"
 
 msgid "Could not attach files"
 msgstr "Не вдалося прикріпити файли"
@@ -6440,6 +6461,9 @@ msgstr "Не вдалося видалити обліковий запис"
 msgid "Could not delete file"
 msgstr "Не вдалося видалити файл"
 
+msgid "Could not delete this artifact"
+msgstr "Не вдалося видалити артефакт"
+
 msgid "Could not delete this page"
 msgstr "Не вдалося видалити цю сторінку"
 
@@ -6451,6 +6475,9 @@ msgstr "Не вдалося завантажити: {names}."
 
 msgid "Could not download the template. Check your internet connection and try again."
 msgstr "Не вдалося завантажити шаблон. Перевірте підключення до інтернету й спробуйте ще раз."
+
+msgid "Could not duplicate this artifact"
+msgstr "Не вдалося дублювати артефакт"
 
 msgid "Could not duplicate this page"
 msgstr "Не вдалося дублювати цю сторінку"
@@ -6690,8 +6717,8 @@ msgstr "Не вдалося синхронізувати"
 msgid "Could not take a screenshot"
 msgstr "Не вдалося зробити знімок екрана"
 
-msgid "Could not unarchive this page"
-msgstr "Не вдалося розархівувати цю сторінку"
+msgid "Could not unarchive this artifact"
+msgstr "Не вдалося повернути артефакт з архіву"
 
 msgid "Could not undo"
 msgstr "Не вдалося скасувати дію"
@@ -7790,6 +7817,9 @@ msgstr "Усе одно видалити"
 
 msgid "Delete anyway will skip the teardown script entirely."
 msgstr "«Усе одно видалити» повністю пропустить скрипт очищення."
+
+msgid "Delete artifact"
+msgstr "Видалити артефакт"
 
 #. placeholder {0}: index + 1
 msgid "Delete command {0}"
@@ -13947,6 +13977,9 @@ msgstr "Нові сеанси агентів"
 msgid "New agent sessions start in chat instead of the terminal. You can switch any session from its menu."
 msgstr "Нові сесії агентів запускаються в чаті замість термінала. Будь-яку сесію можна перемкнути з її меню."
 
+msgid "New artifact"
+msgstr "Новий артефакт"
+
 msgid "New automation"
 msgstr "Нова автоматизація"
 
@@ -14217,14 +14250,20 @@ msgstr "Агентів ще немає."
 msgid "No API keys yet."
 msgstr "Ключів API ще немає."
 
+msgid "No archived artifacts"
+msgstr "Немає архівних артефактів"
+
 msgid "No archived automations"
 msgstr "Немає архівованих автоматизацій"
 
-msgid "No archived pages"
-msgstr "Немає архівованих сторінок"
-
 msgid "No archived workspaces"
 msgstr "Немає архівованих робочих просторів"
+
+msgid "No artifacts match"
+msgstr "Немає відповідних артефактів"
+
+msgid "No artifacts yet"
+msgstr "Поки немає артефактів"
 
 msgid "No assignee"
 msgstr "Без виконавця"
@@ -14507,6 +14546,9 @@ msgstr "Немає збігу"
 msgid "No matches"
 msgstr "Немає збігів"
 
+msgid "No matching artifacts"
+msgstr "Немає збігаючих артефактів"
+
 msgid "No matching issues"
 msgstr "Немає відповідних issues"
 
@@ -14521,9 +14563,6 @@ msgstr "Немає відповідних моделей"
 
 msgid "No matching org members."
 msgstr "Немає відповідних учасників організації."
-
-msgid "No matching pages"
-msgstr "Немає відповідних сторінок"
 
 msgid "No matching pull requests"
 msgstr "Немає відповідних пул-реквестів"
@@ -14593,9 +14632,6 @@ msgstr "Для цього облікового запису не налашто�
 
 msgid "No own accounts"
 msgstr "Немає власних облікових записів"
-
-msgid "No pages match"
-msgstr "Немає відповідних сторінок"
 
 msgid "No pages match this filter"
 msgstr "Немає сторінок за цим фільтром"
@@ -16358,20 +16394,11 @@ msgstr "Сторінка"
 msgid "Page actions"
 msgstr "Дії зі сторінкою"
 
-msgid "Page archived"
-msgstr "Сторінку архівовано"
-
 msgid "Page by you"
 msgstr "Ваша сторінка"
 
 msgid "Page content is not available"
 msgstr "Вміст сторінки недоступний"
-
-msgid "Page deleted"
-msgstr "Сторінку видалено"
-
-msgid "Page duplicated"
-msgstr "Сторінку дубльовано"
 
 msgid "Page has no versions"
 msgstr "Сторінка не має версій"
@@ -16394,9 +16421,6 @@ msgstr "Обмеження частоти скарг на сторінки не 
 msgid "Page title"
 msgstr "Назва сторінки"
 
-msgid "Page unarchived"
-msgstr "Сторінку розархівовано"
-
 msgid "Pages"
 msgstr "Сторінки"
 
@@ -16411,9 +16435,6 @@ msgstr "Сторінки, які зберігають відповіді"
 
 msgid "Pages this agent is watching for comments"
 msgstr "Сторінки, на яких цей агент стежить за коментарями"
-
-msgid "Pages you archive are kept here."
-msgstr "Архівовані сторінки зберігаються тут."
 
 msgid "pagination"
 msgstr "пагінація"
@@ -19841,6 +19862,9 @@ msgstr "Пошук і публікація в каналах"
 msgid "Search and write pages"
 msgstr "Пошук і створення сторінок"
 
+msgid "Search artifacts"
+msgstr "Пошук артефактів"
+
 msgid "Search authors…"
 msgstr "Пошук авторів…"
 
@@ -22713,6 +22737,9 @@ msgstr "Агент, який стежить за сторінкою, читає 
 
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "Застосунок має версію {appVersion}, але під'єднаний до служби хоста, яку запустило щось інше, імовірно старіший CLI або інша збірка Paradev. Перезапуск замінить її копією з цього застосунку."
+
+msgid "The artifact and its content are removed. Anyone with the link loses access."
+msgstr "Артефакт і його вміст будуть видалені. Усі, хто має посилання, втратять доступ."
 
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "Автоматизацію та її історію запусків буде видалено. Цю дію не можна скасувати."
@@ -26136,20 +26163,23 @@ msgstr "Вашим обліковим записом керує ваша орг�
 msgid "Your account is not a member of the organization this link is for."
 msgstr "Ваш обліковий запис не є учасником організації, до якої належить це посилання."
 
+msgid "Your agent builds an HTML artifact and publishes it to your organization's domain (e.g. artifacts.closo.io) for the team to view and comment on."
+msgstr "Ваш агент збере HTML-артефакт і опублікує його на домені вашої організації (наприклад, artifacts.closo.io), де команда зможе переглядати його й залишати коментарі."
+
 msgid "Your agent can open any page and work through it with superset browser commands. It uses the pane you are watching, so you see every step."
 msgstr "Ваш агент може відкрити будь-яку сторінку й працювати з нею за допомогою команд superset browser. Він використовує панель, яку ви бачите, тож ви стежите за кожним кроком."
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "Ваш агент публікує дизайни та звіти, щоб ваша команда їх переглянула. Коли хтось залишає коментар, агент починає працювати над відгуком."
 
-msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
-msgstr "Ваш агент публікує дизайни та звіти на {artifactDomain}, де команда може відкривати їх і залишати коментарі з прив'язкою."
-
-msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
-msgstr "Ваш агент публікує дизайни та звіти на домені сторінок вашої організації, де команда може відкривати їх і залишати коментарі з прив'язкою."
-
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "Ваш агент публікує дизайни та звіти. Ваша команда коментує, і він береться до роботи."
+
+msgid "Your agent publishes HTML artifacts to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "Ваш агент публікує HTML-артефакти на {artifactDomain}, де команда може відкривати їх і залишати коментарі з прив'язкою."
+
+msgid "Your agent publishes HTML artifacts to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "Ваш агент публікує HTML-артефакти на домені сторінок вашої організації, де команда може відкривати їх і залишати коментарі з прив'язкою."
 
 msgid "Your agent subscriptions and keys"
 msgstr "Ваші підписки та ключі для агентів"

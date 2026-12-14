@@ -3471,14 +3471,35 @@ msgstr "Claude Code、Codexなどのコーディングエージェントを並�
 msgid "Artifact"
 msgstr "Artifact"
 
+msgid "Artifact archived"
+msgstr "アーティファクトをアーカイブしました"
+
+msgid "Artifact deleted"
+msgstr "アーティファクトを削除しました"
+
 msgid "Artifact domain"
 msgstr "アーティファクトドメイン"
 
 msgid "Artifact domain saved"
 msgstr "アーティファクトドメインを保存しました"
 
+msgid "Artifact duplicated"
+msgstr "アーティファクトを複製しました"
+
 msgid "Artifact hosting and OpenProject task tracker for this organization."
 msgstr "この組織のアーティファクトホスティングと OpenProject タスク管理。"
+
+msgid "Artifact unarchived"
+msgstr "アーティファクトをアーカイブ解除しました"
+
+msgid "Artifacts"
+msgstr "アーティファクト"
+
+msgid "Artifacts could not be loaded"
+msgstr "アーティファクトを読み込めませんでした"
+
+msgid "Artifacts you archive are kept here."
+msgstr "アーカイブしたアーティファクトはここに保存されます。"
 
 msgid "As last reported. The host must be online to update."
 msgstr "最後に報告された値です。更新するにはホストがオンラインである必要があります。"
@@ -3856,6 +3877,9 @@ msgstr "会社概要に戻る"
 msgid "Back to agents"
 msgstr "エージェント一覧に戻る"
 
+msgid "Back to artifacts"
+msgstr "アーティファクトに戻る"
+
 msgid "Back to automations"
 msgstr "オートメーションに戻る"
 
@@ -3885,9 +3909,6 @@ msgstr "メインのチャットに戻る"
 
 msgid "Back to OpenProject"
 msgstr "OpenProject に戻る"
-
-msgid "Back to pages"
-msgstr "ページ"
 
 msgid "Back to the leaderboard"
 msgstr "リーダーボードに戻る"
@@ -6380,8 +6401,8 @@ msgstr "エージェントに応答できませんでした"
 msgid "Could not apply session fixes"
 msgstr "セッションの修正を適用できませんでした"
 
-msgid "Could not archive this page"
-msgstr "このページをアーカイブできませんでした"
+msgid "Could not archive this artifact"
+msgstr "このアーティファクトをアーカイブできませんでした"
 
 msgid "Could not attach files"
 msgstr "ファイルを添付できませんでした"
@@ -6446,6 +6467,9 @@ msgstr "アカウントを削除できませんでした"
 msgid "Could not delete file"
 msgstr "ファイルを削除できませんでした"
 
+msgid "Could not delete this artifact"
+msgstr "このアーティファクトを削除できませんでした"
+
 msgid "Could not delete this page"
 msgstr "このページを削除できませんでした"
 
@@ -6457,6 +6481,9 @@ msgstr "{names} をダウンロードできませんでした。"
 
 msgid "Could not download the template. Check your internet connection and try again."
 msgstr "テンプレートをダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。"
+
+msgid "Could not duplicate this artifact"
+msgstr "このアーティファクトを複製できませんでした"
 
 msgid "Could not duplicate this page"
 msgstr "このページを複製できませんでした"
@@ -6696,8 +6723,8 @@ msgstr "同期できませんでした"
 msgid "Could not take a screenshot"
 msgstr "スクリーンショットを撮れませんでした"
 
-msgid "Could not unarchive this page"
-msgstr "このページのアーカイブを解除できませんでした"
+msgid "Could not unarchive this artifact"
+msgstr "このアーティファクトのアーカイブを解除できませんでした"
 
 msgid "Could not undo"
 msgstr "取り消せませんでした"
@@ -7796,6 +7823,9 @@ msgstr "それでも削除"
 
 msgid "Delete anyway will skip the teardown script entirely."
 msgstr "「それでも削除」はティアダウンスクリプトを完全にスキップします。"
+
+msgid "Delete artifact"
+msgstr "アーティファクトを削除"
 
 #. placeholder {0}: index + 1
 msgid "Delete command {0}"
@@ -13953,6 +13983,9 @@ msgstr "新しいエージェントセッション"
 msgid "New agent sessions start in chat instead of the terminal. You can switch any session from its menu."
 msgstr "新しいエージェントセッションはターミナルではなくチャットで開始します。各セッションはメニューから切り替えられます。"
 
+msgid "New artifact"
+msgstr "新しいアーティファクト"
+
 msgid "New automation"
 msgstr "新規オートメーション"
 
@@ -14223,14 +14256,20 @@ msgstr "エージェントはまだありません。"
 msgid "No API keys yet."
 msgstr "APIキーはまだありません。"
 
+msgid "No archived artifacts"
+msgstr "アーカイブされたアーティファクトはありません"
+
 msgid "No archived automations"
 msgstr "アーカイブ済みのオートメーションはありません"
 
-msgid "No archived pages"
-msgstr "アーカイブされたページはありません"
-
 msgid "No archived workspaces"
 msgstr "アーカイブ済みのワークスペースはありません"
+
+msgid "No artifacts match"
+msgstr "一致するアーティファクトがありません"
+
+msgid "No artifacts yet"
+msgstr "まだアーティファクトはありません"
 
 msgid "No assignee"
 msgstr "担当者なし"
@@ -14513,6 +14552,9 @@ msgstr "一致なし"
 msgid "No matches"
 msgstr "一致なし"
 
+msgid "No matching artifacts"
+msgstr "一致するアーティファクトはありません"
+
 msgid "No matching issues"
 msgstr "一致するissueはありません"
 
@@ -14527,9 +14569,6 @@ msgstr "一致するモデルがありません"
 
 msgid "No matching org members."
 msgstr "一致する組織メンバーがいません。"
-
-msgid "No matching pages"
-msgstr "一致するページはありません"
 
 msgid "No matching pull requests"
 msgstr "一致するプルリクエストはありません"
@@ -14599,9 +14638,6 @@ msgstr "このアカウントには他のデバイスが設定されていませ
 
 msgid "No own accounts"
 msgstr "自分のアカウントなし"
-
-msgid "No pages match"
-msgstr "一致するページがありません"
 
 msgid "No pages match this filter"
 msgstr "このフィルターに一致するページはありません"
@@ -16364,20 +16400,11 @@ msgstr "ページ"
 msgid "Page actions"
 msgstr "ページの操作"
 
-msgid "Page archived"
-msgstr "ページをアーカイブしました"
-
 msgid "Page by you"
 msgstr "自分が作成したページ"
 
 msgid "Page content is not available"
 msgstr "ページの内容を利用できません"
-
-msgid "Page deleted"
-msgstr "ページを削除しました"
-
-msgid "Page duplicated"
-msgstr "ページを複製しました"
 
 msgid "Page has no versions"
 msgstr "ページにバージョンがありません"
@@ -16400,9 +16427,6 @@ msgstr "ページ報告のレート制限が設定されていません"
 msgid "Page title"
 msgstr "ページタイトル"
 
-msgid "Page unarchived"
-msgstr "ページのアーカイブを解除しました"
-
 msgid "Pages"
 msgstr "ページ"
 
@@ -16417,9 +16441,6 @@ msgstr "回答を保存できるページ"
 
 msgid "Pages this agent is watching for comments"
 msgstr "このエージェントがコメントを監視しているページ"
-
-msgid "Pages you archive are kept here."
-msgstr "アーカイブしたページはここに保管されます。"
 
 msgid "pagination"
 msgstr "ページネーション"
@@ -19847,6 +19868,9 @@ msgstr "チャンネルの検索と投稿"
 msgid "Search and write pages"
 msgstr "ページの検索と作成"
 
+msgid "Search artifacts"
+msgstr "アーティファクトを検索"
+
 msgid "Search authors…"
 msgstr "作成者を検索…"
 
@@ -22719,6 +22743,9 @@ msgstr "ページを見ているエージェントが各コメントを読み、
 
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "アプリは{appVersion}ですが、別のもの（古いCLIや別のParadevビルドの可能性）が起動したホストサービスに接続しています。再起動するとこのアプリのコピーに置き換わります。"
+
+msgid "The artifact and its content are removed. Anyone with the link loses access."
+msgstr "アーティファクトとその内容は削除されます。リンクを持つ人はアクセスできなくなります。"
 
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "オートメーションとその実行履歴が削除されます。この操作は元に戻せません。"
@@ -26142,20 +26169,23 @@ msgstr "アカウントは組織によって管理されています。新しい
 msgid "Your account is not a member of the organization this link is for."
 msgstr "あなたのアカウントは、このリンクの組織のメンバーではありません。"
 
+msgid "Your agent builds an HTML artifact and publishes it to your organization's domain (e.g. artifacts.closo.io) for the team to view and comment on."
+msgstr "エージェントが HTML アーティファクトを作成し、組織のドメイン（例: artifacts.closo.io）に公開します。チームはそこで閲覧してコメントできます。"
+
 msgid "Your agent can open any page and work through it with superset browser commands. It uses the pane you are watching, so you see every step."
 msgstr "エージェントは superset browser コマンドで任意のページを開いて操作できます。あなたが見ているペインを使うので、すべての手順が見えます。"
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "エージェントがデザインやレポートを公開し、チームがレビューします。誰かがコメントすると、エージェントがすぐにフィードバックへの対応を始めます。"
 
-msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
-msgstr "エージェントがデザインやレポートを {artifactDomain} に公開します。チームはそこで開いてピン留めコメントを残せます。"
-
-msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
-msgstr "エージェントがデザインやレポートを組織のページドメインに公開します。チームはそこで開いてピン留めコメントを残せます。"
-
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "エージェントがデザインやレポートを公開します。チームがコメントすると、エージェントが作業を始めます。"
+
+msgid "Your agent publishes HTML artifacts to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "エージェントが HTML アーティファクトを {artifactDomain} に公開します。チームはそこで開いてピン留めコメントを残せます。"
+
+msgid "Your agent publishes HTML artifacts to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "エージェントが HTML アーティファクトを組織のページドメインに公開します。チームはそこで開いてピン留めコメントを残せます。"
 
 msgid "Your agent subscriptions and keys"
 msgstr "エージェントのサブスクリプションとキー"

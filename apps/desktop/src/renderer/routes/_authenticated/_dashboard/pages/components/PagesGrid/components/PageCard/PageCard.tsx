@@ -112,7 +112,10 @@ export const PageCard = memo(function PageCard({
 			);
 		} catch (error) {
 			toast.error(
-				errorMessage(error, t({ message: "Could not duplicate this page" })),
+				errorMessage(
+					error,
+					t({ message: "Could not duplicate this artifact" }),
+				),
 			);
 		} finally {
 			duplicating.current = false;
@@ -127,8 +130,8 @@ export const PageCard = memo(function PageCard({
 				errorMessage(
 					error,
 					isArchived
-						? t({ message: "Could not unarchive this page" })
-						: t({ message: "Could not archive this page" }),
+						? t({ message: "Could not unarchive this artifact" })
+						: t({ message: "Could not archive this artifact" }),
 				),
 			);
 		}

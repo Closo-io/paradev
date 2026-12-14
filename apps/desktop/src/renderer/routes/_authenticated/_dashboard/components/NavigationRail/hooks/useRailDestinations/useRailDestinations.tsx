@@ -103,7 +103,7 @@ export function useRailDestinations(
 		},
 		{
 			id: "pages",
-			label: t({ message: "Pages" }),
+			label: t({ message: "Artifacts" }),
 			icon: TbNote,
 			isActive: navigation.isPagesOpen,
 			onClick: navigation.openPages,

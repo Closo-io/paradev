@@ -3471,14 +3471,35 @@ msgstr "Artikel dan liputan berita tentang {productName}, workspace open source 
 msgid "Artifact"
 msgstr "Artifact"
 
+msgid "Artifact archived"
+msgstr "Artefak diarsipkan"
+
+msgid "Artifact deleted"
+msgstr "Artefak dihapus"
+
 msgid "Artifact domain"
 msgstr "Domain artifact"
 
 msgid "Artifact domain saved"
 msgstr "Domain artifact disimpan"
 
+msgid "Artifact duplicated"
+msgstr "Artefak diduplikasi"
+
 msgid "Artifact hosting and OpenProject task tracker for this organization."
 msgstr "Hosting artefak dan pelacak tugas OpenProject untuk organisasi ini."
+
+msgid "Artifact unarchived"
+msgstr "Artefak dikeluarkan dari arsip"
+
+msgid "Artifacts"
+msgstr "Artefak"
+
+msgid "Artifacts could not be loaded"
+msgstr "Gagal memuat artefak"
+
+msgid "Artifacts you archive are kept here."
+msgstr "Artefak yang Anda arsipkan disimpan di sini."
 
 msgid "As last reported. The host must be online to update."
 msgstr "Sesuai laporan terakhir. Host harus online untuk memperbarui."
@@ -3856,6 +3877,9 @@ msgstr "Kembali ke Tentang"
 msgid "Back to agents"
 msgstr "Kembali ke agen"
 
+msgid "Back to artifacts"
+msgstr "Kembali ke artefak"
+
 msgid "Back to automations"
 msgstr "Kembali ke otomatisasi"
 
@@ -3885,9 +3909,6 @@ msgstr "Kembali ke obrolan utama"
 
 msgid "Back to OpenProject"
 msgstr "Kembali ke OpenProject"
-
-msgid "Back to pages"
-msgstr "Kembali ke halaman"
 
 msgid "Back to the leaderboard"
 msgstr "Kembali ke papan peringkat"
@@ -6380,8 +6401,8 @@ msgstr "Tidak dapat menjawab agen"
 msgid "Could not apply session fixes"
 msgstr "Tidak dapat menerapkan perbaikan sesi"
 
-msgid "Could not archive this page"
-msgstr "Tidak dapat mengarsipkan halaman ini"
+msgid "Could not archive this artifact"
+msgstr "Gagal mengarsipkan artefak ini"
 
 msgid "Could not attach files"
 msgstr "Tidak bisa melampirkan file"
@@ -6446,6 +6467,9 @@ msgstr "Tidak bisa menghapus akun"
 msgid "Could not delete file"
 msgstr "Tidak bisa menghapus file"
 
+msgid "Could not delete this artifact"
+msgstr "Gagal menghapus artefak ini"
+
 msgid "Could not delete this page"
 msgstr "Tidak bisa menghapus halaman ini"
 
@@ -6457,6 +6481,9 @@ msgstr "Tidak dapat mengunduh {names}."
 
 msgid "Could not download the template. Check your internet connection and try again."
 msgstr "Tidak dapat mengunduh template. Periksa koneksi internet Anda, lalu coba lagi."
+
+msgid "Could not duplicate this artifact"
+msgstr "Gagal menduplikasi artefak ini"
 
 msgid "Could not duplicate this page"
 msgstr "Tidak dapat menduplikasi halaman ini"
@@ -6696,8 +6723,8 @@ msgstr "Tidak dapat menyinkronkan"
 msgid "Could not take a screenshot"
 msgstr "Tidak bisa mengambil tangkapan layar"
 
-msgid "Could not unarchive this page"
-msgstr "Tidak dapat membatalkan arsip halaman ini"
+msgid "Could not unarchive this artifact"
+msgstr "Gagal mengeluarkan artefak ini dari arsip"
 
 msgid "Could not undo"
 msgstr "Tidak bisa mengurungkan"
@@ -7796,6 +7823,9 @@ msgstr "Tetap hapus"
 
 msgid "Delete anyway will skip the teardown script entirely."
 msgstr "Tetap hapus akan melewati skrip teardown sepenuhnya."
+
+msgid "Delete artifact"
+msgstr "Hapus artefak"
 
 #. placeholder {0}: index + 1
 msgid "Delete command {0}"
@@ -13953,6 +13983,9 @@ msgstr "Sesi agen baru"
 msgid "New agent sessions start in chat instead of the terminal. You can switch any session from its menu."
 msgstr "Sesi agen baru dimulai di chat, bukan di terminal. Anda bisa memindahkan sesi mana pun dari menunya."
 
+msgid "New artifact"
+msgstr "Artefak baru"
+
 msgid "New automation"
 msgstr "Otomatisasi baru"
 
@@ -14223,14 +14256,20 @@ msgstr "Belum ada agen."
 msgid "No API keys yet."
 msgstr "Belum ada kunci API."
 
+msgid "No archived artifacts"
+msgstr "Tidak ada artefak yang diarsipkan"
+
 msgid "No archived automations"
 msgstr "Tidak ada otomatisasi yang diarsipkan"
 
-msgid "No archived pages"
-msgstr "Tidak ada halaman yang diarsipkan"
-
 msgid "No archived workspaces"
 msgstr "Tidak ada workspace yang diarsipkan"
+
+msgid "No artifacts match"
+msgstr "Tidak ada artefak yang cocok"
+
+msgid "No artifacts yet"
+msgstr "Belum ada artefak"
 
 msgid "No assignee"
 msgstr "Tanpa penerima tugas"
@@ -14513,6 +14552,9 @@ msgstr "Tidak ada yang cocok"
 msgid "No matches"
 msgstr "Tidak ada yang cocok"
 
+msgid "No matching artifacts"
+msgstr "Tidak ada artefak yang cocok"
+
 msgid "No matching issues"
 msgstr "Tidak ada issue yang cocok"
 
@@ -14527,9 +14569,6 @@ msgstr "Tidak ada model yang cocok"
 
 msgid "No matching org members."
 msgstr "Tidak ada anggota organisasi yang cocok."
-
-msgid "No matching pages"
-msgstr "Tidak ada halaman yang cocok"
 
 msgid "No matching pull requests"
 msgstr "Tidak ada pull request yang cocok"
@@ -14599,9 +14638,6 @@ msgstr "Tidak ada perangkat lain yang disiapkan untuk akun ini."
 
 msgid "No own accounts"
 msgstr "Tidak ada akun sendiri"
-
-msgid "No pages match"
-msgstr "Tidak ada halaman yang cocok"
 
 msgid "No pages match this filter"
 msgstr "Tidak ada halaman yang cocok dengan filter ini"
@@ -16364,20 +16400,11 @@ msgstr "Halaman"
 msgid "Page actions"
 msgstr "Tindakan halaman"
 
-msgid "Page archived"
-msgstr "Halaman diarsipkan"
-
 msgid "Page by you"
 msgstr "Halaman oleh Anda"
 
 msgid "Page content is not available"
 msgstr "Konten halaman tidak tersedia"
-
-msgid "Page deleted"
-msgstr "Halaman dihapus"
-
-msgid "Page duplicated"
-msgstr "Halaman diduplikasi"
 
 msgid "Page has no versions"
 msgstr "Halaman tidak punya versi"
@@ -16400,9 +16427,6 @@ msgstr "Batas laju pelaporan halaman belum dikonfigurasi"
 msgid "Page title"
 msgstr "Judul halaman"
 
-msgid "Page unarchived"
-msgstr "Arsip halaman dibatalkan"
-
 msgid "Pages"
 msgstr "Halaman"
 
@@ -16417,9 +16441,6 @@ msgstr "Halaman yang menyimpan jawaban"
 
 msgid "Pages this agent is watching for comments"
 msgstr "Halaman yang dipantau agen ini untuk komentar"
-
-msgid "Pages you archive are kept here."
-msgstr "Halaman yang Anda arsipkan disimpan di sini."
 
 msgid "pagination"
 msgstr "paginasi"
@@ -19847,6 +19868,9 @@ msgstr "Cari dan kirim pesan di kanal"
 msgid "Search and write pages"
 msgstr "Cari dan tulis halaman"
 
+msgid "Search artifacts"
+msgstr "Cari artefak"
+
 msgid "Search authors…"
 msgstr "Cari penulis…"
 
@@ -22719,6 +22743,9 @@ msgstr "Agen yang memantau halaman membaca setiap komentar. Agen memperbarui hal
 
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "Aplikasi berada di {appVersion} tetapi terhubung ke layanan host yang dimulai oleh hal lain, kemungkinan CLI lama atau build Paradev lain. Memulai ulang akan menggantinya dengan salinan dari aplikasi ini."
+
+msgid "The artifact and its content are removed. Anyone with the link loses access."
+msgstr "Artefak dan isinya dihapus. Siapa pun dengan tautan kehilangan akses."
 
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "Otomatisasi dan riwayat jalannya dihapus. Tindakan ini tidak dapat dibatalkan."
@@ -26142,20 +26169,23 @@ msgstr "Akun Anda dikelola oleh organisasi Anda. Hubungi admin Anda untuk membua
 msgid "Your account is not a member of the organization this link is for."
 msgstr "Akun Anda bukan anggota organisasi untuk tautan ini."
 
+msgid "Your agent builds an HTML artifact and publishes it to your organization's domain (e.g. artifacts.closo.io) for the team to view and comment on."
+msgstr "Agen Anda membuat artefak HTML dan menerbitkannya ke domain organisasi Anda (mis. artifacts.closo.io) agar tim dapat melihat dan mengomentarinya."
+
 msgid "Your agent can open any page and work through it with superset browser commands. It uses the pane you are watching, so you see every step."
 msgstr "Agen Anda bisa membuka halaman apa pun dan menjelajahinya dengan perintah superset browser. Agen memakai panel yang sedang Anda lihat, jadi Anda melihat setiap langkah."
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "Agen Anda menerbitkan desain dan laporan untuk ditinjau tim Anda. Saat seseorang berkomentar, agen langsung mengerjakan masukannya."
 
-msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
-msgstr "Agen Anda menerbitkan desain dan laporan ke {artifactDomain}, tempat tim Anda dapat membukanya dan meninggalkan komentar tersemat."
-
-msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
-msgstr "Agen Anda menerbitkan desain dan laporan ke domain halaman organisasi Anda, tempat tim Anda dapat membukanya dan meninggalkan komentar tersemat."
-
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "Agen Anda menerbitkan desain dan laporan. Tim Anda berkomentar, lalu agen mulai bekerja."
+
+msgid "Your agent publishes HTML artifacts to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "Agen Anda menerbitkan artefak HTML ke {artifactDomain}, tempat tim Anda dapat membukanya dan meninggalkan komentar tersemat."
+
+msgid "Your agent publishes HTML artifacts to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "Agen Anda menerbitkan artefak HTML ke domain halaman organisasi Anda, tempat tim Anda dapat membukanya dan meninggalkan komentar tersemat."
 
 msgid "Your agent subscriptions and keys"
 msgstr "Langganan dan kunci agen Anda"

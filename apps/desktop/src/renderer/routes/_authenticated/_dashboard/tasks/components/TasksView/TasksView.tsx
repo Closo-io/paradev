@@ -410,7 +410,10 @@ export function TasksView({
 					/>
 				)}
 				{showOpenProject && (
-					<OpenProjectTasksContent search={deferredSearchQuery} />
+					<OpenProjectTasksContent
+						search={deferredSearchQuery}
+						viewMode={viewMode}
+					/>
 				)}
 				{showIssues && (
 					<GitHubIssuesContent

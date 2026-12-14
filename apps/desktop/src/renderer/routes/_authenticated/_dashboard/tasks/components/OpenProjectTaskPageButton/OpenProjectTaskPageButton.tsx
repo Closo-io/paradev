@@ -108,7 +108,7 @@ export function OpenProjectTaskPageButton({
 						disabled={!selectedProject || creatingWithAgent}
 						onClick={() => {
 							setOpen(false);
-							handleCreateWithAgent();
+							void handleCreateWithAgent();
 						}}
 					>
 						<Trans>Create page workspace</Trans>
