@@ -19,6 +19,7 @@ function saved(overrides: Partial<SavedSession> = {}): SavedSession {
 		updatedAt: 1000,
 		closedAt: null,
 		closedByUser: false,
+		lastReadAt: null,
 		parentSessionId: null,
 		relationType: "root",
 		sessionKind: "dialog",

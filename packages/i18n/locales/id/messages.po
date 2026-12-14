@@ -902,6 +902,9 @@ msgstr "{companyName} menemukan worktree T3 Code Anda dan mengimpornya di tempat
 msgid "{companyName} makes {productName}."
 msgstr "{productName} dikembangkan oleh {companyName}"
 
+msgid "{completed} completed"
+msgstr "{completed} selesai"
+
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "{completed} dari {0} check selesai"
@@ -2879,6 +2882,9 @@ msgstr "Sepanjang waktu"
 
 msgid "All updates"
 msgstr "Semua pembaruan"
+
+msgid "All versions / Release notes"
+msgstr "Semua versi / Catatan rilis"
 
 msgid "All workspaces"
 msgstr "Semua workspace"
@@ -8384,6 +8390,12 @@ msgstr "Unduh lagi"
 msgid "Download app"
 msgstr "Unduh aplikasi"
 
+msgid "Download client"
+msgstr "Unduh klien"
+
+msgid "Download desktop client"
+msgstr "Unduh klien desktop"
+
 msgid "Download didn't start?"
 msgstr "Unduhan tidak dimulai?"
 
@@ -12896,6 +12908,12 @@ msgstr "Workspace cloud yang tidak terikat mesin, siap dalam hitungan detik dan 
 
 msgid "macOS"
 msgstr "macOS"
+
+msgid "macOS (Apple Silicon)"
+msgstr "macOS (Apple Silicon)"
+
+msgid "macOS (Intel)"
+msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -25288,6 +25306,9 @@ msgstr "Jendela"
 msgctxt "context window size"
 msgid "Window"
 msgstr "Ukuran"
+
+msgid "Windows (x64)"
+msgstr "Windows (x64)"
 
 msgid "With action"
 msgstr "Dengan aksi"

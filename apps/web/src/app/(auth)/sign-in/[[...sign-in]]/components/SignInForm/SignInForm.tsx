@@ -15,6 +15,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FaGithub } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
+import { DownloadClientMenu } from "@/components/DownloadClientMenu";
 import { env } from "@/env";
 import { resolveCallbackUrl } from "../../../../utils/resolveCallbackUrl";
 
@@ -378,6 +379,9 @@ export function SignInForm({
 						</Trans>
 					</p>
 				)}
+			</div>
+			<div className="flex justify-center pt-2">
+				<DownloadClientMenu variant="footer" />
 			</div>
 		</div>
 	);

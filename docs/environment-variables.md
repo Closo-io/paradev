@@ -138,6 +138,23 @@ When an organization has no `organization_profiles` row yet and its slug is not
 validates and returns this seed instead of `null`. Leave it unset unless a
 deployment needs a custom default white-label profile.
 
+### Closo defaults (`CLOSO_ARTIFACT_DOMAIN`, `CLOSO_OPENPROJECT_*`)
+
+- `CLOSO_ARTIFACT_DOMAIN` (default `artifacts.closo.io`) sets the default
+  `artifactDomain` of the built-in Closo profile. `organization.seedDefaults`
+  also fills an existing Closo profile whose `artifact_domain` is still `NULL`,
+  without touching a custom domain.
+- When `CLOSO_OPENPROJECT_BASE_URL` (e.g. `https://op.closo.io`) and
+  `CLOSO_OPENPROJECT_API_TOKEN` are set (and `SECRETS_ENCRYPTION_KEY` is
+  configured), `organization.seedDefaults` creates the
+  `organization_openproject_configs` row for the `closo` organization with
+  `authType: "api_key"` and PR title template `{task}: {description} ({env})`.
+  An existing row is never overwritten.
+- `NEXT_PUBLIC_DESKTOP_RELEASES_URL` / `PARADEV_DESKTOP_RELEASES_URL`
+  (default `https://github.com/Closo-io/paradev/releases/latest`) point the web
+  "Download client" menu at the release feed; `.../download/Paradev-arm64.dmg`,
+  `Paradev-x64.dmg`, and `Paradev-x64.exe` are derived from it.
+
 ## Browser OAuth origin
 
 `BROWSER_API_URL` is an optional server setting in API, auth, and tRPC. It falls

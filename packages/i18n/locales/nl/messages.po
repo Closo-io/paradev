@@ -902,6 +902,9 @@ msgstr "{companyName} vindt je T3 Code-worktrees en importeert ze ter plekke, in
 msgid "{companyName} makes {productName}."
 msgstr "{productName} wordt gemaakt door {companyName}"
 
+msgid "{completed} completed"
+msgstr "{completed} voltooid"
+
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "{completed} van {0} checks afgerond"
@@ -2879,6 +2882,9 @@ msgstr "Aller tijden"
 
 msgid "All updates"
 msgstr "Alle updates"
+
+msgid "All versions / Release notes"
+msgstr "Alle versies / Release-opmerkingen"
 
 msgid "All workspaces"
 msgstr "Alle werkruimtes"
@@ -8384,6 +8390,12 @@ msgstr "Opnieuw downloaden"
 msgid "Download app"
 msgstr "App downloaden"
 
+msgid "Download client"
+msgstr "Client downloaden"
+
+msgid "Download desktop client"
+msgstr "Desktopclient downloaden"
+
 msgid "Download didn't start?"
 msgstr "Download niet gestart?"
 
@@ -12896,6 +12908,12 @@ msgstr "Machine-onafhankelijke cloudwerkruimtes die in seconden opstarten en met
 
 msgid "macOS"
 msgstr "macOS"
+
+msgid "macOS (Apple Silicon)"
+msgstr "macOS (Apple Silicon)"
+
+msgid "macOS (Intel)"
+msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -25288,6 +25306,9 @@ msgstr "Venster"
 msgctxt "context window size"
 msgid "Window"
 msgstr "Grootte"
+
+msgid "Windows (x64)"
+msgstr "Windows (x64)"
 
 msgid "With action"
 msgstr "Met actie"

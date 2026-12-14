@@ -15,6 +15,7 @@ export function mergeOrgActivity(
 	summary: OrgActivityBadge | undefined,
 	liveRows: readonly LiveWorkspaceRow[],
 	localSummary?: OrgActivityBadge | null,
+	options?: { excludeSessionId?: string | null },
 ): OrgActivityBadge {
 	const local = computeOrgActivityBadge(
 		liveRows.map((row) => ({
@@ -29,6 +30,11 @@ export function mergeOrgActivity(
 			hasUnread: row.hasUnread ?? row.agentStatus === "failed",
 		})),
 	);
+	const excludeId = options?.excludeSessionId ?? null;
+	const excludedCompleted =
+		excludeId !== null &&
+		(localSummary?.firstCompletedSessionId === excludeId ||
+			summary?.firstCompletedSessionId === excludeId);
 	return {
 		running: Math.max(
 			summary?.running ?? 0,
@@ -47,6 +53,24 @@ export function mergeOrgActivity(
 			localSummary?.firstAttentionSessionId ??
 			local.firstAttentionSessionId ??
 			summary?.firstAttentionSessionId ??
+			null,
+		completed: Math.max(
+			0,
+			Math.max(
+				summary?.completed ?? 0,
+				local.completed ?? 0,
+				localSummary?.completed ?? 0,
+			) - (excludedCompleted ? 1 : 0),
+		),
+		firstCompletedSessionId:
+			(localSummary?.firstCompletedSessionId &&
+			localSummary.firstCompletedSessionId !== excludeId
+				? localSummary.firstCompletedSessionId
+				: null) ??
+			(summary?.firstCompletedSessionId &&
+			summary.firstCompletedSessionId !== excludeId
+				? summary.firstCompletedSessionId
+				: null) ??
 			null,
 	};
 }

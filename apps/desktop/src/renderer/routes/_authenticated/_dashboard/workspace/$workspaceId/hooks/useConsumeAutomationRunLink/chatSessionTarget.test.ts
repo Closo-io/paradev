@@ -18,6 +18,7 @@ const session: NonNullable<SessionResult["session"]> = {
 	updatedAt: 1,
 	closedAt: null,
 	closedByUser: false,
+	lastReadAt: null,
 	parentSessionId: null,
 	relationType: "root",
 	sessionKind: "dialog",

@@ -31,6 +31,11 @@ export const createHostServiceCoordinatorRouter = () => {
 			return coordinator.getConnections();
 		}),
 
+		activitySummaries: publicProcedure.query(() => {
+			const coordinator = getHostServiceCoordinator();
+			return coordinator.getOrgActivitySummaries();
+		}),
+
 		getProcessStatus: publicProcedure.input(orgInput).query(({ input }) => {
 			const coordinator = getHostServiceCoordinator();
 			return { status: coordinator.getProcessStatus(input.organizationId) };

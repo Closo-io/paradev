@@ -902,6 +902,9 @@ msgstr "{companyName} findet deine T3-Code-Worktrees und importiert sie an Ort u
 msgid "{companyName} makes {productName}."
 msgstr "{productName} wird von {companyName} entwickelt."
 
+msgid "{completed} completed"
+msgstr "{completed} abgeschlossen"
+
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "{completed} von {0} Prüfungen abgeschlossen"
@@ -2879,6 +2882,9 @@ msgstr "Gesamt"
 
 msgid "All updates"
 msgstr "Alle Updates"
+
+msgid "All versions / Release notes"
+msgstr "Alle Versionen / Versionshinweise"
 
 msgid "All workspaces"
 msgstr "Alle Arbeitsbereiche"
@@ -8384,6 +8390,12 @@ msgstr "Erneut herunterladen"
 msgid "Download app"
 msgstr "App herunterladen"
 
+msgid "Download client"
+msgstr "Client herunterladen"
+
+msgid "Download desktop client"
+msgstr "Desktop-Client herunterladen"
+
 msgid "Download didn't start?"
 msgstr "Download nicht gestartet?"
 
@@ -12896,6 +12908,12 @@ msgstr "Maschinenunabhängige Cloud-Arbeitsbereiche, die in Sekunden hochfahren 
 
 msgid "macOS"
 msgstr "macOS"
+
+msgid "macOS (Apple Silicon)"
+msgstr "macOS (Apple Silicon)"
+
+msgid "macOS (Intel)"
+msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -25288,6 +25306,9 @@ msgstr "Fenster"
 msgctxt "context window size"
 msgid "Window"
 msgstr "Größe"
+
+msgid "Windows (x64)"
+msgstr "Windows (x64)"
 
 msgid "With action"
 msgstr "Mit Aktion"

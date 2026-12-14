@@ -153,6 +153,7 @@ export function createAgentSessionClient(
 					updatedAt: head.updatedAt ?? now(),
 					closedAt: null,
 					closedByUser: false,
+					lastReadAt: null,
 					parentSessionId: null,
 					relationType: "root",
 					sessionKind: "dialog",

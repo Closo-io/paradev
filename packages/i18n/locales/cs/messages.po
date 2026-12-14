@@ -902,6 +902,9 @@ msgstr "{companyName} najde vaše worktree z T3 Code a naimportuje je na místě
 msgid "{companyName} makes {productName}."
 msgstr "{productName} vyvíjí společnost {companyName}"
 
+msgid "{completed} completed"
+msgstr "{completed} dokončeno"
+
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "Dokončeno {completed} z {0} kontrol"
@@ -2879,6 +2882,9 @@ msgstr "Celkově"
 
 msgid "All updates"
 msgstr "Všechny novinky"
+
+msgid "All versions / Release notes"
+msgstr "Všechny verze / Poznámky k vydání"
 
 msgid "All workspaces"
 msgstr "Všechny pracovní prostory"
@@ -8384,6 +8390,12 @@ msgstr "Stáhnout znovu"
 msgid "Download app"
 msgstr "Stáhnout aplikaci"
 
+msgid "Download client"
+msgstr "Stáhnout klienta"
+
+msgid "Download desktop client"
+msgstr "Stáhnout desktopového klienta"
+
 msgid "Download didn't start?"
 msgstr "Stahování nezačalo?"
 
@@ -12896,6 +12908,12 @@ msgstr "Cloudové pracovní prostory nevázané na počítač, které naběhnou 
 
 msgid "macOS"
 msgstr "macOS"
+
+msgid "macOS (Apple Silicon)"
+msgstr "macOS (Apple Silicon)"
+
+msgid "macOS (Intel)"
+msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -25288,6 +25306,9 @@ msgstr "Okno"
 msgctxt "context window size"
 msgid "Window"
 msgstr "Velikost"
+
+msgid "Windows (x64)"
+msgstr "Windows (x64)"
 
 msgid "With action"
 msgstr "S akcí"

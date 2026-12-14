@@ -27,7 +27,15 @@ export function seedProfileForOrganization(
 	organizationSlug: string | undefined,
 	rawSeedJson: string | undefined = env.ORGANIZATION_PROFILE_SEED_JSON,
 ): OrganizationProfileData | null {
-	if (organizationSlug === "closo") return CLOSO_DEFAULT_PROFILE;
+	if (organizationSlug === "closo") {
+		return {
+			...CLOSO_DEFAULT_PROFILE,
+			artifactDomain:
+				env.CLOSO_ARTIFACT_DOMAIN?.trim() ||
+				CLOSO_DEFAULT_PROFILE.artifactDomain ||
+				"artifacts.closo.io",
+		};
+	}
 	if (organizationSlug === "allpaypayz") return APPZ_DEFAULT_PROFILE;
 	if (organizationSlug === "ai-integra") return INTEGRA_DEFAULT_PROFILE;
 	if (!rawSeedJson) return null;

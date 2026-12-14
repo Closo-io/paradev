@@ -5,7 +5,11 @@ import { open } from "@superset/shared/secret-box";
 import { stub } from "../../../test/stub";
 import type { OpenProjectClient } from "./client";
 import { draftOpenProjectComment } from "./draft";
-import { createOpenProjectRouter, openProjectTokenAad } from "./open-project";
+import {
+	createOpenProjectRouter,
+	openProjectTokenAad,
+	provisionClosoOpenProjectConfig,
+} from "./open-project";
 
 const ORG = "11111111-0000-4000-8000-000000000000";
 
@@ -47,6 +51,9 @@ stub(db, {
 					return [stored];
 				},
 			}),
+			onConflictDoNothing: async () => {
+				stored = stored ?? values;
+			},
 		}),
 	}),
 });
@@ -74,6 +81,33 @@ beforeEach(() => {
 	process.env.SECRETS_ENCRYPTION_KEY = Buffer.alloc(32, 7).toString("base64");
 	role = "member";
 	stored = undefined;
+});
+
+describe("provisionClosoOpenProjectConfig", () => {
+	test("provisions a sealed api_key config once and never overwrites an existing row", async () => {
+		expect(await provisionClosoOpenProjectConfig(ORG)).toBe(false);
+		expect(
+			await provisionClosoOpenProjectConfig(ORG, "user-1", {
+				baseUrl: "https://op.closo.io/",
+				apiToken: "env-op-token",
+			}),
+		).toBe(true);
+		expect(stored?.baseUrl).toBe("https://op.closo.io");
+		expect(stored?.authType).toBe("api_key");
+		expect(stored?.prTitleTemplate).toBe("{task}: {description} ({env})");
+		expect(
+			open(String(stored?.encryptedApiToken), openProjectTokenAad(ORG)),
+		).toBe("env-op-token");
+
+		const sealed = stored?.encryptedApiToken;
+		expect(
+			await provisionClosoOpenProjectConfig(ORG, undefined, {
+				baseUrl: "https://op.closo.io",
+				apiToken: "rotated-token",
+			}),
+		).toBe(false);
+		expect(stored?.encryptedApiToken).toBe(sealed);
+	});
 });
 
 describe("openProject router", () => {

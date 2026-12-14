@@ -10,12 +10,12 @@ import {
 	DropdownMenuTrigger,
 } from "@superset/ui/dropdown-menu";
 import { toast } from "@superset/ui/sonner";
-import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef } from "react";
 import {
 	LuBuilding2,
 	LuCheck,
+	LuCheckCheck,
 	LuChevronDown,
 	LuCircleHelp,
 	LuPlay,
@@ -23,7 +23,8 @@ import {
 } from "react-icons/lu";
 import { useZoomFactor } from "renderer/hooks/useZoomFactor";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
-import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+import { electronTrpc } from "renderer/lib/electron-trpc";
+import { useActiveWorkspaceChatSessionId } from "renderer/routes/_authenticated/_dashboard/hooks/useActiveWorkspaceChatSessionId";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
@@ -34,9 +35,9 @@ export function CompanySwitcher() {
 	const { t } = useLingui();
 	const navigate = useNavigate();
 	const { activeOrganizationId, switchOrganization } = useCollections();
-	const { activeOrganizationId: hostOrgId, activeHostUrl } =
-		useLocalHostService();
+	const { activeOrganizationId: hostOrgId } = useLocalHostService();
 	const { workspaces } = useHostWorkspaces();
+	const activeChatIds = useActiveWorkspaceChatSessionId();
 	const utils = cloudTrpc.useUtils();
 	const activeOrgId = activeOrganizationId ?? hostOrgId;
 	const organizations = cloudTrpc.organization.list.useQuery(undefined, {
@@ -46,18 +47,11 @@ export function CompanySwitcher() {
 		refetchInterval: 10_000,
 		placeholderData: (previousData) => previousData,
 	});
-	const localActivity = useQuery({
-		queryKey: ["host-activity-summary", activeHostUrl],
-		queryFn: () => {
-			if (!activeHostUrl) throw new Error("No active host");
-			return getHostServiceClientByUrl(
-				activeHostUrl,
-			).sessions.activitySummary.query();
-		},
-		enabled: Boolean(activeHostUrl && activeOrgId),
-		refetchInterval: 5_000,
-		placeholderData: (previousData) => previousData,
-	});
+	const localActivity =
+		electronTrpc.hostServiceCoordinator.activitySummaries.useQuery(undefined, {
+			refetchInterval: 8_000,
+			placeholderData: (previousData) => previousData,
+		});
 	const seedDefaults = cloudTrpc.organization.seedDefaults.useMutation({
 		onSuccess: async () => {
 			await Promise.all([
@@ -101,7 +95,11 @@ export function CompanySwitcher() {
 			result[org.id] = mergeOrgActivity(
 				summary,
 				live,
-				org.id === activeOrgId ? localActivity.data : undefined,
+				localActivity.data?.[org.id],
+				{
+					excludeSessionId:
+						activeOrgId === org.id ? activeChatIds.sessionId : null,
+				},
 			);
 		}
 		return result;
@@ -111,6 +109,7 @@ export function CompanySwitcher() {
 		workspaces,
 		activeOrgId,
 		localActivity.data,
+		activeChatIds.sessionId,
 	]);
 
 	const orgs = organizations.data ?? [];
@@ -134,15 +133,15 @@ export function CompanySwitcher() {
 
 	const openWithSwitch = async (
 		orgId: string,
-		attentionSessionId: string | null,
+		targetSessionId: string | null,
 	) => {
 		if (orgId !== activeOrganizationId) {
 			void switchOrganization(orgId);
 		}
-		if (attentionSessionId) {
+		if (targetSessionId) {
 			navigate({
 				to: "/chats/$chatId",
-				params: { chatId: attentionSessionId },
+				params: { chatId: targetSessionId },
 			}).catch(() => navigate({ to: "/chats" }));
 		} else if (orgId !== activeOrganizationId) {
 			navigate({ to: "/workspaces" });
@@ -168,7 +167,9 @@ export function CompanySwitcher() {
 							onClick={() =>
 								void openWithSwitch(
 									org.id,
-									badge?.firstAttentionSessionId ?? null,
+									badge?.firstAttentionSessionId ??
+										badge?.firstCompletedSessionId ??
+										null,
 								)
 							}
 						/>
@@ -180,14 +181,14 @@ export function CompanySwitcher() {
 					<Button
 						variant="ghost"
 						size="sm"
-						className="h-8 gap-1.5 px-2 text-xs font-medium text-foreground"
+						className="h-8 w-32 shrink-0 justify-between gap-1.5 px-2 text-xs font-medium text-foreground"
 						aria-label={t({ message: "Switch company" })}
 					>
-						<LuBuilding2 className="size-3.5 text-muted-foreground" />
-						<span className="max-w-32 truncate">
+						<LuBuilding2 className="size-3.5 shrink-0 text-muted-foreground" />
+						<span className="min-w-0 flex-1 truncate text-left">
 							{activeOrg?.name ?? t({ message: "Company" })}
 						</span>
-						<LuChevronDown className="size-3 text-muted-foreground" />
+						<LuChevronDown className="size-3 shrink-0 text-muted-foreground" />
 					</Button>
 				</DropdownMenuTrigger>
 				<DropdownMenuContent align="end" className="w-64">
@@ -196,6 +197,7 @@ export function CompanySwitcher() {
 					</DropdownMenuLabel>
 					{orgs.map((org) => {
 						const badge = badges[org.id];
+						const completed = badge?.completed ?? 0;
 						return (
 							<DropdownMenuItem
 								key={org.id}
@@ -203,7 +205,9 @@ export function CompanySwitcher() {
 								onSelect={() =>
 									void openWithSwitch(
 										org.id,
-										badge?.firstAttentionSessionId ?? null,
+										badge?.firstAttentionSessionId ??
+											badge?.firstCompletedSessionId ??
+											null,
 									)
 								}
 							>
@@ -227,6 +231,15 @@ export function CompanySwitcher() {
 									>
 										<LuCircleHelp className="size-2.5" />
 										{badge.needsInput}
+									</span>
+								)}
+								{completed > 0 && (
+									<span
+										className="flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600 tabular-nums dark:text-emerald-400"
+										title={t({ message: `${completed} completed` })}
+									>
+										<LuCheckCheck className="size-2.5" />
+										{completed}
 									</span>
 								)}
 								{org.id === activeOrganizationId && (

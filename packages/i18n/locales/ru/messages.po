@@ -902,6 +902,9 @@ msgstr "{companyName} находит ваши worktree из T3 Code и импо�
 msgid "{companyName} makes {productName}."
 msgstr "{productName} разрабатывает компания {companyName}"
 
+msgid "{completed} completed"
+msgstr "Завершено: {completed}"
+
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "{completed} из {0} проверок завершено"
@@ -2879,6 +2882,9 @@ msgstr "За всё время"
 
 msgid "All updates"
 msgstr "Все обновления"
+
+msgid "All versions / Release notes"
+msgstr "Все версии / Примечания к релизам"
 
 msgid "All workspaces"
 msgstr "Все рабочие области"
@@ -8384,6 +8390,12 @@ msgstr "Скачать снова"
 msgid "Download app"
 msgstr "Скачать приложение"
 
+msgid "Download client"
+msgstr "Скачать клиент"
+
+msgid "Download desktop client"
+msgstr "Скачать десктопный клиент"
+
 msgid "Download didn't start?"
 msgstr "Загрузка не началась?"
 
@@ -12896,6 +12908,12 @@ msgstr "Облачные рабочие области, не привязанн�
 
 msgid "macOS"
 msgstr "macOS"
+
+msgid "macOS (Apple Silicon)"
+msgstr "macOS (Apple Silicon)"
+
+msgid "macOS (Intel)"
+msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -25288,6 +25306,9 @@ msgstr "Окно"
 msgctxt "context window size"
 msgid "Window"
 msgstr "Размер"
+
+msgid "Windows (x64)"
+msgstr "Windows (x64)"
 
 msgid "With action"
 msgstr "С действием"

@@ -2,11 +2,12 @@ import { presetForAcpHarness } from "@superset/chat/core";
 import { cursorSchema } from "@superset/chat/protocol";
 import {
 	canonicalizeSessionFamilies,
+	chatJournal,
 	chatSessionsLocal,
 } from "@superset/chat-runtime";
 import { computeOrgActivityBadge } from "@superset/shared/company-workspaces";
 import { TRPCError } from "@trpc/server";
-import { ne } from "drizzle-orm";
+import { and, eq, inArray, like, ne } from "drizzle-orm";
 import { z } from "zod";
 import { resolveHostAgentConfig } from "../../../terminal-agents/agent-config";
 import { protectedProcedure, queryProcedure, router } from "../../index";
@@ -63,6 +64,30 @@ export const sessionsRouter = router({
 		const active = [...byProject.values()].flatMap(
 			(group) => canonicalizeSessionFamilies(group).rows,
 		);
+		const unreadCandidates = active.filter(
+			(row) =>
+				!row.closedByUser &&
+				row.status === "idle" &&
+				row.updatedAt > (row.lastReadAt ?? 0),
+		);
+		const repliedSessionIds = new Set<string>();
+		if (unreadCandidates.length > 0) {
+			const journalRows = chat.db
+				.select({ sessionId: chatJournal.sessionId })
+				.from(chatJournal)
+				.where(
+					and(
+						inArray(
+							chatJournal.sessionId,
+							unreadCandidates.map((row) => row.sessionId),
+						),
+						like(chatJournal.eventJson, '%"agent_message"%'),
+					),
+				)
+				.groupBy(chatJournal.sessionId)
+				.all();
+			for (const row of journalRows) repliedSessionIds.add(row.sessionId);
+		}
 		return computeOrgActivityBadge(
 			active.map((row) => ({
 				sessionId: row.sessionId,
@@ -73,9 +98,25 @@ export const sessionsRouter = router({
 							? "closed"
 							: row.status,
 				sessionKind: row.sessionKind,
+				unreadCompleted: repliedSessionIds.has(row.sessionId),
 			})),
 		);
 	}),
+	markRead: protectedProcedure
+		.input(sessionInput)
+		.mutation(({ ctx, input }) => {
+			const { chat } = requireChatSession(
+				ctx,
+				input.workspaceId,
+				input.sessionId,
+			);
+			chat.db
+				.update(chatSessionsLocal)
+				.set({ lastReadAt: Date.now() })
+				.where(eq(chatSessionsLocal.sessionId, input.sessionId))
+				.run();
+			return { ok: true };
+		}),
 	resumeClosedMidTurn: protectedProcedure.mutation(async ({ ctx }) => ({
 		resumed: (await ctx.runtime.closedMidTurn?.resume()) ?? 0,
 	})),

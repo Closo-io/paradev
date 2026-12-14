@@ -78,6 +78,7 @@ const chatSession = (
 	updatedAt: Date.now() - 60_000,
 	closedAt: 0,
 	closedByUser: false,
+	lastReadAt: null,
 	live: true,
 	...overrides,
 });

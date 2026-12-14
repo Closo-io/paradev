@@ -896,6 +896,9 @@ msgstr "{companyName} знаходить ваші worktree з T3 Code та ім�
 msgid "{companyName} makes {productName}."
 msgstr "{productName} розробляє компанія {companyName}."
 
+msgid "{completed} completed"
+msgstr "Завершено: {completed}"
+
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "Завершено {completed} з {0} перевірок"
@@ -2873,6 +2876,9 @@ msgstr "За весь час"
 
 msgid "All updates"
 msgstr "Усі оновлення"
+
+msgid "All versions / Release notes"
+msgstr "Усі версії / Примітки до релізів"
 
 msgid "All workspaces"
 msgstr "Усі робочі простори"
@@ -8378,6 +8384,12 @@ msgstr "Завантажити ще раз"
 msgid "Download app"
 msgstr "Завантажити застосунок"
 
+msgid "Download client"
+msgstr "Завантажити клієнт"
+
+msgid "Download desktop client"
+msgstr "Завантажити десктопний клієнт"
+
 msgid "Download didn't start?"
 msgstr "Завантаження не почалося?"
 
@@ -12890,6 +12902,12 @@ msgstr "Хмарні робочі простори без прив'язки до
 
 msgid "macOS"
 msgstr "macOS"
+
+msgid "macOS (Apple Silicon)"
+msgstr "macOS (Apple Silicon)"
+
+msgid "macOS (Intel)"
+msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -25282,6 +25300,9 @@ msgstr "Вікно"
 msgctxt "context window size"
 msgid "Window"
 msgstr "Вікно контексту"
+
+msgid "Windows (x64)"
+msgstr "Windows (x64)"
 
 msgid "With action"
 msgstr "З дією"

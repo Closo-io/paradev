@@ -6,10 +6,11 @@ import {
 	type OpenProjectPrPolicy,
 	organizationOpenProjectConfigUpdateSchema,
 } from "@superset/shared/open-project";
-import { open, seal } from "@superset/shared/secret-box";
+import { open, seal, secretsKeyConfigured } from "@superset/shared/secret-box";
 import { TRPCError, type TRPCRouterRecord } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
+import { env } from "../../env";
 import { userError } from "../../i18n-error";
 import { createTRPCRouter, personProcedure } from "../../trpc";
 import { verifyOrgAdmin } from "../integration/utils";
@@ -22,6 +23,42 @@ import { draftOpenProjectComment } from "./draft";
 
 export function openProjectTokenAad(organizationId: string): string {
 	return `organization-openproject:${organizationId}`;
+}
+
+export async function provisionClosoOpenProjectConfig(
+	organizationId: string,
+	updatedByUserId?: string,
+	settings: {
+		baseUrl?: string | undefined;
+		apiToken?: string | undefined;
+	} = {},
+): Promise<boolean> {
+	const baseUrl = (settings.baseUrl ?? env.CLOSO_OPENPROJECT_BASE_URL)
+		?.trim()
+		.replace(/\/+$/, "");
+	const apiToken = (
+		settings.apiToken ?? env.CLOSO_OPENPROJECT_API_TOKEN
+	)?.trim();
+	if (!baseUrl || !apiToken || !secretsKeyConfigured()) return false;
+	const existing = await db.query.organizationOpenProjectConfigs.findFirst({
+		where: eq(organizationOpenProjectConfigs.organizationId, organizationId),
+		columns: { organizationId: true },
+	});
+	if (existing) return false;
+	await db
+		.insert(organizationOpenProjectConfigs)
+		.values({
+			organizationId,
+			baseUrl,
+			encryptedApiToken: seal(apiToken, openProjectTokenAad(organizationId)),
+			authType: "api_key",
+			prTitleTemplate: "{task}: {description} ({env})",
+			...(updatedByUserId ? { updatedByUserId } : {}),
+		})
+		.onConflictDoNothing({
+			target: organizationOpenProjectConfigs.organizationId,
+		});
+	return true;
 }
 
 const EMPTY_POLICY: OpenProjectPrPolicy = {

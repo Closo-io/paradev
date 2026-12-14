@@ -281,6 +281,32 @@ export function AcpChatPane({
 		launching: launching && !launchExpired,
 	});
 	const queryClient = useQueryClient();
+	const electronUtils = electronTrpc.useUtils();
+	useEffect(() => {
+		if (!isActive || !sessionId) return;
+		const markRead = () => {
+			void getHostServiceClientByUrl(hostUrl)
+				.sessions.markRead.mutate({ workspaceId, sessionId })
+				.then(() => {
+					if (isLocalHost) {
+						void electronUtils.hostServiceCoordinator.activitySummaries.invalidate();
+					}
+				})
+				.catch((error: unknown) => {
+					if (
+						!(
+							error instanceof TRPCClientError &&
+							/No procedure/.test(error.message)
+						)
+					) {
+						console.warn("[acp-chat] could not mark chat as read", error);
+					}
+				});
+		};
+		markRead();
+		window.addEventListener("focus", markRead);
+		return () => window.removeEventListener("focus", markRead);
+	}, [electronUtils, hostUrl, isActive, isLocalHost, sessionId, workspaceId]);
 	const checkSession = useCallback(() => {
 		void queryClient.invalidateQueries({
 			queryKey: ["acp-chat-session", sessionId],
