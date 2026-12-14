@@ -24,7 +24,7 @@ export function PagesListPaneTitle({
 				<TooltipTrigger asChild>
 					<button
 						type="button"
-						aria-label={t({ message: "Back to pages" })}
+						aria-label={t({ message: "Back to artifacts" })}
 						onClick={onBack}
 						className="shrink-0 rounded p-1 text-muted-foreground/60 transition-colors hover:text-muted-foreground"
 					>
@@ -32,7 +32,7 @@ export function PagesListPaneTitle({
 					</button>
 				</TooltipTrigger>
 				<TooltipContent side="bottom">
-					<Trans>Back to pages</Trans>
+					<Trans>Back to artifacts</Trans>
 				</TooltipContent>
 			</Tooltip>
 			<PagePaneTitle

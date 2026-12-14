@@ -8,6 +8,10 @@ import { Tabs, TabsList, TabsTrigger } from "@superset/ui/tabs";
 import { keepPreviousData } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { LuSearch } from "react-icons/lu";
+import {
+	AgentSelect,
+	type AgentSelectAgent,
+} from "renderer/components/AgentSelect";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { FeatureHeader } from "renderer/routes/_authenticated/_dashboard/components/FeatureHeader";
 import { LoadMoreSentinel } from "renderer/routes/_authenticated/_dashboard/components/LoadMoreSentinel";
@@ -53,6 +57,10 @@ export interface PagesListProps {
 	onTogglePin: (pageId: string) => void;
 	workspaceNames: Map<string, string>;
 	workspaceProjects: Map<string, PageProject>;
+	agentChoices?: AgentSelectAgent[];
+	selectedAgentId?: string | null;
+	onSelectedAgentChange?: (agentId: string) => void;
+	selectedAgentSupportsChat?: boolean;
 	creatingWithAgent: boolean;
 	onCreateWithAgent: () => void;
 	searchDebounceMs?: number;
@@ -78,6 +86,10 @@ export function PagesList({
 	onTogglePin,
 	workspaceNames,
 	workspaceProjects,
+	agentChoices,
+	selectedAgentId,
+	onSelectedAgentChange,
+	selectedAgentSupportsChat,
 	creatingWithAgent,
 	onCreateWithAgent,
 	searchDebounceMs,
@@ -240,8 +252,8 @@ export function PagesList({
 			await setPageArchived({ id: pageId, archived: next });
 			toast.success(
 				next
-					? t({ message: "Page archived" })
-					: t({ message: "Page unarchived" }),
+					? t({ message: "Artifact archived" })
+					: t({ message: "Artifact unarchived" }),
 			);
 		},
 		[setPageArchived, t],
@@ -250,7 +262,7 @@ export function PagesList({
 	const handleDuplicate = useCallback(
 		async (pageId: string, title: string) => {
 			await duplicatePage({ id: pageId, title });
-			toast.success(t({ message: "Page duplicated" }));
+			toast.success(t({ message: "Artifact duplicated" }));
 		},
 		[duplicatePage, t],
 	);
@@ -355,10 +367,36 @@ export function PagesList({
 		<div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
 			<div className="mx-auto flex min-h-full w-full max-w-5xl flex-col px-8 pt-4 pb-12">
 				<FeatureHeader
-					title={<Trans>Pages</Trans>}
+					title={<Trans>Artifacts</Trans>}
 					docsUrl={`${COMPANY.DOCS_URL}/pages`}
 					onCreate={onCreateWithAgent}
 					isCreating={creatingWithAgent}
+					createDescription={
+						<Trans>
+							Your agent builds an HTML artifact and publishes it to your
+							organization's domain (e.g. artifacts.closo.io) for the team to
+							view and comment on.
+						</Trans>
+					}
+					agentPicker={
+						agentChoices && onSelectedAgentChange ? (
+							<div className="flex items-center gap-1.5">
+								<AgentSelect<string>
+									agents={agentChoices}
+									value={selectedAgentId ?? undefined}
+									placeholder={t({ message: "Select agent" })}
+									onValueChange={onSelectedAgentChange}
+									disabled={creatingWithAgent || agentChoices.length === 0}
+									triggerClassName="h-8 w-44 text-xs"
+								/>
+								{selectedAgentId && selectedAgentSupportsChat === false && (
+									<span className="rounded border border-border/60 px-1.5 py-0.5 text-[10px] text-muted-foreground">
+										<Trans>Terminal</Trans>
+									</span>
+								)}
+							</div>
+						) : undefined
+					}
 				/>
 
 				<div className="mt-6 flex flex-wrap items-center justify-between gap-2">
@@ -423,7 +461,7 @@ export function PagesList({
 								value={searchInput}
 								onChange={(event) => handleSearchChange(event.target.value)}
 								placeholder={t({
-									message: "Search pages",
+									message: "Search artifacts",
 								})}
 								className="h-8 pl-7 text-sm"
 							/>
@@ -453,10 +491,11 @@ export function PagesList({
 						open={deleteOpen}
 						onOpenChange={setDeleteOpen}
 						title={deleteTarget.title}
+						itemLabel="artifact"
 						versionCount={deleteTarget.latestVersion ?? 1}
 						onConfirm={async () => {
 							await deletePage({ id: deleteTarget.id });
-							toast.success(t({ message: "Page deleted" }));
+							toast.success(t({ message: "Artifact deleted" }));
 						}}
 						onCloseAutoFocus={(event) => {
 							event.preventDefault();

@@ -3471,14 +3471,35 @@ msgstr "Articoli e copertura stampa su {productName}, il workspace open source p
 msgid "Artifact"
 msgstr "Artifact"
 
+msgid "Artifact archived"
+msgstr "Artefatto archiviato"
+
+msgid "Artifact deleted"
+msgstr "Artefatto eliminato"
+
 msgid "Artifact domain"
 msgstr "Dominio artefatti"
 
 msgid "Artifact domain saved"
 msgstr "Dominio artefatti salvato"
 
+msgid "Artifact duplicated"
+msgstr "Artefatto duplicato"
+
 msgid "Artifact hosting and OpenProject task tracker for this organization."
 msgstr "Hosting di artefatti e tracciamento attività OpenProject per questa organizzazione."
+
+msgid "Artifact unarchived"
+msgstr "Artefatto ripristinato"
+
+msgid "Artifacts"
+msgstr "Artefatti"
+
+msgid "Artifacts could not be loaded"
+msgstr "Impossibile caricare gli artefatti"
+
+msgid "Artifacts you archive are kept here."
+msgstr "Gli artefatti che archivi vengono conservati qui."
 
 msgid "As last reported. The host must be online to update."
 msgstr "Ultimo valore riportato. L'host deve essere online per aggiornarsi."
@@ -3856,6 +3877,9 @@ msgstr "Torna a Chi siamo"
 msgid "Back to agents"
 msgstr "Torna agli agenti"
 
+msgid "Back to artifacts"
+msgstr "Torna agli artefatti"
+
 msgid "Back to automations"
 msgstr "Torna alle automazioni"
 
@@ -3885,9 +3909,6 @@ msgstr "Torna alla chat principale"
 
 msgid "Back to OpenProject"
 msgstr "Torna a OpenProject"
-
-msgid "Back to pages"
-msgstr "Torna alle pagine"
 
 msgid "Back to the leaderboard"
 msgstr "Torna alla classifica"
@@ -6380,8 +6401,8 @@ msgstr "Impossibile rispondere all'agente"
 msgid "Could not apply session fixes"
 msgstr "Impossibile applicare le correzioni alle sessioni"
 
-msgid "Could not archive this page"
-msgstr "Impossibile archiviare questa pagina"
+msgid "Could not archive this artifact"
+msgstr "Impossibile archiviare questo artefatto"
 
 msgid "Could not attach files"
 msgstr "Impossibile allegare i file"
@@ -6446,6 +6467,9 @@ msgstr "Impossibile eliminare l'account"
 msgid "Could not delete file"
 msgstr "Impossibile eliminare il file"
 
+msgid "Could not delete this artifact"
+msgstr "Impossibile eliminare questo artefatto"
+
 msgid "Could not delete this page"
 msgstr "Impossibile eliminare questa pagina"
 
@@ -6457,6 +6481,9 @@ msgstr "Impossibile scaricare {names}."
 
 msgid "Could not download the template. Check your internet connection and try again."
 msgstr "Impossibile scaricare il modello. Controlla la connessione a internet e riprova."
+
+msgid "Could not duplicate this artifact"
+msgstr "Impossibile duplicare questo artefatto"
 
 msgid "Could not duplicate this page"
 msgstr "Impossibile duplicare questa pagina"
@@ -6696,8 +6723,8 @@ msgstr "Impossibile sincronizzare"
 msgid "Could not take a screenshot"
 msgstr "Impossibile fare uno screenshot"
 
-msgid "Could not unarchive this page"
-msgstr "Impossibile annullare l’archiviazione di questa pagina"
+msgid "Could not unarchive this artifact"
+msgstr "Impossibile ripristinare questo artefatto"
 
 msgid "Could not undo"
 msgstr "Impossibile annullare"
@@ -7796,6 +7823,9 @@ msgstr "Elimina comunque"
 
 msgid "Delete anyway will skip the teardown script entirely."
 msgstr "\"Elimina comunque\" salterà completamente lo script di teardown."
+
+msgid "Delete artifact"
+msgstr "Elimina artefatto"
 
 #. placeholder {0}: index + 1
 msgid "Delete command {0}"
@@ -13953,6 +13983,9 @@ msgstr "Nuove sessioni degli agenti"
 msgid "New agent sessions start in chat instead of the terminal. You can switch any session from its menu."
 msgstr "Le nuove sessioni degli agenti si avviano nella chat invece che nel terminale. Puoi spostare qualsiasi sessione dal suo menu."
 
+msgid "New artifact"
+msgstr "Nuovo artefatto"
+
 msgid "New automation"
 msgstr "Nuova automazione"
 
@@ -14223,14 +14256,20 @@ msgstr "Ancora nessun agente."
 msgid "No API keys yet."
 msgstr "Ancora nessuna chiave API."
 
+msgid "No archived artifacts"
+msgstr "Nessun artefatto archiviato"
+
 msgid "No archived automations"
 msgstr "Nessuna automazione archiviata"
 
-msgid "No archived pages"
-msgstr "Nessuna pagina archiviata"
-
 msgid "No archived workspaces"
 msgstr "Nessun workspace archiviato"
+
+msgid "No artifacts match"
+msgstr "Nessun artefatto corrispondente"
+
+msgid "No artifacts yet"
+msgstr "Nessun artefatto ancora"
 
 msgid "No assignee"
 msgstr "Nessun assegnatario"
@@ -14513,6 +14552,9 @@ msgstr "Nessuna corrispondenza"
 msgid "No matches"
 msgstr "Nessuna corrispondenza"
 
+msgid "No matching artifacts"
+msgstr "Nessun artefatto trovato"
+
 msgid "No matching issues"
 msgstr "Nessuna issue corrispondente"
 
@@ -14527,9 +14569,6 @@ msgstr "Nessun modello corrispondente"
 
 msgid "No matching org members."
 msgstr "Nessun membro dell'organizzazione corrispondente."
-
-msgid "No matching pages"
-msgstr "Nessuna pagina corrispondente"
 
 msgid "No matching pull requests"
 msgstr "Nessuna pull request corrispondente"
@@ -14599,9 +14638,6 @@ msgstr "Nessun altro dispositivo è configurato per questo account."
 
 msgid "No own accounts"
 msgstr "Nessun account proprio"
-
-msgid "No pages match"
-msgstr "Nessuna pagina corrisponde"
 
 msgid "No pages match this filter"
 msgstr "Nessuna pagina corrisponde a questo filtro"
@@ -16364,20 +16400,11 @@ msgstr "Pagina"
 msgid "Page actions"
 msgstr "Azioni della pagina"
 
-msgid "Page archived"
-msgstr "Pagina archiviata"
-
 msgid "Page by you"
 msgstr "Pagina creata da te"
 
 msgid "Page content is not available"
 msgstr "Il contenuto della pagina non è disponibile"
-
-msgid "Page deleted"
-msgstr "Pagina eliminata"
-
-msgid "Page duplicated"
-msgstr "Pagina duplicata"
 
 msgid "Page has no versions"
 msgstr "La pagina non ha versioni"
@@ -16400,9 +16427,6 @@ msgstr "Il limite di frequenza per le segnalazioni di pagina non è configurato"
 msgid "Page title"
 msgstr "Titolo della pagina"
 
-msgid "Page unarchived"
-msgstr "Archiviazione della pagina annullata"
-
 msgid "Pages"
 msgstr "Pagine"
 
@@ -16417,9 +16441,6 @@ msgstr "Pagine che salvano le risposte"
 
 msgid "Pages this agent is watching for comments"
 msgstr "Pagine che questo agente osserva per i commenti"
-
-msgid "Pages you archive are kept here."
-msgstr "Le pagine che archivi vengono conservate qui."
 
 msgid "pagination"
 msgstr "impaginazione"
@@ -19847,6 +19868,9 @@ msgstr "Cerca e scrivi nei canali"
 msgid "Search and write pages"
 msgstr "Cerca e scrivi pagine"
 
+msgid "Search artifacts"
+msgstr "Cerca artefatti"
+
 msgid "Search authors…"
 msgstr "Cerca autori…"
 
@@ -22719,6 +22743,9 @@ msgstr "L'agente che segue la pagina legge ogni commento. Aggiorna la pagina e r
 
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "L'app è alla {appVersion} ma è collegata a un servizio host avviato da qualcos'altro, probabilmente una CLI più vecchia o un'altra build di Paradev. Il riavvio lo sostituisce con la copia di questa app."
+
+msgid "The artifact and its content are removed. Anyone with the link loses access."
+msgstr "L'artefatto e il suo contenuto vengono rimossi. Chiunque abbia il link perde l'accesso."
 
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "L'automazione e la sua cronologia delle esecuzioni vengono rimosse. L'operazione non può essere annullata."
@@ -26142,20 +26169,23 @@ msgstr "Il tuo account è gestito dalla tua organizzazione. Contatta l'amministr
 msgid "Your account is not a member of the organization this link is for."
 msgstr "Il tuo account non è membro dell’organizzazione di questo link."
 
+msgid "Your agent builds an HTML artifact and publishes it to your organization's domain (e.g. artifacts.closo.io) for the team to view and comment on."
+msgstr "Il tuo agente crea un artefatto HTML e lo pubblica sul dominio della tua organizzazione (ad es. artifacts.closo.io) affinché il team possa visualizzarlo e commentarlo."
+
 msgid "Your agent can open any page and work through it with superset browser commands. It uses the pane you are watching, so you see every step."
 msgstr "Il tuo agente può aprire qualsiasi pagina e percorrerla con i comandi superset browser. Usa il riquadro che stai guardando, quindi vedi ogni passaggio."
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "Il tuo agente pubblica design e report che il team può rivedere. Quando qualcuno commenta, l'agente inizia a lavorare sul feedback."
 
-msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
-msgstr "Il tuo agente pubblica design e report su {artifactDomain}, dove il tuo team può aprirli e lasciare commenti fissati."
-
-msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
-msgstr "Il tuo agente pubblica design e report sul dominio delle pagine della tua organizzazione, dove il tuo team può aprirli e lasciare commenti fissati."
-
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "Il tuo agente pubblica design e report. Il team commenta e l'agente si mette al lavoro."
+
+msgid "Your agent publishes HTML artifacts to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "Il tuo agente pubblica artefatti HTML su {artifactDomain}, dove il tuo team può aprirli e lasciare commenti fissati."
+
+msgid "Your agent publishes HTML artifacts to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "Il tuo agente pubblica artefatti HTML sul dominio delle pagine della tua organizzazione, dove il tuo team può aprirli e lasciare commenti fissati."
 
 msgid "Your agent subscriptions and keys"
 msgstr "I tuoi abbonamenti e chiavi degli agenti"

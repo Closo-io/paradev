@@ -3471,14 +3471,35 @@ msgstr "關於 {productName} 的文章與新聞報導：這個開源工作區可
 msgid "Artifact"
 msgstr "Artifact"
 
+msgid "Artifact archived"
+msgstr "成品已封存"
+
+msgid "Artifact deleted"
+msgstr "成品已刪除"
+
 msgid "Artifact domain"
 msgstr "工件網域"
 
 msgid "Artifact domain saved"
 msgstr "工件網域已儲存"
 
+msgid "Artifact duplicated"
+msgstr "成品已複製"
+
 msgid "Artifact hosting and OpenProject task tracker for this organization."
 msgstr "此組織的成品託管與 OpenProject 任務追蹤。"
+
+msgid "Artifact unarchived"
+msgstr "成品已取消封存"
+
+msgid "Artifacts"
+msgstr "成品"
+
+msgid "Artifacts could not be loaded"
+msgstr "無法載入成品"
+
+msgid "Artifacts you archive are kept here."
+msgstr "你封存的成品會保留在這裡。"
 
 msgid "As last reported. The host must be online to update."
 msgstr "上次回報的版本。主機必須在線上才能更新。"
@@ -3856,6 +3877,9 @@ msgstr "返回關於頁"
 msgid "Back to agents"
 msgstr "返回代理程式清單"
 
+msgid "Back to artifacts"
+msgstr "返回成品"
+
 msgid "Back to automations"
 msgstr "返回自動化"
 
@@ -3885,9 +3909,6 @@ msgstr "返回主聊天"
 
 msgid "Back to OpenProject"
 msgstr "返回 OpenProject"
-
-msgid "Back to pages"
-msgstr "返回頁面"
 
 msgid "Back to the leaderboard"
 msgstr "返回排行榜"
@@ -6380,8 +6401,8 @@ msgstr "無法回覆代理程式"
 msgid "Could not apply session fixes"
 msgstr "無法套用工作階段修復"
 
-msgid "Could not archive this page"
-msgstr "無法封存此頁面"
+msgid "Could not archive this artifact"
+msgstr "無法封存此成品"
 
 msgid "Could not attach files"
 msgstr "無法新增附件"
@@ -6446,6 +6467,9 @@ msgstr "無法刪除帳戶"
 msgid "Could not delete file"
 msgstr "無法刪除檔案"
 
+msgid "Could not delete this artifact"
+msgstr "無法刪除此成品"
+
 msgid "Could not delete this page"
 msgstr "無法刪除這個頁面"
 
@@ -6457,6 +6481,9 @@ msgstr "無法下載 {names}。"
 
 msgid "Could not download the template. Check your internet connection and try again."
 msgstr "無法下載範本。請檢查網路連線後再試一次。"
+
+msgid "Could not duplicate this artifact"
+msgstr "無法複製此成品"
 
 msgid "Could not duplicate this page"
 msgstr "無法複製此頁面"
@@ -6696,8 +6723,8 @@ msgstr "無法同步"
 msgid "Could not take a screenshot"
 msgstr "無法截圖"
 
-msgid "Could not unarchive this page"
-msgstr "無法取消封存此頁面"
+msgid "Could not unarchive this artifact"
+msgstr "無法取消封存此成品"
 
 msgid "Could not undo"
 msgstr "無法撤銷"
@@ -7796,6 +7823,9 @@ msgstr "仍然刪除"
 
 msgid "Delete anyway will skip the teardown script entirely."
 msgstr "「仍然刪除」將完全跳過清理指令碼。"
+
+msgid "Delete artifact"
+msgstr "刪除成品"
 
 #. placeholder {0}: index + 1
 msgid "Delete command {0}"
@@ -13953,6 +13983,9 @@ msgstr "新的代理程式工作階段"
 msgid "New agent sessions start in chat instead of the terminal. You can switch any session from its menu."
 msgstr "新的代理程式會話會在聊天中啟動，而不是在終端中。你可以從會話選單切換任何會話。"
 
+msgid "New artifact"
+msgstr "新建成品"
+
 msgid "New automation"
 msgstr "新建自動化"
 
@@ -14223,14 +14256,20 @@ msgstr "暫無代理程式。"
 msgid "No API keys yet."
 msgstr "暫無API金鑰。"
 
+msgid "No archived artifacts"
+msgstr "沒有已封存的成品"
+
 msgid "No archived automations"
 msgstr "沒有已歸檔的自動化"
 
-msgid "No archived pages"
-msgstr "沒有已封存的頁面"
-
 msgid "No archived workspaces"
 msgstr "沒有已封存的工作區"
+
+msgid "No artifacts match"
+msgstr "沒有符合的成品"
+
+msgid "No artifacts yet"
+msgstr "尚無成品"
 
 msgid "No assignee"
 msgstr "無負責人"
@@ -14513,6 +14552,9 @@ msgstr "無匹配項"
 msgid "No matches"
 msgstr "沒有匹配項"
 
+msgid "No matching artifacts"
+msgstr "沒有符合的成品"
+
 msgid "No matching issues"
 msgstr "沒有符合的議題"
 
@@ -14527,9 +14569,6 @@ msgstr "沒有符合的模型"
 
 msgid "No matching org members."
 msgstr "沒有匹配的組織成員。"
-
-msgid "No matching pages"
-msgstr "沒有符合的頁面"
 
 msgid "No matching pull requests"
 msgstr "沒有符合的拉取請求"
@@ -14599,9 +14638,6 @@ msgstr "此帳戶沒有設定其他裝置。"
 
 msgid "No own accounts"
 msgstr "無自有帳戶"
-
-msgid "No pages match"
-msgstr "沒有匹配的頁面"
 
 msgid "No pages match this filter"
 msgstr "沒有頁面符合此篩選條件"
@@ -16364,20 +16400,11 @@ msgstr "頁面"
 msgid "Page actions"
 msgstr "頁面操作"
 
-msgid "Page archived"
-msgstr "頁面已封存"
-
 msgid "Page by you"
 msgstr "你建立的頁面"
 
 msgid "Page content is not available"
 msgstr "頁面內容不可用"
-
-msgid "Page deleted"
-msgstr "頁面已刪除"
-
-msgid "Page duplicated"
-msgstr "已複製頁面"
 
 msgid "Page has no versions"
 msgstr "頁面沒有任何版本"
@@ -16400,9 +16427,6 @@ msgstr "未設定頁面檢舉的速率限制"
 msgid "Page title"
 msgstr "頁面標題"
 
-msgid "Page unarchived"
-msgstr "頁面已取消封存"
-
 msgid "Pages"
 msgstr "頁面"
 
@@ -16417,9 +16441,6 @@ msgstr "能保存答案的頁面"
 
 msgid "Pages this agent is watching for comments"
 msgstr "此代理程式正在關注這些頁面的評論"
-
-msgid "Pages you archive are kept here."
-msgstr "你封存的頁面會保留在這裡。"
 
 msgid "pagination"
 msgstr "分頁"
@@ -19847,6 +19868,9 @@ msgstr "搜尋並在頻道中發文"
 msgid "Search and write pages"
 msgstr "搜尋和撰寫頁面"
 
+msgid "Search artifacts"
+msgstr "搜尋成品"
+
 msgid "Search authors…"
 msgstr "搜尋作者…"
 
@@ -22719,6 +22743,9 @@ msgstr "關注該頁面的代理程式會讀取每則留言，更新頁面並在
 
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "應用程式版本為 {appVersion}，但連接的是由其他程式（可能是舊版 CLI 或另一個 Paradev 版本）啟動的主機服務。重新啟動會將其替換為此應用程式自帶的副本。"
+
+msgid "The artifact and its content are removed. Anyone with the link loses access."
+msgstr "該成品及其內容將被刪除。任何持有連結的人都將失去存取權限。"
 
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "此自動化及其執行歷史將被刪除。此操作無法復原。"
@@ -26142,20 +26169,23 @@ msgstr "你的帳戶由你所在的組織管理。請聯絡管理員來建立新
 msgid "Your account is not a member of the organization this link is for."
 msgstr "你的帳號不是此連結所屬組織的成員。"
 
+msgid "Your agent builds an HTML artifact and publishes it to your organization's domain (e.g. artifacts.closo.io) for the team to view and comment on."
+msgstr "你的代理程式會產生 HTML 成品並發布到你所在組織的網域（例如 artifacts.closo.io），供團隊檢視和留言。"
+
 msgid "Your agent can open any page and work through it with superset browser commands. It uses the pane you are watching, so you see every step."
 msgstr "你的代理程式可以用 superset browser 指令開啟任何頁面並逐步操作。它使用你正在看的窗格，所以每一步你都看得到。"
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "你的代理程式發布設計和報告，供團隊審閱。有人留言後，代理程式會立即依據回饋開始修改。"
 
-msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
-msgstr "你的代理程式會將設計和報告發布到 {artifactDomain}，你的團隊可以在那裡開啟並留下固定留言。"
-
-msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
-msgstr "你的代理程式會將設計和報告發布到你所在組織的頁面網域，你的團隊可以在那裡開啟並留下固定留言。"
-
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "你的代理程式發布設計和報告。團隊留言，代理程式隨即開始工作。"
+
+msgid "Your agent publishes HTML artifacts to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "你的代理程式會將 HTML 成品發布到 {artifactDomain}，你的團隊可以在那裡開啟並留下固定留言。"
+
+msgid "Your agent publishes HTML artifacts to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "你的代理程式會將 HTML 成品發布到你所在組織的頁面網域，你的團隊可以在那裡開啟並留下固定留言。"
 
 msgid "Your agent subscriptions and keys"
 msgstr "你的代理程式訂閱和金鑰"

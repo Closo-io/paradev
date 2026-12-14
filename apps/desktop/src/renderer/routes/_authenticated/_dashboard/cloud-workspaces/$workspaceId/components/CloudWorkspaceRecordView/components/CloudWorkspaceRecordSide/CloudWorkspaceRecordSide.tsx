@@ -140,7 +140,7 @@ export function CloudWorkspaceRecordSide({
 				</CloudSection>
 			)}
 			{pages.length > 0 && (
-				<CloudSection title={<Trans>Pages</Trans>}>
+				<CloudSection title={<Trans>Artifacts</Trans>}>
 					<div className="grid grid-cols-2 gap-2.5 px-2 pt-1">
 						{pages.map((page) => (
 							<CloudWorkspacePageCard

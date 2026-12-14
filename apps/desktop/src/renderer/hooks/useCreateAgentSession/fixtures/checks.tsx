@@ -4,7 +4,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 const router = await import("@tanstack/react-router");
 
 let machineId: string | null = "host-1";
-let agents = [{ id: "claude" }, { id: "codex" }, { id: "superset" }];
+let agents = [
+	{ id: "claude", presetId: "claude" },
+	{ id: "kimi", presetId: "kimi" },
+	{ id: "codex", presetId: "codex" },
+	{ id: "superset" },
+];
+let chatEnabled = true;
 let storedAgent: string | null = "codex";
 let outcome: Promise<{ ok: boolean }> = Promise.resolve({ ok: true });
 const submit = mock((_args: unknown) => ({
@@ -15,7 +21,7 @@ const navigate = mock(() => Promise.resolve());
 const showError = mock(() => {});
 
 mock.module("renderer/hooks/useAcpChatEnabled", () => ({
-	useResolveAcpChatEnabled: () => async () => false,
+	useResolveAcpChatEnabled: () => async () => chatEnabled,
 }));
 mock.module("renderer/hooks/useAgentChoices", () => ({
 	useAgentChoices: () => ({ agents }),
@@ -47,7 +53,13 @@ function Probe() {
 
 beforeEach(() => {
 	machineId = "host-1";
-	agents = [{ id: "claude" }, { id: "codex" }, { id: "superset" }];
+	agents = [
+		{ id: "claude", presetId: "claude" },
+		{ id: "kimi", presetId: "kimi" },
+		{ id: "codex", presetId: "codex" },
+		{ id: "superset" },
+	];
+	chatEnabled = true;
 	storedAgent = "codex";
 	outcome = Promise.resolve({ ok: true });
 	Object.defineProperty(window, "localStorage", {
@@ -76,13 +88,27 @@ describe("useCreateAgentSession", () => {
 			params: { workspaceId: "session-1" },
 		});
 	});
-	test("falls back to a terminal agent when the remembered choice cannot run the CLI", async () => {
+	test("falls back to a non-Claude chat-capable agent when the remembered choice is invalid", async () => {
 		storedAgent = "superset";
 		await session.createSession("Coordinate agents");
 		expect(submit.mock.calls[0]).toEqual([
 			expect.objectContaining({
 				snapshot: expect.objectContaining({
-					agents: [{ agent: "claude", prompt: "Coordinate agents" }],
+					agents: [{ agent: "kimi", prompt: "Coordinate agents" }],
+				}),
+			}),
+		]);
+	});
+
+	test("opens Kimi in chat when preferChat is set", async () => {
+		storedAgent = "kimi";
+		await session.createSession("Publish a page", { preferChat: true });
+		expect(submit.mock.calls[0]).toEqual([
+			expect.objectContaining({
+				snapshot: expect.objectContaining({
+					agents: [
+						{ agent: "kimi", prompt: "Publish a page", surface: "chat" },
+					],
 				}),
 			}),
 		]);
@@ -92,7 +118,7 @@ describe("useCreateAgentSession", () => {
 		renderToStaticMarkup(<Probe />);
 		expect(await session.createSession("test")).toBe(false);
 		machineId = "host-1";
-		agents = [{ id: "superset" }];
+		agents = [{ id: "superset", presetId: undefined }];
 		renderToStaticMarkup(<Probe />);
 		expect(await session.createSession("test")).toBe(false);
 		expect(submit).not.toHaveBeenCalled();

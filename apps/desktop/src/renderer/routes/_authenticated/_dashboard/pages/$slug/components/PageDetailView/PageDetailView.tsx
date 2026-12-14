@@ -51,7 +51,7 @@ export function PageDetailView({
 			variant="ghost"
 			size="icon-sm"
 			aria-label={t({
-				message: "Back to pages",
+				message: "Back to artifacts",
 			})}
 			onClick={goBack}
 			className="size-7 shrink-0 text-muted-foreground"

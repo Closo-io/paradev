@@ -14,7 +14,7 @@ export function NewTabPagesSection({ pages, onOpen }: NewTabPagesSectionProps) {
 	if (pages.length === 0) return null;
 
 	return (
-		<CloudSection title={<Trans>Pages</Trans>}>
+		<CloudSection title={<Trans>Artifacts</Trans>}>
 			<div className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-2 px-1">
 				{pages.map((page) => (
 					<PagesListCard

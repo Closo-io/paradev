@@ -891,7 +891,7 @@ export function usePaneRegistry({
 					getIcon: () => <FileText className="size-3.5" />,
 					getTitle: (pane) => {
 						const { page } = pane.data as PagesListPaneData;
-						return page ? pagePaneLabel(page) : t({ message: "Pages" });
+						return page ? pagePaneLabel(page) : t({ message: "Artifacts" });
 					},
 					renderTitle: (ctx: RendererContext<PaneViewerData>) => {
 						const { page } = ctx.pane.data as PagesListPaneData;

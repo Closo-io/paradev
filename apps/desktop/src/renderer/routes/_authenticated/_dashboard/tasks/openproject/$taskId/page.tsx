@@ -143,8 +143,8 @@ function OpenProjectTaskDetailPage() {
 	};
 
 	return (
-		<div className="flex min-h-0 flex-1">
-			<div className="@container flex min-h-0 min-w-0 flex-1 flex-col">
+		<div className="@container flex min-h-0 flex-1">
+			<div className="flex min-h-0 min-w-0 flex-1 flex-col">
 				{header}
 				<ScrollArea className="min-h-0 flex-1">
 					<div className="max-w-4xl space-y-8 px-4 py-5 @md:px-6 @md:py-6">

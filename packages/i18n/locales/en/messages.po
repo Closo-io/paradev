@@ -3471,14 +3471,35 @@ msgstr "Articles and news coverage about {productName}, the open-source workspac
 msgid "Artifact"
 msgstr "Artifact"
 
+msgid "Artifact archived"
+msgstr "Artifact archived"
+
+msgid "Artifact deleted"
+msgstr "Artifact deleted"
+
 msgid "Artifact domain"
 msgstr "Artifact domain"
 
 msgid "Artifact domain saved"
 msgstr "Artifact domain saved"
 
+msgid "Artifact duplicated"
+msgstr "Artifact duplicated"
+
 msgid "Artifact hosting and OpenProject task tracker for this organization."
 msgstr "Artifact hosting and OpenProject task tracker for this organization."
+
+msgid "Artifact unarchived"
+msgstr "Artifact unarchived"
+
+msgid "Artifacts"
+msgstr "Artifacts"
+
+msgid "Artifacts could not be loaded"
+msgstr "Artifacts could not be loaded"
+
+msgid "Artifacts you archive are kept here."
+msgstr "Artifacts you archive are kept here."
 
 msgid "As last reported. The host must be online to update."
 msgstr "As last reported. The host must be online to update."
@@ -3856,6 +3877,9 @@ msgstr "Back to About"
 msgid "Back to agents"
 msgstr "Back to agents"
 
+msgid "Back to artifacts"
+msgstr "Back to artifacts"
+
 msgid "Back to automations"
 msgstr "Back to automations"
 
@@ -3885,9 +3909,6 @@ msgstr "Back to main chat"
 
 msgid "Back to OpenProject"
 msgstr "Back to OpenProject"
-
-msgid "Back to pages"
-msgstr "Back to pages"
 
 msgid "Back to the leaderboard"
 msgstr "Back to the leaderboard"
@@ -6380,8 +6401,8 @@ msgstr "Could not answer the agent"
 msgid "Could not apply session fixes"
 msgstr "Could not apply session fixes"
 
-msgid "Could not archive this page"
-msgstr "Could not archive this page"
+msgid "Could not archive this artifact"
+msgstr "Could not archive this artifact"
 
 msgid "Could not attach files"
 msgstr "Could not attach files"
@@ -6446,6 +6467,9 @@ msgstr "Could not delete account"
 msgid "Could not delete file"
 msgstr "Could not delete file"
 
+msgid "Could not delete this artifact"
+msgstr "Could not delete this artifact"
+
 msgid "Could not delete this page"
 msgstr "Could not delete this page"
 
@@ -6457,6 +6481,9 @@ msgstr "Could not download {names}."
 
 msgid "Could not download the template. Check your internet connection and try again."
 msgstr "Could not download the template. Check your internet connection and try again."
+
+msgid "Could not duplicate this artifact"
+msgstr "Could not duplicate this artifact"
 
 msgid "Could not duplicate this page"
 msgstr "Could not duplicate this page"
@@ -6696,8 +6723,8 @@ msgstr "Could not sync"
 msgid "Could not take a screenshot"
 msgstr "Could not take a screenshot"
 
-msgid "Could not unarchive this page"
-msgstr "Could not unarchive this page"
+msgid "Could not unarchive this artifact"
+msgstr "Could not unarchive this artifact"
 
 msgid "Could not undo"
 msgstr "Could not undo"
@@ -7796,6 +7823,9 @@ msgstr "Delete anyway"
 
 msgid "Delete anyway will skip the teardown script entirely."
 msgstr "Delete anyway will skip the teardown script entirely."
+
+msgid "Delete artifact"
+msgstr "Delete artifact"
 
 #. placeholder {0}: index + 1
 msgid "Delete command {0}"
@@ -13953,6 +13983,9 @@ msgstr "New agent sessions"
 msgid "New agent sessions start in chat instead of the terminal. You can switch any session from its menu."
 msgstr "New agent sessions start in chat instead of the terminal. You can switch any session from its menu."
 
+msgid "New artifact"
+msgstr "New artifact"
+
 msgid "New automation"
 msgstr "New automation"
 
@@ -14223,14 +14256,20 @@ msgstr "No agents yet."
 msgid "No API keys yet."
 msgstr "No API keys yet."
 
+msgid "No archived artifacts"
+msgstr "No archived artifacts"
+
 msgid "No archived automations"
 msgstr "No archived automations"
 
-msgid "No archived pages"
-msgstr "No archived pages"
-
 msgid "No archived workspaces"
 msgstr "No archived workspaces"
+
+msgid "No artifacts match"
+msgstr "No artifacts match"
+
+msgid "No artifacts yet"
+msgstr "No artifacts yet"
 
 msgid "No assignee"
 msgstr "No assignee"
@@ -14513,6 +14552,9 @@ msgstr "No match"
 msgid "No matches"
 msgstr "No matches"
 
+msgid "No matching artifacts"
+msgstr "No matching artifacts"
+
 msgid "No matching issues"
 msgstr "No matching issues"
 
@@ -14527,9 +14569,6 @@ msgstr "No matching models"
 
 msgid "No matching org members."
 msgstr "No matching org members."
-
-msgid "No matching pages"
-msgstr "No matching pages"
 
 msgid "No matching pull requests"
 msgstr "No matching pull requests"
@@ -14599,9 +14638,6 @@ msgstr "No other device is set up for this account."
 
 msgid "No own accounts"
 msgstr "No own accounts"
-
-msgid "No pages match"
-msgstr "No pages match"
 
 msgid "No pages match this filter"
 msgstr "No pages match this filter"
@@ -16364,20 +16400,11 @@ msgstr "Page"
 msgid "Page actions"
 msgstr "Page actions"
 
-msgid "Page archived"
-msgstr "Page archived"
-
 msgid "Page by you"
 msgstr "Page by you"
 
 msgid "Page content is not available"
 msgstr "Page content is not available"
-
-msgid "Page deleted"
-msgstr "Page deleted"
-
-msgid "Page duplicated"
-msgstr "Page duplicated"
 
 msgid "Page has no versions"
 msgstr "Page has no versions"
@@ -16400,9 +16427,6 @@ msgstr "Page report rate limiting is not configured"
 msgid "Page title"
 msgstr "Page title"
 
-msgid "Page unarchived"
-msgstr "Page unarchived"
-
 msgid "Pages"
 msgstr "Pages"
 
@@ -16417,9 +16441,6 @@ msgstr "Pages that save answers"
 
 msgid "Pages this agent is watching for comments"
 msgstr "Pages this agent is watching for comments"
-
-msgid "Pages you archive are kept here."
-msgstr "Pages you archive are kept here."
 
 msgid "pagination"
 msgstr "pagination"
@@ -19847,6 +19868,9 @@ msgstr "Search and post in channels"
 msgid "Search and write pages"
 msgstr "Search and write pages"
 
+msgid "Search artifacts"
+msgstr "Search artifacts"
+
 msgid "Search authors…"
 msgstr "Search authors…"
 
@@ -22719,6 +22743,9 @@ msgstr "The agent watching the page reads each comment. It updates the page and 
 
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
+
+msgid "The artifact and its content are removed. Anyone with the link loses access."
+msgstr "The artifact and its content are removed. Anyone with the link loses access."
 
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "The automation and its run history are removed. This can't be undone."
@@ -26142,20 +26169,23 @@ msgstr "Your account is managed by your organization. Contact your admin to crea
 msgid "Your account is not a member of the organization this link is for."
 msgstr "Your account is not a member of the organization this link is for."
 
+msgid "Your agent builds an HTML artifact and publishes it to your organization's domain (e.g. artifacts.closo.io) for the team to view and comment on."
+msgstr "Your agent builds an HTML artifact and publishes it to your organization's domain (e.g. artifacts.closo.io) for the team to view and comment on."
+
 msgid "Your agent can open any page and work through it with superset browser commands. It uses the pane you are watching, so you see every step."
 msgstr "Your agent can open any page and work through it with superset browser commands. It uses the pane you are watching, so you see every step."
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 
-msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
-msgstr "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
-
-msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
-msgstr "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
-
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "Your agent publishes designs and reports. Your team comments, and it gets to work."
+
+msgid "Your agent publishes HTML artifacts to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "Your agent publishes HTML artifacts to {artifactDomain}, where your team can open them and leave pinned comments."
+
+msgid "Your agent publishes HTML artifacts to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "Your agent publishes HTML artifacts to your organization's pages domain, where your team can open them and leave pinned comments."
 
 msgid "Your agent subscriptions and keys"
 msgstr "Your agent subscriptions and keys"

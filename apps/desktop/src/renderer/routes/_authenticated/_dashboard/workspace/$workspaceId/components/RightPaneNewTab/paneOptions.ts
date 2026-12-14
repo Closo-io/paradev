@@ -47,7 +47,11 @@ const RIGHT_PANE_OPTIONS: RightPaneOption[] = [
 		hotkeyId: "OPEN_DIFF_VIEWER",
 	},
 	{ kind: "files", label: msg({ message: "Files" }), Icon: LuFolderTree },
-	{ kind: "pages-list", label: msg({ message: "Pages" }), Icon: LuFileText },
+	{
+		kind: "pages-list",
+		label: msg({ message: "Artifacts" }),
+		Icon: LuFileText,
+	},
 	{
 		kind: "desktop",
 		label: msg({ message: "Desktop" }),

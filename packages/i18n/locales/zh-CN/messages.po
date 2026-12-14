@@ -3471,14 +3471,35 @@ msgstr "关于 {productName} 的文章与新闻报道：这个开源工作区可
 msgid "Artifact"
 msgstr "Artifact"
 
+msgid "Artifact archived"
+msgstr "工件已归档"
+
+msgid "Artifact deleted"
+msgstr "工件已删除"
+
 msgid "Artifact domain"
 msgstr "工件域名"
 
 msgid "Artifact domain saved"
 msgstr "工件域名已保存"
 
+msgid "Artifact duplicated"
+msgstr "工件已复制"
+
 msgid "Artifact hosting and OpenProject task tracker for this organization."
 msgstr "此组织的工件托管和 OpenProject 任务跟踪。"
+
+msgid "Artifact unarchived"
+msgstr "工件已取消归档"
+
+msgid "Artifacts"
+msgstr "工件"
+
+msgid "Artifacts could not be loaded"
+msgstr "无法加载工件"
+
+msgid "Artifacts you archive are kept here."
+msgstr "你归档的工件会保留在这里。"
 
 msgid "As last reported. The host must be online to update."
 msgstr "上次报告的版本。主机必须在线才能更新。"
@@ -3856,6 +3877,9 @@ msgstr "返回关于页"
 msgid "Back to agents"
 msgstr "返回代理列表"
 
+msgid "Back to artifacts"
+msgstr "返回工件"
+
 msgid "Back to automations"
 msgstr "返回自动化"
 
@@ -3885,9 +3909,6 @@ msgstr "返回主聊天"
 
 msgid "Back to OpenProject"
 msgstr "返回 OpenProject"
-
-msgid "Back to pages"
-msgstr "返回页面"
 
 msgid "Back to the leaderboard"
 msgstr "返回排行榜"
@@ -6380,8 +6401,8 @@ msgstr "无法回复智能体"
 msgid "Could not apply session fixes"
 msgstr "无法应用会话修复"
 
-msgid "Could not archive this page"
-msgstr "无法归档此页面"
+msgid "Could not archive this artifact"
+msgstr "无法归档此工件"
 
 msgid "Could not attach files"
 msgstr "无法添加附件"
@@ -6446,6 +6467,9 @@ msgstr "无法删除账户"
 msgid "Could not delete file"
 msgstr "无法删除文件"
 
+msgid "Could not delete this artifact"
+msgstr "无法删除此工件"
+
 msgid "Could not delete this page"
 msgstr "无法删除这个页面"
 
@@ -6457,6 +6481,9 @@ msgstr "无法下载 {names}。"
 
 msgid "Could not download the template. Check your internet connection and try again."
 msgstr "无法下载模板。请检查网络连接后重试。"
+
+msgid "Could not duplicate this artifact"
+msgstr "无法复制此工件"
 
 msgid "Could not duplicate this page"
 msgstr "无法复制此页面"
@@ -6696,8 +6723,8 @@ msgstr "无法同步"
 msgid "Could not take a screenshot"
 msgstr "无法截图"
 
-msgid "Could not unarchive this page"
-msgstr "无法取消归档此页面"
+msgid "Could not unarchive this artifact"
+msgstr "无法取消归档此工件"
 
 msgid "Could not undo"
 msgstr "无法撤销"
@@ -7796,6 +7823,9 @@ msgstr "仍然删除"
 
 msgid "Delete anyway will skip the teardown script entirely."
 msgstr "「仍然删除」将完全跳过清理脚本。"
+
+msgid "Delete artifact"
+msgstr "删除工件"
 
 #. placeholder {0}: index + 1
 msgid "Delete command {0}"
@@ -13953,6 +13983,9 @@ msgstr "新智能体会话"
 msgid "New agent sessions start in chat instead of the terminal. You can switch any session from its menu."
 msgstr "新的智能体会话将在聊天中启动，而不是在终端中。你可以从会话菜单中切换任意会话。"
 
+msgid "New artifact"
+msgstr "新建工件"
+
 msgid "New automation"
 msgstr "新建自动化"
 
@@ -14223,14 +14256,20 @@ msgstr "暂无智能体。"
 msgid "No API keys yet."
 msgstr "暂无API密钥。"
 
+msgid "No archived artifacts"
+msgstr "没有已归档的工件"
+
 msgid "No archived automations"
 msgstr "没有已归档的自动化"
 
-msgid "No archived pages"
-msgstr "没有已归档的页面"
-
 msgid "No archived workspaces"
 msgstr "没有已归档的工作区"
+
+msgid "No artifacts match"
+msgstr "没有匹配的工件"
+
+msgid "No artifacts yet"
+msgstr "暂无工件"
 
 msgid "No assignee"
 msgstr "无负责人"
@@ -14513,6 +14552,9 @@ msgstr "无匹配项"
 msgid "No matches"
 msgstr "没有匹配项"
 
+msgid "No matching artifacts"
+msgstr "没有匹配的工件"
+
 msgid "No matching issues"
 msgstr "没有匹配的议题"
 
@@ -14527,9 +14569,6 @@ msgstr "没有匹配的模型"
 
 msgid "No matching org members."
 msgstr "没有匹配的组织成员。"
-
-msgid "No matching pages"
-msgstr "没有匹配的页面"
 
 msgid "No matching pull requests"
 msgstr "没有匹配的拉取请求"
@@ -14599,9 +14638,6 @@ msgstr "此账户没有设置其他设备。"
 
 msgid "No own accounts"
 msgstr "无自有账户"
-
-msgid "No pages match"
-msgstr "没有匹配的页面"
 
 msgid "No pages match this filter"
 msgstr "没有页面符合此筛选条件"
@@ -16364,20 +16400,11 @@ msgstr "页面"
 msgid "Page actions"
 msgstr "页面操作"
 
-msgid "Page archived"
-msgstr "页面已归档"
-
 msgid "Page by you"
 msgstr "你创建的页面"
 
 msgid "Page content is not available"
 msgstr "页面内容不可用"
-
-msgid "Page deleted"
-msgstr "页面已删除"
-
-msgid "Page duplicated"
-msgstr "页面已复制"
 
 msgid "Page has no versions"
 msgstr "页面没有任何版本"
@@ -16400,9 +16427,6 @@ msgstr "未配置页面举报的速率限制"
 msgid "Page title"
 msgstr "页面标题"
 
-msgid "Page unarchived"
-msgstr "页面已取消归档"
-
 msgid "Pages"
 msgstr "页面"
 
@@ -16417,9 +16441,6 @@ msgstr "能保存答案的页面"
 
 msgid "Pages this agent is watching for comments"
 msgstr "此智能体正在关注这些页面的评论"
-
-msgid "Pages you archive are kept here."
-msgstr "你归档的页面会保留在这里。"
 
 msgid "pagination"
 msgstr "分页"
@@ -19847,6 +19868,9 @@ msgstr "搜索并在频道中发帖"
 msgid "Search and write pages"
 msgstr "搜索和编写页面"
 
+msgid "Search artifacts"
+msgstr "搜索工件"
+
 msgid "Search authors…"
 msgstr "搜索作者…"
 
@@ -22719,6 +22743,9 @@ msgstr "关注该页面的智能体会读取每条评论，更新页面并在讨
 
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "应用版本为 {appVersion}，但连接的是由其他程序（可能是旧版 CLI 或另一个 Paradev 版本）启动的主机服务。重启会将其替换为此应用自带的副本。"
+
+msgid "The artifact and its content are removed. Anyone with the link loses access."
+msgstr "该工件及其内容将被删除。任何持有链接的人都将失去访问权限。"
 
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "此自动化及其运行历史将被删除。此操作无法撤销。"
@@ -26142,20 +26169,23 @@ msgstr "你的账户由你所在的组织管理。请联系管理员来创建新
 msgid "Your account is not a member of the organization this link is for."
 msgstr "你的账号不是该链接所属组织的成员。"
 
+msgid "Your agent builds an HTML artifact and publishes it to your organization's domain (e.g. artifacts.closo.io) for the team to view and comment on."
+msgstr "你的智能体会生成 HTML 工件并发布到你所在组织的域名（例如 artifacts.closo.io），供团队查看和评论。"
+
 msgid "Your agent can open any page and work through it with superset browser commands. It uses the pane you are watching, so you see every step."
 msgstr "你的智能体可以用 superset browser 命令打开任意页面并逐步操作。它使用你正在看的窗格，所以每一步你都能看到。"
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "你的智能体发布设计和报告，供团队审阅。有人评论后，智能体会立即根据反馈开始修改。"
 
-msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
-msgstr "你的智能体会将设计和报告发布到 {artifactDomain}，你的团队可以在那里打开并留下固定评论。"
-
-msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
-msgstr "你的智能体会将设计和报告发布到你所在组织的页面域名，你的团队可以在那里打开并留下固定评论。"
-
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "你的智能体发布设计和报告。团队发表评论，智能体随即开始工作。"
+
+msgid "Your agent publishes HTML artifacts to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "你的智能体会将 HTML 工件发布到 {artifactDomain}，你的团队可以在那里打开并留下固定评论。"
+
+msgid "Your agent publishes HTML artifacts to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "你的智能体会将 HTML 工件发布到你所在组织的页面域名，你的团队可以在那里打开并留下固定评论。"
 
 msgid "Your agent subscriptions and keys"
 msgstr "你的智能体订阅和密钥"

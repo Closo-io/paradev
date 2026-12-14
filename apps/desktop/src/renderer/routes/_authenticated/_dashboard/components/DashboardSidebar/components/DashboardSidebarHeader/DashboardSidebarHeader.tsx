@@ -276,7 +276,7 @@ export function DashboardSidebarHeader({
 								type="button"
 								onClick={navigation.openPages}
 								aria-label={t({
-									message: "Pages",
+									message: "Artifacts",
 								})}
 								aria-current={navigation.isPagesOpen ? "page" : undefined}
 								className={cn(
@@ -290,7 +290,7 @@ export function DashboardSidebarHeader({
 							</button>
 						</TooltipTrigger>
 						<TooltipContent side="right">
-							<Trans>Pages</Trans>
+							<Trans>Artifacts</Trans>
 						</TooltipContent>
 					</Tooltip>
 
@@ -524,7 +524,7 @@ export function DashboardSidebarHeader({
 				type="button"
 				onClick={navigation.openPages}
 				aria-label={t({
-					message: "Pages",
+					message: "Artifacts",
 				})}
 				aria-current={navigation.isPagesOpen ? "page" : undefined}
 				className={cn(
@@ -539,7 +539,7 @@ export function DashboardSidebarHeader({
 					strokeWidth={1.5}
 				/>
 				<span {...recordingUnmaskProps} className="flex-1 text-left">
-					<Trans>Pages</Trans>
+					<Trans>Artifacts</Trans>
 				</span>
 			</button>
 

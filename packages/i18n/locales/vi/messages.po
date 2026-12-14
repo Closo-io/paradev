@@ -3471,14 +3471,35 @@ msgstr "Các bài viết và tin tức về {productName}, workspace mã nguồn
 msgid "Artifact"
 msgstr "Artifact"
 
+msgid "Artifact archived"
+msgstr "Đã lưu trữ tác phẩm"
+
+msgid "Artifact deleted"
+msgstr "Đã xóa tác phẩm"
+
 msgid "Artifact domain"
 msgstr "Tên miền artifact"
 
 msgid "Artifact domain saved"
 msgstr "Đã lưu tên miền artifact"
 
+msgid "Artifact duplicated"
+msgstr "Đã nhân bản tác phẩm"
+
 msgid "Artifact hosting and OpenProject task tracker for this organization."
 msgstr "Lưu trữ tác phẩm và theo dõi công việc OpenProject cho tổ chức này."
+
+msgid "Artifact unarchived"
+msgstr "Đã bỏ lưu trữ tác phẩm"
+
+msgid "Artifacts"
+msgstr "Tác phẩm"
+
+msgid "Artifacts could not be loaded"
+msgstr "Không thể tải các tác phẩm"
+
+msgid "Artifacts you archive are kept here."
+msgstr "Các tác phẩm bạn lưu trữ được giữ ở đây."
 
 msgid "As last reported. The host must be online to update."
 msgstr "Theo báo cáo gần nhất. Máy chủ phải trực tuyến để cập nhật."
@@ -3856,6 +3877,9 @@ msgstr "Quay lại Giới thiệu"
 msgid "Back to agents"
 msgstr "Quay lại danh sách agent"
 
+msgid "Back to artifacts"
+msgstr "Quay lại tác phẩm"
+
 msgid "Back to automations"
 msgstr "Quay lại tự động hóa"
 
@@ -3885,9 +3909,6 @@ msgstr "Quay lại cuộc trò chuyện chính"
 
 msgid "Back to OpenProject"
 msgstr "Quay lại OpenProject"
-
-msgid "Back to pages"
-msgstr "Quay lại danh sách trang"
 
 msgid "Back to the leaderboard"
 msgstr "Quay lại bảng xếp hạng"
@@ -6380,8 +6401,8 @@ msgstr "Không thể trả lời agent"
 msgid "Could not apply session fixes"
 msgstr "Không thể áp dụng các bản sửa phiên"
 
-msgid "Could not archive this page"
-msgstr "Không thể lưu trữ trang này"
+msgid "Could not archive this artifact"
+msgstr "Không thể lưu trữ tác phẩm này"
 
 msgid "Could not attach files"
 msgstr "Không thể đính kèm tệp"
@@ -6446,6 +6467,9 @@ msgstr "Không thể xóa tài khoản"
 msgid "Could not delete file"
 msgstr "Không thể xóa tệp"
 
+msgid "Could not delete this artifact"
+msgstr "Không thể xóa tác phẩm này"
+
 msgid "Could not delete this page"
 msgstr "Không thể xóa trang này"
 
@@ -6457,6 +6481,9 @@ msgstr "Không thể tải xuống {names}."
 
 msgid "Could not download the template. Check your internet connection and try again."
 msgstr "Không thể tải mẫu xuống. Hãy kiểm tra kết nối internet rồi thử lại."
+
+msgid "Could not duplicate this artifact"
+msgstr "Không thể nhân bản tác phẩm này"
 
 msgid "Could not duplicate this page"
 msgstr "Không thể nhân bản trang này"
@@ -6696,8 +6723,8 @@ msgstr "Không thể đồng bộ"
 msgid "Could not take a screenshot"
 msgstr "Không thể chụp màn hình"
 
-msgid "Could not unarchive this page"
-msgstr "Không thể bỏ lưu trữ trang này"
+msgid "Could not unarchive this artifact"
+msgstr "Không thể bỏ lưu trữ tác phẩm này"
 
 msgid "Could not undo"
 msgstr "Không thể hoàn tác"
@@ -7796,6 +7823,9 @@ msgstr "Vẫn xóa"
 
 msgid "Delete anyway will skip the teardown script entirely."
 msgstr "Vẫn xóa sẽ bỏ qua hoàn toàn script teardown."
+
+msgid "Delete artifact"
+msgstr "Xóa tác phẩm"
 
 #. placeholder {0}: index + 1
 msgid "Delete command {0}"
@@ -13953,6 +13983,9 @@ msgstr "Phiên tác nhân mới"
 msgid "New agent sessions start in chat instead of the terminal. You can switch any session from its menu."
 msgstr "Các phiên agent mới bắt đầu trong chat thay vì terminal. Bạn có thể chuyển bất kỳ phiên nào từ menu của nó."
 
+msgid "New artifact"
+msgstr "Tác phẩm mới"
+
 msgid "New automation"
 msgstr "Tự động hóa mới"
 
@@ -14223,14 +14256,20 @@ msgstr "Chưa có agent nào."
 msgid "No API keys yet."
 msgstr "Chưa có khóa API nào."
 
+msgid "No archived artifacts"
+msgstr "Không có tác phẩm đã lưu trữ"
+
 msgid "No archived automations"
 msgstr "Không có tự động hóa nào đã lưu trữ"
 
-msgid "No archived pages"
-msgstr "Không có trang nào đã lưu trữ"
-
 msgid "No archived workspaces"
 msgstr "Không có workspace nào đã lưu trữ"
+
+msgid "No artifacts match"
+msgstr "Không có tác phẩm phù hợp"
+
+msgid "No artifacts yet"
+msgstr "Chưa có tác phẩm nào"
 
 msgid "No assignee"
 msgstr "Không có người phụ trách"
@@ -14513,6 +14552,9 @@ msgstr "Không khớp"
 msgid "No matches"
 msgstr "Không có kết quả khớp"
 
+msgid "No matching artifacts"
+msgstr "Không có tác phẩm khớp"
+
 msgid "No matching issues"
 msgstr "Không có issue phù hợp"
 
@@ -14527,9 +14569,6 @@ msgstr "Không có mô hình phù hợp"
 
 msgid "No matching org members."
 msgstr "Không có thành viên tổ chức nào khớp."
-
-msgid "No matching pages"
-msgstr "Không có trang phù hợp"
 
 msgid "No matching pull requests"
 msgstr "Không có pull request phù hợp"
@@ -14599,9 +14638,6 @@ msgstr "Tài khoản này chưa thiết lập thiết bị nào khác."
 
 msgid "No own accounts"
 msgstr "Không có tài khoản riêng"
-
-msgid "No pages match"
-msgstr "Không có trang nào khớp"
 
 msgid "No pages match this filter"
 msgstr "Không có trang nào khớp với bộ lọc này"
@@ -16364,20 +16400,11 @@ msgstr "Trang"
 msgid "Page actions"
 msgstr "Thao tác với trang"
 
-msgid "Page archived"
-msgstr "Đã lưu trữ trang"
-
 msgid "Page by you"
 msgstr "Trang do bạn tạo"
 
 msgid "Page content is not available"
 msgstr "Nội dung trang không khả dụng"
-
-msgid "Page deleted"
-msgstr "Đã xóa trang"
-
-msgid "Page duplicated"
-msgstr "Đã nhân bản trang"
 
 msgid "Page has no versions"
 msgstr "Trang không có phiên bản nào"
@@ -16400,9 +16427,6 @@ msgstr "Chưa cấu hình giới hạn tần suất báo cáo trang"
 msgid "Page title"
 msgstr "Tiêu đề trang"
 
-msgid "Page unarchived"
-msgstr "Đã bỏ lưu trữ trang"
-
 msgid "Pages"
 msgstr "Trang"
 
@@ -16417,9 +16441,6 @@ msgstr "Trang có thể lưu câu trả lời"
 
 msgid "Pages this agent is watching for comments"
 msgstr "Các trang agent này đang theo dõi bình luận"
-
-msgid "Pages you archive are kept here."
-msgstr "Các trang bạn lưu trữ được giữ ở đây."
 
 msgid "pagination"
 msgstr "phân trang"
@@ -19847,6 +19868,9 @@ msgstr "Tìm kiếm và đăng trong kênh"
 msgid "Search and write pages"
 msgstr "Tìm kiếm và viết trang"
 
+msgid "Search artifacts"
+msgstr "Tìm tác phẩm"
+
 msgid "Search authors…"
 msgstr "Tìm tác giả…"
 
@@ -22719,6 +22743,9 @@ msgstr "Agent theo dõi trang sẽ đọc từng bình luận. Agent cập nhậ
 
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "Ứng dụng đang ở {appVersion} nhưng kết nối với dịch vụ máy chủ do thứ khác khởi động, có thể là CLI cũ hoặc bản dựng Paradev khác. Khởi động lại sẽ thay thế nó bằng bản của ứng dụng này."
+
+msgid "The artifact and its content are removed. Anyone with the link loses access."
+msgstr "Tác phẩm và nội dung của nó sẽ bị xóa. Bất kỳ ai có liên kết sẽ mất quyền truy cập."
 
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "Tự động hóa và lịch sử chạy của nó sẽ bị xóa. Không thể hoàn tác thao tác này."
@@ -26142,20 +26169,23 @@ msgstr "Tài khoản của bạn do tổ chức quản lý. Hãy liên hệ admi
 msgid "Your account is not a member of the organization this link is for."
 msgstr "Tài khoản của bạn không phải là thành viên của tổ chức mà liên kết này thuộc về."
 
+msgid "Your agent builds an HTML artifact and publishes it to your organization's domain (e.g. artifacts.closo.io) for the team to view and comment on."
+msgstr "Tác tử của bạn tạo một tác phẩm HTML và xuất bản nó lên tên miền của tổ chức bạn (ví dụ: artifacts.closo.io) để đội ngũ xem và bình luận."
+
 msgid "Your agent can open any page and work through it with superset browser commands. It uses the pane you are watching, so you see every step."
 msgstr "Agent của bạn có thể mở bất kỳ trang nào và thao tác trên đó bằng lệnh superset browser. Nó dùng ngăn bạn đang xem, nên bạn thấy từng bước."
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "Agent của bạn xuất bản thiết kế và báo cáo để nhóm xem lại. Khi có người bình luận, agent bắt tay xử lý phản hồi ngay."
 
-msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
-msgstr "Tác tử của bạn xuất bản thiết kế và báo cáo lên {artifactDomain}, nơi đội ngũ có thể mở và để lại bình luận ghim."
-
-msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
-msgstr "Tác tử của bạn xuất bản thiết kế và báo cáo lên tên miền trang của tổ chức bạn, nơi đội ngũ có thể mở và để lại bình luận ghim."
-
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "Agent của bạn xuất bản thiết kế và báo cáo. Nhóm bạn bình luận, và agent bắt tay vào việc."
+
+msgid "Your agent publishes HTML artifacts to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "Tác tử của bạn xuất bản các tác phẩm HTML lên {artifactDomain}, nơi đội ngũ có thể mở và để lại bình luận ghim."
+
+msgid "Your agent publishes HTML artifacts to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "Tác tử của bạn xuất bản các tác phẩm HTML lên tên miền trang của tổ chức bạn, nơi đội ngũ có thể mở và để lại bình luận ghim."
 
 msgid "Your agent subscriptions and keys"
 msgstr "Gói đăng ký và khóa agent của bạn"

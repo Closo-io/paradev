@@ -11,9 +11,9 @@ const LOAD_SKILL =
 const ASK_WHAT_TO_CREATE =
 	"Explain briefly that you will publish a page my teammates can open and comment on, then ask what I want to create and who it is for. Examples include a design doc, report, or proposal. Gather any source material needed.";
 
-const BUILD_AND_PUBLISH = `Before building, run paradev pages --help and paradev auth whoami to check that the CLI supports Pages and is authenticated. Follow the skill's content policy and design guidance. Keep the source inside this workspace and verify it renders correctly.
+const BUILD_AND_PUBLISH = `Inside a Paradev session (chat or terminal) the paradev CLI is already authenticated through the host: do not ask me to run paradev auth login or set PARADEV_API_KEY, and do not block on paradev auth whoami before building. Follow the skill's content policy and design guidance. Keep the source inside this workspace and verify it renders correctly.
 
-Publish with paradev pages publish, following the skill's instructions. Creating an HTML file or opening a local preview does not complete this task. Only report it as published after the command succeeds and returns a page URL. Verify that the publish result reports watching: true for this agent session; if not, explain that comment delivery is not active and what needs fixing.
+Publish directly with paradev pages publish, following the skill's instructions. Creating an HTML file or opening a local preview does not complete this task. Only report it as published after the command succeeds and returns an artifact URL on the organization artifact domain. Verify that the publish result reports watching: true for this agent session; if not, explain that comment delivery is not active and what needs fixing. Use paradev auth whoami only to diagnose an actual CLI error.
 
 Return the published link and explain how teammates can pin comments to the page. When feedback arrives, update the source, republish to the same page, reply with what changed, and resolve only the threads you addressed. If authentication, upload, or watching fails, report the failing command and actual error clearly; do not claim the page or feedback loop is ready.`;
 

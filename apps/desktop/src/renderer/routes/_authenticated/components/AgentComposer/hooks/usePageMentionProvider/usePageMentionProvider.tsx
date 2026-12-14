@@ -43,12 +43,12 @@ export function usePageMentionProvider(): ComposerMentionProvider {
 	return useMemo(
 		() => ({
 			id: "pages",
-			title: t({ message: "Pages" }),
+			title: t({ message: "Artifacts" }),
 			priority: 2,
 			source: {
 				kind: "search",
 				search: searchPages,
-				emptyState: t({ message: "No pages yet" }),
+				emptyState: t({ message: "No artifacts yet" }),
 			},
 		}),
 		[searchPages, t],

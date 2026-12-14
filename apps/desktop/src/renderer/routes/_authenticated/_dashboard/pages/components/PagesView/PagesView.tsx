@@ -31,7 +31,14 @@ export function PagesView(props: PagesViewProps) {
 		() => projects.find((project) => project.id === props.projectId) ?? null,
 		[projects, props.projectId],
 	);
-	const { creatingWithAgent, handleCreateWithAgent } = useCreatePageWithAgent({
+	const {
+		agents,
+		selectedAgentId,
+		setSelectedAgentId,
+		selectedAgentSupportsChat,
+		creatingWithAgent,
+		handleCreateWithAgent,
+	} = useCreatePageWithAgent({
 		projectId: props.projectId,
 		projectName: selectedProject?.name ?? null,
 	});
@@ -53,6 +60,10 @@ export function PagesView(props: PagesViewProps) {
 				onTogglePin={toggleFavorite}
 				workspaceNames={workspaceNames}
 				workspaceProjects={workspaceProjects}
+				agentChoices={agents}
+				selectedAgentId={selectedAgentId}
+				onSelectedAgentChange={setSelectedAgentId}
+				selectedAgentSupportsChat={selectedAgentSupportsChat}
 				creatingWithAgent={creatingWithAgent}
 				onCreateWithAgent={handleCreateWithAgent}
 			/>
