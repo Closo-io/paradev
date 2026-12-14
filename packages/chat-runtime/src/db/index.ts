@@ -2,6 +2,8 @@ export type { ChatDb, ChatDbOptions, OpenChatDb } from "./createChatDb";
 export { createChatDb, DEFAULT_MIGRATIONS_FOLDER } from "./createChatDb";
 export type {
 	ChatSessionRow,
+	CompanyDirectorPlanRow,
+	CompanyDirectorPlanStatus,
 	JournalRow,
 	SessionAutoFixMode,
 	SessionChangeAction,
@@ -20,6 +22,7 @@ export {
 	chatSelections,
 	chatSessionsLocal,
 	chatSyncState,
+	companyDirectorPlans,
 	sessionChangeItems,
 	sessionChangeSets,
 	sessionProjectRules,
