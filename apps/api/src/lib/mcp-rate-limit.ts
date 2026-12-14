@@ -19,14 +19,18 @@ export interface RateLimitState {
 	reset: number;
 }
 
-const redis = new Redis({
-	url: env.KV_REST_API_URL,
-	token: env.KV_REST_API_TOKEN,
-});
+const redis =
+	env.KV_REST_API_URL && env.KV_REST_API_TOKEN
+		? new Redis({
+				url: env.KV_REST_API_URL,
+				token: env.KV_REST_API_TOKEN,
+			})
+		: null;
 
 const limiters = new Map<string, Ratelimit>();
 
-function limiterFor(prefix: string): Ratelimit {
+function limiterFor(prefix: string): Ratelimit | null {
+	if (!redis) return null;
 	let limiter = limiters.get(prefix);
 	if (!limiter) {
 		limiter = new Ratelimit({
@@ -69,7 +73,9 @@ export async function checkRateLimit(
 	prefix = "ratelimit:mcp",
 ): Promise<RateLimitState | undefined> {
 	try {
-		const result = await limiterFor(prefix).limit(await rateLimitKey(req));
+		const limiter = limiterFor(prefix);
+		if (!limiter) return undefined;
+		const result = await limiter.limit(await rateLimitKey(req));
 		return {
 			success: result.success,
 			limit: result.limit,

@@ -21,7 +21,9 @@ import { resend } from "../resend";
 import { cloudHoursPerSeat, type EmailPlan } from "./autumn/plan-family";
 import { seatItem } from "./autumn/subscription-row";
 
-const qstash = new Client({ token: env.QSTASH_TOKEN });
+const qstash = env.QSTASH_TOKEN
+	? new Client({ token: env.QSTASH_TOKEN })
+	: null;
 
 export const NOTIFY_SLACK_URL = `${env.NEXT_PUBLIC_API_URL}/api/integrations/stripe/jobs/notify-slack`;
 
@@ -45,7 +47,7 @@ async function resumeGatedSyncs(organizationId: string): Promise<void> {
 
 	for (const installation of installations) {
 		try {
-			await qstash.publishJSON({
+			await qstash?.publishJSON({
 				url: `${env.NEXT_PUBLIC_API_URL}/api/github/jobs/initial-sync`,
 				body: { installationDbId: installation.id, organizationId },
 				retries: 3,
@@ -114,6 +116,7 @@ export async function notifyPlanUpgraded({
 		});
 		if (!org) return true;
 		const owners = await getOrganizationOwners(subscription.referenceId);
+		if (!resend) return false;
 		const { billingInterval, amount } = seatPrice(stripeSubscription);
 		const { error } = await resend.batch.send(
 			owners.map((owner) => ({
@@ -179,6 +182,7 @@ export async function notifySubscriptionStarted({
 		seatPrice(stripeSubscription);
 	const displayName = plan?.name ?? displayPlanName(planName);
 
+	if (!resend) return;
 	await resend.batch.send(
 		owners.map((owner) => ({
 			from: NOREPLY_FROM,
@@ -198,14 +202,15 @@ export async function notifySubscriptionStarted({
 	);
 
 	try {
-		await qstash.publishJSON({
-			url: NOTIFY_SLACK_URL,
-			body: {
-				eventType: "subscription_started",
-				stripeSubscriptionId: stripeSubscription.id,
-			},
-			retries: 3,
-		});
+		if (qstash)
+			await qstash.publishJSON({
+				url: NOTIFY_SLACK_URL,
+				body: {
+					eventType: "subscription_started",
+					stripeSubscriptionId: stripeSubscription.id,
+				},
+				retries: 3,
+			});
 	} catch (error) {
 		console.error(
 			"[stripe/subscription-complete] Failed to queue Slack notification:",
@@ -274,7 +279,7 @@ export async function notifySubscriptionCanceled({
 		stripeSubscription.canceled_at
 	) {
 		try {
-			await qstash.publishJSON({
+			await qstash?.publishJSON({
 				url: `${env.NEXT_PUBLIC_API_URL}/api/integrations/stripe/jobs/cancellation-feedback`,
 				body: {
 					stripeSubscriptionId: stripeSubscription.id,
@@ -292,6 +297,7 @@ export async function notifySubscriptionCanceled({
 		}
 	}
 
+	if (!resend) return;
 	await resend.batch.send(
 		recipients.map((recipient) => ({
 			from: NOREPLY_FROM,
@@ -310,19 +316,20 @@ export async function notifySubscriptionCanceled({
 	);
 
 	try {
-		await qstash.publishJSON({
-			url: NOTIFY_SLACK_URL,
-			body: {
-				eventType: "subscription_cancelled",
-				stripeSubscriptionId: stripeSubscription.id,
-				cancellationDetails: serializeCancellationDetails(
-					cancellationDetails ?? stripeSubscription.cancellation_details,
-				),
-			},
-			retries: 3,
-			// portal collects the cancellation survey after cancel confirms; give it time
-			delay: 120,
-		});
+		if (qstash)
+			await qstash.publishJSON({
+				url: NOTIFY_SLACK_URL,
+				body: {
+					eventType: "subscription_cancelled",
+					stripeSubscriptionId: stripeSubscription.id,
+					cancellationDetails: serializeCancellationDetails(
+						cancellationDetails ?? stripeSubscription.cancellation_details,
+					),
+				},
+				retries: 3,
+				// portal collects the cancellation survey after cancel confirms; give it time
+				delay: 120,
+			});
 	} catch (error) {
 		console.error(
 			"[stripe/subscription-cancel] Failed to queue Slack notification:",

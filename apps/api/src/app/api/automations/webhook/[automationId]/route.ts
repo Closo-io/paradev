@@ -18,14 +18,17 @@ import { normalizeWebhookDelivery } from "./normalizeWebhookDelivery";
 
 export const dynamic = "force-dynamic";
 
-const rateLimit = new Ratelimit({
-	redis: new Redis({
-		url: env.KV_REST_API_URL,
-		token: env.KV_REST_API_TOKEN,
-	}),
-	limiter: Ratelimit.slidingWindow(300, "1 m"),
-	prefix: "ratelimit:automations:webhook",
-});
+const rateLimit =
+	env.KV_REST_API_URL && env.KV_REST_API_TOKEN
+		? new Ratelimit({
+				redis: new Redis({
+					url: env.KV_REST_API_URL,
+					token: env.KV_REST_API_TOKEN,
+				}),
+				limiter: Ratelimit.slidingWindow(300, "1 m"),
+				prefix: "ratelimit:automations:webhook",
+			})
+		: null;
 
 function parseBody(body: string): Record<string, unknown> | unknown[] {
 	if (body.trim() === "") return {};
@@ -65,9 +68,10 @@ export async function POST(
 
 	// Keyed on the presented token, not the public automation id, so someone
 	// who only knows the URL cannot spend the real producer's budget.
-	const { success: withinLimit } = await rateLimit.limit(
-		createHash("sha256").update(token).digest("hex"),
-	);
+	const withinLimit = rateLimit
+		? (await rateLimit.limit(createHash("sha256").update(token).digest("hex")))
+				.success
+		: true;
 	if (!withinLimit) {
 		return Response.json({ error: "Rate limit exceeded" }, { status: 429 });
 	}

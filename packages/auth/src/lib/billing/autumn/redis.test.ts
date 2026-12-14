@@ -6,10 +6,15 @@ test("a cache read gives up at once on a network error and at its deadline on a 
 		new Error("no network in tests"),
 	);
 	try {
+		const config = {
+			url: "https://example.upstash.io",
+			token: "test-token",
+		};
+		expect(cacheReadRedis(20, { url: "", token: "" })).toBeNull();
 		fetchSpy.mockRejectedValueOnce(new TypeError("fetch failed"));
-		await expect(cacheReadRedis(20).get("billing:org:1")).rejects.toThrow(
-			"fetch failed",
-		);
+		await expect(
+			cacheReadRedis(20, config)?.get("billing:org:1"),
+		).rejects.toThrow("fetch failed");
 		expect(fetchSpy).toHaveBeenCalledTimes(1);
 
 		fetchSpy.mockImplementationOnce(
@@ -20,7 +25,9 @@ test("a cache read gives up at once on a network error and at its deadline on a 
 					);
 				})) as unknown as typeof fetch,
 		);
-		await expect(cacheReadRedis(20).get("billing:org:1")).rejects.toThrow();
+		await expect(
+			cacheReadRedis(20, config)?.get("billing:org:1"),
+		).rejects.toThrow();
 		expect(fetchSpy).toHaveBeenCalledTimes(2);
 	} finally {
 		fetchSpy.mockRestore();

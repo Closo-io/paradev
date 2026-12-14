@@ -4,7 +4,7 @@ import { autumnClient } from "@superset/auth/autumn";
 import * as billing from "@superset/auth/billing";
 import { db } from "@superset/db/client";
 import { cloudWorkspaceBoots, users } from "@superset/db/schema";
-import { AutumnError } from "autumn-js";
+import { type Autumn, AutumnError } from "autumn-js";
 import type { SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
 import { stub } from "../../../test/stub";
@@ -194,11 +194,13 @@ stub(jobs, {
 		queuedSettles.push(job.body.bootId);
 	},
 });
+if (!autumnClient) throw new Error("autumnClient missing in test env");
+
 stub(autumnClient, {
 	check: async (params: unknown) => {
 		autumnCalls.push({ method: "check", params });
 		if (renewalError) throw renewalError;
-		const check = params as Parameters<typeof autumnClient.check>[0];
+		const check = params as Parameters<Autumn["check"]>[0];
 		if (restError && check.requiredBalance === remaining) throw restError;
 		if (usageEvents && check.lock && renewalAllowed) {
 			const event = {
@@ -222,7 +224,7 @@ stub(autumnClient, {
 	track: async (params: unknown, options?: { headers?: unknown }) => {
 		autumnCalls.push({ method: "track", params, headers: options?.headers });
 		if (trackError) throw trackError;
-		const track = params as Parameters<typeof autumnClient.track>[0];
+		const track = params as Parameters<Autumn["track"]>[0];
 		if (usageEvents && track.featureId) {
 			usageEvents.push({
 				featureId: track.featureId,
@@ -238,9 +240,7 @@ stub(autumnClient.balances, {
 		autumnCalls.push({ method: "finalize", params, headers: options?.headers });
 		duringFinalize();
 		if (finalizeError) throw finalizeError;
-		const finalize = params as Parameters<
-			typeof autumnClient.balances.finalize
-		>[0];
+		const finalize = params as Parameters<Autumn["balances"]["finalize"]>[0];
 		const reservation = reservations.get(finalize.lockId);
 		if (usageEvents && reservation) {
 			const finalValue =

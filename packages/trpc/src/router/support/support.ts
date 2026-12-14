@@ -21,7 +21,7 @@ import { env } from "../../env";
 import { posthog } from "../../lib/analytics";
 import { createTRPCRouter, personProcedure, userError } from "../../trpc";
 
-const resend = new Resend(env.RESEND_API_KEY);
+const resend = env.RESEND_API_KEY ? new Resend(env.RESEND_API_KEY) : null;
 const SUPPORT_EMAIL = COMPANY.MAIL_TO.replace(/^mailto:/, "");
 
 const submitFeedbackRateLimit =
@@ -55,19 +55,7 @@ async function assertSubmitPromptRateLimit({
 	userId: string;
 	organizationId: string | null | undefined;
 }) {
-	if (!submitPromptRateLimit) {
-		if (env.NODE_ENV === "production") {
-			throw userError({
-				code: "INTERNAL_SERVER_ERROR",
-				message: "Submit prompt rate limiting is not configured",
-				i18nKey: "serverError.support.submitPromptRateLimitingIsNot",
-			});
-		}
-		console.warn(
-			"[support/submitPrompt] rate limit skipped because KV is not configured",
-		);
-		return;
-	}
+	if (!submitPromptRateLimit) return;
 
 	const { success } = await submitPromptRateLimit.limit(
 		`${organizationId ?? "no-org"}:${userId}`,
@@ -118,18 +106,7 @@ export const supportRouter = createTRPCRouter({
 			const organizationId = ctx.activeOrganizationId ?? null;
 			const user = ctx.session.user;
 
-			if (!submitFeedbackRateLimit) {
-				if (env.NODE_ENV === "production") {
-					throw userError({
-						code: "INTERNAL_SERVER_ERROR",
-						message: "Feedback rate limiting is not configured",
-						i18nKey: "serverError.support.feedbackRateLimitingIsNotConfigured",
-					});
-				}
-				console.warn(
-					"[support/submitFeedback] rate limit skipped because KV is not configured",
-				);
-			} else {
+			if (submitFeedbackRateLimit) {
 				const { success } = await submitFeedbackRateLimit.limit(
 					`${organizationId ?? "no-org"}:${user.id}`,
 				);
@@ -200,6 +177,12 @@ export const supportRouter = createTRPCRouter({
 				os: input.os ? sanitizeEmailBodyLine(input.os) : undefined,
 			};
 
+			if (!resend) {
+				console.warn(
+					"[support/submitFeedback] RESEND_API_KEY is not configured; skipping feedback email",
+				);
+				return;
+			}
 			try {
 				// Resend reports API failures via the resolved `error` field, not by
 				// throwing — without this check a rejected email would "succeed".

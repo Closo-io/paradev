@@ -51,6 +51,7 @@ function lastKnownKey(organizationId: string): string {
 }
 
 async function readShared(key: string): Promise<OrganizationBilling | null> {
+	if (!cacheReads) return null;
 	try {
 		const value = await cacheReads.get<OrganizationBilling>(key);
 		if (!value) return value;
@@ -134,7 +135,7 @@ async function fetchAndStoreBilling(
 		expiresAt: Date.now() + MEMORY_TTL_MS,
 	});
 	await billingRedis
-		.pipeline()
+		?.pipeline()
 		.set(sharedKey(organizationId), value, { ex: SHARED_TTL_SECONDS })
 		.set(lastKnownKey(organizationId), value, { ex: LAST_KNOWN_TTL_SECONDS })
 		.exec()
@@ -212,7 +213,7 @@ export async function invalidateOrganizationBilling(
 ): Promise<void> {
 	memory.delete(organizationId);
 	await billingRedis
-		.del(sharedKey(organizationId), lastKnownKey(organizationId))
+		?.del(sharedKey(organizationId), lastKnownKey(organizationId))
 		.catch((error) =>
 			console.error("[billing/plan-state] cache invalidate failed", error),
 		);

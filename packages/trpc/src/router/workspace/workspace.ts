@@ -11,12 +11,13 @@ import { env } from "../../env";
 import { isMember } from "../../lib/cloud-guards";
 import { personProcedure, userError } from "../../trpc";
 
-const resend = new Resend(env.RESEND_API_KEY);
+const resend = env.RESEND_API_KEY ? new Resend(env.RESEND_API_KEY) : null;
 const ACTIVATION_EVENT_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 
 // Emits `user.activated`, the exit condition of the Resend activation email
 // automation — a user who created a real workspace stops receiving nudges.
 async function exitActivationEmailCampaign(userId: string) {
+	if (!resend) return;
 	const user = await db.query.users.findFirst({
 		columns: { createdAt: true, email: true },
 		where: eq(users.id, userId),

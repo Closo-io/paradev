@@ -38,6 +38,7 @@ import { deletePostHogPerson } from "../posthog-persons";
 const ORGANIZATION_TEARDOWN_BUDGET_MS = 60_000;
 
 async function deleteCustomerIfNeverCharged(customerId: string) {
+	if (!stripeClient) return;
 	for await (const charge of stripeClient.charges.list({
 		customer: customerId,
 		limit: 100,
@@ -103,7 +104,7 @@ export async function purgeAccount(userId: string): Promise<void> {
 				const seatsOwnedByAutumn =
 					billingUsesAutumn &&
 					(await setAutumnSeats(membership.organizationId, remainingSeats));
-				if (!seatsOwnedByAutumn) {
+				if (!seatsOwnedByAutumn && stripeClient) {
 					const stripeSub = await stripeClient.subscriptions.retrieve(
 						subscription.stripeSubscriptionId,
 					);
@@ -138,14 +139,14 @@ export async function purgeAccount(userId: string): Promise<void> {
 		const autumnPlanId = billingUsesAutumn
 			? await paidAutumnPlanId(membership.organizationId).catch(() => null)
 			: null;
-		if (autumnPlanId) {
+		if (autumnPlanId && autumnClient) {
 			await autumnClient.billing.update({
 				customerId: membership.organizationId,
 				planId: autumnPlanId,
 				cancelAction: "cancel_immediately",
 			});
 		}
-		if (organization?.stripeCustomerId) {
+		if (organization?.stripeCustomerId && stripeClient) {
 			const activeSubscriptions = await stripeClient.subscriptions.list({
 				customer: organization.stripeCustomerId,
 				status: "active",

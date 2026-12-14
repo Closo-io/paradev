@@ -19,14 +19,17 @@ import { env } from "@/env";
 
 export const dynamic = "force-dynamic";
 
-const rateLimit = new Ratelimit({
-	redis: new Redis({
-		url: env.KV_REST_API_URL,
-		token: env.KV_REST_API_TOKEN,
-	}),
-	limiter: Ratelimit.slidingWindow(60, "1 m"),
-	prefix: "ratelimit:support:lookup",
-});
+const rateLimit =
+	env.KV_REST_API_URL && env.KV_REST_API_TOKEN
+		? new Ratelimit({
+				redis: new Redis({
+					url: env.KV_REST_API_URL,
+					token: env.KV_REST_API_TOKEN,
+				}),
+				limiter: Ratelimit.slidingWindow(60, "1 m"),
+				prefix: "ratelimit:support:lookup",
+			})
+		: null;
 
 /**
  * Read-only account lookup for the support agent:
@@ -53,9 +56,10 @@ export async function GET(request: Request): Promise<Response> {
 		return Response.json({ error: "Invalid bearer token" }, { status: 401 });
 	}
 
-	const { success: withinLimit } = await rateLimit.limit(
-		createHash("sha256").update(token).digest("hex"),
-	);
+	const withinLimit = rateLimit
+		? (await rateLimit.limit(createHash("sha256").update(token).digest("hex")))
+				.success
+		: true;
 	if (!withinLimit) {
 		return Response.json({ error: "Rate limit exceeded" }, { status: 429 });
 	}

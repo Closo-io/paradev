@@ -1,16 +1,26 @@
 import Stripe from "stripe";
 import { env } from "./env";
 
-export const stripeClient = new Stripe(env.STRIPE_SECRET_KEY);
+export const stripeClient: Stripe | null = env.STRIPE_SECRET_KEY
+	? new Stripe(env.STRIPE_SECRET_KEY)
+	: null;
+
+export function requireStripeClient(): Stripe {
+	if (!stripeClient) {
+		throw new Error("Stripe billing is not configured on this server.");
+	}
+	return stripeClient;
+}
 
 export async function syncCustomerName(customerId: string, name: string) {
+	const stripe = requireStripeClient();
 	const [customer, taxIds] = await Promise.all([
-		stripeClient.customers.retrieve(customerId),
-		stripeClient.customers.listTaxIds(customerId, { limit: 1 }),
+		stripe.customers.retrieve(customerId),
+		stripe.customers.listTaxIds(customerId, { limit: 1 }),
 	]);
 	if (customer.deleted || customer.business_name || taxIds.data.length > 0) {
 		return;
 	}
 
-	await stripeClient.customers.update(customerId, { name });
+	await stripe.customers.update(customerId, { name });
 }

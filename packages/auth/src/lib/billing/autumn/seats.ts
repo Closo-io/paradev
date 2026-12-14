@@ -1,5 +1,5 @@
 import { AutumnError } from "autumn-js";
-import { autumnClient, autumnRest } from "../../../autumn";
+import { autumnRest, requireAutumnClient } from "../../../autumn";
 import { isAwsMarketplaceOrganization } from "../aws-marketplace/organization";
 import { LEGACY_CLIENT_PLAN_IDS } from "../legacy/plan-ids";
 import { alertBilling } from "./alert";
@@ -21,7 +21,7 @@ export async function seatPurchase(planId: string, quantity: number) {
 			yearly: license.price?.interval === "year",
 		};
 	}
-	const plan = await autumnClient.plans.get({ planId });
+	const plan = await requireAutumnClient().plans.get({ planId });
 	return {
 		quantities: {
 			featureQuantities: [{ featureId: SEATS_FEATURE_ID, quantity }],
@@ -76,13 +76,14 @@ async function syncLicenseSeats(
 		planId,
 		licenseQuantities: [{ licensePlanId, quantity }],
 	});
+	const autumn = requireAutumnClient();
 	if (action.kind === "update") {
-		await autumnClient.billing.update({
+		await autumn.billing.update({
 			customerId: organizationId,
 			...seats(action.quantity),
 		});
 	} else if (action.kind === "schedule") {
-		await autumnClient.billing.createSchedule({
+		await autumn.billing.createSchedule({
 			customerId: organizationId,
 			phases: [
 				{ startsAt: "now", plans: [seats(action.now)] },
@@ -108,7 +109,7 @@ async function syncFeatureSeats(
 ): Promise<void> {
 	const billed = customer.balances[SEATS_FEATURE_ID]?.granted;
 	if (billed === members) return;
-	await autumnClient.billing.update({
+	await requireAutumnClient().billing.update({
 		customerId: organizationId,
 		planId,
 		featureQuantities: [{ featureId: SEATS_FEATURE_ID, quantity: members }],

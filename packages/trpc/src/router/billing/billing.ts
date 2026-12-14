@@ -1,4 +1,4 @@
-import { autumnClient, billingUsesAutumn } from "@superset/auth/autumn";
+import { billingUsesAutumn, requireAutumnClient } from "@superset/auth/autumn";
 import {
 	allAutumnPlans,
 	type CloudUsage,
@@ -17,7 +17,7 @@ import {
 	isActiveSubscriptionStatus,
 } from "@superset/shared/billing";
 import { creditQuoteSchema } from "@superset/shared/cloud-usage-api";
-import type { TRPCRouterRecord } from "@trpc/server";
+import { TRPCError, type TRPCRouterRecord } from "@trpc/server";
 import type { ListInvoicesList, ListInvoicesStatus } from "autumn-js";
 import { and, desc, eq, inArray } from "drizzle-orm";
 import type Stripe from "stripe";
@@ -198,7 +198,7 @@ async function autumnInvoices(
 	const invoices: ListInvoicesList[] = [];
 	let startCursor = "";
 	for (let page = 0; page < MAX_INVOICE_PAGES_PER_READ; page++) {
-		const { list, nextCursor } = await autumnClient.invoices.list({
+		const { list, nextCursor } = await requireAutumnClient().invoices.list({
 			customerId,
 			startCursor,
 			limit: 100,
@@ -413,7 +413,7 @@ export const billingRouter = {
 			columns: { stripeCustomerId: true },
 		});
 
-		if (!organization?.stripeCustomerId) {
+		if (!organization?.stripeCustomerId || !stripeClient) {
 			return null;
 		}
 
@@ -434,7 +434,7 @@ export const billingRouter = {
 
 	details: personProcedure.query(async ({ ctx }) => {
 		const stripeCustomerId = await requireOwnerWithCustomer(ctx);
-		if (!stripeCustomerId) return null;
+		if (!stripeCustomerId || !stripeClient) return null;
 
 		const [customer, taxIds] = await Promise.all([
 			stripeClient.customers.retrieve(stripeCustomerId, {
@@ -520,6 +520,12 @@ export const billingRouter = {
 				});
 			}
 
+			if (!stripeClient) {
+				throw new TRPCError({
+					code: "PRECONDITION_FAILED",
+					message: "Stripe billing is not configured on this server.",
+				});
+			}
 			const portalSession = await stripeClient.billingPortal.sessions.create({
 				customer: stripeCustomerId,
 				return_url: `${env.NEXT_PUBLIC_WEB_URL}/settings/billing`,

@@ -1,7 +1,7 @@
 import { Resend } from "resend";
 import { env } from "../env";
 
-const resend = new Resend(env.RESEND_API_KEY);
+const resend = env.RESEND_API_KEY ? new Resend(env.RESEND_API_KEY) : null;
 const EVENT_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 
 // `app.first_opened` lets the Resend activation automation branch
@@ -14,7 +14,8 @@ export async function emitAppFirstOpened(
 	source: string,
 ) {
 	try {
-		if (Date.now() - user.createdAt.getTime() >= EVENT_WINDOW_MS) return;
+		if (!resend || Date.now() - user.createdAt.getTime() >= EVENT_WINDOW_MS)
+			return;
 		const { error } = await resend.events.send({
 			event: "app.first_opened",
 			email: user.email,

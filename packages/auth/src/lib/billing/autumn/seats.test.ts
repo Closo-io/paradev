@@ -4,6 +4,7 @@ import { autumnClient } from "../../../autumn";
 import { setAutumnSeats } from "./seats";
 
 test("a missing Autumn customer allows legacy seat handling without retries or alerts", async () => {
+	if (!autumnClient) throw new Error("autumnClient missing in test env");
 	const body = JSON.stringify({ code: "customer_not_found" });
 	const getCustomer = spyOn(autumnClient.customers, "get").mockRejectedValue(
 		new AutumnError("Customer does not exist in this org and env", {

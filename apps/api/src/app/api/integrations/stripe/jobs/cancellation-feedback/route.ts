@@ -15,12 +15,6 @@ import { env } from "@/env";
 import { verifyQstashRequest } from "@/lib/verifyQstash";
 import { emitFeedbackOnce, isFeedbackEligible } from "./eligibility";
 
-const stripe = new Stripe(env.STRIPE_SECRET_KEY);
-const resend = new Resend(env.RESEND_API_KEY);
-const redis = new Redis({
-	url: env.KV_REST_API_URL,
-	token: env.KV_REST_API_TOKEN,
-});
 const path = "/api/integrations/stripe/jobs/cancellation-feedback";
 const payloadSchema = z.object({
 	stripeSubscriptionId: z.string().min(1),
@@ -28,6 +22,23 @@ const payloadSchema = z.object({
 });
 
 export async function POST(request: Request) {
+	if (
+		!env.STRIPE_SECRET_KEY ||
+		!env.RESEND_API_KEY ||
+		!env.KV_REST_API_URL ||
+		!env.KV_REST_API_TOKEN
+	) {
+		return Response.json(
+			{ error: "Cancellation feedback job is not configured" },
+			{ status: 503 },
+		);
+	}
+	const stripe = new Stripe(env.STRIPE_SECRET_KEY);
+	const resend = new Resend(env.RESEND_API_KEY);
+	const redis = new Redis({
+		url: env.KV_REST_API_URL,
+		token: env.KV_REST_API_TOKEN,
+	});
 	const body = await request.text();
 	const rejected = await verifyQstashRequest(request, body, path);
 	if (rejected) return rejected;

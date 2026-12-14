@@ -8,13 +8,19 @@ import { env } from "@/env";
 
 export const dynamic = "force-dynamic";
 
-const webhook = new Webhook(env.AUTUMN_WEBHOOK_SECRET);
 const PLAN_CHANGE_EVENTS = new Set([
 	"billing.updated",
 	"customer.products.updated",
 ]);
 
 export async function POST(request: Request): Promise<Response> {
+	if (!env.AUTUMN_WEBHOOK_SECRET) {
+		return Response.json(
+			{ error: "Autumn webhook is not configured" },
+			{ status: 503 },
+		);
+	}
+	const webhook = new Webhook(env.AUTUMN_WEBHOOK_SECRET);
 	const body = await request.text();
 	try {
 		webhook.verify(body, Object.fromEntries(request.headers));

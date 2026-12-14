@@ -7,7 +7,7 @@ import {
 	type SelectAwsMarketplaceCustomer,
 } from "@superset/db/schema";
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
-import { autumnClient } from "../../../autumn";
+import { requireAutumnClient } from "../../../autumn";
 import { catalogAutumnPlans } from "../autumn/catalog";
 import { ensureAutumnCustomer, heldAutumnPlanId } from "../autumn/customer";
 import { invalidateOrganizationBilling } from "../autumn/plan-state";
@@ -52,7 +52,7 @@ const autumnWriter: Omit<AutumnPlanWriter, "attach"> = {
 	ensureCustomer: ensureAutumnCustomer,
 	seatQuantities: async (planId, seats) =>
 		(await seatPurchase(planId, seats)).quantities,
-	update: (params) => autumnClient.billing.update(params),
+	update: (params) => requireAutumnClient().billing.update(params),
 };
 
 /**
@@ -265,7 +265,7 @@ export async function syncAwsMarketplaceLicense(
 			{
 				...autumnWriter,
 				attach: (params) =>
-					autumnClient.billing.attach({
+					requireAutumnClient().billing.attach({
 						...params,
 						...carryOverCloudUsage(current.planId, params.planId, plans),
 					}),
