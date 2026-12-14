@@ -10,8 +10,13 @@ export type {
 export {
 	AcpAdapter,
 	createAcpAdapter,
+	PARADEV_COMPANY_DIRECTOR_INSTRUCTIONS,
+	PARADEV_COMPANY_DIRECTOR_TOOL_NAMES,
+	PARADEV_DIRECTOR_SERVER_NAME,
 	PARADEV_PROJECT_LEAD_INSTRUCTIONS,
 	PARADEV_SESSIONS_SERVER_NAME,
+	withCompanyDirectorInstructions,
+	withLeadSessionInstructions,
 	withProjectLeadInstructions,
 } from "./acp";
 export { startOptionId } from "./acp/startOption";

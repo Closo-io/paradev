@@ -11,9 +11,9 @@ import {
 } from "../../index";
 import {
 	createChatSessionInWorkspace,
+	pickLeadChatAgent,
 	requireChatRuntime,
 } from "../sessions/session-service";
-import { seedDefaultsIfEmpty } from "../settings/agent-configs";
 import { workspacesRouter } from "../workspaces/workspaces";
 import { findRepoIconDataUrl } from "./repo-icon";
 
@@ -171,8 +171,7 @@ export const sessionProjectsRouter = router({
 					};
 				}
 			}
-			const agent =
-				input.agent ?? seedDefaultsIfEmpty(ctx.db)[0]?.id ?? "claude";
+			const agent = pickLeadChatAgent(ctx, input.agent);
 			const createdWorkspace = await createWorkspaceCaller(ctx).createSession({
 				name: `lead-${project.name}`,
 			});

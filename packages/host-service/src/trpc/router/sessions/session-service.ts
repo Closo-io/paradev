@@ -7,8 +7,12 @@ import type { ChatRuntime } from "@superset/chat-runtime";
 import { TRPCError } from "@trpc/server";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
+import { acpHarnessForPreset } from "../../../chat-v3/acpCatalogue";
 import { workspaces } from "../../../db/schema";
-import { resolveHostAgentConfig } from "../../../terminal-agents/agent-config";
+import {
+	chatLaunchPresetId,
+	resolveHostAgentConfig,
+} from "../../../terminal-agents/agent-config";
 import type { HostServiceContext } from "../../../types";
 import { chatContinuationTarget, chatLaunchTarget } from "../agents/agents";
 import { seedDefaultsIfEmpty } from "../settings/agent-configs";
@@ -31,7 +35,7 @@ export const createChatSessionSchema = z
 		hierarchy: sessionHierarchySchema.optional(),
 		projectId: z.string().min(1).nullable().optional(),
 		repositoryPaths: z.array(z.string().min(1)).optional(),
-		sessionKind: z.enum(["dialog", "project_lead"]).optional(),
+		sessionKind: z.enum(["dialog", "project_lead", "company_lead"]).optional(),
 		title: z.string().trim().min(1).optional(),
 		continuation: sessionContinuationInputSchema.optional(),
 	})
@@ -50,6 +54,34 @@ type SessionContext = Pick<
 	HostServiceContext,
 	"db" | "runtime" | "terminalAgentStore"
 >;
+
+/** Resolve the same chat launch preset as chatLaunchTarget before creating a workspace.
+ * Terminal-only configs are valid agents but cannot host an ACP session. */
+export function pickLeadChatAgent(
+	ctx: SessionContext,
+	requested?: string,
+): string {
+	const chat = requireChatRuntime(ctx);
+	const configs = seedDefaultsIfEmpty(ctx.db);
+	const ids = requested ? [requested] : configs.map((row) => row.id);
+	let fallback: string | undefined;
+	for (const id of ids) {
+		const config = resolveHostAgentConfig(ctx.db, id);
+		if (!config) continue;
+		const preset = chatLaunchPresetId(config);
+		const harness = acpHarnessForPreset(preset);
+		if (!harness || !chat.live.supports(harness)) continue;
+		if (preset !== "claude" || requested) return config.id;
+		fallback ??= config.id;
+	}
+	if (fallback) return fallback;
+	throw new TRPCError({
+		code: "PRECONDITION_FAILED",
+		message: requested
+			? "This agent is unavailable for ACP chat. Choose an installed chat provider."
+			: "No installed ACP chat provider is configured on this host.",
+	});
+}
 
 export function requireChatRuntime(
 	ctx: Pick<HostServiceContext, "runtime">,

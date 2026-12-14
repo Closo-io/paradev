@@ -8,6 +8,7 @@ import {
 import { and, eq, isNull, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { protectedProcedure, queryProcedure } from "../../index";
+import { sessionActivity } from "./session-activity";
 import { requireChatRuntime, requireChatSession } from "./session-service";
 import { resolveSessionTitle } from "./session-title";
 
@@ -136,7 +137,6 @@ export const listSessionsByProject = queryProcedure
 			visibleRows,
 		);
 		return visibleRows.map((row, index) => {
-			const live = chat.live.get(row.sessionId);
 			const members = membersByCanonicalId.get(row.sessionId) ?? [row];
 			const title =
 				resolveSessionTitle(chat.db, row) ??
@@ -146,7 +146,8 @@ export const listSessionsByProject = queryProcedure
 				null;
 			return {
 				...row,
-				live: live !== null && live.state.status !== "dead",
+				...sessionActivity(chat, row),
+				familySessionIds: members.map((member) => member.sessionId),
 				title,
 				runCount: members.reduce(
 					(sum, member) => sum + (runCounts.get(member.sessionId) ?? 0),
@@ -276,6 +277,19 @@ export const organizeSession = protectedProcedure
 				input.projectId !== session.projectId
 			) {
 				throw new Error("A project lead cannot be moved to another project");
+			}
+		}
+		if (session.sessionKind === "company_lead") {
+			if (input.sessionKind !== undefined || input.continuationFromSessionId) {
+				throw new Error("The company director's kind cannot be changed");
+			}
+			if (input.parentSessionId) {
+				throw new Error(
+					"The company director cannot be nested under a session",
+				);
+			}
+			if (input.projectId) {
+				throw new Error("The company director stands above projects");
 			}
 		}
 		const updates: Partial<typeof chatSessionsLocal.$inferInsert> = {};

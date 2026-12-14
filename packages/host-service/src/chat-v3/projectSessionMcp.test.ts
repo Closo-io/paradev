@@ -16,6 +16,7 @@ import { sessionProjectsRouter } from "../trpc/router/session-projects/session-p
 import type { HostServiceContext } from "../types";
 import {
 	delegateProjectTask,
+	listProjectSessions,
 	organizeProjectSessions,
 	ProjectSessionMcpService,
 	readProjectSession,
@@ -186,6 +187,15 @@ describe("project session MCP tools", () => {
 			"undo_session_change",
 		]);
 
+		const audit = (await (
+			await call({
+				jsonrpc: "2.0",
+				id: 4,
+				method: "tools/call",
+				params: { name: "audit_session_structure", arguments: {} },
+			})
+		).json()) as { result: { structuredContent: { proposals: unknown[] } } };
+		expect(Array.isArray(audit.result.structuredContent.proposals)).toBe(true);
 		const listed = (await (
 			await call({
 				jsonrpc: "2.0",
@@ -220,6 +230,25 @@ describe("project session MCP tools", () => {
 		expect(result.sessions[2]?.workspaceId).toBe(WORKSPACE_B);
 	});
 
+	test("a continuation with a different native conversation keeps its parent visible", () => {
+		runtime.db
+			.update(chatSessionsLocal)
+			.set({ harnessSessionId: "native-parent" })
+			.where(eq(chatSessionsLocal.sessionId, childAId))
+			.run();
+		runtime.db
+			.update(chatSessionsLocal)
+			.set({ harnessSessionId: "native-child", relationType: "continuation" })
+			.where(eq(chatSessionsLocal.sessionId, grandchildBId))
+			.run();
+		const result = listProjectSessions(runtime, projectId, {});
+		expect(result.sessions.map((s) => s.sessionId)).toEqual([
+			leadId,
+			childAId,
+			grandchildBId,
+		]);
+		expect(result.sessions[2]?.depth).toBe(2);
+	});
 	test("reorganizes, renames and archives sessions, rejecting cycles and foreign sessions", async () => {
 		await organizeProjectSessions(runtime, projectId, {
 			operations: [

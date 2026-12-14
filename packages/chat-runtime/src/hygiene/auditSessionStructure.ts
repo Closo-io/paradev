@@ -376,7 +376,11 @@ export function auditSessionStructure(input: {
 
 	const proposals: SessionAuditProposal[] = [];
 	for (const row of activeRows) {
-		if (row.sessionKind === "project_lead" || row.sessionId === leadSessionId)
+		if (
+			row.sessionKind === "project_lead" ||
+			row.sessionKind === "company_lead" ||
+			row.sessionId === leadSessionId
+		)
 			continue;
 		const currentTitle = row.title?.trim() || null;
 		const hasChildren = (childrenByParent.get(row.sessionId)?.length ?? 0) > 0;
