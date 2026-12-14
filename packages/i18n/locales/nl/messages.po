@@ -2883,9 +2883,6 @@ msgstr "Aller tijden"
 msgid "All updates"
 msgstr "Alle updates"
 
-msgid "All versions / Release notes"
-msgstr "Alle versies / Release-opmerkingen"
-
 msgid "All workspaces"
 msgstr "Alle werkruimtes"
 
@@ -8390,9 +8387,6 @@ msgstr "Opnieuw downloaden"
 msgid "Download app"
 msgstr "App downloaden"
 
-msgid "Download client"
-msgstr "Client downloaden"
-
 msgid "Download desktop client"
 msgstr "Desktopclient downloaden"
 
@@ -8413,6 +8407,9 @@ msgstr "Download voor Mac"
 
 msgid "Download for macOS"
 msgstr "Download voor macOS"
+
+msgid "Download for Windows"
+msgstr "Downloaden voor Windows"
 
 msgid "Download from Apple"
 msgstr "Downloaden van Apple"
@@ -10414,6 +10411,9 @@ msgstr "Hulp krijgen"
 
 msgid "Get the best out of Pro"
 msgstr "Haal het beste uit Pro"
+
+msgid "Get the latest Paradev desktop app for your computer."
+msgstr "Download de nieuwste Paradev-desktopapp voor je computer."
 
 msgid "Get the mobile app"
 msgstr "Download de mobiele app"
@@ -12908,12 +12908,6 @@ msgstr "Machine-onafhankelijke cloudwerkruimtes die in seconden opstarten en met
 
 msgid "macOS"
 msgstr "macOS"
-
-msgid "macOS (Apple Silicon)"
-msgstr "macOS (Apple Silicon)"
-
-msgid "macOS (Intel)"
-msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -21200,6 +21194,9 @@ msgstr "Er is iets misgegaan. Probeer het opnieuw of neem contact op via support
 msgid "soon"
 msgstr "binnenkort"
 
+msgid "Soon"
+msgstr "Binnenkort"
+
 msgid "Sort"
 msgstr "Sorteren"
 
@@ -25307,8 +25304,8 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "Grootte"
 
-msgid "Windows (x64)"
-msgstr "Windows (x64)"
+msgid "Windows build is coming soon"
+msgstr "De Windows-versie komt binnenkort uit"
 
 msgid "With action"
 msgstr "Met actie"

@@ -3,7 +3,7 @@
 import { useLingui } from "@lingui/react/macro";
 import Link from "next/link";
 
-import { DownloadClientMenu } from "@/components/DownloadClientMenu";
+import { DownloadClientButtons } from "@/components/DownloadClientButtons";
 import { Wordmark } from "../Wordmark";
 import { OrganizationMenu } from "./components/OrganizationMenu";
 import { SidebarNav } from "./components/SidebarNav";
@@ -25,7 +25,7 @@ export function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
 			<SidebarNav onNavigate={onNavigate} />
 			<div className="flex-1" />
 			<div className="space-y-0.5 p-2">
-				<DownloadClientMenu />
+				<DownloadClientButtons />
 				<OrganizationMenu />
 			</div>
 		</div>

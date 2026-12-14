@@ -2883,9 +2883,6 @@ msgstr "Celkově"
 msgid "All updates"
 msgstr "Všechny novinky"
 
-msgid "All versions / Release notes"
-msgstr "Všechny verze / Poznámky k vydání"
-
 msgid "All workspaces"
 msgstr "Všechny pracovní prostory"
 
@@ -8390,9 +8387,6 @@ msgstr "Stáhnout znovu"
 msgid "Download app"
 msgstr "Stáhnout aplikaci"
 
-msgid "Download client"
-msgstr "Stáhnout klienta"
-
 msgid "Download desktop client"
 msgstr "Stáhnout desktopového klienta"
 
@@ -8413,6 +8407,9 @@ msgstr "Stáhnout pro Mac"
 
 msgid "Download for macOS"
 msgstr "Stáhnout pro macOS"
+
+msgid "Download for Windows"
+msgstr "Stáhnout pro Windows"
 
 msgid "Download from Apple"
 msgstr "Stáhnout od Applu"
@@ -10414,6 +10411,9 @@ msgstr "Získat podporu"
 
 msgid "Get the best out of Pro"
 msgstr "Využijte Pro naplno"
+
+msgid "Get the latest Paradev desktop app for your computer."
+msgstr "Stáhněte si nejnovější desktopovou aplikaci Paradev pro svůj počítač."
 
 msgid "Get the mobile app"
 msgstr "Získat mobilní aplikaci"
@@ -12908,12 +12908,6 @@ msgstr "Cloudové pracovní prostory nevázané na počítač, které naběhnou 
 
 msgid "macOS"
 msgstr "macOS"
-
-msgid "macOS (Apple Silicon)"
-msgstr "macOS (Apple Silicon)"
-
-msgid "macOS (Intel)"
-msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -21200,6 +21194,9 @@ msgstr "Něco se pokazilo. Zkuste to znovu nebo napište na support@paradev.com.
 msgid "soon"
 msgstr "brzy"
 
+msgid "Soon"
+msgstr "Brzy"
+
 msgid "Sort"
 msgstr "Řazení"
 
@@ -25307,8 +25304,8 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "Velikost"
 
-msgid "Windows (x64)"
-msgstr "Windows (x64)"
+msgid "Windows build is coming soon"
+msgstr "Verze pro Windows brzy vyjde"
 
 msgid "With action"
 msgstr "S akcí"

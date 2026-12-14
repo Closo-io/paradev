@@ -2883,9 +2883,6 @@ msgstr "Tüm zamanlar"
 msgid "All updates"
 msgstr "Tüm güncellemeler"
 
-msgid "All versions / Release notes"
-msgstr "Tüm sürümler / Sürüm notları"
-
 msgid "All workspaces"
 msgstr "Tüm çalışma alanları"
 
@@ -8390,9 +8387,6 @@ msgstr "Yeniden indir"
 msgid "Download app"
 msgstr "Uygulamayı indir"
 
-msgid "Download client"
-msgstr "İstemciyi indir"
-
 msgid "Download desktop client"
 msgstr "Masaüstü istemcisini indir"
 
@@ -8413,6 +8407,9 @@ msgstr "Mac için indir"
 
 msgid "Download for macOS"
 msgstr "macOS için indir"
+
+msgid "Download for Windows"
+msgstr "Windows için indir"
 
 msgid "Download from Apple"
 msgstr "Apple'dan indir"
@@ -10414,6 +10411,9 @@ msgstr "Destek al"
 
 msgid "Get the best out of Pro"
 msgstr "Pro’dan en iyi şekilde yararlanın"
+
+msgid "Get the latest Paradev desktop app for your computer."
+msgstr "Bilgisayarınız için en son Paradev masaüstü uygulamasını edinin."
 
 msgid "Get the mobile app"
 msgstr "Mobil uygulamayı edinin"
@@ -12908,12 +12908,6 @@ msgstr "Saniyeler içinde açılan ve takım arkadaşlarınızla paylaşılabile
 
 msgid "macOS"
 msgstr "macOS"
-
-msgid "macOS (Apple Silicon)"
-msgstr "macOS (Apple Silicon)"
-
-msgid "macOS (Intel)"
-msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -21200,6 +21194,9 @@ msgstr "Bir şeyler ters gitti. Yeniden deneyin veya support@paradev.com adresin
 msgid "soon"
 msgstr "yakında"
 
+msgid "Soon"
+msgstr "Yakında"
+
 msgid "Sort"
 msgstr "Sırala"
 
@@ -25307,8 +25304,8 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "Boyut"
 
-msgid "Windows (x64)"
-msgstr "Windows (x64)"
+msgid "Windows build is coming soon"
+msgstr "Windows sürümü yakında çıkacak"
 
 msgid "With action"
 msgstr "Eylemli"

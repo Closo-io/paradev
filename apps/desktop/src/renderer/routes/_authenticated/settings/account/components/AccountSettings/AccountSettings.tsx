@@ -32,6 +32,7 @@ import {
 	SETTING_ITEM_ID,
 	type SettingItemId,
 } from "../../../utils/settings-search";
+import { DownloadClientCard } from "./components/DownloadClientCard";
 import { LeaderboardSection } from "./components/LeaderboardSection";
 import { ProfileSkeleton } from "./components/ProfileSkeleton";
 
@@ -219,6 +220,10 @@ export function AccountSettings({ visibleItems }: AccountSettingsProps) {
 							<Trans>Unable to load user info</Trans>
 						</p>
 					))}
+
+				<div className={showProfile ? "pt-5" : undefined}>
+					<DownloadClientCard />
+				</div>
 
 				{showSignOut && (
 					<div className={showProfile ? "pt-5" : undefined}>

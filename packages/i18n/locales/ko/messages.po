@@ -2883,9 +2883,6 @@ msgstr "전체 기간"
 msgid "All updates"
 msgstr "모든 업데이트"
 
-msgid "All versions / Release notes"
-msgstr "모든 버전 / 릴리스 노트"
-
 msgid "All workspaces"
 msgstr "모든 워크스페이스"
 
@@ -8390,9 +8387,6 @@ msgstr "다시 다운로드"
 msgid "Download app"
 msgstr "앱 다운로드"
 
-msgid "Download client"
-msgstr "클라이언트 다운로드"
-
 msgid "Download desktop client"
 msgstr "데스크톱 클라이언트 다운로드"
 
@@ -8413,6 +8407,9 @@ msgstr "Mac용 다운로드"
 
 msgid "Download for macOS"
 msgstr "macOS용 다운로드"
+
+msgid "Download for Windows"
+msgstr "Windows용 다운로드"
 
 msgid "Download from Apple"
 msgstr "Apple에서 다운로드"
@@ -10414,6 +10411,9 @@ msgstr "지원 받기"
 
 msgid "Get the best out of Pro"
 msgstr "Pro를 최대한 활용하기"
+
+msgid "Get the latest Paradev desktop app for your computer."
+msgstr "컴퓨터에 최신 Paradev 데스크톱 앱을 설치하세요."
 
 msgid "Get the mobile app"
 msgstr "모바일 앱 받기"
@@ -12908,12 +12908,6 @@ msgstr "머신에 묶이지 않는 클라우드 워크스페이스를 몇 초 �
 
 msgid "macOS"
 msgstr "macOS"
-
-msgid "macOS (Apple Silicon)"
-msgstr "macOS (Apple Silicon)"
-
-msgid "macOS (Intel)"
-msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -21200,6 +21194,9 @@ msgstr "문제가 발생했습니다. 다시 시도하거나 support@paradev.com
 msgid "soon"
 msgstr "곧"
 
+msgid "Soon"
+msgstr "곧 출시"
+
 msgid "Sort"
 msgstr "정렬"
 
@@ -25307,8 +25304,8 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "크기"
 
-msgid "Windows (x64)"
-msgstr "Windows (x64)"
+msgid "Windows build is coming soon"
+msgstr "Windows 버전이 곧 출시됩니다"
 
 msgid "With action"
 msgstr "동작 포함"

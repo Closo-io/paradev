@@ -2883,9 +2883,6 @@ msgstr "Gesamt"
 msgid "All updates"
 msgstr "Alle Updates"
 
-msgid "All versions / Release notes"
-msgstr "Alle Versionen / Versionshinweise"
-
 msgid "All workspaces"
 msgstr "Alle Arbeitsbereiche"
 
@@ -8390,9 +8387,6 @@ msgstr "Erneut herunterladen"
 msgid "Download app"
 msgstr "App herunterladen"
 
-msgid "Download client"
-msgstr "Client herunterladen"
-
 msgid "Download desktop client"
 msgstr "Desktop-Client herunterladen"
 
@@ -8413,6 +8407,9 @@ msgstr "Für Mac herunterladen"
 
 msgid "Download for macOS"
 msgstr "Für macOS herunterladen"
+
+msgid "Download for Windows"
+msgstr "Für Windows herunterladen"
 
 msgid "Download from Apple"
 msgstr "Von Apple herunterladen"
@@ -10414,6 +10411,9 @@ msgstr "Support erhalten"
 
 msgid "Get the best out of Pro"
 msgstr "Pro optimal nutzen"
+
+msgid "Get the latest Paradev desktop app for your computer."
+msgstr "Laden Sie die neueste Paradev-Desktop-App für Ihren Computer herunter."
 
 msgid "Get the mobile app"
 msgstr "Mobile App holen"
@@ -12908,12 +12908,6 @@ msgstr "Maschinenunabhängige Cloud-Arbeitsbereiche, die in Sekunden hochfahren 
 
 msgid "macOS"
 msgstr "macOS"
-
-msgid "macOS (Apple Silicon)"
-msgstr "macOS (Apple Silicon)"
-
-msgid "macOS (Intel)"
-msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -21200,6 +21194,9 @@ msgstr "Etwas ist schiefgelaufen. Versuche es erneut oder wende dich an support@
 msgid "soon"
 msgstr "bald"
 
+msgid "Soon"
+msgstr "Bald"
+
 msgid "Sort"
 msgstr "Sortierung"
 
@@ -25307,8 +25304,8 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "Größe"
 
-msgid "Windows (x64)"
-msgstr "Windows (x64)"
+msgid "Windows build is coming soon"
+msgstr "Die Windows-Version erscheint bald"
 
 msgid "With action"
 msgstr "Mit Aktion"
