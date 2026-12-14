@@ -277,6 +277,10 @@ msgstr "{0, plural, one {# субагент} few {# субагенти} many {# 
 msgid "{0, plural, one {# successful} other {# successful}}"
 msgstr "{0, plural, one {# успішно} few {# успішно} many {# успішно} other {# успішно}}"
 
+#. placeholder {0}: tasks.length
+msgid "{0, plural, one {# task selected} other {# tasks selected}}"
+msgstr "{0, plural, one {Вибрано # задачу} few {Вибрано # задачі} many {Вибрано # задач} other {Вибрано # задачі}}"
+
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
 msgstr "{0, plural, one {# завдання} few {# завдання} many {# завдань} other {# завдання}}"
@@ -372,7 +376,7 @@ msgstr "{0, plural, one {Перемістити # вибраний робочи�
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Переміщення чату…} few {Переміщення чатів…} many {Переміщення чатів…} other {Переміщення чатів…}}"
 
-#. placeholder {0}: items.length
+#. placeholder {0}: tasks.length
 msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
 msgstr "{0, plural, one {задача OpenProject} few {задачі OpenProject} many {задач OpenProject} other {задачі OpenProject}}"
 
@@ -397,6 +401,10 @@ msgstr "{0, plural, one {# автоматизацію відновлено} few 
 msgid "{0, plural, one {Run # Workspace} other {Run # Workspaces}}"
 msgstr "{0, plural, one {Запустити # робочий простір} few {Запустити # робочі простори} many {Запустити # робочих просторів} other {Запустити # робочого простору}}"
 
+#. placeholder {0}: tasks.length
+msgid "{0, plural, one {Run 1 Workspace (1 task)} other {Run 1 Workspace (# tasks)}}"
+msgstr "{0, plural, one {Запустити 1 робочу область (1 задача)} few {Запустити 1 робочу область (# задачі)} many {Запустити 1 робочу область (# задач)} other {Запустити 1 робочу область (# задачі)}}"
+
 #. placeholder {0}: lineCount - MAX_OUTPUT_LINES
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
@@ -405,6 +413,10 @@ msgstr "{0, plural, one {Показати ще # рядок} few {Показат
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {Цей робочий простір переміщено. Його # чат залишився тут.} few {Цей робочий простір переміщено. Його # чати залишилися тут.} many {Цей робочий простір переміщено. Його # чатів залишилися тут.} other {Цей робочий простір переміщено. Його # чату залишилося тут.}}"
+
+#. placeholder {0}: result.succeeded.length
+msgid "{0, plural, one {Updated # task} other {Updated # tasks}}"
+msgstr "{0, plural, one {Оновлено # задачу} few {Оновлено # задачі} many {Оновлено # задач} other {Оновлено # задачі}}"
 
 #. placeholder {0}: resolved.length
 msgid "{0, plural, one {View # resolved comment} other {View # resolved comments}}"
@@ -1650,6 +1662,9 @@ msgstr "Ліміт «{windowLabel}»: використано {percent}"
 msgid "{withAccounts} of {0}"
 msgstr "{withAccounts} з {0}"
 
+msgid "{workspaceCount, plural, one {Creating # workspace...} other {Creating # workspaces...}}"
+msgstr "{workspaceCount, plural, one {Створення # робочої області...} other {Створення # робочих областей...}}"
+
 msgid "{workspaceName}: host is unavailable"
 msgstr "{workspaceName}: хост недоступний"
 
@@ -2190,6 +2205,9 @@ msgstr "Активні сеанси"
 msgid "Activity"
 msgstr "Активність"
 
+msgid "Activity & comments"
+msgstr "Активність і коментарі"
+
 msgid "Adaptive layout mapping"
 msgstr "Адаптивне зіставлення розкладки"
 
@@ -2305,6 +2323,9 @@ msgstr "Додати команду"
 
 msgid "Add comment"
 msgstr "Додати коментар"
+
+msgid "Add comment to selected tasks"
+msgstr "Додати коментар до вибраних задач"
 
 msgid "Add custom audio"
 msgstr "Додати власний звук"
@@ -2493,6 +2514,10 @@ msgstr "{key} додано"
 
 msgid "Added 1 file to {where}"
 msgstr "У {where} додано 1 файл"
+
+#. placeholder {0}: selectedTasks.length
+msgid "Added comment to {ok} of {0} tasks"
+msgstr "Коментар додано до {ok} із {0} задач"
 
 msgid "Added only when launching with a prompt, e.g. <0>--</0>, <1>--prompt</1>, <2>-i</2>."
 msgstr "Додаються лише під час запуску з промптом, наприклад, <0>--</0>, <1>--prompt</1>, <2>-i</2>."
@@ -2858,6 +2883,9 @@ msgstr "Усі сеанси збережено під час оновлення.
 
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "Усі сеанси закрито, працює новий демон."
+
+msgid "All statuses"
+msgstr "Усі статуси"
 
 msgid "All tasks"
 msgstr "Усі завдання"
@@ -3849,6 +3877,9 @@ msgstr "Назад до Linear"
 msgid "Back to main chat"
 msgstr "Повернутися до основного чату"
 
+msgid "Back to OpenProject"
+msgstr "Назад до OpenProject"
+
 msgid "Back to pages"
 msgstr "Назад до сторінок"
 
@@ -4205,6 +4236,9 @@ msgstr "Створено, щоб ним керували агенти"
 msgid "builtin"
 msgstr "вбудований"
 
+msgid "Bulk update failed"
+msgstr "Масове оновлення не вдалося"
+
 msgid "Bullet list"
 msgstr "Маркований список"
 
@@ -4548,6 +4582,7 @@ msgid "Change state"
 msgstr "Змінити стан"
 
 #. placeholder {0}: issue.state.name
+#. placeholder {0}: task.status.name
 msgid "Change status from {0}"
 msgstr "Змінити статус «{0}»"
 
@@ -4878,6 +4913,9 @@ msgstr "Виберіть модель"
 
 msgid "Choose the organization that AWS Marketplace will bill. Each subscription links to one organization."
 msgstr "Виберіть організацію, якій AWS Marketplace виставлятиме рахунки. Кожна підписка прив’язується до однієї організації."
+
+msgid "Choose the Paradev project for the new page workspace:"
+msgstr "Виберіть проєкт Paradev для робочої області нової сторінки:"
 
 msgid "Choose the primary repository"
 msgstr "Виберіть основний репозиторій"
@@ -5516,6 +5554,9 @@ msgstr "Дії з коментарем"
 msgid "Comment added"
 msgstr "Коментар додано"
 
+msgid "Comment all"
+msgstr "Коментувати всі"
+
 msgid "Comment mentions user"
 msgstr "Коментар згадує користувача"
 
@@ -5625,6 +5666,12 @@ msgstr "завершено"
 
 msgid "Complete {title}"
 msgstr "Завершити {title}"
+
+msgid "Complete the following OpenProject tasks in this workspace:"
+msgstr "Виконай наступні задачі OpenProject у цій робочій області:"
+
+msgid "Complete the following tasks in this workspace:"
+msgstr "Виконай наступні задачі в цій робочій області:"
 
 msgid "Complete weeks only, from developers on the public leaderboard. A model with fewer than {minDevelopers} developers in a week is not shown on its own for that week."
 msgstr "Лише повні тижні, за даними розробників із публічної таблиці лідерів. Модель, якою за тиждень користувалися менше ніж {minDevelopers} розробників, не показується окремо за цей тиждень."
@@ -7114,6 +7161,9 @@ msgstr "Створіть новий проєкт, клонувавши репо�
 msgid "Create a new task from the desktop tasks view."
 msgstr "Створіть нове завдання в розділі завдань десктопного застосунку."
 
+msgid "Create a new work package in OpenProject."
+msgstr "Створити новий пакет робіт в OpenProject."
+
 msgid "Create a new workspace for your team. You can invite members after creating it."
 msgstr "Створіть новий робочий простір для вашої команди. Запросити учасників можна після створення."
 
@@ -7183,11 +7233,20 @@ msgstr "Створити новий проєкт"
 msgid "Create one to start a cloud workspace from it."
 msgstr "Створіть середовище, щоб запустити з нього хмарний робочий простір."
 
+msgid "Create OpenProject task"
+msgstr "Створити задачу OpenProject"
+
 msgid "Create organization"
 msgstr "Створити організацію"
 
 msgid "Create Organization"
 msgstr "Створити організацію"
+
+msgid "Create page from task"
+msgstr "Створити сторінку за задачею"
+
+msgid "Create page workspace"
+msgstr "Створити робочу область сторінки"
 
 msgid "Create Parallel Branches"
 msgstr "Створюйте паралельні гілки"
@@ -7293,6 +7352,9 @@ msgstr "У {where} створено папок: {createdDirs}"
 msgid "Created 1 folder in {where}"
 msgstr "У {where} створено 1 папку"
 
+msgid "Created 1 workspace"
+msgstr "Робочу область створено"
+
 msgctxt "Paradev tool"
 msgid "Created automation"
 msgstr "Створено автоматизацію"
@@ -7341,6 +7403,9 @@ msgstr "Створення"
 msgctxt "file change"
 msgid "Creating"
 msgstr "Створення"
+
+msgid "Creating 1 workspace..."
+msgstr "Створення 1 робочої області..."
 
 msgid "Creating a task"
 msgstr "Створення завдання"
@@ -7644,8 +7709,14 @@ msgstr "Розташування за замовчуванням для нови
 msgid "Default model"
 msgstr "Модель за замовчуванням"
 
+msgid "Default priority"
+msgstr "Пріоритет за замовчуванням"
+
 msgid "Default profile per company and agent"
 msgstr "Профіль за замовчуванням для кожної компанії та агента"
+
+msgid "Default status"
+msgstr "Статус за замовчуванням"
 
 msgid "Default team for new tasks"
 msgstr "Команда за замовчуванням для нових завдань"
@@ -8341,6 +8412,9 @@ msgstr "Документація"
 msgid "Documentation"
 msgstr "Документація"
 
+msgid "Documents & files"
+msgstr "Документи та файли"
+
 msgid "Does it run on Windows?"
 msgstr "Чи працює він на Windows?"
 
@@ -8383,6 +8457,7 @@ msgid "Download"
 msgstr "Завантажити"
 
 #. placeholder {0}: BRAND.NAME
+#. placeholder {0}: file.fileName
 msgid "Download {0}"
 msgstr "Завантажити {0}"
 
@@ -8410,6 +8485,9 @@ msgstr "Завантаження не почалося?"
 
 msgid "Download failed"
 msgstr "Не вдалося завантажити"
+
+msgid "Download file"
+msgstr "Завантажити файл"
 
 msgid "Download for {platformName}"
 msgstr "Завантажити для {platformName}"
@@ -8555,6 +8633,9 @@ msgstr "Спадне меню"
 
 msgid "Dropdown, context, and application menus"
 msgstr "Спадні та контекстні меню, меню застосунку"
+
+msgid "Due"
+msgstr "Дедлайн"
 
 msgid "Due date"
 msgstr "Термін"
@@ -9265,6 +9346,9 @@ msgstr "Не вдалося додати агента"
 msgid "Failed to add member"
 msgstr "Не вдалося додати учасника"
 
+msgid "Failed to add OpenProject comment"
+msgstr "Не вдалося додати коментар в OpenProject"
+
 msgid "Failed to archive automation"
 msgstr "Не вдалося архівувати автоматизацію"
 
@@ -9350,6 +9434,9 @@ msgstr "Не вдалося створити техліда: {0}"
 msgid "Failed to create Linear issue"
 msgstr "Не вдалося створити issue в Linear"
 
+msgid "Failed to create OpenProject task"
+msgstr "Не вдалося створити задачу OpenProject"
+
 msgid "Failed to create organization"
 msgstr "Не вдалося створити організацію"
 
@@ -9404,6 +9491,9 @@ msgstr "Не вдалося видалити команду"
 
 msgid "Failed to discard the new item"
 msgstr "Не вдалося відкинути новий елемент"
+
+msgid "Failed to download attachment"
+msgstr "Не вдалося завантажити вкладення"
 
 msgid "Failed to enable relay access"
 msgstr "Не вдалося увімкнути доступ через релей"
@@ -9704,6 +9794,9 @@ msgstr "Не вдалося оновити логотип"
 
 msgid "Failed to update name"
 msgstr "Не вдалося оновити ім'я"
+
+msgid "Failed to update OpenProject task"
+msgstr "Не вдалося оновити задачу OpenProject"
 
 msgid "Failed to update organization"
 msgstr "Не вдалося оновити організацію"
@@ -11329,6 +11422,9 @@ msgstr "У локальних робочих просторах код і сес
 msgid "In manual mode, Paradev doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
 msgstr "У ручному режимі Paradev не виконує вхід для цього агента. Нехай ваш скрипт знову виконає вхід, а потім продовжте, або вимкніть ручний режим у налаштуваннях агентів."
 
+msgid "In one session"
+msgstr "В одну сесію"
+
 msgid "In person in San Francisco, five days a week. You work directly with the founders."
 msgstr "Очно в Сан-Франциско, п'ять днів на тиждень. Ви працюєте безпосередньо із засновниками."
 
@@ -11348,6 +11444,9 @@ msgstr "У роботі"
 
 msgid "In review"
 msgstr "На рев'ю"
+
+msgid "In separate sessions"
+msgstr "В окремі сесії"
 
 msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
 msgstr "У десктопному застосунку {appName} відкрийте «Налаштування → Віддалений доступ» і ввімкніть «Дозволити віддалений доступ до цього пристрою через релей»."
@@ -11381,9 +11480,6 @@ msgstr "Вбудований браузер"
 
 msgid "In-app PR merge"
 msgstr "Злиття PR у застосунку"
-
-msgid "Include closed"
-msgstr "Включити закриті"
 
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "Додавайте ID тікета Linear із промпту до назви гілки (наприклад, bin-344-fix-login). Додавайте до назви гілки префікс fix/ або feat/ залежно від завдання."
@@ -11668,6 +11764,9 @@ msgstr "Недійсна мітка"
 
 msgid "Invalid OAuth response. Please try again."
 msgstr "Недійсна відповідь OAuth. Спробуйте ще раз."
+
+msgid "Invalid OpenProject task ID."
+msgstr "Некоректний ID задачі OpenProject."
 
 msgid "Invalid Request"
 msgstr "Недійсний запит"
@@ -12717,6 +12816,9 @@ msgstr "Завантажити попередні повідомлення"
 msgid "Load more"
 msgstr "Завантажити ще"
 
+msgid "Load older activity"
+msgstr "Завантажити старішу активність"
+
 msgid "Loader"
 msgstr "Індикатор завантаження"
 
@@ -12785,6 +12887,9 @@ msgstr "Завантажуємо ще..."
 
 msgid "Loading more…"
 msgstr "Завантажуємо ще…"
+
+msgid "Loading OpenProject task…"
+msgstr "Завантаження задачі OpenProject…"
 
 msgid "Loading OpenProject…"
 msgstr "Завантаження OpenProject…"
@@ -13899,6 +14004,9 @@ msgstr "Нове issue"
 msgid "New layout"
 msgstr "Новий макет"
 
+msgid "New OpenProject task"
+msgstr "Нова задача OpenProject"
+
 msgid "New page"
 msgstr "Нова сторінка"
 
@@ -14077,6 +14185,9 @@ msgstr "Немає активних служб"
 
 msgid "No active terminal sessions"
 msgstr "Немає активних сеансів термінала"
+
+msgid "No activity yet."
+msgstr "Активності поки немає."
 
 msgid "No agent"
 msgstr "Без агента"
@@ -14285,6 +14396,9 @@ msgstr "Немає невдалих запусків."
 msgid "No favorite models"
 msgstr "Немає улюблених моделей"
 
+msgid "No files attached yet."
+msgstr "Вкладень поки немає."
+
 msgid "No files found"
 msgstr "Файлів не знайдено"
 
@@ -14492,6 +14606,9 @@ msgstr "Сторінок ще немає"
 msgid "No panes open"
 msgstr "Немає відкритих панелей"
 
+msgid "No parent"
+msgstr "Немає батьківської задачі"
+
 msgid "No payload is stored for this run."
 msgstr "Для цього запуску не збережено payload."
 
@@ -14619,6 +14736,9 @@ msgstr "У проєкті немає репозиторіїв"
 msgid "No repositories yet."
 msgstr "Репозиторіїв ще немає."
 
+msgid "No responsible"
+msgstr "Немає відповідального"
+
 msgid "No results"
 msgstr "Немає результатів"
 
@@ -14697,6 +14817,9 @@ msgstr "Поки немає окремих сесій. Сесії, запуще�
 msgid "No stars in this range."
 msgstr "Немає зірок за цей період."
 
+msgid "No statuses available"
+msgstr "Немає доступних статусів"
+
 msgid "No Stripe customer found"
 msgstr "Клієнта Stripe не знайдено"
 
@@ -14774,6 +14897,9 @@ msgstr "Скриптів термінала v1 не знайдено."
 
 msgid "No valid environment variables found in file"
 msgstr "У файлі не знайдено коректних змінних середовища"
+
+msgid "No version"
+msgstr "Немає версії"
 
 msgid "No versions yet"
 msgstr "Версій ще немає"
@@ -15719,9 +15845,6 @@ msgstr "Відкрито зараз"
 msgid "Open on GitHub"
 msgstr "Відкрити на GitHub"
 
-msgid "Open only"
-msgstr "Лише відкриті"
-
 msgid "Open OpenProject"
 msgstr "Відкрити OpenProject"
 
@@ -15962,6 +16085,9 @@ msgstr "OpenProject не підключено для цієї організац
 
 msgid "OpenProject settings saved"
 msgstr "Налаштування OpenProject збережено"
+
+msgid "OpenProject task not found."
+msgstr "Задачу OpenProject не знайдено."
 
 msgid "OpenProject tasks & shared artifacts"
 msgstr "Задачі OpenProject і спільні артефакти"
@@ -16565,6 +16691,9 @@ msgstr "Батько в архіві або відсутній; перенест
 msgid "Parent is archived or missing; promote to root"
 msgstr "Батько в архіві або відсутній; зробити кореневою"
 
+msgid "Parent task"
+msgstr "Батьківська задача"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "Частково хроніка, частково ставка. Перші два пункти вже відбуваються. Решту сформульовано досить конкретно, щоб у ній можна було помилитися."
 
@@ -17041,8 +17170,14 @@ msgstr "Опублікувати"
 msgid "Post comment"
 msgstr "Опублікувати коментар"
 
+msgid "Post comments"
+msgstr "Надіслати коментарі"
+
 msgid "Post reply"
 msgstr "Надіслати відповідь"
+
+msgid "Posting…"
+msgstr "Надсилання…"
 
 msgid "PR"
 msgstr "PR"
@@ -18791,6 +18926,9 @@ msgstr "Ресурси"
 msgid "Response"
 msgstr "Відповідь"
 
+msgid "Responsible"
+msgstr "Відповідальний"
+
 msgid "Restack"
 msgstr "Ребейз стека"
 
@@ -20010,6 +20148,7 @@ msgid "Select"
 msgstr "Вибрати"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: task.key
 msgid "Select {0}"
 msgstr "Вибрати {0}"
 
@@ -20408,6 +20547,9 @@ msgstr "Установити колір: {0}"
 msgid "Set date"
 msgstr "Задати дату"
 
+msgid "Set due date for selected tasks"
+msgstr "Встановити дедлайн для вибраних задач"
+
 msgctxt "Paradev tool"
 msgid "Set environment secrets"
 msgstr "Задано секрети середовища"
@@ -20421,6 +20563,9 @@ msgstr "Установити значок: {0}"
 
 msgid "Set project…"
 msgstr "Призначити проєкт…"
+
+msgid "Set responsible…"
+msgstr "Призначити відповідального…"
 
 msgid "Set Run"
 msgstr "Задати запуск"
@@ -20544,9 +20689,6 @@ msgstr "Частка"
 
 msgid "Share artifact"
 msgstr "Поділитися артефактом"
-
-msgid "Share designs and reports. Let your agent handle the feedback."
-msgstr "Діліться дизайнами та звітами. Нехай ваш агент опрацює відгуки."
 
 msgid "Share of developers"
 msgstr "Частка розробників"
@@ -22262,6 +22404,9 @@ msgstr "Керування завданнями"
 msgid "Task not found"
 msgstr "Завдання не знайдено"
 
+msgid "Task subject"
+msgstr "Назва задачі"
+
 msgid "Task synced to Linear"
 msgstr "Завдання синхронізовано з Linear"
 
@@ -23527,6 +23672,9 @@ msgstr "Ця підписка вже прив’язана до іншої ор�
 msgid "This tab is not part of your organization profile."
 msgstr "Ця вкладка не входить до профілю вашої організації."
 
+msgid "This task was updated in OpenProject. Refreshing the latest version…"
+msgstr "Цю задачу було оновлено в OpenProject. Завантажуємо актуальну версію…"
+
 msgid "This terminal has no output to hand over yet."
 msgstr "Цей термінал ще не має виводу, який можна передати."
 
@@ -24494,6 +24642,12 @@ msgstr "Оновлено"
 msgid "Updated {0}"
 msgstr "Оновлено {0}"
 
+#. placeholder {0}: result.succeeded.length
+#. placeholder {1}: result.succeeded.length + result.failed.length
+#. placeholder {2}: result.failed[0]?.message ?? "Unknown error"
+msgid "Updated {0} of {1} tasks. First error: {2}"
+msgstr "Оновлено {0} із {1} задач. Перша помилка: {2}"
+
 msgid "Updated {date}"
 msgstr "Оновлено {date}"
 
@@ -24838,6 +24992,9 @@ msgstr "Доступна версія {version}"
 
 msgid "Version {version} is the latest version."
 msgstr "Версія {version} — найновіша."
+
+msgid "Version / Sprint"
+msgstr "Версія / Спринт"
 
 msgid "Version Control"
 msgstr "Керування версіями"
@@ -25467,9 +25624,6 @@ msgstr "Робота"
 msgid "Work from tickets"
 msgstr "Робота за тікетами"
 
-msgid "Work packages from your organization's OpenProject"
-msgstr "Робочі пакети з OpenProject вашої організації"
-
 msgid "Work subscription"
 msgstr "Робоча підписка"
 
@@ -25651,6 +25805,9 @@ msgstr "Переносити рядки"
 
 msgid "Write a comment"
 msgstr "Напишіть коментар"
+
+msgid "Write a comment in OpenProject…"
+msgstr "Напишіть коментар в OpenProject…"
 
 msgid "Write a comment…"
 msgstr "Напишіть коментар…"
@@ -25984,6 +26141,12 @@ msgstr "Ваш агент може відкрити будь-яку сторін
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "Ваш агент публікує дизайни та звіти, щоб ваша команда їх переглянула. Коли хтось залишає коментар, агент починає працювати над відгуком."
+
+msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "Ваш агент публікує дизайни та звіти на {artifactDomain}, де команда може відкривати їх і залишати коментарі з прив'язкою."
+
+msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "Ваш агент публікує дизайни та звіти на домені сторінок вашої організації, де команда може відкривати їх і залишати коментарі з прив'язкою."
 
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "Ваш агент публікує дизайни та звіти. Ваша команда коментує, і він береться до роботи."

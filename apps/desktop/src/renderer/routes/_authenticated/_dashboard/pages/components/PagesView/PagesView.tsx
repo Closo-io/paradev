@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { useHostProjects } from "renderer/hooks/host-projects/useHostProjects";
 import { authClient } from "renderer/lib/auth-client";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 import { usePageFavorites } from "renderer/routes/_authenticated/_dashboard/hooks/usePageFavorites";
@@ -24,7 +26,15 @@ type PagesViewProps = Pick<
 >;
 
 export function PagesView(props: PagesViewProps) {
-	const { creatingWithAgent, handleCreateWithAgent } = useCreatePageWithAgent();
+	const { projects } = useHostProjects();
+	const selectedProject = useMemo(
+		() => projects.find((project) => project.id === props.projectId) ?? null,
+		[projects, props.projectId],
+	);
+	const { creatingWithAgent, handleCreateWithAgent } = useCreatePageWithAgent({
+		projectId: props.projectId,
+		projectName: selectedProject?.name ?? null,
+	});
 	const { data: session } = authClient.useSession();
 	const { favoritePageIds, favoritePageIdSet, toggleFavorite } =
 		usePageFavorites();

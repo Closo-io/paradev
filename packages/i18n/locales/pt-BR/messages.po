@@ -283,6 +283,10 @@ msgstr "{0, plural, one {# subagente} other {# subagentes}}"
 msgid "{0, plural, one {# successful} other {# successful}}"
 msgstr "{0, plural, one {# bem-sucedido} other {# bem-sucedidos}}"
 
+#. placeholder {0}: tasks.length
+msgid "{0, plural, one {# task selected} other {# tasks selected}}"
+msgstr "{0, plural, one {# tarefa selecionada} other {# tarefas selecionadas}}"
+
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
 msgstr "{0, plural, one {# tarefa} other {# tarefas}}"
@@ -378,7 +382,7 @@ msgstr "{0, plural, one {Mover # área de trabalho selecionada para um grupo} ot
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Movendo o chat…} other {Movendo os chats…}}"
 
-#. placeholder {0}: items.length
+#. placeholder {0}: tasks.length
 msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
 msgstr "{0, plural, one {tarefa do OpenProject} other {tarefas do OpenProject}}"
 
@@ -403,6 +407,10 @@ msgstr "{0, plural, one {# automação restaurada} other {# automações restaur
 msgid "{0, plural, one {Run # Workspace} other {Run # Workspaces}}"
 msgstr "{0, plural, one {Executar # área de trabalho} other {Executar # áreas de trabalho}}"
 
+#. placeholder {0}: tasks.length
+msgid "{0, plural, one {Run 1 Workspace (1 task)} other {Run 1 Workspace (# tasks)}}"
+msgstr "{0, plural, one {Executar 1 workspace (1 tarefa)} other {Executar 1 workspace (# tarefas)}}"
+
 #. placeholder {0}: lineCount - MAX_OUTPUT_LINES
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
@@ -411,6 +419,10 @@ msgstr "{0, plural, one {Mostrar mais # linha} other {Mostrar mais # linhas}}"
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {Esta área de trabalho foi movida. O # chat dela ficou aqui.} other {Esta área de trabalho foi movida. Os # chats dela ficaram aqui.}}"
+
+#. placeholder {0}: result.succeeded.length
+msgid "{0, plural, one {Updated # task} other {Updated # tasks}}"
+msgstr "{0, plural, one {# tarefa atualizada} other {# tarefas atualizadas}}"
 
 #. placeholder {0}: resolved.length
 msgid "{0, plural, one {View # resolved comment} other {View # resolved comments}}"
@@ -1656,6 +1668,9 @@ msgstr "Limite {windowLabel}: {percent} usado"
 msgid "{withAccounts} of {0}"
 msgstr "{withAccounts} de {0}"
 
+msgid "{workspaceCount, plural, one {Creating # workspace...} other {Creating # workspaces...}}"
+msgstr "{workspaceCount, plural, one {Criando # workspace...} other {Criando # workspaces...}}"
+
 msgid "{workspaceName}: host is unavailable"
 msgstr "{workspaceName}: o host está indisponível"
 
@@ -2196,6 +2211,9 @@ msgstr "Sessões ativas"
 msgid "Activity"
 msgstr "Atividade"
 
+msgid "Activity & comments"
+msgstr "Atividade e comentários"
+
 msgid "Adaptive layout mapping"
 msgstr "Mapeamento adaptativo do layout"
 
@@ -2311,6 +2329,9 @@ msgstr "Adicionar comando"
 
 msgid "Add comment"
 msgstr "Adicionar comentário"
+
+msgid "Add comment to selected tasks"
+msgstr "Adicionar comentário às tarefas selecionadas"
 
 msgid "Add custom audio"
 msgstr "Adicionar áudio próprio"
@@ -2499,6 +2520,10 @@ msgstr "{key} adicionada"
 
 msgid "Added 1 file to {where}"
 msgstr "1 arquivo adicionado a {where}"
+
+#. placeholder {0}: selectedTasks.length
+msgid "Added comment to {ok} of {0} tasks"
+msgstr "Comentário adicionado a {ok} de {0} tarefas"
 
 msgid "Added only when launching with a prompt, e.g. <0>--</0>, <1>--prompt</1>, <2>-i</2>."
 msgstr "Adicionados só ao iniciar com um prompt, ex.: <0>--</0>, <1>--prompt</1>, <2>-i</2>."
@@ -2864,6 +2889,9 @@ msgstr "Todas as sessões foram preservadas na atualização."
 
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "Todas as sessões foram fechadas e um daemon novo está rodando."
+
+msgid "All statuses"
+msgstr "Todos os status"
 
 msgid "All tasks"
 msgstr "Todas as tarefas"
@@ -3855,6 +3883,9 @@ msgstr "Voltar para o Linear"
 msgid "Back to main chat"
 msgstr "Voltar ao chat principal"
 
+msgid "Back to OpenProject"
+msgstr "Voltar ao OpenProject"
+
 msgid "Back to pages"
 msgstr "Voltar para as páginas"
 
@@ -4211,6 +4242,9 @@ msgstr "Feito para ser conduzido por agentes"
 msgid "builtin"
 msgstr "integrado"
 
+msgid "Bulk update failed"
+msgstr "Falha na atualização em massa"
+
 msgid "Bullet list"
 msgstr "Lista com marcadores"
 
@@ -4554,6 +4588,7 @@ msgid "Change state"
 msgstr "Alterar estado"
 
 #. placeholder {0}: issue.state.name
+#. placeholder {0}: task.status.name
 msgid "Change status from {0}"
 msgstr "Alterar status (atual: {0})"
 
@@ -4884,6 +4919,9 @@ msgstr "Escolher o modelo"
 
 msgid "Choose the organization that AWS Marketplace will bill. Each subscription links to one organization."
 msgstr "Escolha a organização que o AWS Marketplace vai cobrar. Cada assinatura fica vinculada a uma única organização."
+
+msgid "Choose the Paradev project for the new page workspace:"
+msgstr "Escolha o projeto Paradev para o workspace da nova página:"
 
 msgid "Choose the primary repository"
 msgstr "Escolha o repositório principal"
@@ -5522,6 +5560,9 @@ msgstr "Ações do comentário"
 msgid "Comment added"
 msgstr "Comentário adicionado"
 
+msgid "Comment all"
+msgstr "Comentar em todas"
+
 msgid "Comment mentions user"
 msgstr "Comentário menciona usuário"
 
@@ -5631,6 +5672,12 @@ msgstr "concluída"
 
 msgid "Complete {title}"
 msgstr "Concluir {title}"
+
+msgid "Complete the following OpenProject tasks in this workspace:"
+msgstr "Conclua as seguintes tarefas do OpenProject neste workspace:"
+
+msgid "Complete the following tasks in this workspace:"
+msgstr "Conclua as seguintes tarefas neste workspace:"
 
 msgid "Complete weeks only, from developers on the public leaderboard. A model with fewer than {minDevelopers} developers in a week is not shown on its own for that week."
 msgstr "Apenas semanas completas, com dados de pessoas desenvolvedoras do ranking público. Um modelo usado por menos de {minDevelopers} pessoas desenvolvedoras em uma semana não aparece separado nessa semana."
@@ -7120,6 +7167,9 @@ msgstr "Crie um novo projeto clonando um repositório ou um caminho local."
 msgid "Create a new task from the desktop tasks view."
 msgstr "Crie uma nova tarefa pela visualização de tarefas do desktop."
 
+msgid "Create a new work package in OpenProject."
+msgstr "Cria um novo pacote de trabalho no OpenProject."
+
 msgid "Create a new workspace for your team. You can invite members after creating it."
 msgstr "Crie um novo espaço de trabalho para sua equipe. Você pode convidar membros depois de criá-lo."
 
@@ -7189,11 +7239,20 @@ msgstr "Criar novo projeto"
 msgid "Create one to start a cloud workspace from it."
 msgstr "Crie um para iniciar uma área de trabalho na nuvem a partir dele."
 
+msgid "Create OpenProject task"
+msgstr "Criar tarefa do OpenProject"
+
 msgid "Create organization"
 msgstr "Criar organização"
 
 msgid "Create Organization"
 msgstr "Criar organização"
+
+msgid "Create page from task"
+msgstr "Criar página a partir da tarefa"
+
+msgid "Create page workspace"
+msgstr "Criar workspace da página"
 
 msgid "Create Parallel Branches"
 msgstr "Crie branches em paralelo"
@@ -7299,6 +7358,9 @@ msgstr "{createdDirs} pastas criadas em {where}"
 msgid "Created 1 folder in {where}"
 msgstr "1 pasta criada em {where}"
 
+msgid "Created 1 workspace"
+msgstr "1 workspace criado"
+
 msgctxt "Paradev tool"
 msgid "Created automation"
 msgstr "Automação criada"
@@ -7347,6 +7409,9 @@ msgstr "Criando"
 msgctxt "file change"
 msgid "Creating"
 msgstr "Criando"
+
+msgid "Creating 1 workspace..."
+msgstr "Criando 1 workspace..."
 
 msgid "Creating a task"
 msgstr "Criando uma tarefa"
@@ -7650,8 +7715,14 @@ msgstr "Local padrão para novas áreas de trabalho com worktree neste host."
 msgid "Default model"
 msgstr "Modelo padrão"
 
+msgid "Default priority"
+msgstr "Prioridade padrão"
+
 msgid "Default profile per company and agent"
 msgstr "Perfil padrão por empresa e agente"
+
+msgid "Default status"
+msgstr "Status padrão"
 
 msgid "Default team for new tasks"
 msgstr "Equipe padrão para novas tarefas"
@@ -8347,6 +8418,9 @@ msgstr "Documentação"
 msgid "Documentation"
 msgstr "Documentação"
 
+msgid "Documents & files"
+msgstr "Documentos e arquivos"
+
 msgid "Does it run on Windows?"
 msgstr "Funciona no Windows?"
 
@@ -8389,6 +8463,7 @@ msgid "Download"
 msgstr "Download"
 
 #. placeholder {0}: BRAND.NAME
+#. placeholder {0}: file.fileName
 msgid "Download {0}"
 msgstr "Baixar o {0}"
 
@@ -8416,6 +8491,9 @@ msgstr "O download não começou?"
 
 msgid "Download failed"
 msgstr "Falha no download"
+
+msgid "Download file"
+msgstr "Baixar arquivo"
 
 msgid "Download for {platformName}"
 msgstr "Baixar para {platformName}"
@@ -8561,6 +8639,9 @@ msgstr "Menu suspenso"
 
 msgid "Dropdown, context, and application menus"
 msgstr "Menus suspensos, de contexto e de aplicativo"
+
+msgid "Due"
+msgstr "Prazo"
 
 msgid "Due date"
 msgstr "Prazo"
@@ -9271,6 +9352,9 @@ msgstr "Falha ao adicionar o agente"
 msgid "Failed to add member"
 msgstr "Falha ao adicionar o membro"
 
+msgid "Failed to add OpenProject comment"
+msgstr "Falha ao adicionar comentário no OpenProject"
+
 msgid "Failed to archive automation"
 msgstr "Falha ao arquivar a automação"
 
@@ -9356,6 +9440,9 @@ msgstr "Falha ao criar tech lead: {0}"
 msgid "Failed to create Linear issue"
 msgstr "Não foi possível criar a issue do Linear"
 
+msgid "Failed to create OpenProject task"
+msgstr "Falha ao criar tarefa no OpenProject"
+
 msgid "Failed to create organization"
 msgstr "Falha ao criar a organização"
 
@@ -9410,6 +9497,9 @@ msgstr "Falha ao excluir a equipe"
 
 msgid "Failed to discard the new item"
 msgstr "Falha ao descartar o novo item"
+
+msgid "Failed to download attachment"
+msgstr "Falha ao baixar anexo"
 
 msgid "Failed to enable relay access"
 msgstr "Falha ao habilitar o acesso ao relay"
@@ -9710,6 +9800,9 @@ msgstr "Falha ao atualizar o logo"
 
 msgid "Failed to update name"
 msgstr "Falha ao atualizar o nome"
+
+msgid "Failed to update OpenProject task"
+msgstr "Falha ao atualizar tarefa no OpenProject"
 
 msgid "Failed to update organization"
 msgstr "Falha ao atualizar a organização"
@@ -11335,6 +11428,9 @@ msgstr "Nas áreas de trabalho locais, seu código e as sessões de agentes fica
 msgid "In manual mode, Paradev doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
 msgstr "No modo manual, o Paradev não faz login neste agente. Faça seu script entrar de novo e continue, ou desative o modo manual nas configurações de agentes."
 
+msgid "In one session"
+msgstr "Em uma única sessão"
+
 msgid "In person in San Francisco, five days a week. You work directly with the founders."
 msgstr "Presencial em San Francisco, cinco dias por semana. Você trabalha diretamente com os fundadores."
 
@@ -11354,6 +11450,9 @@ msgstr "Em andamento"
 
 msgid "In review"
 msgstr "Em revisão"
+
+msgid "In separate sessions"
+msgstr "Em sessões separadas"
 
 msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
 msgstr "No app de desktop do {appName}, abra Configurações → Acesso remoto e ative “Permitir acesso remoto a este dispositivo via relay”."
@@ -11387,9 +11486,6 @@ msgstr "Navegador integrado"
 
 msgid "In-app PR merge"
 msgstr "Merge de PR dentro do app"
-
-msgid "Include closed"
-msgstr "Incluir fechadas"
 
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "Inclua o id do ticket do Linear que está no prompt no nome da branch (ex.: bin-344-fix-login). Prefixe as branches com fix/ ou feat/ conforme a tarefa."
@@ -11674,6 +11770,9 @@ msgstr "Rótulo inválido"
 
 msgid "Invalid OAuth response. Please try again."
 msgstr "Resposta OAuth inválida. Tente novamente."
+
+msgid "Invalid OpenProject task ID."
+msgstr "ID de tarefa do OpenProject inválido."
 
 msgid "Invalid Request"
 msgstr "Requisição inválida"
@@ -12723,6 +12822,9 @@ msgstr "Carregar mensagens anteriores"
 msgid "Load more"
 msgstr "Carregar mais"
 
+msgid "Load older activity"
+msgstr "Carregar atividade mais antiga"
+
 msgid "Loader"
 msgstr "Carregador"
 
@@ -12791,6 +12893,9 @@ msgstr "Carregando mais..."
 
 msgid "Loading more…"
 msgstr "Carregando mais…"
+
+msgid "Loading OpenProject task…"
+msgstr "Carregando tarefa do OpenProject…"
 
 msgid "Loading OpenProject…"
 msgstr "Carregando OpenProject…"
@@ -13905,6 +14010,9 @@ msgstr "Nova issue"
 msgid "New layout"
 msgstr "Novo layout"
 
+msgid "New OpenProject task"
+msgstr "Nova tarefa do OpenProject"
+
 msgid "New page"
 msgstr "Nova página"
 
@@ -14083,6 +14191,9 @@ msgstr "Nenhum serviço ativo"
 
 msgid "No active terminal sessions"
 msgstr "Nenhuma sessão de terminal ativa"
+
+msgid "No activity yet."
+msgstr "Nenhuma atividade ainda."
 
 msgid "No agent"
 msgstr "Nenhum agente"
@@ -14291,6 +14402,9 @@ msgstr "Nenhuma execução com falha."
 msgid "No favorite models"
 msgstr "Nenhum modelo favorito"
 
+msgid "No files attached yet."
+msgstr "Nenhum arquivo anexado ainda."
+
 msgid "No files found"
 msgstr "Nenhum arquivo encontrado"
 
@@ -14498,6 +14612,9 @@ msgstr "Nenhuma página ainda"
 msgid "No panes open"
 msgstr "Nenhum painel aberto"
 
+msgid "No parent"
+msgstr "Sem tarefa pai"
+
 msgid "No payload is stored for this run."
 msgstr "Nenhuma carga útil está armazenada para esta execução."
 
@@ -14625,6 +14742,9 @@ msgstr "Nenhum repositório no projeto"
 msgid "No repositories yet."
 msgstr "Nenhum repositório ainda."
 
+msgid "No responsible"
+msgstr "Sem responsável"
+
 msgid "No results"
 msgstr "Nenhum resultado"
 
@@ -14703,6 +14823,9 @@ msgstr "Ainda não há sessões independentes. As sessões iniciadas sem um proj
 msgid "No stars in this range."
 msgstr "Nenhuma estrela neste intervalo."
 
+msgid "No statuses available"
+msgstr "Nenhum status disponível"
+
 msgid "No Stripe customer found"
 msgstr "Nenhum cliente Stripe encontrado"
 
@@ -14780,6 +14903,9 @@ msgstr "Nenhum script de terminal v1 encontrado."
 
 msgid "No valid environment variables found in file"
 msgstr "Nenhuma variável de ambiente válida encontrada no arquivo"
+
+msgid "No version"
+msgstr "Sem versão"
 
 msgid "No versions yet"
 msgstr "Nenhuma versão ainda"
@@ -15725,9 +15851,6 @@ msgstr "Aberto agora"
 msgid "Open on GitHub"
 msgstr "Abrir no GitHub"
 
-msgid "Open only"
-msgstr "Apenas abertas"
-
 msgid "Open OpenProject"
 msgstr "Abrir OpenProject"
 
@@ -15968,6 +16091,9 @@ msgstr "OpenProject não está conectado para esta organização."
 
 msgid "OpenProject settings saved"
 msgstr "Configurações do OpenProject salvas"
+
+msgid "OpenProject task not found."
+msgstr "Tarefa do OpenProject não encontrada."
 
 msgid "OpenProject tasks & shared artifacts"
 msgstr "Tarefas do OpenProject e artefatos compartilhados"
@@ -16571,6 +16697,9 @@ msgstr "O pai está arquivado ou ausente; mover para {targetTitle}"
 msgid "Parent is archived or missing; promote to root"
 msgstr "O pai está arquivado ou ausente; promover à raiz"
 
+msgid "Parent task"
+msgstr "Tarefa pai"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "Parte registro, parte aposta. Os dois primeiros itens já estão acontecendo. O resto está descrito de forma concreta o bastante para dar errado."
 
@@ -17047,8 +17176,14 @@ msgstr "Publicar"
 msgid "Post comment"
 msgstr "Publicar comentário"
 
+msgid "Post comments"
+msgstr "Publicar comentários"
+
 msgid "Post reply"
 msgstr "Publicar resposta"
+
+msgid "Posting…"
+msgstr "Publicando…"
 
 msgid "PR"
 msgstr "PR"
@@ -18797,6 +18932,9 @@ msgstr "Recursos"
 msgid "Response"
 msgstr "Resposta"
 
+msgid "Responsible"
+msgstr "Responsável"
+
 msgid "Restack"
 msgstr "Reempilhar"
 
@@ -20016,6 +20154,7 @@ msgid "Select"
 msgstr "Select"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: task.key
 msgid "Select {0}"
 msgstr "Selecionar {0}"
 
@@ -20414,6 +20553,9 @@ msgstr "Definir a cor como {0}"
 msgid "Set date"
 msgstr "Definir data"
 
+msgid "Set due date for selected tasks"
+msgstr "Definir prazo para as tarefas selecionadas"
+
 msgctxt "Paradev tool"
 msgid "Set environment secrets"
 msgstr "Segredos do ambiente definidos"
@@ -20427,6 +20569,9 @@ msgstr "Definir o ícone como {0}"
 
 msgid "Set project…"
 msgstr "Definir projeto…"
+
+msgid "Set responsible…"
+msgstr "Definir responsável…"
 
 msgid "Set Run"
 msgstr "Definir execução"
@@ -20550,9 +20695,6 @@ msgstr "Participação"
 
 msgid "Share artifact"
 msgstr "Compartilhar artefato"
-
-msgid "Share designs and reports. Let your agent handle the feedback."
-msgstr "Compartilhe designs e relatórios. Deixe seu agente cuidar do feedback."
 
 msgid "Share of developers"
 msgstr "Participação de pessoas desenvolvedoras"
@@ -22268,6 +22410,9 @@ msgstr "Gestão de tarefas"
 msgid "Task not found"
 msgstr "Tarefa não encontrada"
 
+msgid "Task subject"
+msgstr "Assunto da tarefa"
+
 msgid "Task synced to Linear"
 msgstr "Tarefa sincronizada com o Linear"
 
@@ -23533,6 +23678,9 @@ msgstr "Esta assinatura já está vinculada a outra organização."
 msgid "This tab is not part of your organization profile."
 msgstr "Esta guia não faz parte do perfil da sua organização."
 
+msgid "This task was updated in OpenProject. Refreshing the latest version…"
+msgstr "Esta tarefa foi atualizada no OpenProject. Atualizando para a versão mais recente…"
+
 msgid "This terminal has no output to hand over yet."
 msgstr "Este terminal ainda não tem saída para repassar."
 
@@ -24500,6 +24648,12 @@ msgstr "Atualizado"
 msgid "Updated {0}"
 msgstr "Atualizado {0}"
 
+#. placeholder {0}: result.succeeded.length
+#. placeholder {1}: result.succeeded.length + result.failed.length
+#. placeholder {2}: result.failed[0]?.message ?? "Unknown error"
+msgid "Updated {0} of {1} tasks. First error: {2}"
+msgstr "Atualizadas {0} de {1} tarefas. Primeiro erro: {2}"
+
 msgid "Updated {date}"
 msgstr "Atualizado em {date}"
 
@@ -24844,6 +24998,9 @@ msgstr "A versão {version} está disponível"
 
 msgid "Version {version} is the latest version."
 msgstr "A versão {version} é a mais recente."
+
+msgid "Version / Sprint"
+msgstr "Versão / Sprint"
 
 msgid "Version Control"
 msgstr "Controle de versão"
@@ -25473,9 +25630,6 @@ msgstr "Trabalho"
 msgid "Work from tickets"
 msgstr "Trabalhar a partir de tickets"
 
-msgid "Work packages from your organization's OpenProject"
-msgstr "Pacotes de trabalho do OpenProject da sua organização"
-
 msgid "Work subscription"
 msgstr "Assinatura de trabalho"
 
@@ -25657,6 +25811,9 @@ msgstr "Quebrar linhas"
 
 msgid "Write a comment"
 msgstr "Escrever um comentário"
+
+msgid "Write a comment in OpenProject…"
+msgstr "Escreva um comentário no OpenProject…"
 
 msgid "Write a comment…"
 msgstr "Escreva um comentário…"
@@ -25990,6 +26147,12 @@ msgstr "Seu agente pode abrir qualquer página e percorrê-la com os comandos su
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "Seu agente publica designs e relatórios para sua equipe revisar. Quando alguém comenta, o agente começa a trabalhar no feedback."
+
+msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "Seu agente publica designs e relatórios em {artifactDomain}, onde sua equipe pode abri-los e deixar comentários fixados."
+
+msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "Seu agente publica designs e relatórios no domínio de páginas da sua organização, onde sua equipe pode abri-los e deixar comentários fixados."
 
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "Seu agente publica designs e relatórios. Sua equipe comenta e o agente começa a trabalhar."

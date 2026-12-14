@@ -202,6 +202,7 @@ export function createOpenProjectRouter(
 						status: z.string().max(50).optional(),
 						assignee: z.string().max(50).optional(),
 						page: z.number().int().positive().optional(),
+						cursor: z.number().int().positive().optional(),
 						pageSize: z.number().int().positive().max(200).optional(),
 					})
 					.optional(),
@@ -212,7 +213,11 @@ export function createOpenProjectRouter(
 					organizationId,
 					deps.clientFactory,
 				);
-				return client.listWorkPackages(input ?? {});
+				const { cursor, ...rest } = input ?? {};
+				return client.listWorkPackages({
+					...rest,
+					page: cursor ?? rest.page,
+				});
 			}),
 
 		getTask: personProcedure
@@ -240,6 +245,228 @@ export function createOpenProjectRouter(
 					deps.clientFactory,
 				);
 				return client.addWorkPackageComment(input.id, input.raw);
+			}),
+
+		listStatuses: personProcedure.query(async ({ ctx }) => {
+			const organizationId = await requireActiveOrgMembership(ctx);
+			const { client } = await clientForOrganization(
+				organizationId,
+				deps.clientFactory,
+			);
+			return client.listStatuses();
+		}),
+
+		listPriorities: personProcedure.query(async ({ ctx }) => {
+			const organizationId = await requireActiveOrgMembership(ctx);
+			const { client } = await clientForOrganization(
+				organizationId,
+				deps.clientFactory,
+			);
+			return client.listPriorities();
+		}),
+
+		listTypes: personProcedure.query(async ({ ctx }) => {
+			const organizationId = await requireActiveOrgMembership(ctx);
+			const { client } = await clientForOrganization(
+				organizationId,
+				deps.clientFactory,
+			);
+			return client.listTypes();
+		}),
+
+		listUsers: personProcedure.query(async ({ ctx }) => {
+			const organizationId = await requireActiveOrgMembership(ctx);
+			const { client } = await clientForOrganization(
+				organizationId,
+				deps.clientFactory,
+			);
+			return client.listUsers();
+		}),
+
+		listProjectVersions: personProcedure
+			.input(z.object({ projectId: z.number().int().positive() }))
+			.query(async ({ ctx, input }) => {
+				const organizationId = await requireActiveOrgMembership(ctx);
+				const { client } = await clientForOrganization(
+					organizationId,
+					deps.clientFactory,
+				);
+				return client.listProjectVersions(input.projectId);
+			}),
+
+		listProjectTypes: personProcedure
+			.input(z.object({ projectId: z.number().int().positive() }))
+			.query(async ({ ctx, input }) => {
+				const organizationId = await requireActiveOrgMembership(ctx);
+				const { client } = await clientForOrganization(
+					organizationId,
+					deps.clientFactory,
+				);
+				return client.listProjectTypes(input.projectId);
+			}),
+
+		listProjectMembers: personProcedure
+			.input(z.object({ projectId: z.number().int().positive() }))
+			.query(async ({ ctx, input }) => {
+				const organizationId = await requireActiveOrgMembership(ctx);
+				const { client } = await clientForOrganization(
+					organizationId,
+					deps.clientFactory,
+				);
+				return client.listProjectMembers(input.projectId);
+			}),
+
+		listActivities: personProcedure
+			.input(
+				z.object({
+					id: z.number().int().positive(),
+					page: z.number().int().positive().optional(),
+					cursor: z.number().int().positive().optional(),
+					pageSize: z.number().int().positive().max(200).optional(),
+				}),
+			)
+			.query(async ({ ctx, input }) => {
+				const organizationId = await requireActiveOrgMembership(ctx);
+				const { client } = await clientForOrganization(
+					organizationId,
+					deps.clientFactory,
+				);
+				return client.listWorkPackageActivities(input.id, {
+					page: input.cursor ?? input.page,
+					pageSize: input.pageSize,
+				});
+			}),
+
+		listAttachments: personProcedure
+			.input(z.object({ id: z.number().int().positive() }))
+			.query(async ({ ctx, input }) => {
+				const organizationId = await requireActiveOrgMembership(ctx);
+				const { client } = await clientForOrganization(
+					organizationId,
+					deps.clientFactory,
+				);
+				return client.listWorkPackageAttachments(input.id);
+			}),
+
+		getAttachmentContent: personProcedure
+			.input(z.object({ id: z.number().int().positive() }))
+			.query(async ({ ctx, input }) => {
+				const organizationId = await requireActiveOrgMembership(ctx);
+				const { client } = await clientForOrganization(
+					organizationId,
+					deps.clientFactory,
+				);
+				return client.getAttachmentContent(input.id);
+			}),
+
+		createTask: personProcedure
+			.input(
+				z.object({
+					projectId: z.number().int().positive(),
+					subject: z.string().trim().min(1).max(500),
+					description: z.string().max(50_000).optional(),
+					typeId: z.number().int().positive().optional(),
+					statusId: z.number().int().positive().optional(),
+					priorityId: z.number().int().positive().optional(),
+					assigneeId: z.number().int().positive().nullable().optional(),
+					responsibleId: z.number().int().positive().nullable().optional(),
+					versionId: z.number().int().positive().nullable().optional(),
+					parentId: z.number().int().positive().nullable().optional(),
+					startDate: z.string().nullable().optional(),
+					dueDate: z.string().nullable().optional(),
+				}),
+			)
+			.mutation(async ({ ctx, input }) => {
+				const organizationId = await requireActiveOrgMembership(ctx);
+				const { client } = await clientForOrganization(
+					organizationId,
+					deps.clientFactory,
+				);
+				return client.createWorkPackage(input);
+			}),
+
+		updateTask: personProcedure
+			.input(
+				z.object({
+					id: z.number().int().positive(),
+					lockVersion: z.number().int().nonnegative(),
+					subject: z.string().trim().min(1).max(500).optional(),
+					description: z.string().max(50_000).optional(),
+					statusId: z.number().int().positive().nullable().optional(),
+					priorityId: z.number().int().positive().nullable().optional(),
+					assigneeId: z.number().int().positive().nullable().optional(),
+					responsibleId: z.number().int().positive().nullable().optional(),
+					versionId: z.number().int().positive().nullable().optional(),
+					typeId: z.number().int().positive().nullable().optional(),
+					parentId: z.number().int().positive().nullable().optional(),
+					startDate: z.string().nullable().optional(),
+					dueDate: z.string().nullable().optional(),
+					percentageDone: z.number().int().min(0).max(100).optional(),
+				}),
+			)
+			.mutation(async ({ ctx, input }) => {
+				const organizationId = await requireActiveOrgMembership(ctx);
+				const { client } = await clientForOrganization(
+					organizationId,
+					deps.clientFactory,
+				);
+				const { id, ...patch } = input;
+				return client.updateWorkPackage(id, patch);
+			}),
+
+		bulkUpdateTasks: personProcedure
+			.input(
+				z.object({
+					ids: z.array(z.number().int().positive()).min(1).max(100),
+					patch: z.object({
+						statusId: z.number().int().positive().nullable().optional(),
+						priorityId: z.number().int().positive().nullable().optional(),
+						assigneeId: z.number().int().positive().nullable().optional(),
+						responsibleId: z.number().int().positive().nullable().optional(),
+						versionId: z.number().int().positive().nullable().optional(),
+						dueDate: z.string().nullable().optional(),
+					}),
+				}),
+			)
+			.mutation(async ({ ctx, input }) => {
+				const organizationId = await requireActiveOrgMembership(ctx);
+				const { client } = await clientForOrganization(
+					organizationId,
+					deps.clientFactory,
+				);
+				const succeeded: number[] = [];
+				const failed: Array<{ id: number; message: string }> = [];
+				let cursor = 0;
+
+				const worker = async () => {
+					while (cursor < input.ids.length) {
+						const id = input.ids[cursor++];
+						if (id === undefined) return;
+						try {
+							const current = await client.getWorkPackage(id);
+							await client.updateWorkPackage(id, {
+								lockVersion: current.lockVersion ?? 0,
+								...input.patch,
+							});
+							succeeded.push(id);
+						} catch (error) {
+							failed.push({
+								id,
+								message:
+									error instanceof Error
+										? error.message
+										: "Failed to update OpenProject task",
+							});
+						}
+					}
+				};
+
+				await Promise.all(
+					Array.from({ length: Math.min(5, input.ids.length) }, () => worker()),
+				);
+				succeeded.sort((a, b) => a - b);
+				failed.sort((a, b) => a.id - b.id);
+				return { succeeded, failed };
 			}),
 
 		getPrPolicy: personProcedure.query(async ({ ctx }) => {

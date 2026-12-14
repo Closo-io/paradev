@@ -9,6 +9,7 @@ import {
 } from "@superset/ui/empty";
 import { Skeleton } from "@superset/ui/skeleton";
 import { LuArchive, LuFileText, LuPlus, LuSearchX } from "react-icons/lu";
+import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { THUMBNAIL_ASPECT_RATIO } from "renderer/routes/_authenticated/_dashboard/components/PageThumbnail";
 import { PageCard, type PageCardItem } from "./components/PageCard";
 
@@ -54,6 +55,11 @@ export function PagesGrid({
 	onRequestDelete,
 	onDuplicate,
 }: PagesGridProps) {
+	const orgProfile = cloudTrpc.organizationProfile.get.useQuery(undefined, {
+		staleTime: 5 * 60_000,
+	});
+	const artifactDomain = orgProfile.data?.profile?.artifactDomain?.trim();
+
 	if (isPending) {
 		return (
 			<div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -119,9 +125,16 @@ export function PagesGrid({
 					<EmptyDescription>
 						{hasFilters ? (
 							<Trans>Try a different search or filter.</Trans>
+						) : artifactDomain ? (
+							<Trans>
+								Your agent publishes designs and reports to {artifactDomain},
+								where your team can open them and leave pinned comments.
+							</Trans>
 						) : (
 							<Trans>
-								Share designs and reports. Let your agent handle the feedback.
+								Your agent publishes designs and reports to your organization's
+								pages domain, where your team can open them and leave pinned
+								comments.
 							</Trans>
 						)}
 					</EmptyDescription>

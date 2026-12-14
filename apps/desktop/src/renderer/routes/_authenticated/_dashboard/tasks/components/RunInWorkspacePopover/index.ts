@@ -1,1 +1,4 @@
-export { RunInWorkspacePopover } from "./RunInWorkspacePopover";
+export {
+	RunInWorkspacePopover,
+	type RunnableTask,
+} from "./RunInWorkspacePopover";

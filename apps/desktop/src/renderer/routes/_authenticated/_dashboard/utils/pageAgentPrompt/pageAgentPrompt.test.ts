@@ -20,4 +20,13 @@ describe("buildPageAgentPrompt", () => {
 	it("treats a blank request as no request", () => {
 		expect(buildPageAgentPrompt("   ")).toBe(buildPageAgentPrompt());
 	});
+
+	it("mentions the Paradev project when a project name is given", () => {
+		const prompt = buildPageAgentPrompt("Summarize OP-42", "Closo Core");
+		expect(prompt).toContain('project "Closo Core"');
+		expect(prompt).toContain("Summarize OP-42");
+		expect(buildPageAgentPrompt("Summarize OP-42", "  ")).toBe(
+			buildPageAgentPrompt("Summarize OP-42"),
+		);
+	});
 });

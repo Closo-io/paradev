@@ -19,6 +19,7 @@ import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components
 import { ProjectFilter } from "renderer/routes/_authenticated/_dashboard/components/ProjectFilter";
 import { WorkItemsSearch } from "renderer/routes/_authenticated/_dashboard/components/WorkItemsSearch";
 import type { ViewMode } from "../../../../stores/tasks-filter-state";
+import { CreateOpenProjectTaskDialog } from "../../../CreateOpenProjectTaskDialog";
 import { RunInWorkspacePopover } from "../../../RunInWorkspacePopover";
 import type { TaskWithStatus } from "../../hooks/useTasksData";
 import type { SelectedIssue } from "../GitHubIssuesContent";
@@ -122,7 +123,8 @@ export function TasksTopBar({
 	const showOpenProject = taskSource === "openproject";
 	const showTaskOnlyControls = taskSource === "tasks";
 	const showLinear = taskSource === "linear";
-	const showViewControls = showTaskOnlyControls || showLinear;
+	const showViewControls =
+		showTaskOnlyControls || showLinear || showOpenProject;
 	const showIssues = taskSource === "issues";
 	const taskSelectedCount = selectedTasks.length;
 	const issueSelectedCount = selectedIssues.length;
@@ -140,6 +142,7 @@ export function TasksTopBar({
 			: null;
 	const [isCreateTaskOpen, setIsCreateTaskOpen] = useState(false);
 	const [isCreateLinearIssueOpen, setIsCreateLinearIssueOpen] = useState(false);
+	const [isCreateOpenProjectOpen, setIsCreateOpenProjectOpen] = useState(false);
 
 	const hasSelection = selectedCount > 0;
 
@@ -222,13 +225,7 @@ export function TasksTopBar({
 											onChange={onLinearAssigneeFilterChange}
 										/>
 									</>
-								) : showOpenProject ? (
-									<span className="text-xs text-muted-foreground">
-										<Trans>
-											Work packages from your organization's OpenProject
-										</Trans>
-									</span>
-								) : showTaskOnlyControls ? (
+								) : showOpenProject ? null : showTaskOnlyControls ? (
 									<>
 										<StatusFilter value={currentTab} onChange={onTabChange} />
 										<div className="h-4 w-px shrink-0 bg-border" />
@@ -271,11 +268,11 @@ export function TasksTopBar({
 									variant="outline"
 									size="sm"
 									className="h-8 gap-1.5 px-3"
-									onClick={() =>
-										showLinear
-											? setIsCreateLinearIssueOpen(true)
-											: setIsCreateTaskOpen(true)
-									}
+									onClick={() => {
+										if (showLinear) setIsCreateLinearIssueOpen(true);
+										else if (showOpenProject) setIsCreateOpenProjectOpen(true);
+										else setIsCreateTaskOpen(true);
+									}}
 								>
 									<HiOutlinePencilSquare className="size-4" />
 									<span className="hidden @4xl:inline">
@@ -373,6 +370,11 @@ export function TasksTopBar({
 				open={isCreateLinearIssueOpen}
 				onOpenChange={setIsCreateLinearIssueOpen}
 				defaultTeamId={linearTeamFilter}
+			/>
+
+			<CreateOpenProjectTaskDialog
+				open={isCreateOpenProjectOpen}
+				onOpenChange={setIsCreateOpenProjectOpen}
 			/>
 
 			<CreateTaskDialog

@@ -17,14 +17,21 @@ Publish with paradev pages publish, following the skill's instructions. Creating
 
 Return the published link and explain how teammates can pin comments to the page. When feedback arrives, update the source, republish to the same page, reply with what changed, and resolve only the threads you addressed. If authentication, upload, or watching fails, report the failing command and actual error clearly; do not claim the page or feedback loop is ready.`;
 
-export function buildPageAgentPrompt(request?: string): string {
+export function buildPageAgentPrompt(
+	request?: string,
+	projectName?: string | null,
+): string {
 	const trimmed = request?.trim();
 	const brief = trimmed
 		? `This is what the page should cover:\n\n${trimmed}\n\nUse this workspace as the source material. Ask me only if something essential is missing.`
 		: ASK_WHAT_TO_CREATE;
+	const project = projectName?.trim()
+		? `This page belongs to the Paradev project "${projectName.trim()}".`
+		: null;
 	return [
 		INTRO,
 		LOAD_SKILL,
+		...(project ? [project] : []),
 		brief,
 		PARADEV_CLI_FALLBACK,
 		BUILD_AND_PUBLISH,
