@@ -180,6 +180,17 @@ export function createOpenProjectClient({
 		}
 
 		if (!response.ok) {
+			const contentType =
+				response.headers.get("content-type")?.toLowerCase() ?? "";
+			if (
+				response.status === 403 &&
+				!contentType.includes("application/json")
+			) {
+				throw new TRPCError({
+					code: "BAD_GATEWAY",
+					message: `OpenProject at ${normalizedBase} returned HTTP 403 from an upstream SSO or network gateway before reaching OpenProject. For self-hosted setups, check OPENPROJECT_INTERNAL_BASE_URL or allow OpenProject API requests through the SSO proxy.`,
+				});
+			}
 			if (response.status === 401 || response.status === 403) {
 				throw new TRPCError({
 					code: "UNAUTHORIZED",
