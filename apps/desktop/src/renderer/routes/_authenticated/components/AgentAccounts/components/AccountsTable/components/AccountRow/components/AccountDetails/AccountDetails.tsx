@@ -20,6 +20,7 @@ const READ_ONLY_LOGIN_COMMANDS: Record<
 	string
 > = {
 	grok: "grok login",
+	kimi: "kimi",
 	agy: "agy",
 	opencode: "opencode auth login",
 };

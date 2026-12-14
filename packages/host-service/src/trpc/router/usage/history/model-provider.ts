@@ -4,6 +4,7 @@ const DIRECT_PROVIDERS: Partial<Record<UsageAgent, ModelProvider>> = {
 	claude: "anthropic",
 	codex: "openai",
 	grok: "xai",
+	kimi: "moonshot",
 	cursor: "cursor",
 	copilot: "github",
 	muse: "meta",
@@ -31,6 +32,12 @@ export function inferModelProvider(
 		return "google";
 	if (normalized.includes("grok") || normalized.startsWith("xai/"))
 		return "xai";
+	if (
+		normalized.includes("kimi") ||
+		normalized.startsWith("moonshot/") ||
+		normalized.startsWith("moonshot-")
+	)
+		return "moonshot";
 	if (normalized.startsWith("swe-")) return "cognition";
 	if (agent === "agy") return "google";
 	return "other";

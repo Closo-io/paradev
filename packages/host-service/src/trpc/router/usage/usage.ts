@@ -38,6 +38,7 @@ import {
 } from "./default-account";
 import { fetchGrokAccounts } from "./grok-quota";
 import { countAgentPrsByDay } from "./history/agent-prs";
+import { fetchKimiAccounts } from "./kimi-quota";
 import { fetchOpencodeAccounts } from "./opencode-quota";
 import { removeClaudeProfile, removeCodexHome } from "./profile-remove";
 import {
@@ -66,6 +67,7 @@ function loadAccounts(): Promise<UsageAccount[]> {
 		fetchClaudeAccounts(),
 		fetchCodexAccounts(),
 		fetchGrokAccounts(),
+		fetchKimiAccounts(),
 		fetchAgyAccounts(),
 		fetchOpencodeAccounts(),
 	]).then((groups) => groups.flat());

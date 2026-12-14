@@ -6,6 +6,10 @@ describe("inferModelProvider", () => {
 		expect(inferModelProvider("claude", "claude-opus-5")).toBe("anthropic");
 		expect(inferModelProvider("codex", "gpt-5.6")).toBe("openai");
 		expect(inferModelProvider("grok", "grok-code-fast-1")).toBe("xai");
+		expect(inferModelProvider("kimi", "kimi-code/kimi-for-coding")).toBe(
+			"moonshot",
+		);
+		expect(inferModelProvider("opencode", "moonshot/kimi-k2")).toBe("moonshot");
 		expect(inferModelProvider("cursor", "composer")).toBe("cursor");
 		expect(inferModelProvider("muse", "muse-spark-1.2")).toBe("meta");
 		expect(inferModelProvider("devin", "swe-1-6-slow")).toBe("cognition");

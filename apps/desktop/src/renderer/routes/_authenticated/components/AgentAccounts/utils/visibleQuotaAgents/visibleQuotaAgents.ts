@@ -12,6 +12,7 @@ const AGENT_ORDER: QuotaAgent[] = [
 	"claude",
 	"codex",
 	"grok",
+	"kimi",
 	"agy",
 	"opencode",
 ];
