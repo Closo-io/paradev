@@ -87,6 +87,31 @@ describe("organizationProfile", () => {
 		expect(result.profile?.tabs[0]?.id).toBe("atlas");
 	});
 
+	test("only upgrades the default Atlas placeholder for Closo", async () => {
+		slug = "closo";
+		const old = {
+			id: "atlas",
+			title: "Atlas",
+			kind: "placeholder",
+			placeholderDescription: "Coming Soon",
+		};
+		stored = { ...CLOSO_DEFAULT_PROFILE, tabs: [old] };
+		expect(
+			(await callerFor().organizationProfile.get()).profile?.tabs[0]?.url,
+		).toBe("https://atlas.closo.io/");
+		stored = {
+			...CLOSO_DEFAULT_PROFILE,
+			tabs: [{ ...old, kind: "url", url: "https://example.org/wiki" }],
+		};
+		expect(
+			(await callerFor().organizationProfile.get()).profile?.tabs[0]?.url,
+		).toBe("https://example.org/wiki");
+		slug = "acme";
+		stored = { ...CLOSO_DEFAULT_PROFILE, tabs: [old] };
+		expect(
+			(await callerFor().organizationProfile.get()).profile?.tabs[0]?.kind,
+		).toBe("placeholder");
+	});
 	test("serves the Appz and Integra seeds for default company slugs", async () => {
 		slug = "allpaypayz";
 		expect((await callerFor().organizationProfile.get()).profile).toEqual(

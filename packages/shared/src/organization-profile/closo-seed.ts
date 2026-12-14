@@ -180,9 +180,8 @@ export const CLOSO_DEFAULT_PROFILE = organizationProfileDataSchema.parse({
 			id: "atlas",
 			title: "Atlas",
 			icon: "map",
-			kind: "placeholder",
-			placeholderTitle: "Atlas",
-			placeholderDescription: "Coming Soon",
+			kind: "url",
+			url: "https://atlas.closo.io/",
 		},
 	],
 	featuredPlugins: [

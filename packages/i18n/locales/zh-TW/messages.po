@@ -2310,6 +2310,9 @@ msgstr "連接其他帳號，或中斷不再使用的帳號。"
 msgid "Add at least one agent to continue."
 msgstr "至少新增一個代理程式才能繼續。"
 
+msgid "Add Atlas checklist"
+msgstr "新增 Atlas 檢查清單"
+
 msgid "Add attachment"
 msgstr "新增附件"
 
@@ -3628,6 +3631,9 @@ msgstr "最多 {MAX_PREVIEW_PORTS} 個埠可以有預覽。"
 msgid "at once"
 msgstr "同時"
 
+msgid "Atlas article URL"
+msgstr "Atlas 文章網址"
+
 msgid "Attach files"
 msgstr "附加檔案"
 
@@ -3970,6 +3976,9 @@ msgstr "基於最近30天的{0}個token，統計{1}。"
 
 msgid "Before"
 msgstr "變更前"
+
+msgid "Before closing, update Atlas with an example and link the article."
+msgstr "關閉前請在 Atlas 中加入範例，並附上文章連結。"
 
 msgid "Before the first cloud run, install the Paradev GitHub App and add an account for {agentLabel}."
 msgstr "首次在雲端執行前，請安裝 Paradev GitHub App 並新增 {agentLabel} 帳號。"
@@ -5698,6 +5707,9 @@ msgstr "已結束"
 msgid "Complete {title}"
 msgstr "完成 {title}"
 
+msgid "Complete the Atlas checklist and link the article before closing this feature."
+msgstr "請完成 Atlas 檢查清單並附上文章連結，再關閉此功能任務。"
+
 msgid "Complete the following OpenProject tasks in this workspace:"
 msgstr "在此工作區中完成以下 OpenProject 任務："
 
@@ -5787,6 +5799,9 @@ msgstr "退出前確認"
 
 msgid "Confirm switch"
 msgstr "確認切換"
+
+msgid "Confirm update"
+msgstr "確認更新"
 
 msgctxt "pull request status"
 msgid "Conflicts"
@@ -6510,6 +6525,9 @@ msgstr "無法列出目錄"
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
 msgstr "無法從{0}載入代理程式"
+
+msgid "Could not load Atlas."
+msgstr "無法載入 Atlas。"
 
 msgid "Could not load billing."
 msgstr "無法載入帳單。"
@@ -9448,6 +9466,9 @@ msgstr "無法在 Kimi 中繼續：{0}"
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
 msgstr "複製分支名失敗：{0}"
+
+msgid "Failed to copy link"
+msgstr "複製連結失敗"
 
 #. placeholder {0}: errorMessage( err, t({ message: "Unknown error", }), )
 msgid "Failed to copy markdown: {0}"
@@ -14050,6 +14071,9 @@ msgstr "新建 Dev"
 
 msgid "New environment"
 msgstr "新增環境"
+
+msgid "New feature"
+msgstr "新功能"
 
 msgid "New File"
 msgstr "新建檔案"
@@ -21162,6 +21186,9 @@ msgstr "使用 ChatGPT 登入"
 
 msgid "Sign in with Claude"
 msgstr "使用 Claude 登入"
+
+msgid "Sign in with Closo SSO and check your Atlas access."
+msgstr "請使用 Closo SSO 登入並檢查 Atlas 存取權限。"
 
 msgid "Sign in with Company SSO"
 msgstr "使用 Company SSO 登入"

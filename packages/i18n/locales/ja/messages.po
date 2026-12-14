@@ -2310,6 +2310,9 @@ msgstr "別のアカウントを接続するか、使わなくなったものを
 msgid "Add at least one agent to continue."
 msgstr "続行するには、エージェントを 1 つ以上追加してください。"
 
+msgid "Add Atlas checklist"
+msgstr "Atlas のチェックリストを追加"
+
 msgid "Add attachment"
 msgstr "添付ファイルを追加"
 
@@ -3628,6 +3631,9 @@ msgstr "プレビューを使えるポートは最大 {MAX_PREVIEW_PORTS} 個で
 msgid "at once"
 msgstr "同時"
 
+msgid "Atlas article URL"
+msgstr "Atlas の記事 URL"
+
 msgid "Attach files"
 msgstr "ファイルを添付"
 
@@ -3970,6 +3976,9 @@ msgstr "過去30日間の{0}トークンに基づく({1}を集計)。"
 
 msgid "Before"
 msgstr "変更前"
+
+msgid "Before closing, update Atlas with an example and link the article."
+msgstr "完了前に Atlas に使用例を追加し、記事のリンクを貼ってください。"
 
 msgid "Before the first cloud run, install the Paradev GitHub App and add an account for {agentLabel}."
 msgstr "初回のクラウド実行の前に、Paradev GitHub App をインストールし、{agentLabel} のアカウントを追加してください。"
@@ -5698,6 +5707,9 @@ msgstr "終了"
 msgid "Complete {title}"
 msgstr "{title} を完了"
 
+msgid "Complete the Atlas checklist and link the article before closing this feature."
+msgstr "完了するには、Atlas のチェックリストをすべて確認し、記事のリンクを貼ってください。"
+
 msgid "Complete the following OpenProject tasks in this workspace:"
 msgstr "このワークスペースで次の OpenProject タスクを完了してください："
 
@@ -5787,6 +5799,9 @@ msgstr "終了前に確認"
 
 msgid "Confirm switch"
 msgstr "変更を確定"
+
+msgid "Confirm update"
+msgstr "更新を確認"
 
 msgctxt "pull request status"
 msgid "Conflicts"
@@ -6510,6 +6525,9 @@ msgstr "ディレクトリを一覧表示できませんでした"
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
 msgstr "{0}からエージェントを読み込めませんでした"
+
+msgid "Could not load Atlas."
+msgstr "Atlas を読み込めませんでした。"
 
 msgid "Could not load billing."
 msgstr "請求情報を読み込めませんでした。"
@@ -9448,6 +9466,9 @@ msgstr "Kimiで続行できませんでした: {0}"
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
 msgstr "ブランチ名のコピーに失敗しました: {0}"
+
+msgid "Failed to copy link"
+msgstr "リンクをコピーできませんでした"
 
 #. placeholder {0}: errorMessage( err, t({ message: "Unknown error", }), )
 msgid "Failed to copy markdown: {0}"
@@ -14050,6 +14071,9 @@ msgstr "新しいDev"
 
 msgid "New environment"
 msgstr "新しい環境"
+
+msgid "New feature"
+msgstr "新機能"
 
 msgid "New File"
 msgstr "新規ファイル"
@@ -21162,6 +21186,9 @@ msgstr "ChatGPT でサインイン"
 
 msgid "Sign in with Claude"
 msgstr "Claude でサインイン"
+
+msgid "Sign in with Closo SSO and check your Atlas access."
+msgstr "Closo SSO でログインし、Atlas へのアクセス権を確認してください。"
 
 msgid "Sign in with Company SSO"
 msgstr "Company SSOでサインイン"

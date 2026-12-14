@@ -2310,6 +2310,9 @@ msgstr "Conecte outra conta ou desconecte uma que você não usa mais."
 msgid "Add at least one agent to continue."
 msgstr "Adicione pelo menos um agente para continuar."
 
+msgid "Add Atlas checklist"
+msgstr "Adicionar lista de verificação do Atlas"
+
 msgid "Add attachment"
 msgstr "Adicionar anexo"
 
@@ -3628,6 +3631,9 @@ msgstr "No máximo {MAX_PREVIEW_PORTS} portas podem ter prévia."
 msgid "at once"
 msgstr "ao mesmo tempo"
 
+msgid "Atlas article URL"
+msgstr "URL do artigo do Atlas"
+
 msgid "Attach files"
 msgstr "Anexar arquivos"
 
@@ -3970,6 +3976,9 @@ msgstr "Com base em {0} tokens nos últimos 30 dias, contando {1}."
 
 msgid "Before"
 msgstr "Antes"
+
+msgid "Before closing, update Atlas with an example and link the article."
+msgstr "Antes de concluir, adicione um exemplo no Atlas e vincule o artigo."
 
 msgid "Before the first cloud run, install the Paradev GitHub App and add an account for {agentLabel}."
 msgstr "Antes da primeira execução na nuvem, instale o GitHub App do Paradev e adicione uma conta do {agentLabel}."
@@ -5698,6 +5707,9 @@ msgstr "concluída"
 msgid "Complete {title}"
 msgstr "Concluir {title}"
 
+msgid "Complete the Atlas checklist and link the article before closing this feature."
+msgstr "Para concluir, preencha a lista do Atlas e vincule o artigo."
+
 msgid "Complete the following OpenProject tasks in this workspace:"
 msgstr "Conclua as seguintes tarefas do OpenProject neste workspace:"
 
@@ -5787,6 +5799,9 @@ msgstr "Confirmar antes de encerrar"
 
 msgid "Confirm switch"
 msgstr "Confirmar troca"
+
+msgid "Confirm update"
+msgstr "Confirmar atualização"
 
 msgctxt "pull request status"
 msgid "Conflicts"
@@ -6510,6 +6525,9 @@ msgstr "Não foi possível listar o diretório"
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
 msgstr "Não foi possível carregar os agentes de {0}"
+
+msgid "Could not load Atlas."
+msgstr "Não foi possível carregar o Atlas."
 
 msgid "Could not load billing."
 msgstr "Não foi possível carregar o faturamento."
@@ -9448,6 +9466,9 @@ msgstr "Falha ao continuar no Kimi: {0}"
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
 msgstr "Falha ao copiar o nome da branch: {0}"
+
+msgid "Failed to copy link"
+msgstr "Falha ao copiar o link"
 
 #. placeholder {0}: errorMessage( err, t({ message: "Unknown error", }), )
 msgid "Failed to copy markdown: {0}"
@@ -14050,6 +14071,9 @@ msgstr "Novo Dev"
 
 msgid "New environment"
 msgstr "Novo ambiente"
+
+msgid "New feature"
+msgstr "Novo recurso"
 
 msgid "New File"
 msgstr "Novo arquivo"
@@ -21162,6 +21186,9 @@ msgstr "Entrar com ChatGPT"
 
 msgid "Sign in with Claude"
 msgstr "Entrar com Claude"
+
+msgid "Sign in with Closo SSO and check your Atlas access."
+msgstr "Entre com o Closo SSO e verifique o acesso ao Atlas."
 
 msgid "Sign in with Company SSO"
 msgstr "Entrar com Company SSO"

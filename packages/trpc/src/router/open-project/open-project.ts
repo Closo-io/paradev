@@ -444,10 +444,14 @@ export function createOpenProjectRouter(
 						if (id === undefined) return;
 						try {
 							const current = await client.getWorkPackage(id);
-							await client.updateWorkPackage(id, {
-								lockVersion: current.lockVersion ?? 0,
-								...input.patch,
-							});
+							await client.updateWorkPackage(
+								id,
+								{
+									lockVersion: current.lockVersion ?? 0,
+									...input.patch,
+								},
+								current,
+							);
 							succeeded.push(id);
 						} catch (error) {
 							failed.push({

@@ -2310,6 +2310,9 @@ msgstr "Başka bir hesap bağla ya da artık kullanmadığın birini kaldır."
 msgid "Add at least one agent to continue."
 msgstr "Devam etmek için en az bir ajan ekleyin."
 
+msgid "Add Atlas checklist"
+msgstr "Atlas kontrol listesi ekle"
+
 msgid "Add attachment"
 msgstr "Ek ekle"
 
@@ -3628,6 +3631,9 @@ msgstr "En fazla {MAX_PREVIEW_PORTS} portun önizlemesi olabilir."
 msgid "at once"
 msgstr "aynı anda"
 
+msgid "Atlas article URL"
+msgstr "Atlas makale adresi"
+
 msgid "Attach files"
 msgstr "Dosya ekle"
 
@@ -3970,6 +3976,9 @@ msgstr "Son 30 gündeki {0} token temel alınmıştır; {1} sayılıyor."
 
 msgid "Before"
 msgstr "Önce"
+
+msgid "Before closing, update Atlas with an example and link the article."
+msgstr "Kapatmadan önce Atlas’a örnek ekleyin ve makale bağlantısını paylaşın."
 
 msgid "Before the first cloud run, install the Paradev GitHub App and add an account for {agentLabel}."
 msgstr "İlk bulut çalıştırmasından önce Paradev GitHub App'i kurun ve bir {agentLabel} hesabı ekleyin."
@@ -5698,6 +5707,9 @@ msgstr "tamamlandı"
 msgid "Complete {title}"
 msgstr "{title} görevini tamamla"
 
+msgid "Complete the Atlas checklist and link the article before closing this feature."
+msgstr "Kapatmak için Atlas kontrol listesini tamamlayın ve makale bağlantısını ekleyin."
+
 msgid "Complete the following OpenProject tasks in this workspace:"
 msgstr "Bu çalışma alanında aşağıdaki OpenProject görevlerini tamamlayın:"
 
@@ -5787,6 +5799,9 @@ msgstr "Çıkmadan önce onay iste"
 
 msgid "Confirm switch"
 msgstr "Geçişi onayla"
+
+msgid "Confirm update"
+msgstr "Güncellemeyi onayla"
 
 msgctxt "pull request status"
 msgid "Conflicts"
@@ -6510,6 +6525,9 @@ msgstr "Dizin listelenemedi"
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
 msgstr "{0} üzerinden ajanlar yüklenemedi"
+
+msgid "Could not load Atlas."
+msgstr "Atlas yüklenemedi."
 
 msgid "Could not load billing."
 msgstr "Faturalandırma yüklenemedi."
@@ -9448,6 +9466,9 @@ msgstr "Kimi'de devam edilemedi: {0}"
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
 msgstr "Dal adı kopyalanamadı: {0}"
+
+msgid "Failed to copy link"
+msgstr "Bağlantı kopyalanamadı"
 
 #. placeholder {0}: errorMessage( err, t({ message: "Unknown error", }), )
 msgid "Failed to copy markdown: {0}"
@@ -14050,6 +14071,9 @@ msgstr "Yeni Dev"
 
 msgid "New environment"
 msgstr "Yeni ortam"
+
+msgid "New feature"
+msgstr "Yeni özellik"
 
 msgid "New File"
 msgstr "Yeni dosya"
@@ -21162,6 +21186,9 @@ msgstr "ChatGPT ile oturum aç"
 
 msgid "Sign in with Claude"
 msgstr "Claude ile oturum aç"
+
+msgid "Sign in with Closo SSO and check your Atlas access."
+msgstr "Closo SSO ile oturum açın ve Atlas erişiminizi kontrol edin."
 
 msgid "Sign in with Company SSO"
 msgstr "Company SSO ile oturum aç"
