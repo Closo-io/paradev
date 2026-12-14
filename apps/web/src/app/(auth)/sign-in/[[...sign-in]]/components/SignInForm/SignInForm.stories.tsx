@@ -44,8 +44,8 @@ export const CompanySsoOnly: Story = {
 		await expect(canvas.queryByRole("button", { name: /GitHub/ })).toBeNull();
 		await expect(canvas.queryByRole("button", { name: /Google/ })).toBeNull();
 		await expect(canvas.queryByText(/Don't have an account/)).toBeNull();
-		await expect(canvas.getByText("Download for macOS")).toBeVisible();
-		await expect(canvas.getByText("Download for Windows")).toBeVisible();
+		await expect(canvas.getByRole("link", { name: "macOS" })).toBeVisible();
+		await expect(canvas.getByRole("button", { name: /Windows/ })).toBeVisible();
 	},
 };
 

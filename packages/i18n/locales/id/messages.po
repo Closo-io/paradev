@@ -11789,9 +11789,6 @@ msgstr "sudah masuk."
 msgid "Is there a free plan?"
 msgstr "Apakah ada paket gratis?"
 
-msgid "Isolate work in git worktrees and branch chats without losing context."
-msgstr "Isolasi pekerjaan di worktree Git dan cabangkan chat tanpa kehilangan konteks."
-
 msgid "Issue"
 msgstr "Issue"
 
@@ -12058,6 +12055,9 @@ msgstr "Matikan Sesi Terminal"
 
 msgid "Kimi Code & ChatGPT Codex"
 msgstr "Kimi Code & ChatGPT Codex"
+
+msgid "Kimi Code, Codex, and team agents — from task to pull request."
+msgstr "Kimi Code, Codex, dan agen tim — dari tugas hingga pull request."
 
 msgid "Knock out some TODOs"
 msgstr "Beresin beberapa TODO"
@@ -12438,8 +12438,8 @@ msgstr "Tautan disalin"
 msgid "Link organization"
 msgstr "Hubungkan organisasi"
 
-msgid "Link PRs to tasks and publish interactive pages to your team domain."
-msgstr "Tautkan PR ke tugas dan publikasikan halaman interaktif ke domain tim Anda."
+msgid "Link PRs to tasks and publish team pages."
+msgstr "Tautkan PR ke tugas dan publikasikan halaman tim."
 
 msgid "Link task"
 msgstr "Tautkan tugas"
@@ -16547,6 +16547,9 @@ msgstr "Agen paralel"
 msgid "Parallel agents guide"
 msgstr "Panduan agen paralel"
 
+msgid "Parallel AI agents for your team"
+msgstr "Agen AI paralel untuk tim Anda"
+
 msgid "Parallel sessions & sub-sessions"
 msgstr "Sesi paralel & sub-sesi"
 
@@ -16832,9 +16835,6 @@ msgstr "Pilih folder worktree proyek di {hostName}."
 
 msgid "Pick the repositories it checks out. An agent in a cloud workspace works out what to install and gets it running."
 msgstr "Pilih repositori yang di-checkout. Agen di workspace cloud mencari tahu apa yang perlu dipasang dan menjalankannya."
-
-msgid "Pick the right model per task and switch providers mid-session."
-msgstr "Pilih model yang tepat untuk setiap tugas dan ganti penyedia di tengah sesi."
 
 msgid "Pick the worktree folder on {hostName}."
 msgstr "Pilih folder worktree di {hostName}."
@@ -19324,9 +19324,6 @@ msgstr "Jalankan di Workspace"
 msgid "run issues in workspaces"
 msgstr "menjalankan issue di workspace"
 
-msgid "Run Kimi Code, Codex, and your team's agents side by side — from task to reviewed pull request."
-msgstr "Jalankan Kimi Code, Codex, dan agen tim Anda berdampingan — dari tugas hingga pull request yang ditinjau."
-
 msgid "Run now"
 msgstr "Jalankan sekarang"
 
@@ -20642,9 +20639,6 @@ msgstr "Shimmer · Label Shimmer"
 
 msgid "Ship every week"
 msgstr "Rilis setiap minggu"
-
-msgid "Ship faster with parallel coding agents"
-msgstr "Kirim lebih cepat dengan agen coding paralel"
 
 msgid "Ship It"
 msgstr "Rilis"
@@ -22005,6 +21999,9 @@ msgstr "Ganti host"
 
 msgid "Switch in four steps"
 msgstr "Beralih dalam empat langkah"
+
+msgid "Switch models mid-session per task."
+msgstr "Ganti model di tengah sesi sesuai tugas."
 
 msgid "Switch organization"
 msgstr "Ganti organisasi"
@@ -25437,6 +25434,9 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "Ukuran"
 
+msgid "Windows"
+msgstr "Windows"
+
 msgid "Windows build is coming soon"
 msgstr "Versi Windows akan segera hadir"
 
@@ -25642,6 +25642,9 @@ msgstr "Worktree per tugas"
 
 msgid "Worktrees"
 msgstr "Worktree"
+
+msgid "Worktrees and branch chats without losing context."
+msgstr "Worktree dan percabangan chat tanpa kehilangan konteks."
 
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "Worktree dihapus dari disk; workspace di checkout proyek hanya ditutup. File di checkout tetap seperti semula."

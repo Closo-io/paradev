@@ -15,36 +15,26 @@ const FEATURES = [
 		icon: GitBranch,
 		title: <Trans>Parallel sessions &amp; sub-sessions</Trans>,
 		description: (
-			<Trans>
-				Isolate work in git worktrees and branch chats without losing context.
-			</Trans>
+			<Trans>Worktrees and branch chats without losing context.</Trans>
 		),
 	},
 	{
 		key: "models",
 		icon: Bot,
 		title: <Trans>Kimi Code &amp; ChatGPT Codex</Trans>,
-		description: (
-			<Trans>
-				Pick the right model per task and switch providers mid-session.
-			</Trans>
-		),
+		description: <Trans>Switch models mid-session per task.</Trans>,
 	},
 	{
 		key: "integrations",
 		icon: CheckCircle2,
 		title: <Trans>OpenProject tasks &amp; shared artifacts</Trans>,
-		description: (
-			<Trans>
-				Link PRs to tasks and publish interactive pages to your team domain.
-			</Trans>
-		),
+		description: <Trans>Link PRs to tasks and publish team pages.</Trans>,
 	},
 ] as const;
 
 export function AuthBrandPanel() {
 	return (
-		<aside className="relative hidden overflow-hidden border-r border-border bg-sidebar lg:flex lg:flex-col lg:justify-between lg:p-12">
+		<aside className="relative hidden overflow-y-auto border-r border-border bg-sidebar lg:flex lg:flex-col lg:justify-between lg:p-8 xl:p-12">
 			<div aria-hidden="true" className="pointer-events-none absolute inset-0">
 				<svg className="size-full text-foreground/[0.045]" aria-hidden="true">
 					<defs>
@@ -83,24 +73,23 @@ export function AuthBrandPanel() {
 				/>
 			</a>
 
-			<div className="relative z-10 max-w-md space-y-8 py-12">
+			<div className="relative z-10 max-w-md space-y-6 py-6 xl:space-y-8 xl:py-10">
 				<div className="space-y-4">
 					<span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/60 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
 						<Sparkles className="size-3.5 text-primary" aria-hidden />
 						<Trans>Agent-first development workspace</Trans>
 					</span>
-					<h2 className="text-3xl font-semibold leading-tight tracking-tight text-foreground xl:text-4xl">
-						<Trans>Ship faster with parallel coding agents</Trans>
+					<h2 className="text-2xl font-semibold leading-tight tracking-tight text-foreground xl:text-4xl">
+						<Trans>Parallel AI agents for your team</Trans>
 					</h2>
 					<p className="text-base leading-relaxed text-muted-foreground">
 						<Trans>
-							Run Kimi Code, Codex, and your team&apos;s agents side by side —
-							from task to reviewed pull request.
+							Kimi Code, Codex, and team agents — from task to pull request.
 						</Trans>
 					</p>
 				</div>
 
-				<ul className="space-y-5">
+				<ul className="space-y-4 xl:space-y-5">
 					{FEATURES.map((feature) => (
 						<li key={feature.key} className="flex items-start gap-3.5">
 							<span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background/70 text-primary shadow-sm">

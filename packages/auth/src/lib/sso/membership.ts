@@ -7,7 +7,11 @@ import {
 	type ResolvedSsoProvider,
 	resolveSsoProviderByIssuer,
 } from "./providers";
-import { extractSsoGroups, mapSsoGroupsToRole } from "./roles";
+import {
+	extractSsoGroups,
+	isOrganizationRole,
+	mapSsoGroupsToExplicitRole,
+} from "./roles";
 
 interface PendingSsoLogin {
 	issuer: string;
@@ -197,18 +201,26 @@ export async function syncSsoMembership(
 	);
 	if (!organizationId) return null;
 
-	const role = mapSsoGroupsToRole(
+	const explicitRole = mapSsoGroupsToExplicitRole(
 		input.groups,
 		provider.roleMapping,
-		provider.defaultRole,
 	);
+	const fallbackRole = isOrganizationRole(provider.defaultRole)
+		? provider.defaultRole
+		: "member";
 
 	const existingMember = await deps.findMember(organizationId, input.userId);
+	let role: OrganizationRole;
 	if (existingMember) {
-		if (existingMember.role !== role) {
+		const currentRole = isOrganizationRole(existingMember.role)
+			? existingMember.role
+			: null;
+		role = explicitRole ?? currentRole ?? fallbackRole;
+		if (role !== existingMember.role) {
 			await deps.updateMemberRole(existingMember.id, role);
 		}
 	} else {
+		role = explicitRole ?? fallbackRole;
 		try {
 			await addMember({ organizationId, userId: input.userId, role });
 		} catch (error) {

@@ -11789,9 +11789,6 @@ msgstr "이(가) 로그인되었습니다."
 msgid "Is there a free plan?"
 msgstr "무료 플랜이 있나요?"
 
-msgid "Isolate work in git worktrees and branch chats without losing context."
-msgstr "Git worktree에서 작업을 격리하고 컨텍스트 손실 없이 채팅을 분기하세요."
-
 msgid "Issue"
 msgstr "이슈"
 
@@ -12058,6 +12055,9 @@ msgstr "터미널 세션 강제 종료"
 
 msgid "Kimi Code & ChatGPT Codex"
 msgstr "Kimi Code 및 ChatGPT Codex"
+
+msgid "Kimi Code, Codex, and team agents — from task to pull request."
+msgstr "Kimi Code, Codex 및 팀 에이전트 — 작업부터 풀 리퀘스트까지."
 
 msgid "Knock out some TODOs"
 msgstr "TODO 몇 개 해치우기"
@@ -12438,8 +12438,8 @@ msgstr "링크 복사됨"
 msgid "Link organization"
 msgstr "조직 연결"
 
-msgid "Link PRs to tasks and publish interactive pages to your team domain."
-msgstr "PR을 작업에 연결하고 팀 도메인에 인터랙티브 페이지를 게시하세요."
+msgid "Link PRs to tasks and publish team pages."
+msgstr "PR을 작업에 연결하고 팀 페이지를 게시하세요."
 
 msgid "Link task"
 msgstr "작업 연결"
@@ -16547,6 +16547,9 @@ msgstr "병렬 에이전트"
 msgid "Parallel agents guide"
 msgstr "병렬 에이전트 가이드"
 
+msgid "Parallel AI agents for your team"
+msgstr "팀을 위한 병렬 AI 에이전트"
+
 msgid "Parallel sessions & sub-sessions"
 msgstr "병렬 세션 및 하위 세션"
 
@@ -16832,9 +16835,6 @@ msgstr "{hostName}에서 프로젝트 worktree 폴더를 선택하세요."
 
 msgid "Pick the repositories it checks out. An agent in a cloud workspace works out what to install and gets it running."
 msgstr "체크아웃할 저장소를 선택하세요. 클라우드 워크스페이스의 에이전트가 설치할 항목을 파악하고 실행되도록 합니다."
-
-msgid "Pick the right model per task and switch providers mid-session."
-msgstr "작업별로 적합한 모델을 선택하고 세션 중에 제공자를 전환하세요."
 
 msgid "Pick the worktree folder on {hostName}."
 msgstr "{hostName}에서 worktree 폴더를 선택하세요."
@@ -19324,9 +19324,6 @@ msgstr "워크스페이스에서 실행"
 msgid "run issues in workspaces"
 msgstr "워크스페이스에서 이슈를 실행할"
 
-msgid "Run Kimi Code, Codex, and your team's agents side by side — from task to reviewed pull request."
-msgstr "Kimi Code, Codex 및 팀의 에이전트를 나란히 실행하세요 — 작업부터 검토된 풀 리퀘스트까지."
-
 msgid "Run now"
 msgstr "지금 실행"
 
@@ -20642,9 +20639,6 @@ msgstr "시머 · 시머 레이블"
 
 msgid "Ship every week"
 msgstr "매주 출시합니다"
-
-msgid "Ship faster with parallel coding agents"
-msgstr "병렬 코딩 에이전트로 더 빠르게 배포하세요"
 
 msgid "Ship It"
 msgstr "출시"
@@ -22005,6 +21999,9 @@ msgstr "호스트 전환"
 
 msgid "Switch in four steps"
 msgstr "네 단계로 전환"
+
+msgid "Switch models mid-session per task."
+msgstr "작업에 맞춰 세션 중에 모델을 전환하세요."
 
 msgid "Switch organization"
 msgstr "조직 전환"
@@ -25437,6 +25434,9 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "크기"
 
+msgid "Windows"
+msgstr "Windows"
+
 msgid "Windows build is coming soon"
 msgstr "Windows 버전이 곧 출시됩니다"
 
@@ -25642,6 +25642,9 @@ msgstr "작업별 worktree"
 
 msgid "Worktrees"
 msgstr "worktree"
+
+msgid "Worktrees and branch chats without losing context."
+msgstr "컨텍스트 손실 없이 worktree와 채팅 분기를 사용하세요."
 
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "worktree는 디스크에서 제거되며, 프로젝트 체크아웃에 있는 워크스페이스는 닫히기만 합니다. 체크아웃의 파일은 그대로 유지됩니다."

@@ -11789,9 +11789,6 @@ msgstr "已登入。"
 msgid "Is there a free plan?"
 msgstr "有免費方案嗎？"
 
-msgid "Isolate work in git worktrees and branch chats without losing context."
-msgstr "在 Git worktree 中隔離工作，並在不遺失脈絡的情況下分支對話。"
-
 msgid "Issue"
 msgstr "議題"
 
@@ -12058,6 +12055,9 @@ msgstr "終止終端會話"
 
 msgid "Kimi Code & ChatGPT Codex"
 msgstr "Kimi Code 與 ChatGPT Codex"
+
+msgid "Kimi Code, Codex, and team agents — from task to pull request."
+msgstr "Kimi Code、Codex 與團隊代理程式 —— 從任務到拉取請求。"
 
 msgid "Knock out some TODOs"
 msgstr "清掉一些TODO"
@@ -12438,8 +12438,8 @@ msgstr "連結已複製"
 msgid "Link organization"
 msgstr "連結組織"
 
-msgid "Link PRs to tasks and publish interactive pages to your team domain."
-msgstr "將 PR 連結到任務，並在團隊網域上發布互動式頁面。"
+msgid "Link PRs to tasks and publish team pages."
+msgstr "將 PR 連結到任務，並發布團隊頁面。"
 
 msgid "Link task"
 msgstr "關聯任務"
@@ -16547,6 +16547,9 @@ msgstr "平行代理程式"
 msgid "Parallel agents guide"
 msgstr "並行代理程式指南"
 
+msgid "Parallel AI agents for your team"
+msgstr "為團隊打造的並行 AI 代理程式"
+
 msgid "Parallel sessions & sub-sessions"
 msgstr "並行工作階段與子工作階段"
 
@@ -16832,9 +16835,6 @@ msgstr "在{hostName}上選擇專案的worktree資料夾。"
 
 msgid "Pick the repositories it checks out. An agent in a cloud workspace works out what to install and gets it running."
 msgstr "選擇要簽出的儲存庫。雲端工作區中的代理程式會判斷需要安裝的內容並讓它執行起來。"
-
-msgid "Pick the right model per task and switch providers mid-session."
-msgstr "為每項任務選擇合適的模型，並在工作階段中隨時切換供應商。"
 
 msgid "Pick the worktree folder on {hostName}."
 msgstr "在{hostName}上選擇worktree資料夾。"
@@ -19324,9 +19324,6 @@ msgstr "在工作區中執行"
 msgid "run issues in workspaces"
 msgstr "在工作區中執行議題"
 
-msgid "Run Kimi Code, Codex, and your team's agents side by side — from task to reviewed pull request."
-msgstr "並行執行 Kimi Code、Codex 與團隊代理程式 —— 從任務到已審查的拉取請求。"
-
 msgid "Run now"
 msgstr "立即執行"
 
@@ -20642,9 +20639,6 @@ msgstr "微光 · 微光標籤"
 
 msgid "Ship every week"
 msgstr "每週發布"
-
-msgid "Ship faster with parallel coding agents"
-msgstr "用並行編碼代理程式更快交付"
 
 msgid "Ship It"
 msgstr "交付"
@@ -22005,6 +21999,9 @@ msgstr "切換主機"
 
 msgid "Switch in four steps"
 msgstr "四步完成切換"
+
+msgid "Switch models mid-session per task."
+msgstr "依任務在工作階段中隨時切換模型。"
 
 msgid "Switch organization"
 msgstr "切換組織"
@@ -25437,6 +25434,9 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "大小"
 
+msgid "Windows"
+msgstr "Windows"
+
 msgid "Windows build is coming soon"
 msgstr "Windows 版本即將推出"
 
@@ -25642,6 +25642,9 @@ msgstr "每個任務一個 worktree"
 
 msgid "Worktrees"
 msgstr "Worktree"
+
+msgid "Worktrees and branch chats without losing context."
+msgstr "worktree 與對話分支，不遺失脈絡。"
 
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "worktree 會從磁碟中移除；位於專案簽出上的工作區僅會關閉。簽出中的檔案保持不變。"
