@@ -5,10 +5,12 @@
 	"type": "module",
 	"scripts": {
 		"dev": "bun scripts/dev.ts",
+		"start": "bun run src/serve.ts",
 		"deploy": "wrangler deploy",
 		"typecheck": "tsc --noEmit --emitDeclarationOnly false"
 	},
 	"dependencies": {
+		"@aws-sdk/client-s3": "3.899.0",
 		"@sentry/cloudflare": "10.68.0",
 		"@superset/shared": "workspace:*",
 		"hono": "4.13.11",
@@ -17,6 +19,7 @@
 	"devDependencies": {
 		"@cloudflare/workers-types": "5.20260801.1",
 		"@superset/typescript": "workspace:*",
+		"bun-types": "1.4.3",
 		"typescript": "7.0.2",
 		"wrangler": "4.129.1"
 	}

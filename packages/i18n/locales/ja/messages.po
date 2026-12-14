@@ -651,10 +651,6 @@ msgstr "{0} を更新しました"
 msgid "{0} vs {1}"
 msgstr "{0} 対 {1}"
 
-#. placeholder {0}: badge.needsInput
-msgid "{0} waiting"
-msgstr "{0} 件待機中"
-
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
 msgstr "{0}はこの変更で削除されました。"
@@ -15835,6 +15831,9 @@ msgstr "ページを開いています"
 
 msgid "Opening a screen"
 msgstr "画面を開いています"
+
+msgid "Opening Company SSO…"
+msgstr "Company SSO を開いています…"
 
 msgid "Opening files"
 msgstr "ファイルを開く"

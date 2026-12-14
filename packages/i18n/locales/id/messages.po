@@ -651,10 +651,6 @@ msgstr "{0} diperbarui"
 msgid "{0} vs {1}"
 msgstr "{0} melawan {1}"
 
-#. placeholder {0}: badge.needsInput
-msgid "{0} waiting"
-msgstr "{0} menunggu"
-
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
 msgstr "{0} dihapus dalam perubahan ini."
@@ -15835,6 +15831,9 @@ msgstr "Membuka halaman"
 
 msgid "Opening a screen"
 msgstr "Membuka layar"
+
+msgid "Opening Company SSO…"
+msgstr "Membuka Company SSO…"
 
 msgid "Opening files"
 msgstr "Membuka file"

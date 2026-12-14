@@ -1,7 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { quoteSingleShell } from "@superset/shared/agent-prompt-launch";
-import { wrapperBinDirCasePattern } from "./agent-binary";
+import {
+	wellKnownAgentBinDirs,
+	wrapperBinDirCasePattern,
+} from "./agent-binary";
 import { SUPERSET_MANAGED_BINARIES } from "./agent-setup-targets";
 import { ARTIFACT_GUARD_SCRIPT_NAME } from "./artifact-guard-hook";
 import { NOTIFY_SCRIPT_NAME } from "./notify-hook";
@@ -10,7 +13,7 @@ import { getBinDir } from "./paths";
 export { SUPERSET_MANAGED_BINARIES };
 
 export const WRAPPER_MARKER_PREFIX = "# Superset agent-wrapper";
-export const WRAPPER_MARKER = `${WRAPPER_MARKER_PREFIX} v5`;
+export const WRAPPER_MARKER = `${WRAPPER_MARKER_PREFIX} v6`;
 
 /** Wrapper passes allowed per binary in one process tree before it refuses to run. */
 export const MAX_WRAPPER_NESTING = 8;
@@ -136,12 +139,14 @@ export function isManagedArtifactGuardCommand(
  * marker on its second line. Neither check depends on HOME or on where the
  * wrapper was generated.
  */
-function buildRealBinaryResolver(): string {
-	return `find_real_binary() {
-  local name="$1"
-  local IFS=:
-  local dir candidate first_line marker_line
-  for dir in $PATH; do
+function buildRealBinaryResolver(
+	fallbackBinDirs: readonly string[] = wellKnownAgentBinDirs(),
+): string {
+	const knownDirs = [...new Set(fallbackBinDirs)]
+		.map((dir) => dir.replace(/'/g, "'\\''"))
+		.map((dir) => `'${dir}'`)
+		.join(":");
+	const searchLoop = (dirs: string) => `  for dir in ${dirs}; do
     [ -z "$dir" ] && continue
     dir="\${dir%/}"
     case "$dir" in
@@ -157,7 +162,13 @@ function buildRealBinaryResolver(): string {
     esac
     printf "%s\\n" "$candidate"
     return 0
-  done
+  done`;
+	return `find_real_binary() {
+  local name="$1"
+  local IFS=:
+  local dir candidate first_line marker_line
+${searchLoop("$PATH")}
+${knownDirs ? searchLoop(knownDirs) : ""}
   return 1
 }
 `;
@@ -337,6 +348,8 @@ export interface BuildWrapperScriptOptions {
 	reportExit?: boolean;
 	/** Used only when PATH has no such binary, so the user's own install wins. */
 	fallbackBinary?: string;
+	/** Extra bin dirs searched after PATH (defaults to wellKnownAgentBinDirs()). */
+	fallbackBinDirs?: readonly string[];
 }
 
 /**
@@ -406,7 +419,7 @@ ${buildLaunchReportBlock()}fi
 ${WRAPPER_MARKER}
 # Superset wrapper for ${binaryName}
 
-${buildLoopGuard(binaryName)}${buildRealBinaryResolver()}
+${buildLoopGuard(binaryName)}${buildRealBinaryResolver(options.fallbackBinDirs)}
 REAL_BIN="$(find_real_binary "${binaryName}")"
 ${buildFallbackBinaryBlock(options.fallbackBinary)}if [ -z "$REAL_BIN" ]; then
   echo "${getMissingBinaryMessage(binaryName)}" >&2

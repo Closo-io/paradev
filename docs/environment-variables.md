@@ -109,6 +109,11 @@ or the value arrives empty.
 
 ## Company SSO (OpenID Connect / Authelia)
 
+`NEXT_PUBLIC_CLOSO_SSO_ISSUER` is an optional public issuer read by the web
+sign-in page (falling back to `CLOSO_SSO_ISSUER`) to show the "Continue with
+Company SSO" button; GitHub and Google buttons render only when
+`GH_CLIENT_ID` / `GOOGLE_CLIENT_ID` are set.
+
 `CLOSO_SSO_ISSUER`, `CLOSO_SSO_CLIENT_ID`, and `CLOSO_SSO_CLIENT_SECRET` are
 optional seed credentials read by `@superset/auth` for the `company-sso`
 `genericOAuth` provider. Leave them unset in environments without Company SSO:

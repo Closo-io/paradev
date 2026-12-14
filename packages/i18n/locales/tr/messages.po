@@ -651,10 +651,6 @@ msgstr "{0} güncellendi"
 msgid "{0} vs {1}"
 msgstr "{0} - {1}"
 
-#. placeholder {0}: badge.needsInput
-msgid "{0} waiting"
-msgstr "{0} bekliyor"
-
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
 msgstr "{0} bu değişiklikte silindi."
@@ -15835,6 +15831,9 @@ msgstr "Sayfa açılıyor"
 
 msgid "Opening a screen"
 msgstr "Ekran açılıyor"
+
+msgid "Opening Company SSO…"
+msgstr "Company SSO açılıyor…"
 
 msgid "Opening files"
 msgstr "Dosyaları açma"

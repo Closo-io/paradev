@@ -4,7 +4,7 @@ import {
 	isManagedCodingAgent,
 	managedAgentBinaryPath,
 } from "./managed-agent-binaries";
-import { getBinDir, resolveUserHomeDir } from "./paths";
+import { getBinDir, resolveUserHomeDir, withPathDirs } from "./paths";
 
 /** Home dirs whose `bin` holds Paradev's wrappers: this build's, and renamed or dev builds'. */
 const WRAPPER_HOME_DIRS = [
@@ -153,6 +153,13 @@ export function wellKnownAgentBinDirs(
 				.filter((dir) => existsSync(dir)),
 		),
 	];
+}
+
+/** Appends existing well-known agent bin dirs (e.g. ChatGPT.app's codex-cli) to a PATH env. */
+export function withWellKnownAgentBinDirs(
+	env: Record<string, string>,
+): Record<string, string> {
+	return withPathDirs(env, { last: wellKnownAgentBinDirs() });
 }
 
 export function resolveAgentBinary(

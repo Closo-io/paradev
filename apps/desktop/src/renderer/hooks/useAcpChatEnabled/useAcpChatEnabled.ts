@@ -3,7 +3,7 @@ import { cloudTrpc } from "renderer/lib/cloud-trpc";
 
 export function useAcpChatEnabled(): boolean {
 	const { data } = cloudTrpc.userSettings.get.useQuery();
-	return data?.experimentalChat === true;
+	return data?.experimentalChat ?? true;
 }
 
 /** False while the setting loads, when `useAcpChatEnabled` still reads "off". */
@@ -18,8 +18,8 @@ export function useResolveAcpChatEnabled(): () => Promise<boolean> {
 		() =>
 			utils.userSettings.get
 				.ensureData()
-				.then((settings) => settings.experimentalChat)
-				.catch(() => false),
+				.then((settings) => settings.experimentalChat ?? true)
+				.catch(() => true),
 		[utils],
 	);
 }

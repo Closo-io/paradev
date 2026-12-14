@@ -10,7 +10,7 @@ import {
 import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
 import { Button } from "@superset/ui/button";
 import { cn } from "@superset/ui/utils";
-import { Loader2Icon } from "lucide-react";
+import { Building2Icon, Loader2Icon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FaGithub } from "react-icons/fa";
@@ -21,12 +21,15 @@ import { resolveCallbackUrl } from "../../../../utils/resolveCallbackUrl";
 const LAST_USED_METHOD_KEY = "superset-last-auth-method";
 const ERROR_CODE = /^[A-Za-z0-9_-]{1,64}$/;
 
-type AuthMethod = "github" | "google" | "dev";
+type AuthMethod = "github" | "google" | "dev" | "company-sso";
 
 function readLastUsedMethod(): AuthMethod | null {
 	try {
 		const stored = window.localStorage.getItem(LAST_USED_METHOD_KEY);
-		return stored === "github" || stored === "google" || stored === "dev"
+		return stored === "github" ||
+			stored === "google" ||
+			stored === "dev" ||
+			stored === "company-sso"
 			? stored
 			: null;
 	} catch {
@@ -47,11 +50,17 @@ export function SignInForm({
 	callbackErrorParam,
 	connectorName,
 	sessionExpired,
+	ssoIssuer,
+	hasGithub,
+	hasGoogle,
 }: {
 	redirect: string | null;
 	callbackErrorParam: string | null;
 	connectorName: string | null;
 	sessionExpired: boolean;
+	ssoIssuer: string | null;
+	hasGithub: boolean;
+	hasGoogle: boolean;
 }) {
 	const { t } = useLingui();
 	const callbackURL = resolveCallbackUrl({
@@ -131,6 +140,30 @@ export function SignInForm({
 		}
 	};
 
+	const [isLoadingSso, setIsLoadingSso] = useState(false);
+
+	const signInWithCompanySso = async () => {
+		setIsLoadingSso(true);
+		setError(null);
+		rememberLastUsedMethod("company-sso");
+
+		try {
+			const { error } = await authClient.signIn.oauth2({
+				providerId: "company-sso",
+				callbackURL,
+			});
+			if (error) throw error;
+		} catch (err) {
+			console.error("Company SSO sign in failed:", err);
+			setError(
+				t({
+					message: "Failed to sign in. Please try again.",
+				}),
+			);
+			setIsLoadingSso(false);
+		}
+	};
+
 	const [isLoadingDev, setIsLoadingDev] = useState(false);
 
 	const signInAsDev = async () => {
@@ -168,7 +201,8 @@ export function SignInForm({
 		}
 	};
 
-	const isLoading = isLoadingGoogle || isLoadingGithub || isLoadingDev;
+	const isLoading =
+		isLoadingGoogle || isLoadingGithub || isLoadingDev || isLoadingSso;
 
 	const lastUsedBadge = (
 		<span className="bg-muted text-muted-foreground absolute right-3 rounded-full px-2 py-0.5 text-xs">
@@ -233,52 +267,81 @@ export function SignInForm({
 						{lastUsedMethod === "dev" && lastUsedBadge}
 					</Button>
 				)}
-				<Button
-					variant="outline"
-					disabled={isLoading}
-					onClick={signInWithGithub}
-					aria-busy={isLoadingGithub}
-					className="relative w-full"
-				>
-					{isLoadingGithub ? (
-						<SpinningIcon
-							icon={Loader2Icon}
-							aria-hidden
-							className="mr-2 size-4 animate-spin"
-						/>
-					) : (
-						<FaGithub className="mr-2 size-4" />
-					)}
-					{isLoadingGithub ? (
-						<Trans>Opening GitHub…</Trans>
-					) : (
-						<Trans>Sign in with GitHub</Trans>
-					)}
-					{lastUsedMethod === "github" && lastUsedBadge}
-				</Button>
-				<Button
-					variant="outline"
-					disabled={isLoading}
-					onClick={signInWithGoogle}
-					aria-busy={isLoadingGoogle}
-					className="relative w-full"
-				>
-					{isLoadingGoogle ? (
-						<SpinningIcon
-							icon={Loader2Icon}
-							aria-hidden
-							className="mr-2 size-4 animate-spin"
-						/>
-					) : (
-						<FcGoogle className="mr-2 size-4" />
-					)}
-					{isLoadingGoogle ? (
-						<Trans>Opening Google…</Trans>
-					) : (
-						<Trans>Sign in with Google</Trans>
-					)}
-					{lastUsedMethod === "google" && lastUsedBadge}
-				</Button>
+				{ssoIssuer && (
+					<Button
+						variant={!hasGithub && !hasGoogle ? "default" : "outline"}
+						disabled={isLoading}
+						onClick={signInWithCompanySso}
+						aria-busy={isLoadingSso}
+						className="relative w-full"
+					>
+						{isLoadingSso ? (
+							<SpinningIcon
+								icon={Loader2Icon}
+								aria-hidden
+								className="mr-2 size-4 animate-spin"
+							/>
+						) : (
+							<Building2Icon className="mr-2 size-4" />
+						)}
+						{isLoadingSso ? (
+							<Trans>Opening Company SSO…</Trans>
+						) : (
+							<Trans>Continue with Company SSO</Trans>
+						)}
+						{lastUsedMethod === "company-sso" && lastUsedBadge}
+					</Button>
+				)}
+				{hasGithub && (
+					<Button
+						variant="outline"
+						disabled={isLoading}
+						onClick={signInWithGithub}
+						aria-busy={isLoadingGithub}
+						className="relative w-full"
+					>
+						{isLoadingGithub ? (
+							<SpinningIcon
+								icon={Loader2Icon}
+								aria-hidden
+								className="mr-2 size-4 animate-spin"
+							/>
+						) : (
+							<FaGithub className="mr-2 size-4" />
+						)}
+						{isLoadingGithub ? (
+							<Trans>Opening GitHub…</Trans>
+						) : (
+							<Trans>Sign in with GitHub</Trans>
+						)}
+						{lastUsedMethod === "github" && lastUsedBadge}
+					</Button>
+				)}
+				{hasGoogle && (
+					<Button
+						variant="outline"
+						disabled={isLoading}
+						onClick={signInWithGoogle}
+						aria-busy={isLoadingGoogle}
+						className="relative w-full"
+					>
+						{isLoadingGoogle ? (
+							<SpinningIcon
+								icon={Loader2Icon}
+								aria-hidden
+								className="mr-2 size-4 animate-spin"
+							/>
+						) : (
+							<FcGoogle className="mr-2 size-4" />
+						)}
+						{isLoadingGoogle ? (
+							<Trans>Opening Google…</Trans>
+						) : (
+							<Trans>Sign in with Google</Trans>
+						)}
+						{lastUsedMethod === "google" && lastUsedBadge}
+					</Button>
+				)}
 				<p className="text-muted-foreground px-8 text-center text-sm">
 					<Trans>
 						By clicking continue, you agree to our{" "}
@@ -302,17 +365,19 @@ export function SignInForm({
 						.
 					</Trans>
 				</p>
-				<p className="text-center text-sm">
-					<Trans>
-						Don&apos;t have an account?{" "}
-						<Link
-							href="/sign-up"
-							className="hover:text-primary underline underline-offset-4"
-						>
-							Sign up
-						</Link>
-					</Trans>
-				</p>
+				{(hasGithub || hasGoogle || !ssoIssuer) && (
+					<p className="text-center text-sm">
+						<Trans>
+							Don&apos;t have an account?{" "}
+							<Link
+								href="/sign-up"
+								className="hover:text-primary underline underline-offset-4"
+							>
+								Sign up
+							</Link>
+						</Trans>
+					</p>
+				)}
 			</div>
 		</div>
 	);
