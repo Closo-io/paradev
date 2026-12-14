@@ -6,11 +6,13 @@ import { useNavigate } from "@tanstack/react-router";
 import { useCallback, useState } from "react";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import {
+	buildChatSessionOpenSearch,
 	type ProjectSession,
 	type SessionProject,
 	startChatSessionOpen,
 	useOpenChatSession,
 } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionProjects";
+import { navigateToWorkspace } from "renderer/routes/_authenticated/_dashboard/utils/workspace-navigation";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 
 export function useOpenProjectLead() {
@@ -57,10 +59,11 @@ export function useOpenProjectLead() {
 					queryKey: ["project-sessions", activeHostUrl, project.id],
 				});
 				await startChatSessionOpen({
+					workspaceId: created.workspaceId,
+					sessionId: created.sessionId,
 					navigate: () =>
-						navigate({
-							to: "/workspace/$workspaceId",
-							params: { workspaceId: created.workspaceId },
+						navigateToWorkspace(created.workspaceId, navigate, {
+							search: buildChatSessionOpenSearch(created.sessionId),
 						}),
 					openTab: () =>
 						client.panes.newTab.mutate({

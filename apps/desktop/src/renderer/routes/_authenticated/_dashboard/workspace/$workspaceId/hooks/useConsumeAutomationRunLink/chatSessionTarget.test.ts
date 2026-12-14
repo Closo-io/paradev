@@ -72,6 +72,21 @@ describe("chatSessionTarget", () => {
 		).toBeNull();
 	});
 
+	it("resolves archived non-live ACP sessions without reusing a dead terminal", () => {
+		const archived = {
+			...result,
+			live: false,
+			session: { ...session, harness: "kimi-acp", closedByUser: true },
+		};
+		expect(chatSessionTarget({ ...args, result: archived })).toEqual({
+			sessionId: "chat-1",
+			presetId: "kimi",
+			harnessSessionId: "native-1",
+			terminalId: undefined,
+			title: "Automation run",
+		});
+	});
+
 	it("does not reuse a dead or unrelated terminal", () => {
 		expect(
 			chatSessionTarget({ ...args, result: { ...result, live: false } })

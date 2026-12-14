@@ -8923,6 +8923,9 @@ msgstr "Error"
 msgid "Error {statusCode}"
 msgstr "Error {statusCode}"
 
+msgid "Error code"
+msgstr "Código de error"
+
 msgid "esc to dismiss"
 msgstr "esc para descartar"
 
@@ -9468,6 +9471,9 @@ msgstr "No se pudo abrir la ventana nueva: {0}"
 
 msgid "Failed to open new window: {message}"
 msgstr "No se pudo abrir la ventana nueva: {message}"
+
+msgid "Failed to open session"
+msgstr "No se pudo abrir la sesión"
 
 #. placeholder {0}: error.message
 msgid "Failed to open: {0}"
@@ -20241,6 +20247,9 @@ msgstr "Historial de sesiones"
 msgid "Session hygiene · {0} changes"
 msgstr "Orden de sesiones · {0} cambios"
 
+msgid "Session ID"
+msgstr "ID de sesión"
+
 msgctxt "cloud workspace boot"
 msgid "Session limit"
 msgstr "Límite de sesión"
@@ -22851,6 +22860,9 @@ msgstr "La fábrica de software autónoma"
 
 msgid "The server could not be found"
 msgstr "No se encontró el servidor"
+
+msgid "The session could not be opened. Check the error details and try again."
+msgstr "No se pudo abrir la sesión. Revisa los detalles del error e inténtalo de nuevo."
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "El enlace de inicio de sesión estaba incompleto. Inténtalo de nuevo."

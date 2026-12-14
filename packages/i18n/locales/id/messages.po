@@ -8923,6 +8923,9 @@ msgstr "Error"
 msgid "Error {statusCode}"
 msgstr "Error {statusCode}"
 
+msgid "Error code"
+msgstr "Kode kesalahan"
+
 msgid "esc to dismiss"
 msgstr "esc untuk menutup"
 
@@ -9468,6 +9471,9 @@ msgstr "Gagal membuka jendela baru: {0}"
 
 msgid "Failed to open new window: {message}"
 msgstr "Gagal membuka jendela baru: {message}"
+
+msgid "Failed to open session"
+msgstr "Gagal membuka sesi"
 
 #. placeholder {0}: error.message
 msgid "Failed to open: {0}"
@@ -20241,6 +20247,9 @@ msgstr "Riwayat sesi"
 msgid "Session hygiene · {0} changes"
 msgstr "Kerapian sesi · {0} perubahan"
 
+msgid "Session ID"
+msgstr "ID sesi"
+
 msgctxt "cloud workspace boot"
 msgid "Session limit"
 msgstr "Batas sesi"
@@ -22851,6 +22860,9 @@ msgstr "Pabrik perangkat lunak yang menyetir sendiri"
 
 msgid "The server could not be found"
 msgstr "Servernya tidak ditemukan"
+
+msgid "The session could not be opened. Check the error details and try again."
+msgstr "Sesi tidak dapat dibuka. Periksa detail kesalahan dan coba lagi."
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Tautan masuk tidak lengkap. Silakan coba lagi."

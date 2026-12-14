@@ -29,7 +29,10 @@ import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { reportRendererError } from "renderer/lib/report-renderer-error";
 import { pickRootChatSession } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/hooks/useMoveSessionToProject";
 import { useCopyShareLink } from "renderer/routes/_authenticated/_dashboard/hooks/useCopyShareLink";
-import { startChatSessionOpen } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionProjects";
+import {
+	buildChatSessionOpenSearch,
+	startChatSessionOpen,
+} from "renderer/routes/_authenticated/_dashboard/hooks/useSessionProjects";
 import { useCloudSidebarStore } from "renderer/routes/_authenticated/_dashboard/stores/cloudSidebarStore";
 import {
 	navigateToWorkspace,
@@ -130,9 +133,11 @@ export function WorkspaceContextMenu({
 							return;
 						}
 						await startChatSessionOpen({
+							workspaceId: workspace.id,
+							sessionId: root.sessionId,
 							navigate: () =>
 								navigateToWorkspaceAndThen(workspace.id, router, markSeen, {
-									search: { sessionId: root.sessionId },
+									search: buildChatSessionOpenSearch(root.sessionId),
 								}),
 							openTab: () =>
 								client.panes.newTab.mutate({
@@ -140,6 +145,9 @@ export function WorkspaceContextMenu({
 									sessionId: root.sessionId,
 									focus: true,
 								}),
+							waitBeforeRetry: async () => {
+								await router.latestLoadPromise;
+							},
 						});
 					})
 					.catch((error: unknown) => {

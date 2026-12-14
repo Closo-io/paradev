@@ -1,4 +1,4 @@
-import type { WorkspaceStore } from "@superset/panes";
+import type { WorkspaceState, WorkspaceStore } from "@superset/panes";
 import type { PaneViewerData } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/types";
 import type { StoreApi } from "zustand";
 
@@ -7,6 +7,24 @@ export type PaneLayoutSlot = "paneLayout" | "rightPaneLayout";
 type PaneLayoutStore = StoreApi<WorkspaceStore<PaneViewerData>>;
 
 const stores = new Map<string, PaneLayoutStore>();
+const lastLocalLayouts = new WeakMap<
+	PaneLayoutStore,
+	WorkspaceState<PaneViewerData>
+>();
+
+/** Records a layout written locally so a lagging live-query echo cannot revert it. */
+export function recordLocalPaneLayoutWrite(
+	store: PaneLayoutStore,
+	layout: WorkspaceState<PaneViewerData>,
+): void {
+	lastLocalLayouts.set(store, layout);
+}
+
+export function getLocalPaneLayoutWrite(
+	store: PaneLayoutStore,
+): WorkspaceState<PaneViewerData> | undefined {
+	return lastLocalLayouts.get(store);
+}
 const registryListeners = new Set<() => void>();
 
 const storeKey = (workspaceId: string, slot: PaneLayoutSlot) =>

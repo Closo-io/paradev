@@ -48,6 +48,26 @@ export function focusChatSession({
 	return "added";
 }
 
+export function isChatSessionFocused({
+	store,
+	linkedStores = [],
+	sessionId,
+}: {
+	store: StoreApi<WorkspaceStore<PaneViewerData>>;
+	linkedStores?: readonly StoreApi<WorkspaceStore<PaneViewerData>>[];
+	sessionId: string;
+}): boolean {
+	return [store, ...linkedStores].some((paneStore) => {
+		const state = paneStore.getState();
+		const activeTab = state.tabs.find((tab) => tab.id === state.activeTabId);
+		return Object.values(activeTab?.panes ?? {}).some(
+			(pane) =>
+				pane.kind === "chat-v3" &&
+				(pane.data as ChatPaneData).sessionId === sessionId,
+		);
+	});
+}
+
 export function addChatTab({
 	store,
 	session,

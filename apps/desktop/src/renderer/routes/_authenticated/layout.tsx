@@ -60,6 +60,7 @@ import { GlobalPaneLayoutRequests } from "./components/GlobalPaneLayoutRequests"
 import { InviteMemberDialog } from "./components/InviteMemberDialog";
 import { NotificationController } from "./components/NotificationController";
 import { ResizeMachineConfirmDialog } from "./components/ResizeMachineConfirmDialog";
+import { SessionOpenErrorDialog } from "./components/SessionOpenErrorDialog";
 import { WindowTitle } from "./components/WindowTitle";
 import {
 	PIERRE_HIGHLIGHTER_OPTIONS,
@@ -301,6 +302,7 @@ function AuthenticatedLayout() {
 									<RealtimeNudges />
 									<DaemonAutoUpdateFailureDialog />
 									<InterruptedChatsDialog />
+									<SessionOpenErrorDialog />
 									<Outlet />
 									<V1ImportModal />
 									<V1MigrationContinuity />

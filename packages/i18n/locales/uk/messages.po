@@ -8917,6 +8917,9 @@ msgstr "Помилка"
 msgid "Error {statusCode}"
 msgstr "Помилка {statusCode}"
 
+msgid "Error code"
+msgstr "Код помилки"
+
 msgid "esc to dismiss"
 msgstr "esc, щоб закрити"
 
@@ -9462,6 +9465,9 @@ msgstr "Не вдалося відкрити нове вікно: {0}"
 
 msgid "Failed to open new window: {message}"
 msgstr "Не вдалося відкрити нове вікно: {message}"
+
+msgid "Failed to open session"
+msgstr "Не вдалося відкрити сесію"
 
 #. placeholder {0}: error.message
 msgid "Failed to open: {0}"
@@ -20235,6 +20241,9 @@ msgstr "Історія сесій"
 msgid "Session hygiene · {0} changes"
 msgstr "Порядок у сесіях · змін: {0}"
 
+msgid "Session ID"
+msgstr "ID сесії"
+
 msgctxt "cloud workspace boot"
 msgid "Session limit"
 msgstr "Ліміт сеансу"
@@ -22845,6 +22854,9 @@ msgstr "Самокерована фабрика програмного забе�
 
 msgid "The server could not be found"
 msgstr "Не вдалося знайти сервер"
+
+msgid "The session could not be opened. Check the error details and try again."
+msgstr "Не вдалося відкрити сесію. Перевірте деталі помилки й повторіть спробу."
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Посилання для входу неповне. Спробуйте ще раз."

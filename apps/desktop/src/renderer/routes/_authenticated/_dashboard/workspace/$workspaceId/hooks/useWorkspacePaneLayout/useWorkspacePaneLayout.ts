@@ -9,7 +9,9 @@ import {
 	rememberPaneSelection,
 } from "renderer/stores/pane-selection";
 import {
+	getLocalPaneLayoutWrite,
 	type PaneLayoutSlot,
+	recordLocalPaneLayoutWrite,
 	registerV2PaneLayoutStore,
 } from "renderer/stores/v2-pane-layout-stores";
 import type { PaneViewerData } from "../../types";
@@ -17,6 +19,7 @@ import { getPaneKey } from "../../utils/getPaneKey";
 import { placeInTabs } from "./utils/placeInTabs";
 import {
 	getSharedPaneLayoutSnapshot,
+	isStaleLayoutEcho,
 	preserveLocalPaneSelection,
 } from "./utils/preserveLocalPaneSelection";
 
@@ -118,13 +121,43 @@ export function useWorkspacePaneLayout({
 			return;
 		}
 
+		const current = store.getState();
+		const localWrite = getLocalPaneLayoutWrite(store);
+		if (
+			localWrite &&
+			isStaleLayoutEcho(
+				{
+					version: current.version,
+					tabs: current.tabs,
+					activeTabId: current.activeTabId,
+				},
+				localWrite,
+				persistedPaneLayout,
+			)
+		) {
+			if (collections.workspaceLocalState.get(workspaceId)) {
+				collections.workspaceLocalState.update(workspaceId, (draft) => {
+					draft[slot] = localWrite;
+				});
+			}
+			syncStateRef.current.lastSyncedSnapshot = getSnapshot(localWrite);
+			return;
+		}
+
 		syncStateRef.current.lastSyncedSnapshot = nextSnapshot;
 		store
 			.getState()
-			.replaceState((current) =>
-				preserveLocalPaneSelection(current, persistedPaneLayout),
+			.replaceState((latest) =>
+				preserveLocalPaneSelection(latest, persistedPaneLayout),
 			);
-	}, [persistedPaneLayout, store, isLayoutReady]);
+	}, [
+		persistedPaneLayout,
+		store,
+		isLayoutReady,
+		collections,
+		workspaceId,
+		slot,
+	]);
 
 	useEffect(
 		() => registerV2PaneLayoutStore(workspaceId, slot, store),
@@ -139,9 +172,12 @@ export function useWorkspacePaneLayout({
 				activeTabId: nextStore.activeTabId,
 			};
 			rememberPaneSelection(selectionKey, nextWorkspaceState);
+			recordLocalPaneLayoutWrite(store, nextWorkspaceState);
 			const nextSnapshot = getSnapshot(nextWorkspaceState);
-			if (nextSnapshot === syncStateRef.current.lastSyncedSnapshot) {
-				return;
+			const structureChanged =
+				nextSnapshot !== syncStateRef.current.lastSyncedSnapshot;
+			if (structureChanged) {
+				syncStateRef.current.lastSyncedSnapshot = nextSnapshot;
 			}
 
 			if (!collections.workspaceLocalState.get(workspaceId)) {
@@ -151,7 +187,6 @@ export function useWorkspacePaneLayout({
 			collections.workspaceLocalState.update(workspaceId, (draft) => {
 				draft[slot] = nextWorkspaceState;
 			});
-			syncStateRef.current.lastSyncedSnapshot = nextSnapshot;
 		});
 
 		return () => {

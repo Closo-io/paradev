@@ -8923,6 +8923,9 @@ msgstr "오류"
 msgid "Error {statusCode}"
 msgstr "오류 {statusCode}"
 
+msgid "Error code"
+msgstr "오류 코드"
+
 msgid "esc to dismiss"
 msgstr "esc로 닫기"
 
@@ -9468,6 +9471,9 @@ msgstr "새 창을 열지 못했습니다: {0}"
 
 msgid "Failed to open new window: {message}"
 msgstr "새 창을 열지 못했습니다: {message}"
+
+msgid "Failed to open session"
+msgstr "세션을 열 수 없습니다"
 
 #. placeholder {0}: error.message
 msgid "Failed to open: {0}"
@@ -20241,6 +20247,9 @@ msgstr "세션 기록"
 msgid "Session hygiene · {0} changes"
 msgstr "세션 정리 · {0}개 변경"
 
+msgid "Session ID"
+msgstr "세션 ID"
+
 msgctxt "cloud workspace boot"
 msgid "Session limit"
 msgstr "세션 한도"
@@ -22851,6 +22860,9 @@ msgstr "자율 주행 소프트웨어 공장"
 
 msgid "The server could not be found"
 msgstr "서버를 찾을 수 없습니다"
+
+msgid "The session could not be opened. Check the error details and try again."
+msgstr "세션을 열 수 없습니다. 오류 세부 정보를 확인하고 다시 시도하세요."
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "로그인 링크가 완전하지 않습니다. 다시 시도해 주세요."
