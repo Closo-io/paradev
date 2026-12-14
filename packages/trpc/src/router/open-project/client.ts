@@ -127,16 +127,16 @@ function buildWorkPackageFilters(input: ListWorkPackagesInput): string {
 		filters.subject_or_id = { operator: "**", values: [input.query.trim()] };
 	}
 	if (input.status === "open") {
-		filters.status_id = { operator: "!*", values: [] };
+		filters.status_id = { operator: "o", values: [] };
 	} else if (input.status === "closed") {
 		filters.status_id = { operator: "c", values: [] };
 	} else if (input.status && /^\d+$/.test(input.status)) {
 		filters.status_id = { operator: "=", values: [input.status] };
 	}
 	if (input.assignee === "me") {
-		filters.assignee_id = { operator: "=", values: ["me"] };
+		filters.assigned_to_id = { operator: "=", values: ["me"] };
 	} else if (input.assignee && /^\d+$/.test(input.assignee)) {
-		filters.assignee_id = { operator: "=", values: [input.assignee] };
+		filters.assigned_to_id = { operator: "=", values: [input.assignee] };
 	}
 	return JSON.stringify(Object.values(filters).length ? filters : []);
 }
