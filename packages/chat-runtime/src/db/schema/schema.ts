@@ -39,7 +39,17 @@ export type SessionChangeAction =
 	| "archive"
 	| "unarchive";
 
-export type SessionKind = "dialog" | "agent_run" | "project_lead";
+export type SessionKind =
+	| "dialog"
+	| "agent_run"
+	| "project_lead"
+	| "company_lead";
+
+export type CompanyDirectorPlanStatus =
+	| "proposed"
+	| "applied"
+	| "dismissed"
+	| "undone";
 
 export const sessionProjects = sqliteTable(
 	"session_projects",
@@ -165,6 +175,27 @@ export const sessionChangeItems = sqliteTable(
 	],
 );
 
+export const companyDirectorPlans = sqliteTable(
+	"company_director_plans",
+	{
+		id: text("id").primaryKey(),
+		sessionId: text("session_id").notNull(),
+		title: text("title").notNull(),
+		summary: text("summary").notNull(),
+		operationsJson: text("operations_json").notNull(),
+		status: text("status")
+			.$type<CompanyDirectorPlanStatus>()
+			.notNull()
+			.default("proposed"),
+		changeSetId: text("change_set_id"),
+		createdAt: integer("created_at").notNull(),
+		updatedAt: integer("updated_at").notNull(),
+	},
+	(table) => [
+		index("company_director_plans_session_id_idx").on(table.sessionId),
+	],
+);
+
 /** How far a session's journal has been pushed to the cloud, per epoch. */
 export const chatSyncState = sqliteTable("chat_sync_state", {
 	sessionId: text("session_id").primaryKey(),
@@ -180,6 +211,7 @@ export type SessionProjectRow = typeof sessionProjects.$inferSelect;
 export type SessionProjectRulesRow = typeof sessionProjectRules.$inferSelect;
 export type SessionChangeSetRow = typeof sessionChangeSets.$inferSelect;
 export type SessionChangeItemRow = typeof sessionChangeItems.$inferSelect;
+export type CompanyDirectorPlanRow = typeof companyDirectorPlans.$inferSelect;
 
 /** The model, effort and mode the user last picked for each harness. */
 export const chatSelections = sqliteTable(

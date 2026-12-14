@@ -120,6 +120,13 @@
       "when": 1797220899918,
       "tag": "0016_session_last_read_at",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1797282521645,
+      "tag": "0017_company_director_plans",
+      "breakpoints": true
     }
   ]
 }

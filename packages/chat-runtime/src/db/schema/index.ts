@@ -1,5 +1,7 @@
 export type {
 	ChatSessionRow,
+	CompanyDirectorPlanRow,
+	CompanyDirectorPlanStatus,
 	JournalRow,
 	SessionAutoFixMode,
 	SessionChangeAction,
@@ -18,6 +20,7 @@ export {
 	chatSelections,
 	chatSessionsLocal,
 	chatSyncState,
+	companyDirectorPlans,
 	sessionChangeItems,
 	sessionChangeSets,
 	sessionProjectRules,
