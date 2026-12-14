@@ -8923,6 +8923,9 @@ msgstr "错误"
 msgid "Error {statusCode}"
 msgstr "错误{statusCode}"
 
+msgid "Error code"
+msgstr "错误代码"
+
 msgid "esc to dismiss"
 msgstr "按esc关闭"
 
@@ -9468,6 +9471,9 @@ msgstr "打开新窗口失败：{0}"
 
 msgid "Failed to open new window: {message}"
 msgstr "打开新窗口失败：{message}"
+
+msgid "Failed to open session"
+msgstr "无法打开会话"
 
 #. placeholder {0}: error.message
 msgid "Failed to open: {0}"
@@ -20241,6 +20247,9 @@ msgstr "会话历史"
 msgid "Session hygiene · {0} changes"
 msgstr "会话整理 · {0} 项更改"
 
+msgid "Session ID"
+msgstr "会话 ID"
+
 msgctxt "cloud workspace boot"
 msgid "Session limit"
 msgstr "会话时长上限"
@@ -22851,6 +22860,9 @@ msgstr "自动驾驶的软件工厂"
 
 msgid "The server could not be found"
 msgstr "找不到服务器"
+
+msgid "The session could not be opened. Check the error details and try again."
+msgstr "无法打开会话。请检查错误详情后重试。"
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "登录链接不完整。请重试。"

@@ -8923,6 +8923,9 @@ msgstr "Fout"
 msgid "Error {statusCode}"
 msgstr "Fout {statusCode}"
 
+msgid "Error code"
+msgstr "Foutcode"
+
 msgid "esc to dismiss"
 msgstr "esc om te sluiten"
 
@@ -9468,6 +9471,9 @@ msgstr "Openen van nieuw venster mislukt: {0}"
 
 msgid "Failed to open new window: {message}"
 msgstr "Openen van nieuw venster mislukt: {message}"
+
+msgid "Failed to open session"
+msgstr "Kan sessie niet openen"
 
 #. placeholder {0}: error.message
 msgid "Failed to open: {0}"
@@ -20241,6 +20247,9 @@ msgstr "Sessiegeschiedenis"
 msgid "Session hygiene · {0} changes"
 msgstr "Sessieorde · {0} wijzigingen"
 
+msgid "Session ID"
+msgstr "Sessie-ID"
+
 msgctxt "cloud workspace boot"
 msgid "Session limit"
 msgstr "Sessielimiet"
@@ -22851,6 +22860,9 @@ msgstr "De zelfrijdende softwarefabriek"
 
 msgid "The server could not be found"
 msgstr "De server is niet gevonden"
+
+msgid "The session could not be opened. Check the error details and try again."
+msgstr "De sessie kon niet worden geopend. Controleer de foutdetails en probeer het opnieuw."
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "De inloglink was onvolledig. Probeer het opnieuw."

@@ -20,6 +20,7 @@ import { useRightPaneFullScreen } from "renderer/stores/right-pane-full-screen";
 import {
 	getV2PaneLayoutStore,
 	type PaneLayoutSlot,
+	recordLocalPaneLayoutWrite,
 } from "renderer/stores/v2-pane-layout-stores";
 import {
 	applyPaneLayoutOp,
@@ -141,7 +142,14 @@ export function runPaneLayoutOp(
 			if (next === previous[area]) continue;
 			const mounted = getV2PaneLayoutStore(workspaceId, SLOTS[area]);
 			if (mounted) {
+				recordLocalPaneLayoutWrite(mounted, next);
 				mounted.getState().replaceState(next);
+				rememberPaneSelection(selectionKey(workspaceId, area), next);
+				if (row) {
+					collections.workspaceLocalState.update(workspaceId, (draft) => {
+						draft[SLOTS[area]] = next;
+					});
+				}
 				continue;
 			}
 			const emptiedSidebar =

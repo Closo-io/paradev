@@ -8923,6 +8923,9 @@ msgstr "錯誤"
 msgid "Error {statusCode}"
 msgstr "錯誤{statusCode}"
 
+msgid "Error code"
+msgstr "錯誤代碼"
+
 msgid "esc to dismiss"
 msgstr "按esc關閉"
 
@@ -9468,6 +9471,9 @@ msgstr "開啟新視窗失敗：{0}"
 
 msgid "Failed to open new window: {message}"
 msgstr "開啟新視窗失敗：{message}"
+
+msgid "Failed to open session"
+msgstr "無法開啟工作階段"
 
 #. placeholder {0}: error.message
 msgid "Failed to open: {0}"
@@ -20241,6 +20247,9 @@ msgstr "工作階段記錄"
 msgid "Session hygiene · {0} changes"
 msgstr "工作階段整理 · {0} 項變更"
 
+msgid "Session ID"
+msgstr "工作階段 ID"
+
 msgctxt "cloud workspace boot"
 msgid "Session limit"
 msgstr "工作階段時間上限"
@@ -22851,6 +22860,9 @@ msgstr "自動駕駛的軟體工廠"
 
 msgid "The server could not be found"
 msgstr "找不到伺服器"
+
+msgid "The session could not be opened. Check the error details and try again."
+msgstr "無法開啟工作階段。請檢查錯誤詳情後重試。"
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "登入連結不完整。請重試。"

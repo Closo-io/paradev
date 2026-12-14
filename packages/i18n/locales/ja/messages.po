@@ -8923,6 +8923,9 @@ msgstr "エラー"
 msgid "Error {statusCode}"
 msgstr "エラー {statusCode}"
 
+msgid "Error code"
+msgstr "エラーコード"
+
 msgid "esc to dismiss"
 msgstr "escで閉じる"
 
@@ -9468,6 +9471,9 @@ msgstr "新規ウィンドウを開けませんでした: {0}"
 
 msgid "Failed to open new window: {message}"
 msgstr "新規ウィンドウを開けませんでした: {message}"
+
+msgid "Failed to open session"
+msgstr "セッションを開けませんでした"
 
 #. placeholder {0}: error.message
 msgid "Failed to open: {0}"
@@ -20241,6 +20247,9 @@ msgstr "セッション履歴"
 msgid "Session hygiene · {0} changes"
 msgstr "セッション整理 · {0} 件の変更"
 
+msgid "Session ID"
+msgstr "セッション ID"
+
 msgctxt "cloud workspace boot"
 msgid "Session limit"
 msgstr "セッション上限"
@@ -22851,6 +22860,9 @@ msgstr "自動運転するソフトウェア工場"
 
 msgid "The server could not be found"
 msgstr "サーバーが見つかりませんでした"
+
+msgid "The session could not be opened. Check the error details and try again."
+msgstr "セッションを開けませんでした。エラーの詳細を確認してもう一度お試しください。"
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "サインインリンクが不完全でした。もう一度お試しください。"

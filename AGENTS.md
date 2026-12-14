@@ -259,6 +259,23 @@ earns its place by catching a regression quickly.
 - **Node-only suites** (real PTYs, `node:test`) are `*.node-test.ts` files run by a turbo task, so
   they run beside the bun suites and not after them.
 
+## Session-open & pane-navigation regressions
+
+Any PR touching routing, `useWorkspacePaneLayout`, `preserveLocalPaneSelection`,
+`runPaneLayoutOp`, `useSessionProjects` (`useOpenChatSession`), `useConsumeAutomationRunLink`,
+or `panes` MUST:
+
+- Run the co-located session-open and pane-layout unit tests in `apps/desktop`
+  (`useSessionProjects`, `useConsumeAutomationRunLink`, `runPaneLayoutOp`, `useWorkspacePaneLayout`,
+  `WorkspacesOverview`).
+- Perform a CDP smoke check (`.agents/skills/cdp-verification/SKILL.md`) clicking:
+  1. a top-level session and a sub-session from `/workspaces`,
+  2. a session from `/session-projects/$projectId`,
+  3. a session from the sidebar,
+  asserting both `location` AND the active `chat-v3` pane's `sessionId`, and verifying that opening
+  an invalid session ID shows the explicit `SessionOpenErrorDialog` with an error code and details —
+  never a silent no-op or a stale active tab.
+
 ## Further reading
 
 - `.agents/skills/`: CDP UI verification, mobile simulator verification, DB migrations, tRPC

@@ -1,11 +1,20 @@
+import { errorMessage } from "@superset/i18n/errors";
 import type { WorkspaceStore } from "@superset/panes";
 import { useWorkspaceClient, workspaceTrpc } from "@superset/workspace-client";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import { useWorkspaceTerminalSessions } from "renderer/hooks/host-service/useWorkspaceTerminalSessions";
+import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+import {
+	extractSessionOpenErrorCode,
+	reportSessionOpenError,
+} from "renderer/routes/_authenticated/components/SessionOpenErrorDialog";
 import type { StoreApi } from "zustand/vanilla";
 import type { ConsumeSearch, PaneViewerData } from "../../types";
-import { focusChatSession } from "../../utils/focusChatSession";
+import {
+	focusChatSession,
+	isChatSessionFocused,
+} from "../../utils/focusChatSession";
 import {
 	focusOrAddTerminalPane,
 	focusTerminalPane,
@@ -47,13 +56,44 @@ export function useConsumeAutomationRunLink({
 			focusRequestId,
 		],
 		queryFn: async () => {
-			if (!sessionId) return null;
+			if (!sessionId) return { target: null, failure: null };
 			const result = await transport.getSession({ sessionId });
-			if (result.session?.scopeId !== workspaceId) return null;
+			if (!result.session) {
+				return {
+					target: null,
+					failure: {
+						code: "SESSION_NOT_FOUND",
+						message: `Chat session ${sessionId} was not found on this host.`,
+					},
+				};
+			}
+			if (result.session.scopeId !== workspaceId) {
+				return {
+					target: null,
+					failure: {
+						code: "WRONG_WORKSPACE",
+						message: `Chat session ${sessionId} belongs to another workspace.`,
+					},
+				};
+			}
 			const sessions = result.live
 				? await transport.listSessions({ workspaceId, limit: 200 })
 				: [];
-			return chatSessionTarget({ result, sessions, sessionId, workspaceId });
+			const target = chatSessionTarget({
+				result,
+				sessions,
+				sessionId,
+				workspaceId,
+			});
+			return {
+				target,
+				failure: target
+					? null
+					: {
+							code: "UNSUPPORTED_SESSION_TYPE",
+							message: `Chat session ${sessionId} is not an ACP chat session.`,
+						},
+			};
 		},
 		enabled: !!sessionId && isLayoutReady,
 		refetchOnWindowFocus: false,
@@ -70,9 +110,60 @@ export function useConsumeAutomationRunLink({
 		})}`;
 		if (consumedRef.current.has(key)) return;
 		consumedRef.current.add(key);
-		const target = chatQuery.isSuccess ? chatQuery.data : null;
-		consumeSearch(target ? ["sessionId", "terminalId"] : ["sessionId"]);
-		if (target) focusChatSession({ store, linkedStores, session: target });
+		consumeSearch(["sessionId", "terminalId"]);
+		if (chatQuery.isError) {
+			reportSessionOpenError({
+				code: extractSessionOpenErrorCode(
+					chatQuery.error,
+					"SESSION_LOAD_FAILED",
+				),
+				message: errorMessage(chatQuery.error),
+				sessionId,
+				workspaceId,
+				retry: () => {
+					consumedRef.current.delete(key);
+					void chatQuery.refetch();
+				},
+			});
+			return;
+		}
+		const target = chatQuery.data?.target;
+		if (!target) {
+			const failure = chatQuery.data?.failure;
+			reportSessionOpenError({
+				code: failure?.code ?? "SESSION_NOT_FOUND",
+				message:
+					failure?.message ?? `Chat session ${sessionId} could not be opened.`,
+				sessionId,
+				workspaceId,
+				retry: () => {
+					consumedRef.current.delete(key);
+					void chatQuery.refetch();
+				},
+			});
+			return;
+		}
+		focusChatSession({ store, linkedStores, session: target });
+		if (isChatSessionFocused({ store, linkedStores, sessionId })) return;
+		void (async () => {
+			try {
+				await getHostServiceClientByUrl(hostUrl).panes.newTab.mutate({
+					workspaceId,
+					sessionId,
+					focus: true,
+				});
+			} catch {
+				// Verification below reports a structured error if focus still failed.
+			}
+			if (!isChatSessionFocused({ store, linkedStores, sessionId })) {
+				reportSessionOpenError({
+					code: "FOCUS_FAILED",
+					message: `Chat session ${sessionId} could not be focused in this workspace.`,
+					sessionId,
+					workspaceId,
+				});
+			}
+		})();
 	}, [
 		sessionId,
 		isLayoutReady,
@@ -80,6 +171,9 @@ export function useConsumeAutomationRunLink({
 		chatQuery.isError,
 		chatQuery.isFetching,
 		chatQuery.data,
+		chatQuery.refetch,
+		chatQuery.error,
+		hostUrl,
 		workspaceId,
 		focusRequestId,
 		consumeSearch,
@@ -139,6 +233,13 @@ export function useConsumeAutomationRunLink({
 				"[automation-run-link] Ignoring terminal link: not in this workspace and not resumed elsewhere",
 				{ terminalId, workspaceId },
 			);
+			reportSessionOpenError({
+				code: "TERMINAL_NOT_FOUND",
+				message:
+					"This terminal is no longer running in this workspace and has no resumed successor.",
+				terminalId,
+				workspaceId,
+			});
 			return;
 		}
 		focusOrAddTerminalPane(store, targetTerminalId);

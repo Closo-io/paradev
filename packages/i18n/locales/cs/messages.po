@@ -8923,6 +8923,9 @@ msgstr "Chyba"
 msgid "Error {statusCode}"
 msgstr "Chyba {statusCode}"
 
+msgid "Error code"
+msgstr "Kód chyby"
+
 msgid "esc to dismiss"
 msgstr "esc zavře"
 
@@ -9468,6 +9471,9 @@ msgstr "Nepodařilo se otevřít nové okno: {0}"
 
 msgid "Failed to open new window: {message}"
 msgstr "Nepodařilo se otevřít nové okno: {message}"
+
+msgid "Failed to open session"
+msgstr "Relaci se nepodařilo otevřít"
 
 #. placeholder {0}: error.message
 msgid "Failed to open: {0}"
@@ -20241,6 +20247,9 @@ msgstr "Historie relací"
 msgid "Session hygiene · {0} changes"
 msgstr "Pořádek v relacích · {0} změn"
 
+msgid "Session ID"
+msgstr "ID relace"
+
 msgctxt "cloud workspace boot"
 msgid "Session limit"
 msgstr "Limit relace"
@@ -22851,6 +22860,9 @@ msgstr "Samořídící softwarová továrna"
 
 msgid "The server could not be found"
 msgstr "Server se nepodařilo najít"
+
+msgid "The session could not be opened. Check the error details and try again."
+msgstr "Relaci se nepodařilo otevřít. Zkontrolujte podrobnosti chyby a zkuste to znovu."
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Přihlašovací odkaz byl neúplný. Zkuste to prosím znovu."

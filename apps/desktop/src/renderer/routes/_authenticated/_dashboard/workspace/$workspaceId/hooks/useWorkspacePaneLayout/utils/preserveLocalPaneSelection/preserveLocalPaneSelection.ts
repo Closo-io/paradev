@@ -84,3 +84,22 @@ export function getSharedPaneLayoutSnapshot<TData>(
 		tabs: state.tabs.map((tab) => ({ ...tab, activePaneId: null })),
 	});
 }
+
+/**
+ * True when `incoming` lags a local write to this window's store: `current`
+ * still matches `localWrite`, which has tabs the incoming snapshot lacks.
+ */
+export function isStaleLayoutEcho<TData>(
+	current: WorkspaceState<TData>,
+	localWrite: WorkspaceState<TData>,
+	incoming: WorkspaceState<TData>,
+): boolean {
+	if (
+		getSharedPaneLayoutSnapshot(current) !==
+		getSharedPaneLayoutSnapshot(localWrite)
+	) {
+		return false;
+	}
+	const incomingTabIds = new Set(incoming.tabs.map((tab) => tab.id));
+	return localWrite.tabs.some((tab) => !incomingTabIds.has(tab.id));
+}

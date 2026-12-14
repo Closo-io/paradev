@@ -1,12 +1,15 @@
-import { useLingui } from "@lingui/react/macro";
 import type { ChatSessionRow, SessionProjectRow } from "@superset/chat-runtime";
 import { errorMessage } from "@superset/i18n/errors";
-import { toast } from "@superset/ui/sonner";
 import { useQuery } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useRouter } from "@tanstack/react-router";
 import { useCallback } from "react";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+import {
+	extractSessionOpenErrorCode,
+	reportSessionOpenError,
+} from "renderer/routes/_authenticated/components/SessionOpenErrorDialog";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
+import { navigateToWorkspace } from "../../utils/workspace-navigation";
 
 export type SessionProject = SessionProjectRow;
 export type ProjectSession = ChatSessionRow & {
@@ -48,44 +51,124 @@ export function useProjectSessions(projectId: string) {
 
 let openChatRequestSeq = 0;
 
-export function startChatSessionOpen(input: {
+export function buildChatSessionOpenSearch(sessionId: string): {
+	sessionId: string;
+	focusRequestId: string;
+} {
+	return { sessionId, focusRequestId: crypto.randomUUID() };
+}
+
+export class SessionOpenError extends Error {
+	readonly code: string;
+	readonly sessionId: string;
+	readonly workspaceId: string;
+
+	constructor(input: {
+		code: string;
+		message: string;
+		sessionId: string;
+		workspaceId: string;
+	}) {
+		super(input.message);
+		this.name = "SessionOpenError";
+		this.code = input.code;
+		this.sessionId = input.sessionId;
+		this.workspaceId = input.workspaceId;
+	}
+}
+
+export async function startChatSessionOpen(input: {
+	workspaceId: string;
+	sessionId: string;
 	navigate: () => Promise<unknown>;
 	openTab: () => Promise<unknown>;
-}): Promise<unknown[]> {
-	return Promise.all([input.navigate(), input.openTab()]);
+	waitBeforeRetry?: () => Promise<unknown>;
+}): Promise<{ retried: boolean }> {
+	await input.navigate();
+	try {
+		await input.openTab();
+		return { retried: false };
+	} catch (error) {
+		if (extractSessionOpenErrorCode(error, "") !== "PRECONDITION_FAILED") {
+			throw new SessionOpenError({
+				code: extractSessionOpenErrorCode(error),
+				message: errorMessage(error),
+				sessionId: input.sessionId,
+				workspaceId: input.workspaceId,
+			});
+		}
+	}
+	if (input.waitBeforeRetry) await input.waitBeforeRetry();
+	try {
+		await input.openTab();
+		return { retried: true };
+	} catch (error) {
+		throw new SessionOpenError({
+			code: extractSessionOpenErrorCode(error),
+			message: errorMessage(error),
+			sessionId: input.sessionId,
+			workspaceId: input.workspaceId,
+		});
+	}
 }
 
 export function useOpenChatSession() {
-	const { t } = useLingui();
 	const { activeHostUrl } = useLocalHostService();
 	const navigate = useNavigate();
+	const router = useRouter();
 	return useCallback(
-		async (session: Pick<ProjectSession, "scopeId" | "sessionId">) => {
-			if (!activeHostUrl) return;
+		async function openChatSession(
+			session: Pick<ProjectSession, "scopeId" | "sessionId">,
+		): Promise<void> {
+			const workspaceId = session.scopeId;
+			const sessionId = session.sessionId;
+			if (!activeHostUrl) {
+				reportSessionOpenError({
+					code: "HOST_UNAVAILABLE",
+					message: "No active host is connected.",
+					sessionId,
+					workspaceId,
+					retry: () => openChatSession(session),
+				});
+				return;
+			}
 			const seq = ++openChatRequestSeq;
+			const search = buildChatSessionOpenSearch(sessionId);
 			const client = getHostServiceClientByUrl(activeHostUrl);
 			try {
 				await startChatSessionOpen({
+					workspaceId,
+					sessionId,
 					navigate: () =>
-						navigate({
-							to: "/workspace/$workspaceId",
-							params: { workspaceId: session.scopeId },
-						}),
+						navigateToWorkspace(workspaceId, navigate, { search }),
 					openTab: () =>
 						client.panes.newTab.mutate({
-							workspaceId: session.scopeId,
-							sessionId: session.sessionId,
+							workspaceId,
+							sessionId,
 							focus: true,
 						}),
+					waitBeforeRetry: async () => {
+						await router.latestLoadPromise;
+					},
 				});
 				if (seq !== openChatRequestSeq) return;
 			} catch (error) {
 				if (seq !== openChatRequestSeq) return;
-				toast.error(
-					t({ message: `Failed to open chat: ${errorMessage(error)}` }),
-				);
+				const code =
+					error instanceof SessionOpenError
+						? error.code
+						: extractSessionOpenErrorCode(error);
+				// The mounted workspace consumes search.sessionId once its layout row exists.
+				if (code === "PRECONDITION_FAILED") return;
+				reportSessionOpenError({
+					code,
+					message: errorMessage(error),
+					sessionId,
+					workspaceId,
+					retry: () => openChatSession(session),
+				});
 			}
 		},
-		[activeHostUrl, navigate, t],
+		[activeHostUrl, navigate, router],
 	);
 }

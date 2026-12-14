@@ -45,3 +45,22 @@ The same architecture test inventories fallback registrations; new boundaries
 must be added to the audit and covered for recovery. Dashboard and Settings content use
 `ContentBoundary`, which resets when navigation commits (`loadedAt`),
 so it does not retry the stale outlet during a pending URL change.
+
+## Session-open & pane-navigation regressions
+
+Opening a session navigates with `search: { sessionId, focusRequestId }` AND calls
+`panes.newTab({ focus: true })`. Local writes in `runPaneLayoutOp` are recorded in
+`v2-pane-layout-stores` so a lagging `useLiveQuery` echo cannot revert the active tab via
+`preserveLocalPaneSelection`. Every open failure must surface `SessionOpenErrorDialog`
+(mounted in `routes/_authenticated/layout.tsx`) with an error code, session/workspace IDs,
+and a Retry action — never silently consume the link.
+
+Any PR touching routing, `useWorkspacePaneLayout`, `preserveLocalPaneSelection`,
+`runPaneLayoutOp`, `useOpenChatSession`, `useConsumeAutomationRunLink`, or `panes` MUST run the
+session-open unit tests (`useSessionProjects`, `useConsumeAutomationRunLink`, `runPaneLayoutOp`,
+`useWorkspacePaneLayout`, `WorkspacesOverview`) and perform a CDP smoke check clicking:
+1. a top-level session and a sub-session from `/workspaces`,
+2. a session from `/session-projects/$projectId`,
+3. a session from the sidebar,
+asserting `location` AND the active `chat-v3` pane's `sessionId`, and verifying the error dialog
+appears with a code when opening an invalid session ID.

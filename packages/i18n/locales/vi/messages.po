@@ -8923,6 +8923,9 @@ msgstr "Lỗi"
 msgid "Error {statusCode}"
 msgstr "Lỗi {statusCode}"
 
+msgid "Error code"
+msgstr "Mã lỗi"
+
 msgid "esc to dismiss"
 msgstr "esc để đóng"
 
@@ -9468,6 +9471,9 @@ msgstr "Không thể mở cửa sổ mới: {0}"
 
 msgid "Failed to open new window: {message}"
 msgstr "Không thể mở cửa sổ mới: {message}"
+
+msgid "Failed to open session"
+msgstr "Không thể mở phiên"
 
 #. placeholder {0}: error.message
 msgid "Failed to open: {0}"
@@ -20241,6 +20247,9 @@ msgstr "Lịch sử phiên"
 msgid "Session hygiene · {0} changes"
 msgstr "Trật tự phiên · {0} thay đổi"
 
+msgid "Session ID"
+msgstr "ID phiên"
+
 msgctxt "cloud workspace boot"
 msgid "Session limit"
 msgstr "Giới hạn phiên"
@@ -22851,6 +22860,9 @@ msgstr "Nhà máy phần mềm tự vận hành"
 
 msgid "The server could not be found"
 msgstr "Không tìm thấy server"
+
+msgid "The session could not be opened. Check the error details and try again."
+msgstr "Không thể mở phiên. Hãy kiểm tra chi tiết lỗi và thử lại."
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Liên kết đăng nhập không đầy đủ. Vui lòng thử lại."
