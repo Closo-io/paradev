@@ -1,0 +1,1 @@
+ALTER TABLE `chat_sessions_local` ADD `last_read_at` integer;

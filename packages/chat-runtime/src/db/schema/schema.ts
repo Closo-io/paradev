@@ -101,6 +101,7 @@ export const chatSessionsLocal = sqliteTable(
 		closedByUser: integer("closed_by_user", { mode: "boolean" })
 			.notNull()
 			.default(false),
+		lastReadAt: integer("last_read_at"),
 	},
 	(table) => [
 		index("chat_sessions_local_scope_id_idx").on(table.scopeId),
