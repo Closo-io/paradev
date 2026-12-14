@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { TRPCError } from "@trpc/server";
+import { env } from "../../../env";
 import {
 	ConfigFileSessionTokenSource,
 	JwtApiAuthProvider,
@@ -25,7 +26,10 @@ const callerFor = (context: Partial<HostServiceContext>) =>
 describe("host.apiToken", () => {
 	it("gives a caller on this machine the token the host uses", async () => {
 		const caller = callerFor({ isLocalCaller: true });
-		expect(await caller.apiToken()).toEqual({ token: "owner-jwt" });
+		expect(await caller.apiToken()).toEqual({
+			token: "owner-jwt",
+			apiUrl: env.SUPERSET_API_URL,
+		});
 	});
 
 	it.each([
@@ -97,7 +101,10 @@ describe("host.apiToken with a token near expiry", () => {
 
 			const caller = callerFor({ isLocalCaller: true, apiAuth });
 
-			expect(await caller.apiToken()).toEqual({ token: fresh });
+			expect(await caller.apiToken()).toEqual({
+				token: fresh,
+				apiUrl: env.SUPERSET_API_URL,
+			});
 		} finally {
 			tokenEndpoint.stop(true);
 			rmSync(dir, { recursive: true, force: true });

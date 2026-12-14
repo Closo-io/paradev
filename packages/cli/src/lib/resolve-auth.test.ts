@@ -10,8 +10,10 @@ const tempHome = fs.mkdtempSync(
 process.env.SUPERSET_HOME_DIR = tempHome;
 
 const { resolveAuth } = await import("./resolve-auth");
-const { readConfig, writeConfig } = await import("./config");
+const { getApiUrl, readConfig, writeConfig } = await import("./config");
+const { env } = await import("./env");
 const { removeManifest, writeManifest } = await import("./host/manifest");
+const originalApiUrl = env.SUPERSET_API_URL;
 
 function clearConfig(): void {
 	writeConfig({});
@@ -207,7 +209,35 @@ describe("resolveAuth in a Paradev terminal", () => {
 		});
 	}
 
-	afterEach(() => removeManifest("org_workspace"));
+	let apiServer: ReturnType<typeof Bun.serve> | undefined;
+	let apiRequests: { path: string; authorization: string | null }[] = [];
+
+	function serveApi(): string {
+		apiServer = Bun.serve({
+			port: 0,
+			fetch: (request) => {
+				const url = new URL(request.url);
+				apiRequests.push({
+					path: url.pathname,
+					authorization: request.headers.get("authorization"),
+				});
+				return Response.json([
+					{ result: { data: { json: { id: "user-from-host-api" } } } },
+				]);
+			},
+		});
+		return `http://127.0.0.1:${apiServer.port}`;
+	}
+
+	afterEach(() => {
+		removeManifest("org_workspace");
+		apiServer?.stop(true);
+		apiServer = undefined;
+		apiRequests = [];
+		env.SUPERSET_API_URL = originalApiUrl;
+		delete process.env.SUPERSET_API_URL;
+		delete process.env.PARADEV_API_URL;
+	});
 	afterAll(() => host.stop(true));
 
 	it("acts as the account that runs the workspace's host", async () => {
@@ -221,6 +251,73 @@ describe("resolveAuth in a Paradev terminal", () => {
 		expect(result.bearer).toBe("host-jwt");
 		expect(result.authSource).toBe("host");
 		expect(result.config.organizationId).toBe("org_workspace");
+	});
+
+	it("routes API requests to the apiUrl returned by the host", async () => {
+		enterTerminal();
+		const hostApiUrl = serveApi();
+		hostResponse = () =>
+			Response.json([
+				{
+					result: { data: { json: { token: "host-jwt", apiUrl: hostApiUrl } } },
+				},
+			]);
+
+		const result = await resolveAuth(undefined);
+		const user = await result.api.user.me.query();
+
+		expect(result.authSource).toBe("host");
+		expect(user.id).toBe("user-from-host-api");
+		expect(getApiUrl()).toBe(hostApiUrl);
+		expect(apiRequests).toEqual([
+			{ path: "/api/trpc/user.me", authorization: "Bearer host-jwt" },
+		]);
+	});
+
+	it("prefers an explicit SUPERSET_API_URL over the host apiUrl", async () => {
+		enterTerminal();
+		const hostApiUrl = serveApi();
+		const explicitServer = Bun.serve({
+			port: 0,
+			fetch: () =>
+				Response.json([
+					{ result: { data: { json: { id: "user-from-explicit-api" } } } },
+				]),
+		});
+		try {
+			const explicitUrl = `http://127.0.0.1:${explicitServer.port}`;
+			process.env.SUPERSET_API_URL = explicitUrl;
+			env.SUPERSET_API_URL = explicitUrl;
+			hostResponse = () =>
+				Response.json([
+					{
+						result: {
+							data: { json: { token: "host-jwt", apiUrl: hostApiUrl } },
+						},
+					},
+				]);
+
+			const result = await resolveAuth(undefined);
+			const user = await result.api.user.me.query();
+
+			expect(result.authSource).toBe("host");
+			expect(user.id).toBe("user-from-explicit-api");
+			expect(getApiUrl()).toBe(explicitUrl);
+			expect(apiRequests).toEqual([]);
+		} finally {
+			explicitServer.stop(true);
+		}
+	});
+
+	it("keeps the default API URL when an older host returns no apiUrl", async () => {
+		enterTerminal();
+		hostResponse = () =>
+			Response.json([{ result: { data: { json: { token: "host-jwt" } } } }]);
+
+		const result = await resolveAuth(undefined);
+
+		expect(result.authSource).toBe("host");
+		expect(getApiUrl()).toBe(originalApiUrl);
 	});
 
 	it("falls back to its own login when the host gives no token", async () => {

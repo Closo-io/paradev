@@ -59,11 +59,12 @@ type LinkFetch = NonNullable<Parameters<typeof httpBatchLink>[0]["fetch"]>;
 export function createApiClient(opts: {
 	bearer: string;
 	organizationId?: string;
+	apiUrl?: string;
 }): ApiClient {
 	return createTRPCClient<AppRouter>({
 		links: [
 			httpBatchLink({
-				url: `${getApiUrl()}/api/trpc`,
+				url: `${(opts.apiUrl ?? getApiUrl()).replace(/\/+$/, "")}/api/trpc`,
 				transformer: SuperJSON,
 				fetch: fetchRejectingNonJsonErrors as LinkFetch,
 				headers() {
