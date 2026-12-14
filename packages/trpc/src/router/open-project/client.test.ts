@@ -72,7 +72,9 @@ describe("OpenProject client", () => {
 			},
 		]);
 		expect(result.hasMore).toBe(false);
-		expect(calls[0]?.url).toContain("filters=");
+		expect(new URL(String(calls[0]?.url)).searchParams.get("filters")).toBe(
+			'{"project_id":{"operator":"=","values":["3"]},"subject_or_id":{"operator":"**","values":["login"]}}',
+		);
 		expect(calls[0]?.init?.headers).toMatchObject({
 			Authorization: buildOpenProjectAuthorization("api_key", "tok"),
 		});
@@ -82,6 +84,48 @@ describe("OpenProject client", () => {
 		expect(JSON.parse(String(calls[1]?.init?.body))).toEqual({
 			comment: { raw: "PR opened" },
 		});
+	});
+
+	test("builds valid OpenProject v3 status and assignee filters", async () => {
+		const sentFilters: string[] = [];
+		const client = createOpenProjectClient({
+			baseUrl: "https://op.closo.io",
+			token: "tok",
+			authType: "api_key",
+			fetchImpl: async (url) => {
+				sentFilters.push(
+					new URL(String(url)).searchParams.get("filters") ?? "",
+				);
+				return jsonResponse({
+					total: 0,
+					count: 0,
+					_embedded: { elements: [] },
+				});
+			},
+		});
+
+		await client.listWorkPackages({ status: "open" });
+		await client.listWorkPackages({ status: "closed" });
+		await client.listWorkPackages({ status: "7" });
+		await client.listWorkPackages({ assignee: "me" });
+		await client.listWorkPackages({ assignee: "42" });
+		await client.listWorkPackages({
+			projectId: 3,
+			query: " login ",
+			status: "open",
+			assignee: "me",
+		});
+		await client.listWorkPackages();
+
+		expect(sentFilters).toEqual([
+			'{"status_id":{"operator":"o","values":[]}}',
+			'{"status_id":{"operator":"c","values":[]}}',
+			'{"status_id":{"operator":"=","values":["7"]}}',
+			'{"assigned_to_id":{"operator":"=","values":["me"]}}',
+			'{"assigned_to_id":{"operator":"=","values":["42"]}}',
+			'{"project_id":{"operator":"=","values":["3"]},"subject_or_id":{"operator":"**","values":["login"]},"status_id":{"operator":"o","values":[]},"assigned_to_id":{"operator":"=","values":["me"]}}',
+			"[]",
+		]);
 	});
 
 	test("routes API calls through internalBaseUrl while keeping public task URLs", async () => {
