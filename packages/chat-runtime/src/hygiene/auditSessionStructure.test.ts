@@ -42,6 +42,7 @@ function row(
 		updatedAt: 1,
 		closedAt: null,
 		closedByUser: false,
+		lastReadAt: null,
 		...patch,
 	};
 }

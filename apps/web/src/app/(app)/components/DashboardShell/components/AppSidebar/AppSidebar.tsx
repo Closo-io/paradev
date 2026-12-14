@@ -13,6 +13,7 @@ import { Menu } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
+import { DownloadClientMenu } from "@/components/DownloadClientMenu";
 import { SidebarBody } from "./components/SidebarBody";
 import { Wordmark } from "./components/Wordmark";
 
@@ -57,6 +58,7 @@ export function AppSidebar() {
 				>
 					<Wordmark />
 				</Link>
+				<DownloadClientMenu variant="icon" />
 			</header>
 			<aside
 				className={cn(

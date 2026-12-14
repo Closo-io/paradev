@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { resolve } from "node:path";
 import {
 	type ChatRuntime,
+	chatJournal,
 	chatSessionsLocal,
 	FakeHarness,
 	type HarnessFactoryOptions,
@@ -654,5 +655,73 @@ describe("sessions router", () => {
 			title: "Инфра: сервер выкладок",
 			parentSessionId: "epoch-c",
 		});
+	});
+
+	test("counts unread agent replies as completed until sessions.markRead", async () => {
+		const base = {
+			scopeId: WORKSPACE,
+			projectId: "project",
+			harness: "claude-acp",
+			epoch: "e1",
+			status: "idle" as const,
+			updatedAt: 1000,
+		};
+		runtime.db
+			.insert(chatSessionsLocal)
+			.values([
+				{ ...base, sessionId: "done-1" },
+				{ ...base, sessionId: "empty-1" },
+			])
+			.run();
+		expect((await caller.activitySummary()).completed).toBe(0);
+
+		runtime.db
+			.insert(chatJournal)
+			.values([
+				{
+					sessionId: "done-1",
+					epoch: "e1",
+					seq: 1,
+					ts: 1000,
+					eventJson: JSON.stringify({
+						type: "session",
+						session: {
+							status: "idle",
+							harness: "claude-acp",
+							harnessSessionId: "native-done-1",
+						},
+					}),
+				},
+				{
+					sessionId: "done-1",
+					epoch: "e1",
+					seq: 2,
+					ts: 1001,
+					eventJson: JSON.stringify({
+						type: "item",
+						item: {
+							id: "m1",
+							kind: "agent_message",
+							text: "Done",
+							startedAtMs: 1001,
+						},
+						turnId: "t1",
+					}),
+				},
+			])
+			.run();
+		const unread = await caller.activitySummary();
+		expect(unread.completed).toBe(1);
+		expect(unread.firstCompletedSessionId).toBe("done-1");
+
+		await caller.markRead({ workspaceId: WORKSPACE, sessionId: "done-1" });
+		expect((await caller.activitySummary()).completed).toBe(0);
+
+		runtime.db
+			.update(chatSessionsLocal)
+			.set({ updatedAt: Date.now() + 1000 })
+			.where(eq(chatSessionsLocal.sessionId, "done-1"))
+			.run();
+		expect((await caller.activitySummary()).completed).toBe(1);
 	});
 });

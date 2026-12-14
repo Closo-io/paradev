@@ -902,6 +902,9 @@ msgstr "{companyName} tìm các worktree T3 Code của bạn và nhập chúng t
 msgid "{companyName} makes {productName}."
 msgstr "{productName} do {companyName} phát triển."
 
+msgid "{completed} completed"
+msgstr "{completed} đã hoàn tất"
+
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "{completed} trong {0} check đã xong"
@@ -2879,6 +2882,9 @@ msgstr "Toàn thời gian"
 
 msgid "All updates"
 msgstr "Tất cả cập nhật"
+
+msgid "All versions / Release notes"
+msgstr "Tất cả các phiên bản / Ghi chú phát hành"
 
 msgid "All workspaces"
 msgstr "Tất cả workspace"
@@ -8384,6 +8390,12 @@ msgstr "Tải xuống lại"
 msgid "Download app"
 msgstr "Tải ứng dụng"
 
+msgid "Download client"
+msgstr "Tải xuống ứng dụng khách"
+
+msgid "Download desktop client"
+msgstr "Tải xuống ứng dụng khách máy tính"
+
 msgid "Download didn't start?"
 msgstr "Không thấy tải xuống?"
 
@@ -12896,6 +12908,12 @@ msgstr "Workspace trên cloud không phụ thuộc máy, dựng trong vài giây
 
 msgid "macOS"
 msgstr "macOS"
+
+msgid "macOS (Apple Silicon)"
+msgstr "macOS (Apple Silicon)"
+
+msgid "macOS (Intel)"
+msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -25288,6 +25306,9 @@ msgstr "Cửa sổ"
 msgctxt "context window size"
 msgid "Window"
 msgstr "Kích thước"
+
+msgid "Windows (x64)"
+msgstr "Windows (x64)"
 
 msgid "With action"
 msgstr "Có hành động"

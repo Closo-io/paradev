@@ -902,6 +902,9 @@ msgstr "{companyName}, T3 Code worktree'lerinizi bulur ve commit'lenmemiş deği
 msgid "{companyName} makes {productName}."
 msgstr "{productName}, {companyName} tarafından geliştirilir."
 
+msgid "{completed} completed"
+msgstr "{completed} tamamlandı"
+
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "{0} kontrolden {completed} tanesi tamamlandı"
@@ -2879,6 +2882,9 @@ msgstr "Tüm zamanlar"
 
 msgid "All updates"
 msgstr "Tüm güncellemeler"
+
+msgid "All versions / Release notes"
+msgstr "Tüm sürümler / Sürüm notları"
 
 msgid "All workspaces"
 msgstr "Tüm çalışma alanları"
@@ -8384,6 +8390,12 @@ msgstr "Yeniden indir"
 msgid "Download app"
 msgstr "Uygulamayı indir"
 
+msgid "Download client"
+msgstr "İstemciyi indir"
+
+msgid "Download desktop client"
+msgstr "Masaüstü istemcisini indir"
+
 msgid "Download didn't start?"
 msgstr "İndirme başlamadı mı?"
 
@@ -12896,6 +12908,12 @@ msgstr "Saniyeler içinde açılan ve takım arkadaşlarınızla paylaşılabile
 
 msgid "macOS"
 msgstr "macOS"
+
+msgid "macOS (Apple Silicon)"
+msgstr "macOS (Apple Silicon)"
+
+msgid "macOS (Intel)"
+msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -25288,6 +25306,9 @@ msgstr "Pencere"
 msgctxt "context window size"
 msgid "Window"
 msgstr "Boyut"
+
+msgid "Windows (x64)"
+msgstr "Windows (x64)"
 
 msgid "With action"
 msgstr "Eylemli"

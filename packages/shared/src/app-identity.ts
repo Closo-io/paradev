@@ -42,3 +42,15 @@ export const CANONICAL_URLS = {
 	DOCS: `https://docs.${ROOT_DOMAIN}`,
 	MCP: "https://api.paradev.com/mcp",
 } as const;
+
+export const DESKTOP_RELEASES_URL = (
+	process.env.NEXT_PUBLIC_DESKTOP_RELEASES_URL ||
+	process.env.PARADEV_DESKTOP_RELEASES_URL ||
+	"https://github.com/Closo-io/paradev/releases/latest"
+).replace(/\/+$/, "");
+
+export const DESKTOP_DOWNLOAD_LINKS = {
+	macArm64: `${DESKTOP_RELEASES_URL}/download/Paradev-arm64.dmg`,
+	macX64: `${DESKTOP_RELEASES_URL}/download/Paradev-x64.dmg`,
+	windowsX64: `${DESKTOP_RELEASES_URL}/download/Paradev-x64.exe`,
+} as const;

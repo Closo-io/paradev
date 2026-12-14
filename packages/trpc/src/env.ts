@@ -41,6 +41,11 @@ export const env = createEnv({
 		TEMPORAL_API_KEY: z.string().min(1).optional(),
 		// Optional JSON fallback profile for organizations with no row yet.
 		ORGANIZATION_PROFILE_SEED_JSON: z.string().max(100_000).optional(),
+		// Optional Closo defaults: seeded into the Closo org profile and its
+		// OpenProject integration when no configuration row exists yet.
+		CLOSO_ARTIFACT_DOMAIN: z.string().min(1).optional(),
+		CLOSO_OPENPROJECT_BASE_URL: z.string().url().optional(),
+		CLOSO_OPENPROJECT_API_TOKEN: z.string().min(1).optional(),
 		// Local only: on Vercel the channel router calls Jev with the deployment's OIDC token.
 		VERCEL_AI_GATEWAY_KEY: z.string().min(1).optional(),
 		// Optional: page thumbnails are skipped wherever this is unset.

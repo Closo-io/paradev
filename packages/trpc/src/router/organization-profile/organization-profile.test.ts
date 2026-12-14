@@ -77,10 +77,13 @@ describe("organizationProfile", () => {
 		expect(result).toEqual({ profile: null, canEdit: false });
 	});
 
-	test("serves the Closo seed out of the box for slug=closo", async () => {
+	test("serves the Closo seed with the default artifact domain for slug=closo", async () => {
 		slug = "closo";
 		const result = await callerFor().organizationProfile.get();
-		expect(result.profile).toEqual(CLOSO_DEFAULT_PROFILE);
+		expect(result.profile).toEqual({
+			...CLOSO_DEFAULT_PROFILE,
+			artifactDomain: "artifacts.closo.io",
+		});
 		expect(result.profile?.tabs[0]?.id).toBe("atlas");
 	});
 

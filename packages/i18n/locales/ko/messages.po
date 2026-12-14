@@ -902,6 +902,9 @@ msgstr "{companyName}가 T3 Code worktree를 찾아 커밋하지 않은 변경 �
 msgid "{companyName} makes {productName}."
 msgstr "{productName}은(는) {companyName}에서 만듭니다."
 
+msgid "{completed} completed"
+msgstr "{completed}개 완료"
+
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "검사 {0}개 중 {completed}개 완료"
@@ -2879,6 +2882,9 @@ msgstr "전체 기간"
 
 msgid "All updates"
 msgstr "모든 업데이트"
+
+msgid "All versions / Release notes"
+msgstr "모든 버전 / 릴리스 노트"
 
 msgid "All workspaces"
 msgstr "모든 워크스페이스"
@@ -8384,6 +8390,12 @@ msgstr "다시 다운로드"
 msgid "Download app"
 msgstr "앱 다운로드"
 
+msgid "Download client"
+msgstr "클라이언트 다운로드"
+
+msgid "Download desktop client"
+msgstr "데스크톱 클라이언트 다운로드"
+
 msgid "Download didn't start?"
 msgstr "다운로드가 시작되지 않았나요?"
 
@@ -12896,6 +12908,12 @@ msgstr "머신에 묶이지 않는 클라우드 워크스페이스를 몇 초 �
 
 msgid "macOS"
 msgstr "macOS"
+
+msgid "macOS (Apple Silicon)"
+msgstr "macOS (Apple Silicon)"
+
+msgid "macOS (Intel)"
+msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -25288,6 +25306,9 @@ msgstr "창"
 msgctxt "context window size"
 msgid "Window"
 msgstr "크기"
+
+msgid "Windows (x64)"
+msgstr "Windows (x64)"
 
 msgid "With action"
 msgstr "동작 포함"

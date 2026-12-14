@@ -902,6 +902,9 @@ msgstr "{companyName} 会找到你的 T3 Code worktree，并在原位置导入�
 msgid "{companyName} makes {productName}."
 msgstr "{productName} 由 {companyName} 开发。"
 
+msgid "{completed} completed"
+msgstr "{completed} 个已完成"
+
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "{0}项检查中已完成{completed}项"
@@ -2879,6 +2882,9 @@ msgstr "全部时间"
 
 msgid "All updates"
 msgstr "全部更新"
+
+msgid "All versions / Release notes"
+msgstr "所有版本 / 发行说明"
 
 msgid "All workspaces"
 msgstr "全部工作区"
@@ -8384,6 +8390,12 @@ msgstr "重新下载"
 msgid "Download app"
 msgstr "下载应用"
 
+msgid "Download client"
+msgstr "下载客户端"
+
+msgid "Download desktop client"
+msgstr "下载桌面客户端"
+
 msgid "Download didn't start?"
 msgstr "下载没有开始？"
 
@@ -12896,6 +12908,12 @@ msgstr "不绑定机器的云端工作区，几秒即可启动，还能分享给
 
 msgid "macOS"
 msgstr "macOS"
+
+msgid "macOS (Apple Silicon)"
+msgstr "macOS (Apple Silicon)"
+
+msgid "macOS (Intel)"
+msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS、Linux"
@@ -25288,6 +25306,9 @@ msgstr "窗口"
 msgctxt "context window size"
 msgid "Window"
 msgstr "大小"
+
+msgid "Windows (x64)"
+msgstr "Windows (x64)"
 
 msgid "With action"
 msgstr "带操作"

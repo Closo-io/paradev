@@ -42,6 +42,10 @@ import {
 	redactCrashTail,
 } from "./host-service-utils";
 import { localDb } from "./local-db";
+import {
+	fetchOrgActivitySummaries,
+	type OrgActivitySummary,
+} from "./org-activity-summaries";
 
 export type HostServiceStatus = "starting" | "running" | "stopped";
 
@@ -628,6 +632,18 @@ export class HostServiceCoordinator extends EventEmitter {
 				secret: instance.secret,
 				machineId: this.machineId,
 			}));
+	}
+
+	/** Activity summaries from every running local host, without starting stopped hosts. */
+	getOrgActivitySummaries(): Promise<Record<string, OrgActivitySummary>> {
+		const targets = [...this.instances.entries()]
+			.filter(([, instance]) => instance.status === "running")
+			.map(([organizationId, instance]) => ({
+				organizationId,
+				port: instance.port,
+				secret: instance.secret,
+			}));
+		return fetchOrgActivitySummaries(targets);
 	}
 
 	getProcessStatus(organizationId: string): HostServiceStatus {

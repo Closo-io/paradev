@@ -39,7 +39,21 @@ describe("computeOrgActivityBadge", () => {
 			needsInput: 0,
 			attention: true,
 			firstAttentionSessionId: "lead-9",
+			completed: 0,
+			firstCompletedSessionId: null,
 		});
+	});
+
+	test("counts unread completed sessions separately from running and waiting", () => {
+		const badge = computeOrgActivityBadge([
+			{ sessionId: "s1", status: "idle", unreadCompleted: true },
+			{ sessionId: "s2", status: "idle", unreadCompleted: true },
+			{ sessionId: "s3", status: "running" },
+		]);
+		expect(badge.running).toBe(1);
+		expect(badge.needsInput).toBe(0);
+		expect(badge.completed).toBe(2);
+		expect(badge.firstCompletedSessionId).toBe("s1");
 	});
 
 	test("organizationIdsFromRows drops rows from other companies", () => {

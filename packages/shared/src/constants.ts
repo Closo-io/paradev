@@ -3,7 +3,13 @@ import type { TriggerConfigInput } from "./automation-triggers";
 import { BRAND } from "./brand";
 import { OWN_ROOT_DOMAINS } from "./own-domains";
 
-export { ANDROID_APP, CANONICAL_URLS, IOS_APP } from "./app-identity";
+export {
+	ANDROID_APP,
+	CANONICAL_URLS,
+	DESKTOP_DOWNLOAD_LINKS,
+	DESKTOP_RELEASES_URL,
+	IOS_APP,
+} from "./app-identity";
 
 // SHA-256 of the certificates that sign the Android app: the EAS upload key and
 // the Play App Signing key. Not in app-identity.ts, so adding one leaves the

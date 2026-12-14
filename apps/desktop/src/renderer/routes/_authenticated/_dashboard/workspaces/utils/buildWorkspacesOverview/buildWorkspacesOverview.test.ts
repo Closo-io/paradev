@@ -36,6 +36,7 @@ const session = (
 	updatedAt: 100,
 	closedAt: 0,
 	closedByUser: false,
+	lastReadAt: null,
 	live: true,
 	...overrides,
 });

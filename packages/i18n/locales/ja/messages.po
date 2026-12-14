@@ -902,6 +902,9 @@ msgstr "{companyName} が T3 Code のワークツリーを見つけ、未コミ�
 msgid "{companyName} makes {productName}."
 msgstr "{productName} は {companyName} が開発しています。"
 
+msgid "{completed} completed"
+msgstr "{completed} 件完了"
+
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "{0}件中{completed}件のチェックが完了"
@@ -2879,6 +2882,9 @@ msgstr "全期間"
 
 msgid "All updates"
 msgstr "すべてのアップデート"
+
+msgid "All versions / Release notes"
+msgstr "すべてのバージョン / リリースノート"
 
 msgid "All workspaces"
 msgstr "すべてのワークスペース"
@@ -8384,6 +8390,12 @@ msgstr "もう一度ダウンロード"
 msgid "Download app"
 msgstr "アプリをダウンロード"
 
+msgid "Download client"
+msgstr "クライアントをダウンロード"
+
+msgid "Download desktop client"
+msgstr "デスクトップクライアントをダウンロード"
+
 msgid "Download didn't start?"
 msgstr "ダウンロードが始まりませんか？"
 
@@ -12896,6 +12908,12 @@ msgstr "マシンに縛られないクラウドワークスペース。数秒で
 
 msgid "macOS"
 msgstr "macOS"
+
+msgid "macOS (Apple Silicon)"
+msgstr "macOS (Apple Silicon)"
+
+msgid "macOS (Intel)"
+msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS、Linux"
@@ -25288,6 +25306,9 @@ msgstr "ウィンドウ"
 msgctxt "context window size"
 msgid "Window"
 msgstr "サイズ"
+
+msgid "Windows (x64)"
+msgstr "Windows (x64)"
 
 msgid "With action"
 msgstr "アクションあり"

@@ -9,14 +9,16 @@ const ROOT_DOMAIN_VARS = [
 	"PARADEV_API_URL",
 	"NEXT_PUBLIC_WEB_URL",
 	"PARADEV_WEB_URL",
+	"NEXT_PUBLIC_DESKTOP_RELEASES_URL",
+	"PARADEV_DESKTOP_RELEASES_URL",
 ];
 
 function loadConstants(overrides: Record<string, string> = {}) {
 	const env: Record<string, string | undefined> = { ...process.env };
 	for (const key of ROOT_DOMAIN_VARS) delete env[key];
 	const script = `
-		const { CANONICAL_URLS, COMPANY } = await import("./constants.ts");
-		console.log(JSON.stringify({ CANONICAL_URLS, COMPANY }));
+		const { CANONICAL_URLS, COMPANY, DESKTOP_RELEASES_URL, DESKTOP_DOWNLOAD_LINKS } = await import("./constants.ts");
+		console.log(JSON.stringify({ CANONICAL_URLS, COMPANY, DESKTOP_RELEASES_URL, DESKTOP_DOWNLOAD_LINKS }));
 	`;
 	const result = Bun.spawnSync(["bun", "-e", script], {
 		cwd: import.meta.dir,
@@ -82,6 +84,25 @@ describe("root-domain constants", () => {
 			expect(CANONICAL_URLS.MARKETING).toBe("https://example.org");
 			expect(COMPANY.MAIL_TO).toBe("mailto:support@example.org");
 		}
+	});
+
+	test("defaults desktop downloads to Closo releases and honours overrides", () => {
+		const fallback = loadConstants();
+		expect(fallback.DESKTOP_RELEASES_URL).toBe(
+			"https://github.com/Closo-io/paradev/releases/latest",
+		);
+		expect(fallback.DESKTOP_DOWNLOAD_LINKS.macArm64).toBe(
+			"https://github.com/Closo-io/paradev/releases/latest/download/Paradev-arm64.dmg",
+		);
+		const custom = loadConstants({
+			PARADEV_DESKTOP_RELEASES_URL: "https://releases.example.org/latest/",
+		});
+		expect(custom.DESKTOP_RELEASES_URL).toBe(
+			"https://releases.example.org/latest",
+		);
+		expect(custom.DESKTOP_DOWNLOAD_LINKS.windowsX64).toBe(
+			"https://releases.example.org/latest/download/Paradev-x64.exe",
+		);
 	});
 
 	test("canonical URLs ignore per-deployment URL overrides", () => {

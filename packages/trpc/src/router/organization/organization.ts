@@ -26,6 +26,7 @@ import {
 } from "@superset/db/utils";
 import { canRemoveMember, type OrganizationRole } from "@superset/shared/auth";
 import {
+	BRAND_LOGO_BY_SLUG,
 	computeOrgActivityBadge,
 	DEFAULT_COMPANY_SEEDS,
 	grayThemeCss,
@@ -41,6 +42,7 @@ import { userConnection } from "../../lib/connectors";
 import { generateImagePathname, uploadImage } from "../../lib/upload";
 import { personProcedure, publicProcedure, userError } from "../../trpc";
 import { verifyOrgAdmin, verifyOrgMembership } from "../integration/utils";
+import { provisionClosoOpenProjectConfig } from "../open-project/open-project";
 import { seedProfileForOrganization } from "../organization-profile/organization-profile";
 import { requireActiveOrgMembership } from "../utils/active-org";
 import { organizationMembersRouter } from "./members";
@@ -811,6 +813,7 @@ export const organizationRouter = {
 				organizationId: members.organizationId,
 				name: organizations.name,
 				slug: organizations.slug,
+				logo: organizations.logo,
 			})
 			.from(members)
 			.innerJoin(organizations, eq(organizations.id, members.organizationId))
@@ -820,6 +823,7 @@ export const organizationRouter = {
 		);
 
 		for (const seed of DEFAULT_COMPANY_SEEDS) {
+			const brandLogo = BRAND_LOGO_BY_SLUG[seed.slug] ?? null;
 			const existing = existingBySlug.get(seed.slug);
 			if (existing) {
 				if (
@@ -830,6 +834,33 @@ export const organizationRouter = {
 						.update(organizations)
 						.set({ name: seed.name })
 						.where(eq(organizations.id, existing.organizationId));
+				}
+				if (!existing.logo && brandLogo) {
+					await db
+						.update(organizations)
+						.set({ logo: brandLogo })
+						.where(eq(organizations.id, existing.organizationId));
+				}
+				if (seed.slug === "closo") {
+					await provisionClosoOpenProjectConfig(
+						existing.organizationId,
+						userId,
+					);
+					const closoProfile = seedProfileForOrganization("closo");
+					if (closoProfile?.artifactDomain) {
+						await db
+							.update(organizationProfiles)
+							.set({ artifactDomain: closoProfile.artifactDomain })
+							.where(
+								and(
+									eq(
+										organizationProfiles.organizationId,
+										existing.organizationId,
+									),
+									isNull(organizationProfiles.artifactDomain),
+								),
+							);
+					}
 				}
 				continue;
 			}
@@ -844,6 +875,7 @@ export const organizationRouter = {
 					name: seed.name,
 					slug: seed.slug,
 					taskTracker: seed.taskTracker,
+					...(brandLogo ? { logo: brandLogo } : {}),
 				})
 				.returning({ id: organizations.id });
 			if (!created) continue;
@@ -852,6 +884,9 @@ export const organizationRouter = {
 				userId,
 				role: "owner",
 			});
+			if (seed.slug === "closo") {
+				await provisionClosoOpenProjectConfig(created.id, userId);
+			}
 			if (env.NODE_ENV === "development") {
 				await db.insert(subscriptions).values({
 					plan: "pro",
