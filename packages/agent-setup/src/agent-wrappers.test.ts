@@ -759,7 +759,7 @@ describe("agent-wrappers copilot", () => {
 		expect(wrapper).not.toContain("-c 'notify=");
 		expect(wrapper).toContain('export SUPERSET_AGENT_ID="codex"');
 
-		expect(wrapper).toContain("# Superset agent-wrapper v5");
+		expect(wrapper).toContain("# Superset agent-wrapper v6");
 
 		// Native hooks remain enabled, but the process-scoped TUI session log is
 		// the reliable Start signal for installed Codex TUI builds.
@@ -3369,5 +3369,43 @@ describe("buildWrapperScript fallbackBinary", () => {
 			mode: 0o755,
 		});
 		expect(run()).toBe("user");
+	});
+});
+
+describe("buildWrapperScript fallbackBinDirs", () => {
+	it("finds codex in a known app bundle bin dir when PATH lacks it", () => {
+		const root = path.join(TEST_ROOT, "known-bin-dirs");
+		const appBin = path.join(
+			root,
+			"ChatGPT.app",
+			"Contents",
+			"Resources",
+			"codex-cli",
+			"bin",
+		);
+		const wrapperPath = path.join(root, "wrapper", "codex");
+		mkdirSync(appBin, { recursive: true });
+		mkdirSync(path.dirname(wrapperPath), { recursive: true });
+		writeFileSync(
+			path.join(appBin, "codex"),
+			"#!/bin/sh\necho bundled-codex\n",
+			{ mode: 0o755 },
+		);
+		writeFileSync(
+			wrapperPath,
+			buildWrapperScript("codex", `exec "$REAL_BIN" "$@"`, {
+				fallbackBinDirs: [appBin],
+			}),
+			{ mode: 0o755 },
+		);
+		try {
+			const out = execFileSync(wrapperPath, [], {
+				env: { ...process.env, PATH: "/usr/bin:/bin" },
+				encoding: "utf-8",
+			}).trim();
+			expect(out).toBe("bundled-codex");
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
 	});
 });

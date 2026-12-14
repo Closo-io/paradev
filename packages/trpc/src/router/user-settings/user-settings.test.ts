@@ -38,11 +38,22 @@ const caller = createCallerFactory(
 );
 
 describe("userSettings", () => {
-	test("an account without a row has Chat off, and update stores only what it was given", async () => {
+	test("an account without a row defaults to Chat on, respects an explicit off, and stores only given updates", async () => {
 		expect(await caller.userSettings.get()).toEqual({
+			experimentalChat: true,
+			cloudOnboarded: false,
+			chatSendMode: "steer",
+		});
+
+		expect(
+			await caller.userSettings.update({ experimentalChat: false }),
+		).toEqual({
 			experimentalChat: false,
 			cloudOnboarded: false,
 			chatSendMode: "steer",
+		});
+		expect(await caller.userSettings.get()).toMatchObject({
+			experimentalChat: false,
 		});
 
 		expect(
@@ -55,6 +66,15 @@ describe("userSettings", () => {
 		expect(upserts).toEqual([
 			{
 				values: {
+					experimentalChat: false,
+					cloudOnboarded: false,
+					chatSendMode: "steer",
+					userId: "user-1",
+				},
+				set: { experimentalChat: false },
+			},
+			{
+				values: {
 					experimentalChat: true,
 					cloudOnboarded: false,
 					chatSendMode: "steer",
@@ -65,12 +85,12 @@ describe("userSettings", () => {
 		]);
 
 		await caller.userSettings.update({});
-		expect(upserts).toHaveLength(1);
+		expect(upserts).toHaveLength(2);
 
 		expect(await caller.userSettings.update({ chatSendMode: "queue" })).toEqual(
 			{ experimentalChat: true, cloudOnboarded: false, chatSendMode: "queue" },
 		);
-		expect(upserts[1]?.set).toEqual({ chatSendMode: "queue" });
+		expect(upserts[2]?.set).toEqual({ chatSendMode: "queue" });
 	});
 
 	test("finishing cloud onboarding keeps the Chat settings", async () => {

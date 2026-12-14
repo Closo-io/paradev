@@ -651,10 +651,6 @@ msgstr "{0} 已更新"
 msgid "{0} vs {1}"
 msgstr "{0} 对战 {1}"
 
-#. placeholder {0}: badge.needsInput
-msgid "{0} waiting"
-msgstr "{0} 个等待中"
-
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
 msgstr "{0}已在此更改中被删除。"
@@ -15835,6 +15831,9 @@ msgstr "正在打开页面"
 
 msgid "Opening a screen"
 msgstr "正在打开界面"
+
+msgid "Opening Company SSO…"
+msgstr "正在打开 Company SSO…"
 
 msgid "Opening files"
 msgstr "打开文件"

@@ -11,6 +11,9 @@ const meta = {
 		callbackErrorParam: null,
 		connectorName: null,
 		sessionExpired: false,
+		ssoIssuer: null,
+		hasGithub: true,
+		hasGoogle: true,
 	},
 	decorators: [
 		(Story) => (
@@ -34,6 +37,40 @@ export const Default: Story = {
 		await expect(
 			canvas.getByRole("button", { name: "Sign in with Google" }),
 		).toBeEnabled();
+	},
+};
+
+export const CompanySsoOnly: Story = {
+	args: {
+		ssoIssuer: "https://auth.closo.io",
+		hasGithub: false,
+		hasGoogle: false,
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(
+			canvas.getByRole("button", { name: "Continue with Company SSO" }),
+		).toBeEnabled();
+		await expect(canvas.queryByRole("button", { name: /GitHub/ })).toBeNull();
+		await expect(canvas.queryByRole("button", { name: /Google/ })).toBeNull();
+		await expect(canvas.queryByText(/Don't have an account/)).toBeNull();
+	},
+};
+
+export const CompanySsoWithSocial: Story = {
+	args: {
+		ssoIssuer: "https://auth.closo.io",
+		hasGithub: true,
+		hasGoogle: true,
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(
+			canvas.getByRole("button", { name: "Continue with Company SSO" }),
+		).toBeVisible();
+		await expect(
+			canvas.getByRole("button", { name: /Sign in with GitHub/ }),
+		).toBeVisible();
 	},
 };
 

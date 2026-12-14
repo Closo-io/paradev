@@ -21,6 +21,7 @@ export {
 import fs from "node:fs";
 import os from "node:os";
 import { resolveAppHomeDir } from "@superset/agent-setup";
+import { withWellKnownAgentBinDirs } from "@superset/agent-setup/agent-binary";
 import { TERMINAL_IDENTITY_ENV_KEYS } from "@superset/shared/constants";
 import { addPublicEnvAliases } from "@superset/shared/public-env";
 import { getManagedEnv } from "../runtime/sandbox-managed-env/sandbox-managed-env.ts";
@@ -339,5 +340,5 @@ export function buildV2TerminalEnv(
 		env.SSL_CERT_FILE = MACOS_SYSTEM_CERT_FILE;
 	}
 
-	return env;
+	return withWellKnownAgentBinDirs(env);
 }

@@ -651,10 +651,6 @@ msgstr "Đã cập nhật {0}"
 msgid "{0} vs {1}"
 msgstr "{0} đấu {1}"
 
-#. placeholder {0}: badge.needsInput
-msgid "{0} waiting"
-msgstr "{0} đang chờ"
-
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
 msgstr "{0} đã bị xóa trong thay đổi này."
@@ -15835,6 +15831,9 @@ msgstr "Đang mở trang"
 
 msgid "Opening a screen"
 msgstr "Đang mở màn hình"
+
+msgid "Opening Company SSO…"
+msgstr "Đang mở Company SSO…"
 
 msgid "Opening files"
 msgstr "Mở tệp"

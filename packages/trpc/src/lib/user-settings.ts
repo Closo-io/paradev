@@ -9,7 +9,7 @@ export interface UserSettings {
 }
 
 export const DEFAULT_USER_SETTINGS: UserSettings = {
-	experimentalChat: false,
+	experimentalChat: true,
 	cloudOnboarded: false,
 	chatSendMode: "steer",
 };

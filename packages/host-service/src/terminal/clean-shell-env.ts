@@ -1,5 +1,6 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import * as os from "node:os";
+import { withWellKnownAgentBinDirs } from "@superset/agent-setup/agent-binary";
 import { withAppToolsOnPath } from "@superset/agent-setup/paths";
 import { signalProcessTreeAndGroups } from "@superset/pty-daemon/process-tree";
 import { getManagedEnv } from "../runtime/sandbox-managed-env/sandbox-managed-env.ts";
@@ -285,7 +286,9 @@ export async function getToolEnvironment(): Promise<Record<string, string>> {
 	});
 	// The login-shell snapshot is cached and predates the control plane's
 	// push on a sandbox; the managed set wins over it, as it does in terminals.
-	return withAppToolsOnPath({ ...env, ...getManagedEnv() });
+	return withWellKnownAgentBinDirs(
+		withAppToolsOnPath({ ...env, ...getManagedEnv() }),
+	);
 }
 
 export function clearStrictShellEnvCache(): void {
