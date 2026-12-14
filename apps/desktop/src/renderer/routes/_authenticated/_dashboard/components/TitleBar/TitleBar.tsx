@@ -18,7 +18,7 @@ import {
 } from "../../providers/TitleBarSlotsProvider";
 import { isWorkspacesOverviewPath } from "../../utils/isWorkspacesOverviewPath";
 import { AppMenuButton } from "../AppMenuButton";
-import { CompanySwitcher } from "../CompanySwitcher";
+
 import { NavigationControls } from "../NavigationControls";
 import { NAVIGATION_RAIL_WIDTH } from "../NavigationRail";
 import { OfflineBadge } from "../OfflineBadge";
@@ -188,7 +188,7 @@ export function TitleBar() {
 						style={slotStyle}
 					/>
 				</div>
-				<CompanySwitcher />
+
 				<WindowControlsInset inTitleBar />
 			</div>
 			{/* After the row, so they win over the no-drag controls they cross. */}

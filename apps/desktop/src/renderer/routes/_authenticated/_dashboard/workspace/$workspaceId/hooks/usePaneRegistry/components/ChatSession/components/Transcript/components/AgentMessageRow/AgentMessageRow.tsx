@@ -39,7 +39,7 @@ export function AgentMessageRow({
 		<div className="group/message flex flex-col gap-1">
 			<div className="min-w-0" data-reply-id={item.id}>
 				<MarkdownView
-					className="text-foreground"
+					className="text-sm leading-[1.6] text-foreground"
 					fading={fading}
 					final={!streaming && !paced.revealing}
 					findItemId={item.id}

@@ -28,6 +28,7 @@ import {
 	useState,
 } from "react";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+import { leadTitle } from "renderer/routes/_authenticated/_dashboard/utils/leadTitle";
 import { RenameDialog } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/RenameDialog";
 import type {
 	ChatPaneData,
@@ -97,7 +98,11 @@ export function ChatPaneTitle({
 	});
 	const sessionTitle = sessionTitleQuery.data?.session?.title?.trim();
 	const title =
-		titleOverride ?? sessionTitle ?? data.chatTitle ?? t({ message: "Chat" });
+		titleOverride ??
+		leadTitle(
+			sessionTitle ?? data.chatTitle ?? t({ message: "Chat" }),
+			t({ message: "Project lead" }),
+		);
 	const isStopped =
 		sessionTitleQuery.data?.session?.closedByUser === true ||
 		sessionTitleQuery.data?.session?.status === "dead";

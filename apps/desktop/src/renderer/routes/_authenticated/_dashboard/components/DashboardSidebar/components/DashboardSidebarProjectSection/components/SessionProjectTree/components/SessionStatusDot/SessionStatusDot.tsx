@@ -10,6 +10,7 @@ export function sessionLeadKind(
 		"status" | "live" | "closedByUser" | "closedAt"
 	>,
 ): SessionLeadKind {
+	if (session.closedByUser) return "idle";
 	if (session.live !== false) {
 		if (session.status === "awaiting_input") return "permission";
 		if (session.status === "running" || session.status === "starting") {

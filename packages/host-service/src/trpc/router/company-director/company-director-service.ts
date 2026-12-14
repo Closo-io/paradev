@@ -100,6 +100,7 @@ export type CompanyOverview = {
 		sessionId: string | null;
 		workspaceId: string | null;
 		status: DirectorStatus;
+		runningSince: number | null;
 		waitingCount: number;
 		runningCount: number;
 	};
@@ -352,6 +353,9 @@ export function getCompanyOverview(ctx: HostServiceContext): CompanyOverview {
 			sessionId: director?.sessionId ?? null,
 			workspaceId: director?.scopeId ?? null,
 			status: directorStatus,
+			runningSince: director
+				? sessionActivity(chat, director).runningSince
+				: null,
 			waitingCount: waiting,
 			runningCount: running,
 		},

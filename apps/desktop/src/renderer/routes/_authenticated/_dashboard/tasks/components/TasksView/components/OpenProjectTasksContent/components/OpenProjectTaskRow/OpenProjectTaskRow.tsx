@@ -58,7 +58,7 @@ export function OpenProjectTaskRow({
 		// biome-ignore lint/a11y/useSemanticElements: row contains nested menus, checkboxes and buttons
 		<div
 			className={cn(
-				"group flex h-10 cursor-pointer items-center gap-2.5 border-b border-border/50 px-4 hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring",
+				"group flex min-h-11 cursor-pointer items-center gap-2.5 border-b border-border/50 px-4 py-1.5 transition-colors duration-150 hover:bg-fill-hover motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring",
 				selected && "bg-accent/30",
 			)}
 			onClick={() => onOpen(task)}
@@ -94,12 +94,20 @@ export function OpenProjectTaskRow({
 					<HiFlag
 						className={cn(
 							"size-3.5",
-							task.priority ? "text-amber-500" : "text-muted-foreground/50",
+							task.priority &&
+								task.priority.id === priorities.at(-1)?.id &&
+								priorities.length > 1
+								? "text-destructive"
+								: task.priority &&
+										priorities.length > 2 &&
+										task.priority.id === priorities.at(-2)?.id
+									? "text-amber-600"
+									: "text-muted-foreground/45",
 						)}
 					/>
 				</button>
 			</OpenProjectPriorityMenu>
-			<span className="w-[72px] shrink-0 truncate font-mono text-xs text-muted-foreground tabular-nums">
+			<span className="w-16 shrink-0 truncate text-xs text-muted-foreground tabular-nums">
 				{task.key}
 			</span>
 			<OpenProjectStatusMenu
@@ -111,7 +119,7 @@ export function OpenProjectTaskRow({
 					type="button"
 					title={task.status.name}
 					aria-label={t({ message: `Change status from ${task.status.name}` })}
-					className="flex w-32 shrink-0 items-center gap-1.5 rounded-sm px-1 py-0.5 text-left text-xs text-muted-foreground hover:bg-accent"
+					className="flex w-24 shrink-0 items-center gap-1.5 rounded-sm px-1 py-0.5 text-left text-xs text-muted-foreground hover:bg-accent"
 					onClick={(event) => event.stopPropagation()}
 				>
 					<span
@@ -123,18 +131,36 @@ export function OpenProjectTaskRow({
 					<span className="truncate">{task.status.name}</span>
 				</button>
 			</OpenProjectStatusMenu>
-			<span className="min-w-0 flex-1 truncate text-sm font-medium">
+			<span
+				className="line-clamp-2 min-w-0 flex-1 break-words text-sm font-normal"
+				title={task.subject}
+			>
 				{task.subject}
 			</span>
-			{showProject && task.project.name && (
-				<span className="hidden max-w-32 shrink-0 truncate text-xs text-muted-foreground @xl:inline">
+			{showProject && (
+				<span className="hidden w-28 shrink-0 truncate text-xs text-muted-foreground @2xl:inline">
 					{task.project.name}
 				</span>
 			)}
-			{task.dueDate && (
+			<span className="hidden w-20 shrink-0 items-center gap-1.5 text-xs tabular-nums text-muted-foreground @4xl:flex">
+				{task.percentageDone == null ? (
+					"—"
+				) : (
+					<>
+						<span className="h-1 flex-1 overflow-hidden rounded-full bg-foreground/10">
+							<span
+								className="block h-full rounded-full bg-primary/70"
+								style={{ width: `${task.percentageDone}%` }}
+							/>
+						</span>
+						<span className="w-9 text-right">{task.percentageDone}%</span>
+					</>
+				)}
+			</span>
+			{task.dueDate ? (
 				<span
 					className={cn(
-						"hidden shrink-0 text-xs tabular-nums @lg:inline",
+						"hidden w-16 shrink-0 text-right text-xs tabular-nums @lg:inline",
 						overdue ? "font-medium text-destructive" : "text-muted-foreground",
 					)}
 				>
@@ -143,8 +169,12 @@ export function OpenProjectTaskRow({
 						day: "numeric",
 					})}
 				</span>
+			) : (
+				<span className="hidden w-16 shrink-0 text-right text-xs text-muted-foreground @lg:inline">
+					—
+				</span>
 			)}
-			<div className="flex shrink-0 items-center gap-1">
+			<div className="flex w-[52px] shrink-0 items-center justify-end gap-1 @4xl:w-[84px]">
 				<OpenProjectAssigneeMenu
 					assigneeId={task.assignee?.id ?? null}
 					users={users}

@@ -304,6 +304,7 @@ msgid "{0, plural, one {# working} other {# working}}"
 msgstr "{0, plural, one {実行中#件} other {実行中#件}}"
 
 #. placeholder {0}: group.workspaceCount
+#. placeholder {0}: project.workspaces.length
 #. placeholder {0}: selectedWorkspaces.length
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {#件のワークスペース} other {#件のワークスペース}}"
@@ -381,10 +382,6 @@ msgstr "{0, plural, one {選択した#件のワークスペースをグループ
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {チャットを移動しています…} other {チャットを移動しています…}}"
-
-#. placeholder {0}: tasks.length
-msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
-msgstr "{0, plural, one {OpenProject タスク} other {OpenProject タスク}}"
 
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
@@ -573,6 +570,7 @@ msgid "{0} more. Refine your search"
 msgstr "他{0}件。検索条件を絞ってください"
 
 #. placeholder {0}: badge.needsInput
+#. placeholder {0}: overview.stats.waiting
 msgid "{0} needs input"
 msgstr "{0} 件の入力待ち"
 
@@ -616,6 +614,7 @@ msgid "{0} projects"
 msgstr "{0}件のプロジェクト"
 
 #. placeholder {0}: badge.running
+#. placeholder {0}: overview.stats.running
 msgid "{0} running"
 msgstr "{0} 件実行中"
 
@@ -680,10 +679,6 @@ msgstr "{0}が{1}ターンで勝利"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{1}ターン終了、{0}がダメージ判定で勝利"
-
-#. placeholder {0}: project.workspaces.length
-msgid "{0} workspaces"
-msgstr "{0} ワークスペース"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2345,6 +2340,9 @@ msgstr "説明を追加..."
 msgid "Add environment variables"
 msgstr "環境変数を追加"
 
+msgid "Add existing session"
+msgstr "既存のセッションを追加"
+
 msgid "Add extension"
 msgstr "拡張機能を追加"
 
@@ -3306,6 +3304,9 @@ msgstr "アプリケーションメニュー"
 msgid "Applications"
 msgstr "アプリケーション"
 
+msgid "Applied"
+msgstr "適用済み"
+
 msgid "Applies safe dependency updates every night and lists the rest."
 msgstr "毎晩、安全な依存関係の更新を適用し、残りを一覧にします。"
 
@@ -3339,6 +3340,9 @@ msgstr "選択した項目を適用"
 
 msgid "Apply to all unavailable sessions"
 msgstr "利用できないすべてのセッションに適用"
+
+msgid "Applying…"
+msgstr "適用中…"
 
 msgid "Approve edits"
 msgstr "編集を承認"
@@ -6192,6 +6196,9 @@ msgstr "Cookieとサイトデータ"
 msgid "Cookies and site data (signs you out of most sites)"
 msgstr "Cookieとサイトデータ（ほとんどのサイトからサインアウトされます）"
 
+msgid "Coordinator"
+msgstr "コーディネーター"
+
 msgid "Copied"
 msgstr "コピーしました"
 
@@ -7762,6 +7769,9 @@ msgstr "既定のターミナルテーマ"
 
 msgid "Default terminal: {terminalName}"
 msgstr "デフォルトのターミナル: {terminalName}"
+
+msgid "Delegate to coordinator"
+msgstr "コーディネーターに委任"
 
 msgid "Delegated"
 msgstr "委任"
@@ -9385,6 +9395,9 @@ msgstr "メンバーの追加に失敗しました"
 msgid "Failed to add OpenProject comment"
 msgstr "OpenProject へのコメント追加に失敗しました"
 
+msgid "Failed to apply plan"
+msgstr "プランを適用できませんでした"
+
 msgid "Failed to archive automation"
 msgstr "オートメーションをアーカイブできませんでした"
 
@@ -9410,6 +9423,10 @@ msgstr "エージェントのステータスをクリアできませんでした
 #. placeholder {0}: port.port
 msgid "Failed to close port {0}"
 msgstr "ポート{0}を閉じられませんでした"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to complete session: {0}"
+msgstr "セッションを完了できませんでした: {0}"
 
 msgid "Failed to connect to Google. Please try again."
 msgstr "Googleに接続できませんでした。もう一度お試しください。"
@@ -9494,6 +9511,10 @@ msgstr "スレッドの作成に失敗しました"
 msgid "Failed to create workspace"
 msgstr "ワークスペースを作成できませんでした"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to delegate to coordinator: {0}"
+msgstr "コーディネーターに委任できませんでした: {0}"
+
 msgid "Failed to delete"
 msgstr "削除に失敗しました"
 
@@ -9527,6 +9548,9 @@ msgstr "チームの削除に失敗しました"
 
 msgid "Failed to discard the new item"
 msgstr "新しいアイテムの破棄に失敗しました"
+
+msgid "Failed to dismiss plan"
+msgstr "プランを却下できませんでした"
 
 msgid "Failed to download attachment"
 msgstr "添付ファイルのダウンロードに失敗しました"
@@ -9588,8 +9612,16 @@ msgid "Failed to move session to project: {0}"
 msgstr "セッションをプロジェクトに移動できませんでした: {0}"
 
 #. placeholder {0}: errorMessage(error)
+msgid "Failed to open beside: {0}"
+msgstr "隣に開けませんでした: {0}"
+
+#. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
 msgstr "チャットを開けませんでした: {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open coordinator: {0}"
+msgstr "コーディネーターを開けませんでした: {0}"
 
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
@@ -9798,6 +9830,9 @@ msgstr "組織の切り替えに失敗しました。もう一度お試しくだ
 
 msgid "Failed to trigger run"
 msgstr "実行を開始できませんでした"
+
+msgid "Failed to undo plan"
+msgstr "プランを元に戻せませんでした"
 
 msgid "Failed to update automation"
 msgstr "オートメーションを更新できませんでした"
@@ -13986,6 +14021,9 @@ msgstr "新しいエージェントセッションはターミナルではなく
 msgid "New artifact"
 msgstr "新しいアーティファクト"
 
+msgid "New assignment"
+msgstr "新しい依頼"
+
 msgid "New automation"
 msgstr "新規オートメーション"
 
@@ -14209,6 +14247,9 @@ msgstr "アカウントなし。呼び出しは会社のキーまたは Paradev 
 
 msgid "No active host"
 msgstr "アクティブなホストがありません"
+
+msgid "No active host is connected."
+msgstr "アクティブなホストが接続されていません。"
 
 msgid "No active organization"
 msgstr "アクティブな組織がありません"
@@ -14771,9 +14812,6 @@ msgstr "リポジトリが見つかりません。"
 
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "リポジトリが見つかりません。GitHub Appにリポジトリへのアクセス権があるか確認してください。"
-
-msgid "No repositories in project"
-msgstr "プロジェクトにリポジトリがありません"
 
 msgid "No repositories yet."
 msgstr "リポジトリはまだありません。"
@@ -16718,6 +16756,9 @@ msgstr "親がアーカイブ済みまたは存在しません。{targetTitle} �
 msgid "Parent is archived or missing; promote to root"
 msgstr "親がアーカイブ済みまたは存在しません。ルートへ昇格"
 
+msgid "Parent session"
+msgstr "親セッション"
+
 msgid "Parent task"
 msgstr "親タスク"
 
@@ -17036,8 +17077,15 @@ msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "計画"
 
+#. placeholder {0}: result.applied
+msgid "Plan applied · {0} changes"
+msgstr "プランを適用しました · 変更 {0} 件"
+
 msgid "Plan restored"
 msgstr "プランを復元しました"
+
+msgid "Plan undone"
+msgstr "プランを元に戻しました"
 
 msgid "Plan updated"
 msgstr "プランを更新しました"
@@ -17094,6 +17142,12 @@ msgstr "プロジェクト名を入力してください"
 
 msgid "Please enter a repository URL"
 msgstr "リポジトリのURLを入力してください"
+
+#. placeholder {0}: session.title ?? session.sessionId
+#. placeholder {1}: session.sessionId
+#. placeholder {2}: session.scopeId
+msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
+msgstr "このセッションを確認して調整してください: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "プロジェクトの場所を選択してください"
@@ -20465,6 +20519,9 @@ msgctxt "Paradev tool"
 msgid "Sent to chat session"
 msgstr "チャットセッションに送信しました"
 
+msgid "Sent to coordinator"
+msgstr "コーディネーターに送信しました"
+
 msgctxt "Paradev tool"
 msgid "Sent to terminal"
 msgstr "ターミナルに送信しました"
@@ -20496,6 +20553,9 @@ msgstr "セッション {0}"
 
 msgid "Session audit failed"
 msgstr "セッション監査に失敗しました"
+
+msgid "Session completed"
+msgstr "セッションが完了しました"
 
 msgid "Session cost"
 msgstr "セッションのコスト"
@@ -24373,11 +24433,18 @@ msgstr "すべて元に戻す ({pendingCount})"
 msgid "Undo changes"
 msgstr "変更を取り消す"
 
+#. placeholder {0}: result.conflicts.length
+msgid "Undo finished with {0} conflicts"
+msgstr "取り消し完了 · 競合 {0} 件"
+
 msgid "Undo the file changes in this card?"
 msgstr "このカードのファイル変更を取り消しますか？"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "直前のワークスペースのアーカイブまたはチャットのクローズを元に戻す"
+
+msgid "Undoing…"
+msgstr "取り消し中…"
 
 msgid "Undone"
 msgstr "元に戻しました"

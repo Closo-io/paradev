@@ -298,6 +298,7 @@ msgid "{0, plural, one {# working} other {# working}}"
 msgstr "{0, plural, one {# працює} few {# працюють} many {# працюють} other {# працюють}}"
 
 #. placeholder {0}: group.workspaceCount
+#. placeholder {0}: project.workspaces.length
 #. placeholder {0}: selectedWorkspaces.length
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# робочий простір} few {# робочі простори} many {# робочих просторів} other {# робочого простору}}"
@@ -375,10 +376,6 @@ msgstr "{0, plural, one {Перемістити # вибраний робочи�
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Переміщення чату…} few {Переміщення чатів…} many {Переміщення чатів…} other {Переміщення чатів…}}"
-
-#. placeholder {0}: tasks.length
-msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
-msgstr "{0, plural, one {задача OpenProject} few {задачі OpenProject} many {задач OpenProject} other {задачі OpenProject}}"
 
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
@@ -567,6 +564,7 @@ msgid "{0} more. Refine your search"
 msgstr "Ще {0}. Уточніть пошук"
 
 #. placeholder {0}: badge.needsInput
+#. placeholder {0}: overview.stats.waiting
 msgid "{0} needs input"
 msgstr "{0} очікує введення"
 
@@ -610,6 +608,7 @@ msgid "{0} projects"
 msgstr "Проєктів: {0}"
 
 #. placeholder {0}: badge.running
+#. placeholder {0}: overview.stats.running
 msgid "{0} running"
 msgstr "{0} виконується"
 
@@ -674,10 +673,6 @@ msgstr "{0} перемагає (ходів: {1})"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} перемагає за шкодою (ходів: {1})"
-
-#. placeholder {0}: project.workspaces.length
-msgid "{0} workspaces"
-msgstr "{0} робочих областей"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2339,6 +2334,9 @@ msgstr "Додайте опис..."
 msgid "Add environment variables"
 msgstr "Додати змінні середовища"
 
+msgid "Add existing session"
+msgstr "Додати наявну сесію"
+
 msgid "Add extension"
 msgstr "Додати розширення"
 
@@ -3300,6 +3298,9 @@ msgstr "Меню застосунку"
 msgid "Applications"
 msgstr "Програми"
 
+msgid "Applied"
+msgstr "Застосовано"
+
 msgid "Applies safe dependency updates every night and lists the rest."
 msgstr "Щоночі застосовує безпечні оновлення залежностей і перелічує решту."
 
@@ -3333,6 +3334,9 @@ msgstr "Застосувати вибране"
 
 msgid "Apply to all unavailable sessions"
 msgstr "Застосувати до всіх недоступних сесій"
+
+msgid "Applying…"
+msgstr "Застосовую…"
 
 msgid "Approve edits"
 msgstr "Схвалювати редагування"
@@ -6186,6 +6190,9 @@ msgstr "файли cookie та дані сайтів"
 msgid "Cookies and site data (signs you out of most sites)"
 msgstr "Файли cookie та дані сайтів (ви вийдете з більшості сайтів)"
 
+msgid "Coordinator"
+msgstr "Координатор"
+
 msgid "Copied"
 msgstr "Скопійовано"
 
@@ -7756,6 +7763,9 @@ msgstr "Тема термінала за замовчуванням"
 
 msgid "Default terminal: {terminalName}"
 msgstr "Термінал за замовчуванням: {terminalName}"
+
+msgid "Delegate to coordinator"
+msgstr "Передати координатору"
 
 msgid "Delegated"
 msgstr "Із делегуванням"
@@ -9379,6 +9389,9 @@ msgstr "Не вдалося додати учасника"
 msgid "Failed to add OpenProject comment"
 msgstr "Не вдалося додати коментар в OpenProject"
 
+msgid "Failed to apply plan"
+msgstr "Не вдалося застосувати план"
+
 msgid "Failed to archive automation"
 msgstr "Не вдалося архівувати автоматизацію"
 
@@ -9404,6 +9417,10 @@ msgstr "Не вдалося скинути статус агента: {0}"
 #. placeholder {0}: port.port
 msgid "Failed to close port {0}"
 msgstr "Не вдалося закрити порт {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to complete session: {0}"
+msgstr "Не вдалося завершити сеанс: {0}"
 
 msgid "Failed to connect to Google. Please try again."
 msgstr "Не вдалося підключитися до Google. Спробуйте ще раз."
@@ -9488,6 +9505,10 @@ msgstr "Не вдалося створити тред"
 msgid "Failed to create workspace"
 msgstr "Не вдалося створити робочий простір"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to delegate to coordinator: {0}"
+msgstr "Не вдалося передати координатору: {0}"
+
 msgid "Failed to delete"
 msgstr "Не вдалося видалити"
 
@@ -9521,6 +9542,9 @@ msgstr "Не вдалося видалити команду"
 
 msgid "Failed to discard the new item"
 msgstr "Не вдалося відкинути новий елемент"
+
+msgid "Failed to dismiss plan"
+msgstr "Не вдалося відхилити план"
 
 msgid "Failed to download attachment"
 msgstr "Не вдалося завантажити вкладення"
@@ -9582,8 +9606,16 @@ msgid "Failed to move session to project: {0}"
 msgstr "Не вдалося перемістити сесію в проєкт: {0}"
 
 #. placeholder {0}: errorMessage(error)
+msgid "Failed to open beside: {0}"
+msgstr "Не вдалося відкрити поруч: {0}"
+
+#. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
 msgstr "Не вдалося відкрити чат: {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open coordinator: {0}"
+msgstr "Не вдалося відкрити координатора: {0}"
 
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
@@ -9792,6 +9824,9 @@ msgstr "Не вдалося змінити організацію. Спробу�
 
 msgid "Failed to trigger run"
 msgstr "Не вдалося запустити виконання"
+
+msgid "Failed to undo plan"
+msgstr "Не вдалося скасувати план"
 
 msgid "Failed to update automation"
 msgstr "Не вдалося оновити автоматизацію"
@@ -13980,6 +14015,9 @@ msgstr "Нові сесії агентів запускаються в чаті 
 msgid "New artifact"
 msgstr "Новий артефакт"
 
+msgid "New assignment"
+msgstr "Нове доручення"
+
 msgid "New automation"
 msgstr "Нова автоматизація"
 
@@ -14203,6 +14241,9 @@ msgstr "Немає облікового запису. Виклики йдуть 
 
 msgid "No active host"
 msgstr "Немає активного хоста"
+
+msgid "No active host is connected."
+msgstr "Немає підключення до активного хоста."
 
 msgid "No active organization"
 msgstr "Немає активної організації"
@@ -14765,9 +14806,6 @@ msgstr "Репозиторіїв не знайдено."
 
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "Репозиторіїв не знайдено. Переконайтеся, що ваш GitHub App має доступ до репозиторіїв."
-
-msgid "No repositories in project"
-msgstr "У проєкті немає репозиторіїв"
 
 msgid "No repositories yet."
 msgstr "Репозиторіїв ще немає."
@@ -16712,6 +16750,9 @@ msgstr "Батько в архіві або відсутній; перенест
 msgid "Parent is archived or missing; promote to root"
 msgstr "Батько в архіві або відсутній; зробити кореневою"
 
+msgid "Parent session"
+msgstr "Батьківська сесія"
+
 msgid "Parent task"
 msgstr "Батьківська задача"
 
@@ -17030,8 +17071,15 @@ msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "План"
 
+#. placeholder {0}: result.applied
+msgid "Plan applied · {0} changes"
+msgstr "План застосовано · змін — {0}"
+
 msgid "Plan restored"
 msgstr "Тариф відновлено"
+
+msgid "Plan undone"
+msgstr "План скасовано"
 
 msgid "Plan updated"
 msgstr "Тариф оновлено"
@@ -17088,6 +17136,12 @@ msgstr "Введіть назву проєкту"
 
 msgid "Please enter a repository URL"
 msgstr "Введіть URL репозиторію"
+
+#. placeholder {0}: session.title ?? session.sessionId
+#. placeholder {1}: session.sessionId
+#. placeholder {2}: session.scopeId
+msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
+msgstr "Переглянь сеанс і узгодь подальші дії: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "Виберіть розташування проєкту"
@@ -20459,6 +20513,9 @@ msgctxt "Paradev tool"
 msgid "Sent to chat session"
 msgstr "Надіслано до сеансу чату"
 
+msgid "Sent to coordinator"
+msgstr "Передано координатору"
+
 msgctxt "Paradev tool"
 msgid "Sent to terminal"
 msgstr "Надіслано в термінал"
@@ -20490,6 +20547,9 @@ msgstr "Сеанс {0}"
 
 msgid "Session audit failed"
 msgstr "Помилка аудиту сесій"
+
+msgid "Session completed"
+msgstr "Сеанс завершено"
 
 msgid "Session cost"
 msgstr "Вартість сеансу"
@@ -24367,11 +24427,18 @@ msgstr "Скасувати все ({pendingCount})"
 msgid "Undo changes"
 msgstr "Скасувати зміни"
 
+#. placeholder {0}: result.conflicts.length
+msgid "Undo finished with {0} conflicts"
+msgstr "Скасування завершено · конфліктів — {0}"
+
 msgid "Undo the file changes in this card?"
 msgstr "Скасувати зміни файлів у цій картці?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Скасувати останнє архівування робочого простору або закриття чатів"
+
+msgid "Undoing…"
+msgstr "Скасовую…"
 
 msgid "Undone"
 msgstr "Скасовано"

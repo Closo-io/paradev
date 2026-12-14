@@ -83,7 +83,7 @@ export function PluginDetail({
 	const skills = plugin.pluginSkills ?? [];
 
 	return (
-		<div className="mx-auto w-full max-w-3xl px-6 pt-4 pb-16">
+		<div className="mx-auto w-full max-w-5xl px-6 pt-4 pb-12">
 			<Button
 				variant="ghost"
 				size="sm"

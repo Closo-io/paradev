@@ -60,3 +60,16 @@ test("keeps the saved session title when a live ACP session_info_update arrives 
 		),
 	).toBeNull();
 });
+
+test("reporting the same binding twice does not write back to the pane", () => {
+	const pane = {
+		terminalId: "t",
+		sessionId: "s",
+		agent: { id: "kimi", sessionId: "native" },
+	};
+	expect(sessionInfoPaneData(pane, { harnessSessionId: "native" })).toBeNull();
+	expect(
+		sessionInfoPaneData(pane, { harnessSessionId: "changed" })?.agent
+			?.sessionId,
+	).toBe("changed");
+});

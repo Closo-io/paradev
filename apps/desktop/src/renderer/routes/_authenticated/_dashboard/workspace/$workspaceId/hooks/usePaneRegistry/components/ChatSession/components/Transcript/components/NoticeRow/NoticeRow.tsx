@@ -9,12 +9,17 @@ import {
 import { cn } from "@superset/ui/utils";
 import { ChevronRight } from "lucide-react";
 import { useState } from "react";
+import { DirectorPlanCard } from "../DirectorPlanCard";
 import { SessionHygieneReportCard } from "../SessionHygieneReportCard";
 
 export function NoticeRow({ item }: { item: Notice }) {
 	const { t } = useLingui();
 	const [open, setOpen] = useState(false);
 	const transition = item.transition;
+	const directorPlanId =
+		typeof item.companyDirectorPlanId === "string"
+			? item.companyDirectorPlanId
+			: undefined;
 
 	if (!transition) {
 		const plain = (
@@ -29,6 +34,9 @@ export function NoticeRow({ item }: { item: Notice }) {
 				{item.text ?? item.noticeKind}
 			</div>
 		);
+		if (directorPlanId) {
+			return <DirectorPlanCard planId={directorPlanId} fallback={plain} />;
+		}
 		if (item.changeSetId) {
 			return (
 				<SessionHygieneReportCard

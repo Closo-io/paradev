@@ -45,11 +45,8 @@ export function useOpenProjectLead() {
 
 			setPendingProjectId(project.id);
 			try {
-				const configs = await client.settings.agentConfigs.list.query();
-				const agent = configs[0]?.id ?? "claude";
 				const created = await client.sessionProjects.createLead.mutate({
 					projectId: project.id,
-					agent,
 					title: `${t({ message: "Project lead" })} — ${project.name}`,
 				});
 				void queryClient.invalidateQueries({

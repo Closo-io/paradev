@@ -304,6 +304,7 @@ msgid "{0, plural, one {# working} other {# working}}"
 msgstr "{0, plural, one {# bezig} other {# bezig}}"
 
 #. placeholder {0}: group.workspaceCount
+#. placeholder {0}: project.workspaces.length
 #. placeholder {0}: selectedWorkspaces.length
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# werkruimte} other {# werkruimtes}}"
@@ -381,10 +382,6 @@ msgstr "{0, plural, one {# geselecteerde werkruimte naar een groep verplaatsen} 
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Chat wordt verplaatst…} other {Chats worden verplaatst…}}"
-
-#. placeholder {0}: tasks.length
-msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
-msgstr "{0, plural, one {OpenProject-taak} other {OpenProject-taken}}"
 
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
@@ -573,6 +570,7 @@ msgid "{0} more. Refine your search"
 msgstr "Nog {0}. Verfijn je zoekopdracht"
 
 #. placeholder {0}: badge.needsInput
+#. placeholder {0}: overview.stats.waiting
 msgid "{0} needs input"
 msgstr "{0} wacht op invoer"
 
@@ -616,6 +614,7 @@ msgid "{0} projects"
 msgstr "{0} projecten"
 
 #. placeholder {0}: badge.running
+#. placeholder {0}: overview.stats.running
 msgid "{0} running"
 msgstr "{0} actief"
 
@@ -680,10 +679,6 @@ msgstr "{0} wint in {1} beurten"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} wint op schade na {1} beurten"
-
-#. placeholder {0}: project.workspaces.length
-msgid "{0} workspaces"
-msgstr "{0} werkruimtes"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2345,6 +2340,9 @@ msgstr "Beschrijving toevoegen..."
 msgid "Add environment variables"
 msgstr "Omgevingsvariabelen toevoegen"
 
+msgid "Add existing session"
+msgstr "Bestaande sessie toevoegen"
+
 msgid "Add extension"
 msgstr "Extensie toevoegen"
 
@@ -3306,6 +3304,9 @@ msgstr "Toepassingsmenu"
 msgid "Applications"
 msgstr "Programma's"
 
+msgid "Applied"
+msgstr "Toegepast"
+
 msgid "Applies safe dependency updates every night and lists the rest."
 msgstr "Voert elke nacht de veilige dependency-updates door en zet de rest op een rij."
 
@@ -3339,6 +3340,9 @@ msgstr "Geselecteerde toepassen"
 
 msgid "Apply to all unavailable sessions"
 msgstr "Toepassen op alle niet-beschikbare sessies"
+
+msgid "Applying…"
+msgstr "Toepassen…"
 
 msgid "Approve edits"
 msgstr "Bewerkingen goedkeuren"
@@ -6192,6 +6196,9 @@ msgstr "cookies en sitegegevens"
 msgid "Cookies and site data (signs you out of most sites)"
 msgstr "Cookies en sitegegevens (je wordt bij de meeste sites uitgelogd)"
 
+msgid "Coordinator"
+msgstr "Coördinator"
+
 msgid "Copied"
 msgstr "Gekopieerd"
 
@@ -7762,6 +7769,9 @@ msgstr "Standaard terminalthema"
 
 msgid "Default terminal: {terminalName}"
 msgstr "Standaardterminal: {terminalName}"
+
+msgid "Delegate to coordinator"
+msgstr "Delegeren aan coördinator"
 
 msgid "Delegated"
 msgstr "Gedelegeerd"
@@ -9385,6 +9395,9 @@ msgstr "Toevoegen van lid mislukt"
 msgid "Failed to add OpenProject comment"
 msgstr "OpenProject-reactie toevoegen mislukt"
 
+msgid "Failed to apply plan"
+msgstr "Plan toepassen mislukt"
+
 msgid "Failed to archive automation"
 msgstr "Automatisering archiveren mislukt"
 
@@ -9410,6 +9423,10 @@ msgstr "Wissen van agentstatus mislukt: {0}"
 #. placeholder {0}: port.port
 msgid "Failed to close port {0}"
 msgstr "Sluiten van poort {0} mislukt"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to complete session: {0}"
+msgstr "Sessie voltooien mislukt: {0}"
 
 msgid "Failed to connect to Google. Please try again."
 msgstr "Verbinden met Google mislukt. Probeer het opnieuw."
@@ -9494,6 +9511,10 @@ msgstr "Aanmaken van thread mislukt"
 msgid "Failed to create workspace"
 msgstr "Aanmaken van werkruimte mislukt"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to delegate to coordinator: {0}"
+msgstr "Delegeren aan coördinator mislukt: {0}"
+
 msgid "Failed to delete"
 msgstr "Verwijderen mislukt"
 
@@ -9527,6 +9548,9 @@ msgstr "Verwijderen van team mislukt"
 
 msgid "Failed to discard the new item"
 msgstr "Verwerpen van het nieuwe item mislukt"
+
+msgid "Failed to dismiss plan"
+msgstr "Plan afwijzen mislukt"
 
 msgid "Failed to download attachment"
 msgstr "Bijlage downloaden mislukt"
@@ -9588,8 +9612,16 @@ msgid "Failed to move session to project: {0}"
 msgstr "Kan sessie niet naar project verplaatsen: {0}"
 
 #. placeholder {0}: errorMessage(error)
+msgid "Failed to open beside: {0}"
+msgstr "Ernaast openen mislukt: {0}"
+
+#. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
 msgstr "Kan chat niet openen: {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open coordinator: {0}"
+msgstr "Coördinator openen mislukt: {0}"
 
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
@@ -9798,6 +9830,9 @@ msgstr "Wisselen van organisatie mislukt. Probeer het opnieuw."
 
 msgid "Failed to trigger run"
 msgstr "Starten van run mislukt"
+
+msgid "Failed to undo plan"
+msgstr "Plan ongedaan maken mislukt"
 
 msgid "Failed to update automation"
 msgstr "Bijwerken van automatisering mislukt"
@@ -13986,6 +14021,9 @@ msgstr "Nieuwe agentsessies starten in de chat in plaats van in de terminal. Je 
 msgid "New artifact"
 msgstr "Nieuw artefact"
 
+msgid "New assignment"
+msgstr "Nieuwe opdracht"
+
 msgid "New automation"
 msgstr "Nieuwe automatisering"
 
@@ -14209,6 +14247,9 @@ msgstr "Geen account. Aanroepen gaan naar bedrijfssleutels of Paradev."
 
 msgid "No active host"
 msgstr "Geen actieve host"
+
+msgid "No active host is connected."
+msgstr "Er is geen actieve host verbonden."
 
 msgid "No active organization"
 msgstr "Geen actieve organisatie"
@@ -14771,9 +14812,6 @@ msgstr "Geen repositories gevonden."
 
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "Geen repository's gevonden. Controleer of je GitHub App toegang heeft tot repository's."
-
-msgid "No repositories in project"
-msgstr "Geen repositories in project"
 
 msgid "No repositories yet."
 msgstr "Nog geen repository's."
@@ -16718,6 +16756,9 @@ msgstr "Ouder is gearchiveerd of ontbreekt; verplaatsen onder {targetTitle}"
 msgid "Parent is archived or missing; promote to root"
 msgstr "Ouder is gearchiveerd of ontbreekt; promoveren naar root"
 
+msgid "Parent session"
+msgstr "Bovenliggende sessie"
+
 msgid "Parent task"
 msgstr "Bovenliggende taak"
 
@@ -17036,8 +17077,15 @@ msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "Plan"
 
+#. placeholder {0}: result.applied
+msgid "Plan applied · {0} changes"
+msgstr "Plan toegepast · {0} wijzigingen"
+
 msgid "Plan restored"
 msgstr "Plan hersteld"
+
+msgid "Plan undone"
+msgstr "Plan ongedaan gemaakt"
 
 msgid "Plan updated"
 msgstr "Abonnement bijgewerkt"
@@ -17094,6 +17142,12 @@ msgstr "Voer een projectnaam in"
 
 msgid "Please enter a repository URL"
 msgstr "Voer een repository-URL in"
+
+#. placeholder {0}: session.title ?? session.sessionId
+#. placeholder {1}: session.sessionId
+#. placeholder {2}: session.scopeId
+msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
+msgstr "Bekijk en coördineer deze sessie: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "Kies een projectlocatie"
@@ -20465,6 +20519,9 @@ msgctxt "Paradev tool"
 msgid "Sent to chat session"
 msgstr "Naar chatsessie verzonden"
 
+msgid "Sent to coordinator"
+msgstr "Naar coördinator verzonden"
+
 msgctxt "Paradev tool"
 msgid "Sent to terminal"
 msgstr "Naar terminal gestuurd"
@@ -20496,6 +20553,9 @@ msgstr "Sessie {0}"
 
 msgid "Session audit failed"
 msgstr "Sessieaudit mislukt"
+
+msgid "Session completed"
+msgstr "Sessie voltooid"
 
 msgid "Session cost"
 msgstr "Sessiekosten"
@@ -24373,11 +24433,18 @@ msgstr "Alles ongedaan maken ({pendingCount})"
 msgid "Undo changes"
 msgstr "Wijzigingen ongedaan maken"
 
+#. placeholder {0}: result.conflicts.length
+msgid "Undo finished with {0} conflicts"
+msgstr "Ongedaan gemaakt met {0} conflicten"
+
 msgid "Undo the file changes in this card?"
 msgstr "De bestandswijzigingen in deze kaart ongedaan maken?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Laatst gearchiveerde werkruimte of gesloten chats ongedaan maken"
+
+msgid "Undoing…"
+msgstr "Ongedaan maken…"
 
 msgid "Undone"
 msgstr "Ongedaan gemaakt"

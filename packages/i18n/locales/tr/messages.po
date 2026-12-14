@@ -304,6 +304,7 @@ msgid "{0, plural, one {# working} other {# working}}"
 msgstr "{0, plural, one {# çalışıyor} other {# çalışıyor}}"
 
 #. placeholder {0}: group.workspaceCount
+#. placeholder {0}: project.workspaces.length
 #. placeholder {0}: selectedWorkspaces.length
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# çalışma alanı} other {# çalışma alanı}}"
@@ -381,10 +382,6 @@ msgstr "{0, plural, one {Seçili # çalışma alanını bir gruba taşı} other 
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Sohbeti taşınıyor…} other {Sohbetleri taşınıyor…}}"
-
-#. placeholder {0}: tasks.length
-msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
-msgstr "{0, plural, one {OpenProject görevi} other {OpenProject görevleri}}"
 
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
@@ -573,6 +570,7 @@ msgid "{0} more. Refine your search"
 msgstr "{0} tane daha. Aramanızı daraltın"
 
 #. placeholder {0}: badge.needsInput
+#. placeholder {0}: overview.stats.waiting
 msgid "{0} needs input"
 msgstr "{0} giriş bekliyor"
 
@@ -616,6 +614,7 @@ msgid "{0} projects"
 msgstr "{0} proje"
 
 #. placeholder {0}: badge.running
+#. placeholder {0}: overview.stats.running
 msgid "{0} running"
 msgstr "{0} çalışıyor"
 
@@ -680,10 +679,6 @@ msgstr "{0}, {1} turda kazanıyor"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{1} turun ardından {0} hasar üstünlüğüyle kazanıyor"
-
-#. placeholder {0}: project.workspaces.length
-msgid "{0} workspaces"
-msgstr "{0} çalışma alanı"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2345,6 +2340,9 @@ msgstr "Açıklama ekleyin..."
 msgid "Add environment variables"
 msgstr "Ortam değişkenleri ekle"
 
+msgid "Add existing session"
+msgstr "Mevcut oturumu ekle"
+
 msgid "Add extension"
 msgstr "Uzantı ekle"
 
@@ -3306,6 +3304,9 @@ msgstr "Uygulama menüsü"
 msgid "Applications"
 msgstr "Uygulamalar"
 
+msgid "Applied"
+msgstr "Uygulandı"
+
 msgid "Applies safe dependency updates every night and lists the rest."
 msgstr "Her gece güvenli bağımlılık güncellemelerini uygular ve kalanını listeler."
 
@@ -3339,6 +3340,9 @@ msgstr "Seçilenleri uygula"
 
 msgid "Apply to all unavailable sessions"
 msgstr "Tüm kullanılamayan oturumlara uygula"
+
+msgid "Applying…"
+msgstr "Uygulanıyor…"
 
 msgid "Approve edits"
 msgstr "Düzenlemeleri onayla"
@@ -6192,6 +6196,9 @@ msgstr "çerezler ve site verileri"
 msgid "Cookies and site data (signs you out of most sites)"
 msgstr "Çerezler ve site verileri (çoğu sitedeki oturumunuzu kapatır)"
 
+msgid "Coordinator"
+msgstr "Koordinatör"
+
 msgid "Copied"
 msgstr "Kopyalandı"
 
@@ -7762,6 +7769,9 @@ msgstr "Varsayılan terminal teması"
 
 msgid "Default terminal: {terminalName}"
 msgstr "Varsayılan terminal: {terminalName}"
+
+msgid "Delegate to coordinator"
+msgstr "Koordinatöre devret"
 
 msgid "Delegated"
 msgstr "Devredilmiş"
@@ -9385,6 +9395,9 @@ msgstr "Üye eklenemedi"
 msgid "Failed to add OpenProject comment"
 msgstr "OpenProject yorumu eklenemedi"
 
+msgid "Failed to apply plan"
+msgstr "Plan uygulanamadı"
+
 msgid "Failed to archive automation"
 msgstr "Otomasyon arşivlenemedi"
 
@@ -9410,6 +9423,10 @@ msgstr "Ajan durumu temizlenemedi: {0}"
 #. placeholder {0}: port.port
 msgid "Failed to close port {0}"
 msgstr "{0} portu kapatılamadı"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to complete session: {0}"
+msgstr "Oturum tamamlanamadı: {0}"
 
 msgid "Failed to connect to Google. Please try again."
 msgstr "Google'a bağlanılamadı. Lütfen yeniden deneyin."
@@ -9494,6 +9511,10 @@ msgstr "Konu oluşturulamadı"
 msgid "Failed to create workspace"
 msgstr "Çalışma alanı oluşturulamadı"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to delegate to coordinator: {0}"
+msgstr "Koordinatöre devredilemedi: {0}"
+
 msgid "Failed to delete"
 msgstr "Silinemedi"
 
@@ -9527,6 +9548,9 @@ msgstr "Takım silinemedi"
 
 msgid "Failed to discard the new item"
 msgstr "Yeni öğe atılamadı"
+
+msgid "Failed to dismiss plan"
+msgstr "Plan reddedilemedi"
 
 msgid "Failed to download attachment"
 msgstr "Ek indirilemedi"
@@ -9588,8 +9612,16 @@ msgid "Failed to move session to project: {0}"
 msgstr "Oturum projeye taşınamadı: {0}"
 
 #. placeholder {0}: errorMessage(error)
+msgid "Failed to open beside: {0}"
+msgstr "Yanda açılamadı: {0}"
+
+#. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
 msgstr "Sohbet açılamadı: {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open coordinator: {0}"
+msgstr "Koordinatör açılamadı: {0}"
 
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
@@ -9798,6 +9830,9 @@ msgstr "Kuruluş değiştirilemedi. Lütfen yeniden deneyin."
 
 msgid "Failed to trigger run"
 msgstr "Çalıştırma tetiklenemedi"
+
+msgid "Failed to undo plan"
+msgstr "Plan geri alınamadı"
 
 msgid "Failed to update automation"
 msgstr "Otomasyon güncellenemedi"
@@ -13986,6 +14021,9 @@ msgstr "Yeni ajan oturumları terminal yerine sohbette başlar. Herhangi bir otu
 msgid "New artifact"
 msgstr "Yeni yapıt"
 
+msgid "New assignment"
+msgstr "Yeni görev"
+
 msgid "New automation"
 msgstr "Yeni otomasyon"
 
@@ -14209,6 +14247,9 @@ msgstr "Hesap yok. Çağrılar şirket anahtarlarına veya Paradev'e gider."
 
 msgid "No active host"
 msgstr "Etkin host yok"
+
+msgid "No active host is connected."
+msgstr "Bağlı etkin sunucu yok."
 
 msgid "No active organization"
 msgstr "Etkin kuruluş yok"
@@ -14771,9 +14812,6 @@ msgstr "Depo bulunamadı."
 
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "Depo bulunamadı. GitHub App'inizin depolara erişimi olduğundan emin olun."
-
-msgid "No repositories in project"
-msgstr "Projede depo yok"
 
 msgid "No repositories yet."
 msgstr "Henüz depo yok."
@@ -16718,6 +16756,9 @@ msgstr "Üst oturum arşivde veya eksik; {targetTitle} altına taşı"
 msgid "Parent is archived or missing; promote to root"
 msgstr "Üst oturum arşivde veya eksik; köke yükselt"
 
+msgid "Parent session"
+msgstr "Üst oturum"
+
 msgid "Parent task"
 msgstr "Üst görev"
 
@@ -17036,8 +17077,15 @@ msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "Plan"
 
+#. placeholder {0}: result.applied
+msgid "Plan applied · {0} changes"
+msgstr "Plan uygulandı · {0} değişiklik"
+
 msgid "Plan restored"
 msgstr "Plan geri yüklendi"
+
+msgid "Plan undone"
+msgstr "Plan geri alındı"
 
 msgid "Plan updated"
 msgstr "Plan güncellendi"
@@ -17094,6 +17142,12 @@ msgstr "Lütfen bir proje adı girin"
 
 msgid "Please enter a repository URL"
 msgstr "Lütfen bir depo URL'si girin"
+
+#. placeholder {0}: session.title ?? session.sessionId
+#. placeholder {1}: session.sessionId
+#. placeholder {2}: session.scopeId
+msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
+msgstr "Bu oturumu inceleyip koordine et: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "Lütfen bir proje konumu seçin"
@@ -20465,6 +20519,9 @@ msgctxt "Paradev tool"
 msgid "Sent to chat session"
 msgstr "Sohbet oturumuna gönderildi"
 
+msgid "Sent to coordinator"
+msgstr "Koordinatöre gönderildi"
+
 msgctxt "Paradev tool"
 msgid "Sent to terminal"
 msgstr "Terminale gönderildi"
@@ -20496,6 +20553,9 @@ msgstr "Oturum {0}"
 
 msgid "Session audit failed"
 msgstr "Oturum denetimi başarısız oldu"
+
+msgid "Session completed"
+msgstr "Oturum tamamlandı"
 
 msgid "Session cost"
 msgstr "Oturum maliyeti"
@@ -24373,11 +24433,18 @@ msgstr "Tümünü geri al ({pendingCount})"
 msgid "Undo changes"
 msgstr "Değişiklikleri geri al"
 
+#. placeholder {0}: result.conflicts.length
+msgid "Undo finished with {0} conflicts"
+msgstr "Geri alma {0} çakışmayla tamamlandı"
+
 msgid "Undo the file changes in this card?"
 msgstr "Bu karttaki dosya değişiklikleri geri alınsın mı?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Son arşivlenen çalışma alanını veya kapatılan sohbetleri geri al"
+
+msgid "Undoing…"
+msgstr "Geri alınıyor…"
 
 msgid "Undone"
 msgstr "Geri alındı"

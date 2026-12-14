@@ -304,6 +304,7 @@ msgid "{0, plural, one {# working} other {# working}}"
 msgstr "{0, plural, one {#个运行中} other {#个运行中}}"
 
 #. placeholder {0}: group.workspaceCount
+#. placeholder {0}: project.workspaces.length
 #. placeholder {0}: selectedWorkspaces.length
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {#个工作区} other {#个工作区}}"
@@ -381,10 +382,6 @@ msgstr "{0, plural, one {把选中的#个工作区移动到分组} other {把选
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {正在移动聊天…} other {正在移动聊天…}}"
-
-#. placeholder {0}: tasks.length
-msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
-msgstr "{0, plural, other {OpenProject 任务}}"
 
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
@@ -573,6 +570,7 @@ msgid "{0} more. Refine your search"
 msgstr "还有{0}个。请细化搜索"
 
 #. placeholder {0}: badge.needsInput
+#. placeholder {0}: overview.stats.waiting
 msgid "{0} needs input"
 msgstr "{0} 个待输入"
 
@@ -616,6 +614,7 @@ msgid "{0} projects"
 msgstr "{0}个项目"
 
 #. placeholder {0}: badge.running
+#. placeholder {0}: overview.stats.running
 msgid "{0} running"
 msgstr "{0} 个运行中"
 
@@ -680,10 +679,6 @@ msgstr "{0} 在第 {1} 回合获胜"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{1} 回合结束，{0} 以伤害判定获胜"
-
-#. placeholder {0}: project.workspaces.length
-msgid "{0} workspaces"
-msgstr "{0} 个工作区"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2345,6 +2340,9 @@ msgstr "添加描述..."
 msgid "Add environment variables"
 msgstr "添加环境变量"
 
+msgid "Add existing session"
+msgstr "添加已有会话"
+
 msgid "Add extension"
 msgstr "添加扩展程序"
 
@@ -3306,6 +3304,9 @@ msgstr "应用程序菜单"
 msgid "Applications"
 msgstr "应用程序"
 
+msgid "Applied"
+msgstr "已应用"
+
 msgid "Applies safe dependency updates every night and lists the rest."
 msgstr "每晚应用安全的依赖更新，并列出其余的。"
 
@@ -3339,6 +3340,9 @@ msgstr "应用所选"
 
 msgid "Apply to all unavailable sessions"
 msgstr "应用到所有不可用的会话"
+
+msgid "Applying…"
+msgstr "正在应用…"
 
 msgid "Approve edits"
 msgstr "批准编辑"
@@ -6192,6 +6196,9 @@ msgstr "Cookie和站点数据"
 msgid "Cookies and site data (signs you out of most sites)"
 msgstr "Cookie和站点数据（会让你退出大多数网站的登录）"
 
+msgid "Coordinator"
+msgstr "协调员"
+
 msgid "Copied"
 msgstr "已复制"
 
@@ -7762,6 +7769,9 @@ msgstr "默认终端主题"
 
 msgid "Default terminal: {terminalName}"
 msgstr "默认终端：{terminalName}"
+
+msgid "Delegate to coordinator"
+msgstr "委派给协调员"
 
 msgid "Delegated"
 msgstr "委派"
@@ -9385,6 +9395,9 @@ msgstr "添加成员失败"
 msgid "Failed to add OpenProject comment"
 msgstr "无法添加 OpenProject 评论"
 
+msgid "Failed to apply plan"
+msgstr "无法应用计划"
+
 msgid "Failed to archive automation"
 msgstr "无法归档自动化"
 
@@ -9410,6 +9423,10 @@ msgstr "清除智能体状态失败：{0}"
 #. placeholder {0}: port.port
 msgid "Failed to close port {0}"
 msgstr "关闭端口{0}失败"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to complete session: {0}"
+msgstr "无法完成会话: {0}"
 
 msgid "Failed to connect to Google. Please try again."
 msgstr "连接Google失败。请重试。"
@@ -9494,6 +9511,10 @@ msgstr "创建讨论串失败"
 msgid "Failed to create workspace"
 msgstr "创建工作区失败"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to delegate to coordinator: {0}"
+msgstr "无法委派给协调员: {0}"
+
 msgid "Failed to delete"
 msgstr "删除失败"
 
@@ -9527,6 +9548,9 @@ msgstr "删除团队失败"
 
 msgid "Failed to discard the new item"
 msgstr "放弃新建项失败"
+
+msgid "Failed to dismiss plan"
+msgstr "无法驳回计划"
 
 msgid "Failed to download attachment"
 msgstr "无法下载附件"
@@ -9588,8 +9612,16 @@ msgid "Failed to move session to project: {0}"
 msgstr "无法将会话移动到项目：{0}"
 
 #. placeholder {0}: errorMessage(error)
+msgid "Failed to open beside: {0}"
+msgstr "无法在旁边打开: {0}"
+
+#. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
 msgstr "无法打开聊天：{0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open coordinator: {0}"
+msgstr "无法打开协调员: {0}"
 
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
@@ -9798,6 +9830,9 @@ msgstr "切换组织失败。请重试。"
 
 msgid "Failed to trigger run"
 msgstr "触发运行失败"
+
+msgid "Failed to undo plan"
+msgstr "无法撤销计划"
 
 msgid "Failed to update automation"
 msgstr "更新自动化失败"
@@ -13986,6 +14021,9 @@ msgstr "新的智能体会话将在聊天中启动，而不是在终端中。你
 msgid "New artifact"
 msgstr "新建工件"
 
+msgid "New assignment"
+msgstr "新建任务"
+
 msgid "New automation"
 msgstr "新建自动化"
 
@@ -14209,6 +14247,9 @@ msgstr "无账户。调用将使用公司密钥或由 Paradev 承担。"
 
 msgid "No active host"
 msgstr "没有活动主机"
+
+msgid "No active host is connected."
+msgstr "未连接到活动主机。"
 
 msgid "No active organization"
 msgstr "没有活动组织"
@@ -14771,9 +14812,6 @@ msgstr "未找到仓库。"
 
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "未找到仓库。请确认你的GitHub App有权访问仓库。"
-
-msgid "No repositories in project"
-msgstr "项目中没有仓库"
 
 msgid "No repositories yet."
 msgstr "暂无仓库。"
@@ -16718,6 +16756,9 @@ msgstr "父会话已归档或缺失；移至 {targetTitle} 下"
 msgid "Parent is archived or missing; promote to root"
 msgstr "父会话已归档或缺失；提升为根会话"
 
+msgid "Parent session"
+msgstr "父会话"
+
 msgid "Parent task"
 msgstr "父任务"
 
@@ -17036,8 +17077,15 @@ msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "计划"
 
+#. placeholder {0}: result.applied
+msgid "Plan applied · {0} changes"
+msgstr "已应用计划 · {0} 项更改"
+
 msgid "Plan restored"
 msgstr "方案已恢复"
+
+msgid "Plan undone"
+msgstr "已撤销计划"
 
 msgid "Plan updated"
 msgstr "方案已更新"
@@ -17094,6 +17142,12 @@ msgstr "请输入项目名称"
 
 msgid "Please enter a repository URL"
 msgstr "请输入仓库URL"
+
+#. placeholder {0}: session.title ?? session.sessionId
+#. placeholder {1}: session.sessionId
+#. placeholder {2}: session.scopeId
+msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
+msgstr "请审查并协调此会话: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "请选择项目位置"
@@ -20465,6 +20519,9 @@ msgctxt "Paradev tool"
 msgid "Sent to chat session"
 msgstr "已发送到聊天会话"
 
+msgid "Sent to coordinator"
+msgstr "已发送给协调员"
+
 msgctxt "Paradev tool"
 msgid "Sent to terminal"
 msgstr "已发送到终端"
@@ -20496,6 +20553,9 @@ msgstr "会话{0}"
 
 msgid "Session audit failed"
 msgstr "会话审计失败"
+
+msgid "Session completed"
+msgstr "会话已完成"
 
 msgid "Session cost"
 msgstr "会话费用"
@@ -24373,11 +24433,18 @@ msgstr "全部撤销 ({pendingCount})"
 msgid "Undo changes"
 msgstr "撤销更改"
 
+#. placeholder {0}: result.conflicts.length
+msgid "Undo finished with {0} conflicts"
+msgstr "已完成撤销，存在 {0} 个冲突"
+
 msgid "Undo the file changes in this card?"
 msgstr "撤销此卡片中的文件更改？"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "撤销上次归档的工作区或关闭的聊天"
+
+msgid "Undoing…"
+msgstr "正在撤销…"
 
 msgid "Undone"
 msgstr "已撤销"

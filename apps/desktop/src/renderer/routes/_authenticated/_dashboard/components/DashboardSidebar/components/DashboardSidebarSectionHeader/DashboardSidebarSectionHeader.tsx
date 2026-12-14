@@ -6,6 +6,7 @@ import { useSidebarSectionsCollapseStore } from "renderer/stores/sidebar-section
 
 interface DashboardSidebarSectionHeaderProps {
 	label: string;
+	detail?: ReactNode;
 	section: SidebarSectionKey;
 	/**
 	 * Omit the label, chevron, and spacer so a child control can take the
@@ -25,6 +26,7 @@ interface DashboardSidebarSectionHeaderProps {
  */
 export function DashboardSidebarSectionHeader({
 	label,
+	detail,
 	section,
 	labelHidden = false,
 	children,
@@ -49,11 +51,12 @@ export function DashboardSidebarSectionHeader({
 					toggle(section);
 				}
 			}}
-			className="group flex h-7 w-full shrink-0 items-center gap-1.5 pl-4 pr-2 text-[10px] font-semibold uppercase tracking-[0.075em] text-muted-foreground transition-colors"
+			className="group flex h-7 w-full shrink-0 items-center gap-1.5 pl-8 pr-2 text-xs font-medium text-muted-foreground transition-colors"
 		>
 			{!labelHidden && (
 				<>
 					<span className="min-w-0 truncate text-left">{label}</span>
+					{detail}
 					<HiChevronRight
 						className={cn(
 							"size-3 shrink-0 text-muted-foreground transition-[opacity,transform] duration-150",

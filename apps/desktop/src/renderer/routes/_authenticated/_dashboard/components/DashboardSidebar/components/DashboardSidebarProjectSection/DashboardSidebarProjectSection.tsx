@@ -5,6 +5,7 @@ import type {
 import { useMatchRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { DeleteProjectDialog } from "renderer/routes/_authenticated/components/DeleteProjectDialog";
+import { useCompanyDirectorOverview } from "../../hooks/useCompanyDirector";
 import { useHidesActiveWorkspace } from "../../hooks/useHidesActiveWorkspace";
 import type { DashboardSidebarProject } from "../../types";
 import { getProjectChildrenWorkspaces } from "../../utils/projectChildren";
@@ -14,6 +15,7 @@ import { DashboardSidebarExpandedProjectContent } from "./components/DashboardSi
 import { DashboardSidebarProjectContextMenu } from "./components/DashboardSidebarProjectContextMenu";
 import { DashboardSidebarProjectRow } from "./components/DashboardSidebarProjectRow";
 import { ImportWorktreesDialog } from "./components/ImportWorktreesDialog";
+import { ProjectLeadRow } from "./components/ProjectLeadRow";
 import { SessionProjectTree } from "./components/SessionProjectTree";
 import { useDashboardSidebarProjectSectionActions } from "./hooks/useDashboardSidebarProjectSectionActions";
 
@@ -80,6 +82,11 @@ export function DashboardSidebarProjectSection({
 
 	const isCloudRepo = project.kind === "cloud-repo";
 	const isFolder = project.kind === "folder";
+	const { overview } = useCompanyDirectorOverview();
+	const overviewProject = useMemo(
+		() => overview?.projects.find((item) => item.id === project.id),
+		[overview, project.id],
+	);
 	const navigate = useNavigate();
 	const matchRoute = useMatchRoute();
 	const dashboardMatch = matchRoute({
@@ -157,7 +164,7 @@ export function DashboardSidebarProjectSection({
 	}
 
 	return (
-		<div className="mt-1 first:mt-0">
+		<div className="group/proj mt-1 mb-0.5 first:mt-0">
 			<DashboardSidebarProjectContextMenu
 				projectId={project.id}
 				kind={project.kind}
@@ -170,25 +177,34 @@ export function DashboardSidebarProjectSection({
 				onRename={startRename}
 				onOpenDashboard={openProjectDashboard}
 			>
-				<DashboardSidebarProjectRow
-					projectName={project.name}
-					iconUrl={project.iconUrl}
-					projectIcon={project.iconUrl ? null : project.projectIcon}
-					projectColor={project.color}
-					isCollapsed={project.isCollapsed}
-					isActive={hidesActiveWorkspace || isDashboardOpen}
-					isRenaming={isRenaming}
-					renameValue={renameValue}
-					onRenameValueChange={setRenameValue}
-					onSubmitRename={submitRename}
-					onCancelRename={cancelRename}
-					onStartRename={isCloudRepo || isFolder ? undefined : startRename}
-					onToggleCollapse={() => onToggleCollapse(project.id)}
-					onOpenProject={openProjectDashboard}
-					onNewWorkspace={handleNewWorkspace}
-					{...(dragHandleAttributes ?? {})}
-					{...(dragHandleListeners ?? {})}
-				/>
+				<div className="mx-2 flex h-8 items-center gap-1 rounded-lg hover:bg-fill-hover transition-colors motion-reduce:transition-none">
+					<DashboardSidebarProjectRow
+						projectName={project.name}
+						iconUrl={project.iconUrl}
+						projectIcon={project.iconUrl ? null : project.projectIcon}
+						projectColor={project.color}
+						isCollapsed={project.isCollapsed}
+						isActive={hidesActiveWorkspace || isDashboardOpen}
+						runningCount={overviewProject?.runningCount ?? 0}
+						isRenaming={isRenaming}
+						renameValue={renameValue}
+						onRenameValueChange={setRenameValue}
+						onSubmitRename={submitRename}
+						onCancelRename={cancelRename}
+						onStartRename={isCloudRepo || isFolder ? undefined : startRename}
+						onToggleCollapse={() => onToggleCollapse(project.id)}
+						onOpenProject={openProjectDashboard}
+						onNewWorkspace={handleNewWorkspace}
+						{...(dragHandleAttributes ?? {})}
+						{...(dragHandleListeners ?? {})}
+					/>
+					{isFolder && (
+						<ProjectLeadRow
+							projectId={project.id}
+							overviewProject={overviewProject}
+						/>
+					)}
+				</div>
 			</DashboardSidebarProjectContextMenu>
 
 			<DashboardSidebarCollapsible

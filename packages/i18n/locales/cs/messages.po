@@ -304,6 +304,7 @@ msgid "{0, plural, one {# working} other {# working}}"
 msgstr "{0, plural, one {# pracuje} few {# pracují} many {# pracuje} other {# pracuje}}"
 
 #. placeholder {0}: group.workspaceCount
+#. placeholder {0}: project.workspaces.length
 #. placeholder {0}: selectedWorkspaces.length
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# pracovní prostor} few {# pracovní prostory} many {# pracovního prostoru} other {# pracovních prostorů}}"
@@ -381,10 +382,6 @@ msgstr "{0, plural, one {Přesunout # vybraný pracovní prostor do skupiny} few
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Přesouvání chatu…} few {Přesouvání chatů…} many {Přesouvání chatů…} other {Přesouvání chatů…}}"
-
-#. placeholder {0}: tasks.length
-msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
-msgstr "{0, plural, one {úkol OpenProject} few {úkoly OpenProject} many {úkolů OpenProject} other {úkolů OpenProject}}"
 
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
@@ -573,6 +570,7 @@ msgid "{0} more. Refine your search"
 msgstr "Ještě {0}. Upřesněte hledání"
 
 #. placeholder {0}: badge.needsInput
+#. placeholder {0}: overview.stats.waiting
 msgid "{0} needs input"
 msgstr "{0} čeká na vstup"
 
@@ -616,6 +614,7 @@ msgid "{0} projects"
 msgstr "{0} projektů"
 
 #. placeholder {0}: badge.running
+#. placeholder {0}: overview.stats.running
 msgid "{0} running"
 msgstr "{0} běží"
 
@@ -680,10 +679,6 @@ msgstr "{0} vítězí za {1} kol"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} vítězí na poškození po {1} kolech"
-
-#. placeholder {0}: project.workspaces.length
-msgid "{0} workspaces"
-msgstr "{0} pracovních prostorů"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2345,6 +2340,9 @@ msgstr "Přidat popis..."
 msgid "Add environment variables"
 msgstr "Přidat proměnné prostředí"
 
+msgid "Add existing session"
+msgstr "Přidat existující relaci"
+
 msgid "Add extension"
 msgstr "Přidat rozšíření"
 
@@ -3306,6 +3304,9 @@ msgstr "Nabídka aplikace"
 msgid "Applications"
 msgstr "Aplikace"
 
+msgid "Applied"
+msgstr "Použito"
+
 msgid "Applies safe dependency updates every night and lists the rest."
 msgstr "Každou noc použije bezpečné aktualizace závislostí a sepíše zbytek."
 
@@ -3339,6 +3340,9 @@ msgstr "Použít vybrané"
 
 msgid "Apply to all unavailable sessions"
 msgstr "Použít pro všechny nedostupné relace"
+
+msgid "Applying…"
+msgstr "Používání…"
 
 msgid "Approve edits"
 msgstr "Schvalovat úpravy"
@@ -6192,6 +6196,9 @@ msgstr "cookies a data webů"
 msgid "Cookies and site data (signs you out of most sites)"
 msgstr "Cookies a data webů (odhlásí vás z většiny webů)"
 
+msgid "Coordinator"
+msgstr "Koordinátor"
+
 msgid "Copied"
 msgstr "Zkopírováno"
 
@@ -7762,6 +7769,9 @@ msgstr "Výchozí motiv terminálu"
 
 msgid "Default terminal: {terminalName}"
 msgstr "Výchozí terminál: {terminalName}"
+
+msgid "Delegate to coordinator"
+msgstr "Předat koordinátorovi"
 
 msgid "Delegated"
 msgstr "Delegovaný"
@@ -9385,6 +9395,9 @@ msgstr "Nepodařilo se přidat člena"
 msgid "Failed to add OpenProject comment"
 msgstr "Nepodařilo se přidat komentář do OpenProject"
 
+msgid "Failed to apply plan"
+msgstr "Plán se nepodařilo použít"
+
 msgid "Failed to archive automation"
 msgstr "Automatizaci se nepodařilo archivovat"
 
@@ -9410,6 +9423,10 @@ msgstr "Nepodařilo se vymazat stav agenta: {0}"
 #. placeholder {0}: port.port
 msgid "Failed to close port {0}"
 msgstr "Nepodařilo se zavřít port {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to complete session: {0}"
+msgstr "Relaci se nepodařilo dokončit: {0}"
 
 msgid "Failed to connect to Google. Please try again."
 msgstr "Nepodařilo se připojit ke Google. Zkuste to prosím znovu."
@@ -9494,6 +9511,10 @@ msgstr "Nepodařilo se vytvořit vlákno"
 msgid "Failed to create workspace"
 msgstr "Nepodařilo se vytvořit pracovní prostor"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to delegate to coordinator: {0}"
+msgstr "Předání koordinátorovi se nezdařilo: {0}"
+
 msgid "Failed to delete"
 msgstr "Nepodařilo se smazat"
 
@@ -9527,6 +9548,9 @@ msgstr "Nepodařilo se smazat tým"
 
 msgid "Failed to discard the new item"
 msgstr "Nepodařilo se zahodit novou položku"
+
+msgid "Failed to dismiss plan"
+msgstr "Plán se nepodařilo zamítnout"
 
 msgid "Failed to download attachment"
 msgstr "Nepodařilo se stáhnout přílohu"
@@ -9588,8 +9612,16 @@ msgid "Failed to move session to project: {0}"
 msgstr "Nepodařilo se přesunout relaci do projektu: {0}"
 
 #. placeholder {0}: errorMessage(error)
+msgid "Failed to open beside: {0}"
+msgstr "Nepodařilo se otevřít vedle: {0}"
+
+#. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
 msgstr "Chat se nepodařilo otevřít: {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open coordinator: {0}"
+msgstr "Koordinátora se nepodařilo otevřít: {0}"
 
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
@@ -9798,6 +9830,9 @@ msgstr "Nepodařilo se přepnout organizaci. Zkuste to prosím znovu."
 
 msgid "Failed to trigger run"
 msgstr "Nepodařilo se spustit běh"
+
+msgid "Failed to undo plan"
+msgstr "Plán se nepodařilo vrátit zpět"
 
 msgid "Failed to update automation"
 msgstr "Nepodařilo se aktualizovat automatizaci"
@@ -13986,6 +14021,9 @@ msgstr "Nové relace agentů se spustí v chatu místo v terminálu. Každou rel
 msgid "New artifact"
 msgstr "Nový artefakt"
 
+msgid "New assignment"
+msgstr "Nové zadání"
+
 msgid "New automation"
 msgstr "Nová automatizace"
 
@@ -14209,6 +14247,9 @@ msgstr "Žádný účet. Volání jdou na firemní klíče nebo na Paradev."
 
 msgid "No active host"
 msgstr "Žádný aktivní host"
+
+msgid "No active host is connected."
+msgstr "Není připojen aktivní hostitel."
 
 msgid "No active organization"
 msgstr "Žádná aktivní organizace"
@@ -14771,9 +14812,6 @@ msgstr "Nenalezeny žádné repozitáře."
 
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "Nenalezeny žádné repozitáře. Ověřte, že vaše GitHub App má k repozitářům přístup."
-
-msgid "No repositories in project"
-msgstr "V projektu nejsou žádné repozitáře"
 
 msgid "No repositories yet."
 msgstr "Zatím žádné repozitáře."
@@ -16718,6 +16756,9 @@ msgstr "Rodič je v archivu nebo chybí; přesunout pod {targetTitle}"
 msgid "Parent is archived or missing; promote to root"
 msgstr "Rodič je v archivu nebo chybí; povýšit na kořen"
 
+msgid "Parent session"
+msgstr "Nadřazená relace"
+
 msgid "Parent task"
 msgstr "Nadřazený úkol"
 
@@ -17036,8 +17077,15 @@ msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "Plán"
 
+#. placeholder {0}: result.applied
+msgid "Plan applied · {0} changes"
+msgstr "Plán použit · počet změn {0}"
+
 msgid "Plan restored"
 msgstr "Tarif obnoven"
+
+msgid "Plan undone"
+msgstr "Plán vrácen zpět"
 
 msgid "Plan updated"
 msgstr "Tarif byl aktualizován"
@@ -17094,6 +17142,12 @@ msgstr "Zadejte prosím název projektu"
 
 msgid "Please enter a repository URL"
 msgstr "Zadejte prosím URL repozitáře"
+
+#. placeholder {0}: session.title ?? session.sessionId
+#. placeholder {1}: session.sessionId
+#. placeholder {2}: session.scopeId
+msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
+msgstr "Zkontroluj tuto relaci a koordinuj další kroky: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "Vyberte prosím umístění projektu"
@@ -20465,6 +20519,9 @@ msgctxt "Paradev tool"
 msgid "Sent to chat session"
 msgstr "Odesláno do chatové relace"
 
+msgid "Sent to coordinator"
+msgstr "Předáno koordinátorovi"
+
 msgctxt "Paradev tool"
 msgid "Sent to terminal"
 msgstr "Odesláno do terminálu"
@@ -20496,6 +20553,9 @@ msgstr "Relace {0}"
 
 msgid "Session audit failed"
 msgstr "Audit relací selhal"
+
+msgid "Session completed"
+msgstr "Relace dokončena"
 
 msgid "Session cost"
 msgstr "Cena relace"
@@ -24373,11 +24433,18 @@ msgstr "Vrátit vše ({pendingCount})"
 msgid "Undo changes"
 msgstr "Vrátit změny"
 
+#. placeholder {0}: result.conflicts.length
+msgid "Undo finished with {0} conflicts"
+msgstr "Vrácení dokončeno · počet konfliktů {0}"
+
 msgid "Undo the file changes in this card?"
 msgstr "Vrátit změny souborů v této kartě?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Vrátit poslední archivaci pracovního prostoru nebo zavření chatů"
+
+msgid "Undoing…"
+msgstr "Vracení…"
 
 msgid "Undone"
 msgstr "Vráceno"

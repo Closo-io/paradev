@@ -304,6 +304,7 @@ msgid "{0, plural, one {# working} other {# working}}"
 msgstr "{0, plural, one {#個執行中} other {#個執行中}}"
 
 #. placeholder {0}: group.workspaceCount
+#. placeholder {0}: project.workspaces.length
 #. placeholder {0}: selectedWorkspaces.length
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {#個工作區} other {#個工作區}}"
@@ -381,10 +382,6 @@ msgstr "{0, plural, one {把選中的#個工作區移動到群組} other {把選
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {正在移動聊天…} other {正在移動聊天…}}"
-
-#. placeholder {0}: tasks.length
-msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
-msgstr "{0, plural, other {OpenProject 任務}}"
 
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
@@ -573,6 +570,7 @@ msgid "{0} more. Refine your search"
 msgstr "還有{0}個。請細化搜尋"
 
 #. placeholder {0}: badge.needsInput
+#. placeholder {0}: overview.stats.waiting
 msgid "{0} needs input"
 msgstr "{0} 個待輸入"
 
@@ -616,6 +614,7 @@ msgid "{0} projects"
 msgstr "{0}個專案"
 
 #. placeholder {0}: badge.running
+#. placeholder {0}: overview.stats.running
 msgid "{0} running"
 msgstr "{0} 個執行中"
 
@@ -680,10 +679,6 @@ msgstr "{0} 在第 {1} 回合獲勝"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{1} 回合結束，{0} 以傷害判定獲勝"
-
-#. placeholder {0}: project.workspaces.length
-msgid "{0} workspaces"
-msgstr "{0} 個工作區"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2345,6 +2340,9 @@ msgstr "新增描述..."
 msgid "Add environment variables"
 msgstr "新增環境變數"
 
+msgid "Add existing session"
+msgstr "新增現有工作階段"
+
 msgid "Add extension"
 msgstr "新增擴充功能"
 
@@ -3306,6 +3304,9 @@ msgstr "應用程式選單"
 msgid "Applications"
 msgstr "應用程式"
 
+msgid "Applied"
+msgstr "已套用"
+
 msgid "Applies safe dependency updates every night and lists the rest."
 msgstr "每晚套用安全的相依套件更新，並列出其餘的。"
 
@@ -3339,6 +3340,9 @@ msgstr "套用所選"
 
 msgid "Apply to all unavailable sessions"
 msgstr "套用至所有無法使用的工作階段"
+
+msgid "Applying…"
+msgstr "正在套用…"
 
 msgid "Approve edits"
 msgstr "批准編輯"
@@ -6192,6 +6196,9 @@ msgstr "Cookie和站點資料"
 msgid "Cookies and site data (signs you out of most sites)"
 msgstr "Cookie和站點資料（會讓你退出大多數網站的登入）"
 
+msgid "Coordinator"
+msgstr "協調員"
+
 msgid "Copied"
 msgstr "已複製"
 
@@ -7762,6 +7769,9 @@ msgstr "預設終端主題"
 
 msgid "Default terminal: {terminalName}"
 msgstr "預設終端：{terminalName}"
+
+msgid "Delegate to coordinator"
+msgstr "委派給協調員"
 
 msgid "Delegated"
 msgstr "委派"
@@ -9385,6 +9395,9 @@ msgstr "新增成員失敗"
 msgid "Failed to add OpenProject comment"
 msgstr "無法新增 OpenProject 留言"
 
+msgid "Failed to apply plan"
+msgstr "無法套用計畫"
+
 msgid "Failed to archive automation"
 msgstr "無法歸檔自動化"
 
@@ -9410,6 +9423,10 @@ msgstr "清除代理程式狀態失敗：{0}"
 #. placeholder {0}: port.port
 msgid "Failed to close port {0}"
 msgstr "關閉埠{0}失敗"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to complete session: {0}"
+msgstr "無法完成工作階段: {0}"
 
 msgid "Failed to connect to Google. Please try again."
 msgstr "連線Google失敗。請重試。"
@@ -9494,6 +9511,10 @@ msgstr "建立討論串失敗"
 msgid "Failed to create workspace"
 msgstr "建立工作區失敗"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to delegate to coordinator: {0}"
+msgstr "無法委派給協調員: {0}"
+
 msgid "Failed to delete"
 msgstr "刪除失敗"
 
@@ -9527,6 +9548,9 @@ msgstr "刪除團隊失敗"
 
 msgid "Failed to discard the new item"
 msgstr "放棄新建項失敗"
+
+msgid "Failed to dismiss plan"
+msgstr "無法駁回計畫"
 
 msgid "Failed to download attachment"
 msgstr "無法下載附件"
@@ -9588,8 +9612,16 @@ msgid "Failed to move session to project: {0}"
 msgstr "無法將工作階段移動到專案：{0}"
 
 #. placeholder {0}: errorMessage(error)
+msgid "Failed to open beside: {0}"
+msgstr "無法在旁邊開啟: {0}"
+
+#. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
 msgstr "無法開啟聊天：{0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open coordinator: {0}"
+msgstr "無法開啟協調員: {0}"
 
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
@@ -9798,6 +9830,9 @@ msgstr "切換組織失敗。請重試。"
 
 msgid "Failed to trigger run"
 msgstr "觸發執行失敗"
+
+msgid "Failed to undo plan"
+msgstr "無法復原計畫"
 
 msgid "Failed to update automation"
 msgstr "更新自動化失敗"
@@ -13986,6 +14021,9 @@ msgstr "新的代理程式會話會在聊天中啟動，而不是在終端中。
 msgid "New artifact"
 msgstr "新建成品"
 
+msgid "New assignment"
+msgstr "新增任務"
+
 msgid "New automation"
 msgstr "新建自動化"
 
@@ -14209,6 +14247,9 @@ msgstr "無帳戶。呼叫將使用公司金鑰或由 Paradev 負擔。"
 
 msgid "No active host"
 msgstr "沒有活動主機"
+
+msgid "No active host is connected."
+msgstr "未連線至使用中的主機。"
 
 msgid "No active organization"
 msgstr "沒有活動組織"
@@ -14771,9 +14812,6 @@ msgstr "找不到儲存庫。"
 
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "未找到儲存庫。請確認你的GitHub App有權存取儲存庫。"
-
-msgid "No repositories in project"
-msgstr "專案中沒有儲存庫"
 
 msgid "No repositories yet."
 msgstr "尚無儲存庫。"
@@ -16718,6 +16756,9 @@ msgstr "父工作階段已封存或缺失；移至 {targetTitle} 下"
 msgid "Parent is archived or missing; promote to root"
 msgstr "父工作階段已封存或缺失；提升為根工作階段"
 
+msgid "Parent session"
+msgstr "上層工作階段"
+
 msgid "Parent task"
 msgstr "父任務"
 
@@ -17036,8 +17077,15 @@ msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "計畫"
 
+#. placeholder {0}: result.applied
+msgid "Plan applied · {0} changes"
+msgstr "已套用計畫 · {0} 項變更"
+
 msgid "Plan restored"
 msgstr "方案已恢復"
+
+msgid "Plan undone"
+msgstr "已復原計畫"
 
 msgid "Plan updated"
 msgstr "方案已更新"
@@ -17094,6 +17142,12 @@ msgstr "請輸入專案名稱"
 
 msgid "Please enter a repository URL"
 msgstr "請輸入儲存庫URL"
+
+#. placeholder {0}: session.title ?? session.sessionId
+#. placeholder {1}: session.sessionId
+#. placeholder {2}: session.scopeId
+msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
+msgstr "請檢視並協調此工作階段: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "請選擇專案位置"
@@ -20465,6 +20519,9 @@ msgctxt "Paradev tool"
 msgid "Sent to chat session"
 msgstr "已傳送至聊天工作階段"
 
+msgid "Sent to coordinator"
+msgstr "已傳送給協調員"
+
 msgctxt "Paradev tool"
 msgid "Sent to terminal"
 msgstr "已傳送至終端"
@@ -20496,6 +20553,9 @@ msgstr "會話{0}"
 
 msgid "Session audit failed"
 msgstr "工作階段稽核失敗"
+
+msgid "Session completed"
+msgstr "工作階段已完成"
 
 msgid "Session cost"
 msgstr "工作階段費用"
@@ -24373,11 +24433,18 @@ msgstr "全部復原 ({pendingCount})"
 msgid "Undo changes"
 msgstr "撤銷更改"
 
+#. placeholder {0}: result.conflicts.length
+msgid "Undo finished with {0} conflicts"
+msgstr "復原完成，有 {0} 個衝突"
+
 msgid "Undo the file changes in this card?"
 msgstr "撤銷此卡片中的檔案更改？"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "復原上次歸檔的工作區或關閉的聊天"
+
+msgid "Undoing…"
+msgstr "正在復原…"
 
 msgid "Undone"
 msgstr "已復原"
