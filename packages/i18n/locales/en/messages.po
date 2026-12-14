@@ -2883,9 +2883,6 @@ msgstr "All time"
 msgid "All updates"
 msgstr "All updates"
 
-msgid "All versions / Release notes"
-msgstr "All versions / Release notes"
-
 msgid "All workspaces"
 msgstr "All workspaces"
 
@@ -8390,9 +8387,6 @@ msgstr "Download again"
 msgid "Download app"
 msgstr "Download app"
 
-msgid "Download client"
-msgstr "Download client"
-
 msgid "Download desktop client"
 msgstr "Download desktop client"
 
@@ -8413,6 +8407,9 @@ msgstr "Download for Mac"
 
 msgid "Download for macOS"
 msgstr "Download for macOS"
+
+msgid "Download for Windows"
+msgstr "Download for Windows"
 
 msgid "Download from Apple"
 msgstr "Download from Apple"
@@ -10414,6 +10411,9 @@ msgstr "Get support"
 
 msgid "Get the best out of Pro"
 msgstr "Get the best out of Pro"
+
+msgid "Get the latest Paradev desktop app for your computer."
+msgstr "Get the latest Paradev desktop app for your computer."
 
 msgid "Get the mobile app"
 msgstr "Get the mobile app"
@@ -12908,12 +12908,6 @@ msgstr "Machine-unbound cloud workspaces that spin up in seconds and can be shar
 
 msgid "macOS"
 msgstr "macOS"
-
-msgid "macOS (Apple Silicon)"
-msgstr "macOS (Apple Silicon)"
-
-msgid "macOS (Intel)"
-msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -21200,6 +21194,9 @@ msgstr "Something went wrong. Try again, or contact support@paradev.com."
 msgid "soon"
 msgstr "soon"
 
+msgid "Soon"
+msgstr "Soon"
+
 msgid "Sort"
 msgstr "Sort"
 
@@ -25307,8 +25304,8 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "Window"
 
-msgid "Windows (x64)"
-msgstr "Windows (x64)"
+msgid "Windows build is coming soon"
+msgstr "Windows build is coming soon"
 
 msgid "With action"
 msgstr "With action"

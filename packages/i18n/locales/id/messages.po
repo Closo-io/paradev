@@ -2883,9 +2883,6 @@ msgstr "Sepanjang waktu"
 msgid "All updates"
 msgstr "Semua pembaruan"
 
-msgid "All versions / Release notes"
-msgstr "Semua versi / Catatan rilis"
-
 msgid "All workspaces"
 msgstr "Semua workspace"
 
@@ -8390,9 +8387,6 @@ msgstr "Unduh lagi"
 msgid "Download app"
 msgstr "Unduh aplikasi"
 
-msgid "Download client"
-msgstr "Unduh klien"
-
 msgid "Download desktop client"
 msgstr "Unduh klien desktop"
 
@@ -8413,6 +8407,9 @@ msgstr "Unduh untuk Mac"
 
 msgid "Download for macOS"
 msgstr "Unduh untuk macOS"
+
+msgid "Download for Windows"
+msgstr "Unduh untuk Windows"
 
 msgid "Download from Apple"
 msgstr "Unduh dari Apple"
@@ -10414,6 +10411,9 @@ msgstr "Dapatkan bantuan"
 
 msgid "Get the best out of Pro"
 msgstr "Maksimalkan Pro"
+
+msgid "Get the latest Paradev desktop app for your computer."
+msgstr "Dapatkan aplikasi desktop Paradev terbaru untuk komputer Anda."
 
 msgid "Get the mobile app"
 msgstr "Dapatkan aplikasi seluler"
@@ -12908,12 +12908,6 @@ msgstr "Workspace cloud yang tidak terikat mesin, siap dalam hitungan detik dan 
 
 msgid "macOS"
 msgstr "macOS"
-
-msgid "macOS (Apple Silicon)"
-msgstr "macOS (Apple Silicon)"
-
-msgid "macOS (Intel)"
-msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -21200,6 +21194,9 @@ msgstr "Terjadi kesalahan. Coba lagi, atau hubungi support@paradev.com."
 msgid "soon"
 msgstr "sebentar lagi"
 
+msgid "Soon"
+msgstr "Segera hadir"
+
 msgid "Sort"
 msgstr "Urutkan"
 
@@ -25307,8 +25304,8 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "Ukuran"
 
-msgid "Windows (x64)"
-msgstr "Windows (x64)"
+msgid "Windows build is coming soon"
+msgstr "Versi Windows akan segera hadir"
 
 msgid "With action"
 msgstr "Dengan aksi"

@@ -2883,9 +2883,6 @@ msgstr "全期間"
 msgid "All updates"
 msgstr "すべてのアップデート"
 
-msgid "All versions / Release notes"
-msgstr "すべてのバージョン / リリースノート"
-
 msgid "All workspaces"
 msgstr "すべてのワークスペース"
 
@@ -8390,9 +8387,6 @@ msgstr "もう一度ダウンロード"
 msgid "Download app"
 msgstr "アプリをダウンロード"
 
-msgid "Download client"
-msgstr "クライアントをダウンロード"
-
 msgid "Download desktop client"
 msgstr "デスクトップクライアントをダウンロード"
 
@@ -8413,6 +8407,9 @@ msgstr "Mac版をダウンロード"
 
 msgid "Download for macOS"
 msgstr "macOS版をダウンロード"
+
+msgid "Download for Windows"
+msgstr "Windows 版をダウンロード"
 
 msgid "Download from Apple"
 msgstr "Appleからダウンロード"
@@ -10414,6 +10411,9 @@ msgstr "サポートを受ける"
 
 msgid "Get the best out of Pro"
 msgstr "Proを最大限に活用する"
+
+msgid "Get the latest Paradev desktop app for your computer."
+msgstr "最新の Paradev デスクトップアプリをお使いのコンピューターにインストールできます。"
 
 msgid "Get the mobile app"
 msgstr "モバイルアプリを入手"
@@ -12908,12 +12908,6 @@ msgstr "マシンに縛られないクラウドワークスペース。数秒で
 
 msgid "macOS"
 msgstr "macOS"
-
-msgid "macOS (Apple Silicon)"
-msgstr "macOS (Apple Silicon)"
-
-msgid "macOS (Intel)"
-msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS、Linux"
@@ -21200,6 +21194,9 @@ msgstr "問題が発生しました。もう一度お試しいただくか、sup
 msgid "soon"
 msgstr "まもなく"
 
+msgid "Soon"
+msgstr "近日公開"
+
 msgid "Sort"
 msgstr "並べ替え"
 
@@ -25307,8 +25304,8 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "サイズ"
 
-msgid "Windows (x64)"
-msgstr "Windows (x64)"
+msgid "Windows build is coming soon"
+msgstr "Windows 版は近日公開予定です"
 
 msgid "With action"
 msgstr "アクションあり"

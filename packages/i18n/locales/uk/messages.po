@@ -2877,9 +2877,6 @@ msgstr "За весь час"
 msgid "All updates"
 msgstr "Усі оновлення"
 
-msgid "All versions / Release notes"
-msgstr "Усі версії / Примітки до релізів"
-
 msgid "All workspaces"
 msgstr "Усі робочі простори"
 
@@ -8384,9 +8381,6 @@ msgstr "Завантажити ще раз"
 msgid "Download app"
 msgstr "Завантажити застосунок"
 
-msgid "Download client"
-msgstr "Завантажити клієнт"
-
 msgid "Download desktop client"
 msgstr "Завантажити десктопний клієнт"
 
@@ -8407,6 +8401,9 @@ msgstr "Завантажити для Mac"
 
 msgid "Download for macOS"
 msgstr "Завантажити для macOS"
+
+msgid "Download for Windows"
+msgstr "Завантажити для Windows"
 
 msgid "Download from Apple"
 msgstr "Завантажити з сайту Apple"
@@ -10408,6 +10405,9 @@ msgstr "Отримати підтримку"
 
 msgid "Get the best out of Pro"
 msgstr "Використовуйте Pro на повну"
+
+msgid "Get the latest Paradev desktop app for your computer."
+msgstr "Завантажте останню версію десктопного застосунку Paradev для вашого комп’ютера."
 
 msgid "Get the mobile app"
 msgstr "Отримати мобільний застосунок"
@@ -12902,12 +12902,6 @@ msgstr "Хмарні робочі простори без прив'язки до
 
 msgid "macOS"
 msgstr "macOS"
-
-msgid "macOS (Apple Silicon)"
-msgstr "macOS (Apple Silicon)"
-
-msgid "macOS (Intel)"
-msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -21194,6 +21188,9 @@ msgstr "Щось пішло не так. Спробуйте ще раз або �
 msgid "soon"
 msgstr "незабаром"
 
+msgid "Soon"
+msgstr "Скоро"
+
 msgid "Sort"
 msgstr "Сортування"
 
@@ -25301,8 +25298,8 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "Вікно контексту"
 
-msgid "Windows (x64)"
-msgstr "Windows (x64)"
+msgid "Windows build is coming soon"
+msgstr "Збірка для Windows скоро з’явиться"
 
 msgid "With action"
 msgstr "З дією"

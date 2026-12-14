@@ -2883,9 +2883,6 @@ msgstr "Toàn thời gian"
 msgid "All updates"
 msgstr "Tất cả cập nhật"
 
-msgid "All versions / Release notes"
-msgstr "Tất cả các phiên bản / Ghi chú phát hành"
-
 msgid "All workspaces"
 msgstr "Tất cả workspace"
 
@@ -8390,9 +8387,6 @@ msgstr "Tải xuống lại"
 msgid "Download app"
 msgstr "Tải ứng dụng"
 
-msgid "Download client"
-msgstr "Tải xuống ứng dụng khách"
-
 msgid "Download desktop client"
 msgstr "Tải xuống ứng dụng khách máy tính"
 
@@ -8413,6 +8407,9 @@ msgstr "Tải cho Mac"
 
 msgid "Download for macOS"
 msgstr "Tải cho macOS"
+
+msgid "Download for Windows"
+msgstr "Tải xuống cho Windows"
 
 msgid "Download from Apple"
 msgstr "Tải xuống từ Apple"
@@ -10414,6 +10411,9 @@ msgstr "Nhận hỗ trợ"
 
 msgid "Get the best out of Pro"
 msgstr "Tận dụng tối đa Pro"
+
+msgid "Get the latest Paradev desktop app for your computer."
+msgstr "Tải xuống ứng dụng máy tính Paradev mới nhất cho máy của bạn."
 
 msgid "Get the mobile app"
 msgstr "Tải ứng dụng di động"
@@ -12908,12 +12908,6 @@ msgstr "Workspace trên cloud không phụ thuộc máy, dựng trong vài giây
 
 msgid "macOS"
 msgstr "macOS"
-
-msgid "macOS (Apple Silicon)"
-msgstr "macOS (Apple Silicon)"
-
-msgid "macOS (Intel)"
-msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -21200,6 +21194,9 @@ msgstr "Đã xảy ra lỗi. Hãy thử lại hoặc liên hệ support@paradev.
 msgid "soon"
 msgstr "sắp tới"
 
+msgid "Soon"
+msgstr "Sắp ra mắt"
+
 msgid "Sort"
 msgstr "Sắp xếp"
 
@@ -25307,8 +25304,8 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "Kích thước"
 
-msgid "Windows (x64)"
-msgstr "Windows (x64)"
+msgid "Windows build is coming soon"
+msgstr "Bản dành cho Windows sắp ra mắt"
 
 msgid "With action"
 msgstr "Có hành động"

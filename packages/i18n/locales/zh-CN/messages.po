@@ -2883,9 +2883,6 @@ msgstr "全部时间"
 msgid "All updates"
 msgstr "全部更新"
 
-msgid "All versions / Release notes"
-msgstr "所有版本 / 发行说明"
-
 msgid "All workspaces"
 msgstr "全部工作区"
 
@@ -8390,9 +8387,6 @@ msgstr "重新下载"
 msgid "Download app"
 msgstr "下载应用"
 
-msgid "Download client"
-msgstr "下载客户端"
-
 msgid "Download desktop client"
 msgstr "下载桌面客户端"
 
@@ -8413,6 +8407,9 @@ msgstr "下载Mac版"
 
 msgid "Download for macOS"
 msgstr "下载macOS版"
+
+msgid "Download for Windows"
+msgstr "下载 Windows 版"
 
 msgid "Download from Apple"
 msgstr "从 Apple 下载"
@@ -10414,6 +10411,9 @@ msgstr "获取支持"
 
 msgid "Get the best out of Pro"
 msgstr "充分利用 Pro"
+
+msgid "Get the latest Paradev desktop app for your computer."
+msgstr "在您的电脑上下载最新版 Paradev 桌面应用。"
 
 msgid "Get the mobile app"
 msgstr "获取移动应用"
@@ -12908,12 +12908,6 @@ msgstr "不绑定机器的云端工作区，几秒即可启动，还能分享给
 
 msgid "macOS"
 msgstr "macOS"
-
-msgid "macOS (Apple Silicon)"
-msgstr "macOS (Apple Silicon)"
-
-msgid "macOS (Intel)"
-msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS、Linux"
@@ -21200,6 +21194,9 @@ msgstr "出了点问题。请重试，或联系support@paradev.com。"
 msgid "soon"
 msgstr "即将"
 
+msgid "Soon"
+msgstr "即将推出"
+
 msgid "Sort"
 msgstr "排序"
 
@@ -25307,8 +25304,8 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "大小"
 
-msgid "Windows (x64)"
-msgstr "Windows (x64)"
+msgid "Windows build is coming soon"
+msgstr "Windows 版本即将推出"
 
 msgid "With action"
 msgstr "带操作"

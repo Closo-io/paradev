@@ -2883,9 +2883,6 @@ msgstr "Desde o início"
 msgid "All updates"
 msgstr "Todas as atualizações"
 
-msgid "All versions / Release notes"
-msgstr "Todas as versões / Notas de versão"
-
 msgid "All workspaces"
 msgstr "Todas as áreas de trabalho"
 
@@ -8390,9 +8387,6 @@ msgstr "Baixar novamente"
 msgid "Download app"
 msgstr "Baixar o app"
 
-msgid "Download client"
-msgstr "Baixar cliente"
-
 msgid "Download desktop client"
 msgstr "Baixar cliente para desktop"
 
@@ -8413,6 +8407,9 @@ msgstr "Baixar para Mac"
 
 msgid "Download for macOS"
 msgstr "Baixar para macOS"
+
+msgid "Download for Windows"
+msgstr "Baixar para Windows"
 
 msgid "Download from Apple"
 msgstr "Baixar da Apple"
@@ -10414,6 +10411,9 @@ msgstr "Obter suporte"
 
 msgid "Get the best out of Pro"
 msgstr "Aproveite o Pro ao máximo"
+
+msgid "Get the latest Paradev desktop app for your computer."
+msgstr "Baixe o aplicativo de desktop Paradev mais recente para o seu computador."
 
 msgid "Get the mobile app"
 msgstr "Baixar o app para celular"
@@ -12908,12 +12908,6 @@ msgstr "Áreas de trabalho na nuvem sem máquina fixa, que sobem em segundos e p
 
 msgid "macOS"
 msgstr "macOS"
-
-msgid "macOS (Apple Silicon)"
-msgstr "macOS (Apple Silicon)"
-
-msgid "macOS (Intel)"
-msgstr "macOS (Intel)"
 
 msgid "macOS, Linux"
 msgstr "macOS, Linux"
@@ -21200,6 +21194,9 @@ msgstr "Algo deu errado. Tente de novo ou escreva para support@paradev.com."
 msgid "soon"
 msgstr "em breve"
 
+msgid "Soon"
+msgstr "Em breve"
+
 msgid "Sort"
 msgstr "Ordenar"
 
@@ -25307,8 +25304,8 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "Tamanho"
 
-msgid "Windows (x64)"
-msgstr "Windows (x64)"
+msgid "Windows build is coming soon"
+msgstr "A versão para Windows chegará em breve"
 
 msgid "With action"
 msgstr "Com ação"
