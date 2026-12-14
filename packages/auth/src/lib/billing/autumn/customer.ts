@@ -2,8 +2,8 @@ import { db } from "@superset/db/client";
 import * as authSchema from "@superset/db/schema/auth";
 import { AutumnError } from "autumn-js";
 import { and, eq, inArray, isNull } from "drizzle-orm";
-import { autumnClient } from "../../../autumn";
-import { stripeClient } from "../../../stripe";
+import { requireAutumnClient } from "../../../autumn";
+import { requireStripeClient } from "../../../stripe";
 import { paidPlanIdFromFlags } from "./entitlements";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -31,13 +31,14 @@ export async function ensureAutumnCustomer(organizationId: string) {
 		columns: { id: true, name: true, stripeCustomerId: true },
 	});
 	if (!org) throw new Error(`Organization ${organizationId} not found`);
-	const customer = await autumnClient.customers.getOrCreate({
+	const autumn = requireAutumnClient();
+	const customer = await autumn.customers.getOrCreate({
 		customerId: org.id,
 		name: org.name,
 		...(org.stripeCustomerId ? { stripeId: org.stripeCustomerId } : {}),
 	});
 	if (org.stripeCustomerId && !customer.stripeId) {
-		return autumnClient.customers.update({
+		return autumn.customers.update({
 			customerId: org.id,
 			stripeId: org.stripeCustomerId,
 		});
@@ -52,7 +53,7 @@ export function getAutumnCustomer(
 	organizationId: string,
 	options?: { timeoutMs?: number },
 ) {
-	return autumnClient.customers.get(
+	return requireAutumnClient().customers.get(
 		{
 			customerId: organizationId,
 			expand: ["flags.feature", "subscriptions.plan", "invoices"],
@@ -87,7 +88,7 @@ export async function organizationForStripeCustomer(
 		columns: { id: true },
 	});
 	if (byCustomer) return byCustomer.id;
-	const customer = await stripeClient.customers.retrieve(customerId);
+	const customer = await requireStripeClient().customers.retrieve(customerId);
 	const candidates = [
 		metadata?.organizationId,
 		...(customer.deleted ? [] : Object.values(customer.metadata)),

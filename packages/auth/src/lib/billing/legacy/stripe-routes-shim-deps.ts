@@ -2,9 +2,9 @@ import { db } from "@superset/db/client";
 import { subscriptions } from "@superset/db/schema";
 import { APIError } from "better-auth/api";
 import { and, desc, eq, inArray } from "drizzle-orm";
-import { autumnClient } from "../../../autumn";
+import { requireAutumnClient } from "../../../autumn";
 import { env } from "../../../env";
-import { stripeClient } from "../../../stripe";
+import { requireStripeClient } from "../../../stripe";
 import { countBillableSeats } from "../../../utils/billing";
 import { withOrganizationMembersLock } from "../../organization-members-lock";
 import { catalogAutumnPlans } from "../autumn/catalog";
@@ -38,7 +38,7 @@ const SYNCED_STRIPE_EVENTS = new Set([
 /** @deprecated See withAutumnBilling. */
 // TODO(2027-01-31): drop with the shim.
 export function autumnBillingDeps(): AutumnBillingDeps {
-	const autumn = autumnClient;
+	const autumn = requireAutumnClient();
 	return {
 		attach: async ({ featureQuantities, ...params }) => {
 			const quantity = featureQuantities?.find(
@@ -74,7 +74,7 @@ export function autumnBillingDeps(): AutumnBillingDeps {
 		update: (params) => autumn.billing.update(params),
 		managedByAutumn: async (organizationId) =>
 			(await paidAutumnPlanId(organizationId).catch(() => null)) !== null,
-		...stripeFallback(stripeClient, {
+		...stripeFallback(requireStripeClient(), {
 			monthly: env.STRIPE_PRO_MONTHLY_PRICE_ID,
 			yearly: env.STRIPE_PRO_YEARLY_PRICE_ID,
 		}),
@@ -100,8 +100,8 @@ export function autumnBillingDeps(): AutumnBillingDeps {
 					message: "Stripe webhook secret not found",
 				});
 			}
-			const event = await stripeClient.webhooks
-				.constructEventAsync(
+			const event = await requireStripeClient()
+				.webhooks.constructEventAsync(
 					await request.text(),
 					signature,
 					env.STRIPE_WEBHOOK_SECRET,

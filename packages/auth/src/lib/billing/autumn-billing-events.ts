@@ -67,6 +67,12 @@ async function sendAutoTopupFailedEmail(
 	const billingUrl = new URL("/settings/billing", env.NEXT_PUBLIC_WEB_URL);
 	billingUrl.searchParams.set("organization", organizationId);
 
+	if (!resend) {
+		console.warn(
+			"[billing/autumn-events] RESEND_API_KEY is not configured; skipping auto-topup failure email",
+		);
+		return;
+	}
 	const { error } = await resend.batch.send(
 		recipients.map((recipient) => ({
 			from: NOREPLY_FROM,
@@ -101,10 +107,16 @@ export async function handleAutumnBillingEvent(
 	}
 
 	if (event.type === "billing.auto_topup_succeeded") {
-		await billingRedis.del(noticeKey(organizationId));
+		await billingRedis?.del(noticeKey(organizationId));
 		return;
 	}
 	if (event.type !== "billing.auto_topup_failed") return;
+	if (!billingRedis) {
+		console.warn(
+			"[billing/autumn-events] KV is not configured; skipping auto-topup failure notice",
+		);
+		return;
+	}
 
 	const reason = event.data.reason ?? "unknown";
 	if (!isEmailedReason(reason)) {

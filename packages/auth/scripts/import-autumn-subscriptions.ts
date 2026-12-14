@@ -4,7 +4,7 @@ import * as authSchema from "@superset/db/schema/auth";
 import { ACTIVE_SUBSCRIPTION_STATUSES } from "@superset/shared/billing";
 import { desc, eq, inArray } from "drizzle-orm";
 import type Stripe from "stripe";
-import { autumnClient } from "../src/autumn";
+import { requireAutumnClient } from "../src/autumn";
 import { env } from "../src/env";
 import { paidPlanIdFromFlags } from "../src/lib/billing/autumn/entitlements";
 import {
@@ -17,7 +17,10 @@ import {
 	PRO_ANNUAL_PLAN_ID,
 	PRO_MONTHLY_PLAN_ID,
 } from "../src/lib/billing/legacy/plan-ids";
-import { stripeClient } from "../src/stripe";
+import { requireStripeClient } from "../src/stripe";
+
+const stripeClient = requireStripeClient();
+const autumnClient = requireAutumnClient();
 
 const PLAN_BY_PRICE: Record<string, string> = {
 	[env.STRIPE_PRO_MONTHLY_PRICE_ID]: PRO_MONTHLY_PLAN_ID,

@@ -36,7 +36,9 @@ import {
 
 // --- Stripe client ---
 
-const stripeClient = new Stripe(env.STRIPE_SECRET_KEY);
+function getStripeClient(): Stripe | null {
+	return env.STRIPE_SECRET_KEY ? new Stripe(env.STRIPE_SECRET_KEY) : null;
+}
 
 // --- Payload schemas ---
 
@@ -107,6 +109,8 @@ interface EnrichedSubscriptionWithSubscriber extends EnrichedSubscription {
 async function enrichFromSubscription(
 	stripeSubscriptionId: string,
 ): Promise<EnrichedSubscriptionWithSubscriber | null> {
+	const stripeClient = getStripeClient();
+	if (!stripeClient) throw new Error("STRIPE_SECRET_KEY is not configured");
 	const stripeSub = await stripeClient.subscriptions.retrieve(
 		stripeSubscriptionId,
 		{ expand: ["discounts.source.coupon", "customer"] },
@@ -219,6 +223,8 @@ async function previousPlanFromPrice(
 	priceId: string,
 	seatCount: number,
 ): Promise<PreviousPlan | null> {
+	const stripeClient = getStripeClient();
+	if (!stripeClient) return null;
 	try {
 		const price = await stripeClient.prices.retrieve(priceId, {
 			expand: ["product"],
@@ -255,6 +261,12 @@ async function planLineup(): Promise<PlanLineupEntry[]> {
 // --- Route handler ---
 
 export async function POST(request: Request) {
+	if (!env.STRIPE_SECRET_KEY || !env.SLACK_BILLING_WEBHOOK_URL) {
+		return Response.json(
+			{ error: "Stripe Slack notifications are not configured" },
+			{ status: 503 },
+		);
+	}
 	const body = await request.text();
 	const rejected = await verifyQstashRequest(
 		request,

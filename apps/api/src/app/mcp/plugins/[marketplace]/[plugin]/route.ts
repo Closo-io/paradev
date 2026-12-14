@@ -32,11 +32,14 @@ import { callerSessionId, withIssuedSessionId } from "./utils/callerSession";
 
 // Retries would hold every tool call for seconds while Redis is down, and the
 // session store already falls back to no stored session.
-const redis = new Redis({
-	url: env.KV_REST_API_URL,
-	token: env.KV_REST_API_TOKEN,
-	retry: { retries: 0 },
-});
+const redis =
+	env.KV_REST_API_URL && env.KV_REST_API_TOKEN
+		? new Redis({
+				url: env.KV_REST_API_URL,
+				token: env.KV_REST_API_TOKEN,
+				retry: { retries: 0 },
+			})
+		: null;
 
 interface RouteParams {
 	params: Promise<{ marketplace: string; plugin: string }>;
@@ -144,9 +147,10 @@ async function handle(
 	}
 
 	const sessionId = callerSessionId(req);
-	const sessions = sessionId
-		? upstreamSessions(redis, ctx.userId, sessionId)
-		: undefined;
+	const sessions =
+		sessionId && redis
+			? upstreamSessions(redis, ctx.userId, sessionId)
+			: undefined;
 
 	let server: Awaited<ReturnType<typeof buildPluginServer>>;
 	try {

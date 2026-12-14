@@ -45,19 +45,7 @@ async function latestVersionNumber(pageId: string): Promise<number | null> {
 }
 
 async function enforceReportRateLimit(key: string): Promise<void> {
-	if (!reportRateLimit) {
-		if (env.NODE_ENV === "production") {
-			throw userError({
-				code: "INTERNAL_SERVER_ERROR",
-				message: "Page report rate limiting is not configured",
-				i18nKey: "serverError.page.reportRateLimitingIsNot",
-			});
-		}
-		console.warn(
-			"[page/report] rate limit skipped because KV is not configured",
-		);
-		return;
-	}
+	if (!reportRateLimit) return;
 	let success: boolean;
 	try {
 		({ success } = await reportRateLimit.limit(key));

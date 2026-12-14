@@ -26,6 +26,7 @@ interface BillingCatalog {
 let memory: { catalog: BillingCatalog; expiresAt: number } | null = null;
 
 async function readShared(key: string): Promise<BillingCatalog | null> {
+	if (!billingRedis) return null;
 	try {
 		return await billingRedis.get<BillingCatalog>(key);
 	} catch (error) {
@@ -54,7 +55,7 @@ async function billingCatalog(): Promise<BillingCatalog> {
 		const catalog = await fetchCatalog();
 		memory = { catalog, expiresAt: Date.now() + MEMORY_TTL_MS };
 		await billingRedis
-			.pipeline()
+			?.pipeline()
 			.set(SHARED_KEY, catalog, { ex: SHARED_TTL_SECONDS })
 			.set(LAST_KNOWN_KEY, catalog, { ex: LAST_KNOWN_TTL_SECONDS })
 			.exec()

@@ -20,7 +20,7 @@ import {
 } from "better-auth/api";
 import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
-import { autumnClient, billingUsesAutumn } from "../../../autumn";
+import { billingUsesAutumn, requireAutumnClient } from "../../../autumn";
 import { countBillableSeats, countMembers } from "../../../utils/billing";
 import { withOrganizationMembersLock } from "../../organization-members-lock";
 import { isAwsMarketplaceOrganization } from "../aws-marketplace/organization";
@@ -327,14 +327,14 @@ export const autumnBillingRoutes = {
 							caller.organizationId,
 							planId,
 							() =>
-								autumnClient.billing.previewAttach({
+								requireAutumnClient().billing.previewAttach({
 									customerId: caller.organizationId,
 									planId,
 									...purchase.quantities,
 									...carryOver,
 								}),
 						);
-						return autumnClient.billing.attach({
+						return requireAutumnClient().billing.attach({
 							customerId: caller.organizationId,
 							planId,
 							...purchase.quantities,
@@ -386,7 +386,7 @@ export const autumnBillingRoutes = {
 						? gbHourPurchaseForUsd(pack, amount.usd)
 						: gbHourPurchase(pack, amount.units),
 				);
-				const result = await autumnClient.billing.update({
+				const result = await requireAutumnClient().billing.update({
 					customerId: caller.organizationId,
 					planId,
 					featureQuantities: [
@@ -440,7 +440,7 @@ export const autumnBillingRoutes = {
 						(item) => item.featureId === BOX_GB_MINUTES_FEATURE_ID,
 					);
 					if (!entry?.enabled) return ctx.json({ autoTopups });
-					const result = await autumnClient.customers.update({
+					const result = await requireAutumnClient().customers.update({
 						customerId: caller.organizationId,
 						billingControls: {
 							autoTopups: [
@@ -489,7 +489,7 @@ export const autumnBillingRoutes = {
 						? gbHourPurchaseForUsd(pack, amount.usd)
 						: gbHourPurchase(pack, amount.units),
 				);
-				const result = await autumnClient.customers.update({
+				const result = await requireAutumnClient().customers.update({
 					customerId: caller.organizationId,
 					billingControls: {
 						autoTopups: [
@@ -532,7 +532,8 @@ export const autumnBillingRoutes = {
 					...quantities,
 					...carryOverCloudUsage(leavingPlanId, ctx.body.planId, plans),
 				};
-				const preview = await autumnClient.billing.previewAttach(params);
+				const preview =
+					await requireAutumnClient().billing.previewAttach(params);
 				const startsAt = await yearlyRenewalStart(
 					caller.organizationId,
 					ctx.body.planId,
@@ -540,7 +541,10 @@ export const autumnBillingRoutes = {
 				);
 				return ctx.json(
 					startsAt
-						? await autumnClient.billing.previewAttach({ ...params, startsAt })
+						? await requireAutumnClient().billing.previewAttach({
+								...params,
+								startsAt,
+							})
 						: preview,
 				);
 			},
@@ -562,7 +566,7 @@ export const autumnBillingRoutes = {
 					caller.organizationId,
 					ctx.body.planId,
 				);
-				const result = await autumnClient.billing.update({
+				const result = await requireAutumnClient().billing.update({
 					customerId: caller.organizationId,
 					planId,
 					cancelAction: ctx.body.cancelAction,
@@ -589,7 +593,7 @@ export const autumnBillingRoutes = {
 					ctx.body.planId,
 				);
 				return ctx.json(
-					await autumnClient.billing.previewUpdate({
+					await requireAutumnClient().billing.previewUpdate({
 						customerId: caller.organizationId,
 						planId,
 						cancelAction: ctx.body.cancelAction,
@@ -608,7 +612,7 @@ export const autumnBillingRoutes = {
 				const caller = await billingCaller(ctx, "openCustomerPortal");
 				await ensureAutumnCustomer(caller.organizationId);
 				return ctx.json(
-					await autumnClient.billing.openCustomerPortal({
+					await requireAutumnClient().billing.openCustomerPortal({
 						customerId: caller.organizationId,
 						returnUrl: ctx.body.returnUrl,
 					}),
@@ -626,7 +630,7 @@ export const autumnBillingRoutes = {
 				const caller = await billingCaller(ctx, "getOrCreateCustomer");
 				await ensureAutumnCustomer(caller.organizationId);
 				return ctx.json(
-					await autumnClient.customers.get({
+					await requireAutumnClient().customers.get({
 						customerId: caller.organizationId,
 						expand: [
 							...(caller.role === "owner" ? OWNER_EXPAND : ADMIN_EXPAND),
@@ -664,7 +668,7 @@ export const autumnBillingRoutes = {
 			async (ctx) => {
 				const caller = await billingCaller(ctx, "aggregateEvents");
 				return ctx.json(
-					await autumnClient.events.aggregate({
+					await requireAutumnClient().events.aggregate({
 						customerId: caller.organizationId,
 						featureId: ctx.body.featureId,
 						...(ctx.body.range ? { range: ctx.body.range } : {}),

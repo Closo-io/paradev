@@ -25,11 +25,7 @@ export function limitAllows(result: {
 }
 
 async function withinDownloadLimit(key: string): Promise<boolean> {
-	if (!downloadRateLimit) {
-		if (env.NODE_ENV !== "production") return true;
-		console.error("[page/public-download] rate limit is not configured");
-		return false;
-	}
+	if (!downloadRateLimit) return true;
 	try {
 		const result = await downloadRateLimit.limit(key);
 		if (result.reason === "timeout") {

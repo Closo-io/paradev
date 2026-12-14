@@ -128,6 +128,8 @@ stub(pageStore, {
 	},
 });
 
+if (!stripeClient) throw new Error("stripeClient missing in test env");
+
 stub(stripeClient.subscriptions, {
 	retrieve: async () => ({ items: { data: [{ id: "si_1" }] } }),
 	update: async (

@@ -2,6 +2,12 @@ import { afterEach, beforeEach, expect, spyOn, test } from "bun:test";
 import { db } from "@superset/db/client";
 import * as recipients from "../../utils/billing";
 import { resend } from "../resend";
+
+function requireResend() {
+	if (!resend) throw new Error("resend missing in test env");
+	return resend;
+}
+
 import type { OrganizationBilling } from "./autumn/billing-state";
 import * as planState from "./autumn/plan-state";
 import { handleAutumnBillingEvent } from "./autumn-billing-events";
@@ -52,7 +58,7 @@ beforeEach(() => {
 		spyOn(planState, "organizationBilling").mockResolvedValue({
 			cloudUsage: null,
 		} as OrganizationBilling),
-		spyOn(resend.batch, "send").mockImplementation((async (
+		spyOn(requireResend().batch, "send").mockImplementation((async (
 			emails: Array<{ to: string }>,
 		) => {
 			emailedTo.push(...emails.map((email) => email.to));

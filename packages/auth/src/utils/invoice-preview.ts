@@ -32,6 +32,7 @@ export async function previewNextInvoice(
 	subscriptionItemId: string,
 	expectedSign: "charge" | "credit",
 ): Promise<NextInvoicePreview | null> {
+	if (!stripeClient) return null;
 	try {
 		const preview = await stripeClient.invoices.createPreview({
 			customer: customerId,

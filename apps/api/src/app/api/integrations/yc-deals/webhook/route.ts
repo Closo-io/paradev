@@ -12,8 +12,6 @@ import { addRewardPromoCode } from "./addRewardPromoCode";
 
 const SOURCE = "yc-bookface";
 
-const resend = new Resend(env.RESEND_API_KEY);
-
 const companySchema = z.looseObject({
 	name: z.string().nullish(),
 	batch: z.string().nullish(),
@@ -63,6 +61,10 @@ async function sendCode(email: string, payload: Payload): Promise<Outcome> {
 		global_max_redemption: 1,
 	});
 
+	if (!env.RESEND_API_KEY) {
+		throw new Error("RESEND_API_KEY is not configured");
+	}
+	const resend = new Resend(env.RESEND_API_KEY);
 	const { error } = await resend.emails.send({
 		from: NOREPLY_FROM,
 		replyTo: "kiet@superset.sh",
@@ -103,7 +105,7 @@ async function resolveOutcome(payload: Payload): Promise<Outcome> {
 }
 
 export async function POST(request: Request) {
-	if (!env.YC_DEALS_WEBHOOK_SECRET) {
+	if (!env.YC_DEALS_WEBHOOK_SECRET || !env.RESEND_API_KEY) {
 		return Response.json({ error: "Not configured" }, { status: 503 });
 	}
 

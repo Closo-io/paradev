@@ -48,18 +48,7 @@ const transcribeRateLimit =
 		: null;
 
 async function assertTranscribeRateLimit(userId: string) {
-	if (!transcribeRateLimit) {
-		if (env.NODE_ENV === "production") {
-			throw new TRPCError({
-				code: "INTERNAL_SERVER_ERROR",
-				message: "Dictation rate limiting is not configured.",
-			});
-		}
-		console.warn(
-			"[voice/transcribe] rate limit skipped because KV is not configured",
-		);
-		return;
-	}
+	if (!transcribeRateLimit) return;
 	// A limiter outage lets the call through: losing a dictation costs the
 	// user more than one unmetered clip costs the key.
 	const success = await transcribeRateLimit.limit(userId).then(

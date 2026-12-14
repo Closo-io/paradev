@@ -1,6 +1,10 @@
 import { randomUUID } from "node:crypto";
 import * as Sentry from "@sentry/core";
-import { autumnClient, billingUsesAutumn } from "@superset/auth/autumn";
+import {
+	autumnClient,
+	billingUsesAutumn,
+	requireAutumnClient,
+} from "@superset/auth/autumn";
 import {
 	ensureAutumnCustomer,
 	organizationBilling,
@@ -134,8 +138,9 @@ async function reserveLock(
 	memoryMb: number,
 	user: UsageUser | null,
 ) {
+	const autumn = requireAutumnClient();
 	const lock = (requiredBalance: number) =>
-		autumnClient.check({
+		autumn.check({
 			customerId: boot.organizationId,
 			featureId: BOX_GB_MINUTES_FEATURE_ID,
 			requiredBalance,
@@ -214,10 +219,10 @@ export async function assertMayBoot(
 	organizationId: string,
 	vcpus: number,
 ): Promise<void> {
-	if (!billingUsesAutumn) return;
+	if (!billingUsesAutumn || !autumnClient) return;
 	const box = boxFor(vcpus);
 	const result = await checkOrFailOpen(organizationId, () =>
-		autumnClient.check({
+		requireAutumnClient().check({
 			customerId: organizationId,
 			featureId: BOX_GB_MINUTES_FEATURE_ID,
 			requiredBalance: reservation(box.memoryMb),
@@ -240,7 +245,7 @@ export async function authorizeBoot(
 	},
 	{ billingEnabled = billingUsesAutumn }: { billingEnabled?: boolean } = {},
 ): Promise<{ bootId: string | null }> {
-	if (!billingEnabled) return { bootId: null };
+	if (!billingEnabled || !autumnClient) return { bootId: null };
 	const bootId = `boot_${randomUUID()}`;
 	const user = await usageUser(args.createdByUserId);
 	const result = await checkOrFailOpen(args.organizationId, () =>
@@ -360,7 +365,7 @@ async function releaseLock(
 		"id" | "lockSeq" | "lockOpen" | "organizationId" | "cloudWorkspaceId"
 	>,
 ): Promise<boolean> {
-	if (!boot.lockOpen) return true;
+	if (!boot.lockOpen || !autumnClient) return true;
 	try {
 		await autumnClient.balances.finalize({
 			lockId: lockIdFor(boot.id, boot.lockSeq),
@@ -543,10 +548,11 @@ async function recordUsage(
 	const { amount } = window;
 	const properties = usageProperties(boot, window.user);
 	const lockId = lockIdFor(boot.id, boot.lockSeq);
+	const autumn = requireAutumnClient();
 	let releaseAfterTrack = false;
 	if (boot.lockOpen) {
 		try {
-			await autumnClient.balances.finalize(
+			await autumn.balances.finalize(
 				// Finalization inherits the original reservation's attribution, including on expiry.
 				{ lockId, action: "confirm", overrideValue: amount },
 				{ headers: { "Idempotency-Key": `${lockId}:confirm` } },
@@ -569,7 +575,7 @@ async function recordUsage(
 	}
 	if (amount <= 0) return null;
 	try {
-		await autumnClient.track(
+		await autumn.track(
 			{
 				customerId: boot.organizationId,
 				featureId: BOX_GB_MINUTES_FEATURE_ID,
@@ -617,7 +623,7 @@ function clearLease(bootId: string) {
 
 async function recordActiveCpu(boot: Boot, window: UsageWindow) {
 	try {
-		await autumnClient.track(
+		await requireAutumnClient().track(
 			{
 				customerId: boot.organizationId,
 				featureId: ACTIVE_CPU_MINUTES_FEATURE_ID,

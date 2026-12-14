@@ -14,7 +14,7 @@ import {
 
 export const UPGRADE_NUDGE_EVENT = "billing.upgrade_nudge_due";
 
-const resend = new Resend(env.RESEND_API_KEY);
+const resend = env.RESEND_API_KEY ? new Resend(env.RESEND_API_KEY) : null;
 const redis =
 	env.KV_REST_API_URL && env.KV_REST_API_TOKEN
 		? new Redis({ url: env.KV_REST_API_URL, token: env.KV_REST_API_TOKEN })
@@ -52,6 +52,7 @@ export const upgradeNudgeDeps: UpgradeNudgeDeps = {
 	},
 
 	async isUnsubscribed(email) {
+		if (!resend) return false;
 		const contact = await resend.contacts.get({ email });
 		if (contact.error?.name === "not_found") return false;
 		if (contact.error) throw new Error(contact.error.message);
@@ -74,6 +75,12 @@ export const upgradeNudgeDeps: UpgradeNudgeDeps = {
 		if (env.NODE_ENV !== "production") {
 			console.info(
 				`[billing/upgrade-nudge] not emitting ${UPGRADE_NUDGE_EVENT} outside production`,
+			);
+			return;
+		}
+		if (!resend) {
+			console.warn(
+				"[billing/upgrade-nudge] RESEND_API_KEY is not configured; skipping upgrade nudge",
 			);
 			return;
 		}

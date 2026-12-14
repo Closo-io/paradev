@@ -24,7 +24,9 @@ import { organizationBilling } from "./autumn/plan-state";
 import { seatItem } from "./autumn/subscription-row";
 import { NOTIFY_SLACK_URL } from "./subscription-events";
 
-const qstash = new Client({ token: env.QSTASH_TOKEN });
+const qstash = env.QSTASH_TOKEN
+	? new Client({ token: env.QSTASH_TOKEN })
+	: null;
 
 /**
  * Stripe is the authority here, not our `subscriptions` row: the row is keyed
@@ -33,6 +35,7 @@ const qstash = new Client({ token: env.QSTASH_TOKEN });
  * sends the mail — a duplicate notice beats swallowing a real one.
  */
 async function isStripeSubscriptionCancelled(stripeSubscriptionId: string) {
+	if (!stripeClient) return false;
 	try {
 		const stripeSubscription =
 			await stripeClient.subscriptions.retrieve(stripeSubscriptionId);
@@ -126,34 +129,37 @@ export async function handleStripeBillingEvent(
 			// The row's plan is the tier, so Team and Ultra orgs read as "pro".
 			const emailPlan = await autumnEmailPlan(org.id);
 
-			await resend.batch.send(
-				recipients.map((recipient) => ({
-					from: NOREPLY_FROM,
-					to: recipient.email,
-					subject: isFinalAttempt
-						? `Final notice: payment failed for ${org.name}`
-						: `Payment failed for ${org.name}`,
-					react: PaymentFailedEmail({
-						recipientName: recipient.name,
-						organizationName: org.name,
-						planName:
-							emailPlan?.name ?? displayPlanName(subscription?.plan ?? "pro"),
-						includesCloud: emailPlan?.cloudHoursPerSeat != null,
-						amount,
-						nextRetryDate,
-						// Anyone holding the link can settle a hosted invoice,
-						// so every billing recipient gets it. The old
-						// owners-only gate existed because this used to be a
-						// billing portal session, which needs ownership.
-						payInvoiceUrl: invoice.hosted_invoice_url ?? undefined,
-					}),
-				})),
-			);
+			if (resend)
+				if (resend)
+					await resend.batch.send(
+						recipients.map((recipient) => ({
+							from: NOREPLY_FROM,
+							to: recipient.email,
+							subject: isFinalAttempt
+								? `Final notice: payment failed for ${org.name}`
+								: `Payment failed for ${org.name}`,
+							react: PaymentFailedEmail({
+								recipientName: recipient.name,
+								organizationName: org.name,
+								planName:
+									emailPlan?.name ??
+									displayPlanName(subscription?.plan ?? "pro"),
+								includesCloud: emailPlan?.cloudHoursPerSeat != null,
+								amount,
+								nextRetryDate,
+								// Anyone holding the link can settle a hosted invoice,
+								// so every billing recipient gets it. The old
+								// owners-only gate existed because this used to be a
+								// billing portal session, which needs ownership.
+								payInvoiceUrl: invoice.hosted_invoice_url ?? undefined,
+							}),
+						})),
+					);
 		}
 
 		if (stripeSubId) {
 			try {
-				await qstash.publishJSON({
+				await qstash?.publishJSON({
 					url: NOTIFY_SLACK_URL,
 					body: {
 						eventType: "payment_failed",
@@ -234,22 +240,23 @@ export async function handleStripeBillingEvent(
 			0,
 		);
 
-		await resend.batch.send(
-			recipients.map((recipient) => ({
-				from: NOREPLY_FROM,
-				to: recipient.email,
-				subject: `${org.name}'s ${subscription.plan} plan renews soon`,
-				react: RenewalUpcomingEmail({
-					recipientName: recipient.name,
-					organizationName: org.name,
-					planName: subscription.plan,
-					amount: formatPrice(invoice.amount_due, invoice.currency),
-					renewsAt: new Date(renewsAtSeconds * 1000),
-					seatCount: Math.max(1, seatCount),
-					isOwner: recipient.role === "owner",
-				}),
-			})),
-		);
+		if (resend)
+			await resend.batch.send(
+				recipients.map((recipient) => ({
+					from: NOREPLY_FROM,
+					to: recipient.email,
+					subject: `${org.name}'s ${subscription.plan} plan renews soon`,
+					react: RenewalUpcomingEmail({
+						recipientName: recipient.name,
+						organizationName: org.name,
+						planName: subscription.plan,
+						amount: formatPrice(invoice.amount_due, invoice.currency),
+						renewsAt: new Date(renewsAtSeconds * 1000),
+						seatCount: Math.max(1, seatCount),
+						isOwner: recipient.role === "owner",
+					}),
+				})),
+			);
 	}
 
 	if (event.type === "invoice.paid") {
@@ -262,7 +269,7 @@ export async function handleStripeBillingEvent(
 
 		if (stripeSubId) {
 			try {
-				await qstash.publishJSON({
+				await qstash?.publishJSON({
 					url: NOTIFY_SLACK_URL,
 					body: {
 						eventType: "payment_succeeded",
@@ -363,7 +370,7 @@ export async function handleStripeBillingEvent(
 				: "monthly";
 
 		try {
-			await qstash.publishJSON({
+			await qstash?.publishJSON({
 				url: NOTIFY_SLACK_URL,
 				body: {
 					eventType: "plan_changed",

@@ -94,7 +94,9 @@ import {
 } from "./utils";
 import { previewNextInvoice } from "./utils/invoice-preview";
 
-const qstash = new Client({ token: env.QSTASH_TOKEN });
+const qstash = env.QSTASH_TOKEN
+	? new Client({ token: env.QSTASH_TOKEN })
+	: null;
 
 const userOptions = {
 	additionalFields: {
@@ -421,32 +423,34 @@ export const auth = betterAuth({
 
 					// The `welcome` automation sends this, because only automation
 					// sends get Resend's unsubscribe link and List-Unsubscribe headers.
-					try {
-						const { error } = await resend.events.send({
-							event: "user.welcome",
-							email: user.email,
-						});
-						// Resend reports API failures in `error` rather than throwing.
-						if (error) throw new Error(error.message);
-					} catch (error) {
-						console.error(
-							`[lifecycle] Failed to send welcome email to ${user.id}:`,
-							error,
-						);
-					}
+					if (resend) {
+						try {
+							const { error } = await resend.events.send({
+								event: "user.welcome",
+								email: user.email,
+							});
+							// Resend reports API failures in `error` rather than throwing.
+							if (error) throw new Error(error.message);
+						} catch (error) {
+							console.error(
+								`[lifecycle] Failed to send welcome email to ${user.id}:`,
+								error,
+							);
+						}
 
-					try {
-						const { error } = await resend.events.send({
-							event: "user.signed_up",
-							email: user.email,
-							payload: { userId: user.id, name: user.name },
-						});
-						if (error) throw new Error(error.message);
-					} catch (error) {
-						console.error(
-							`[lifecycle] Failed to emit signup event for ${user.id}:`,
-							error,
-						);
+						try {
+							const { error } = await resend.events.send({
+								event: "user.signed_up",
+								email: user.email,
+								payload: { userId: user.id, name: user.name },
+							});
+							if (error) throw new Error(error.message);
+						} catch (error) {
+							console.error(
+								`[lifecycle] Failed to emit signup event for ${user.id}:`,
+								error,
+							);
+						}
 					}
 				},
 			},
@@ -633,6 +637,12 @@ export const auth = betterAuth({
 					where: eq(authSchema.users.email, data.email),
 				});
 
+				if (!resend) {
+					console.warn(
+						`[auth] RESEND_API_KEY is not configured; skipping invitation email to ${data.email}`,
+					);
+					return;
+				}
 				await resend.emails.send({
 					from: NOREPLY_FROM,
 					to: data.email,
@@ -705,7 +715,7 @@ export const auth = betterAuth({
 				},
 
 				afterCreateOrganization: async ({ organization, user }) => {
-					if (process.env.NODE_ENV !== "development") {
+					if (process.env.NODE_ENV !== "development" && stripeClient) {
 						const customer = await stripeClient.customers.create({
 							name: organization.name,
 							email: user.email,
@@ -831,7 +841,7 @@ export const auth = betterAuth({
 
 				beforeDeleteOrganization: async ({ organization }) => {
 					await deleteOrganizationCloudOrRefuse(organization.id);
-					if (!organization.stripeCustomerId) return;
+					if (!organization.stripeCustomerId || !stripeClient) return;
 
 					const subs = await stripeClient.subscriptions.list({
 						customer: organization.stripeCustomerId,
@@ -917,7 +927,7 @@ export const auth = betterAuth({
 						orderBy: desc(authSchema.invitations.createdAt),
 					});
 
-					if (acceptedInvitation) {
+					if (acceptedInvitation && resend) {
 						await resend.emails.send({
 							from: NOREPLY_FROM,
 							to: user.email,
@@ -932,7 +942,7 @@ export const auth = betterAuth({
 						});
 					}
 
-					if (!subscription?.stripeSubscriptionId) return;
+					if (!subscription?.stripeSubscriptionId || !stripeClient) return;
 					if (subscription.plan === "enterprise") return;
 					const quantity = Math.max(
 						1,
@@ -990,28 +1000,29 @@ export const auth = betterAuth({
 							)
 						: null;
 
-					await resend.batch.send(
-						recipients.map((recipient) => ({
-							from: NOREPLY_FROM,
-							to: recipient.email,
-							subject: `Billing update: New member added to ${organization.name}`,
-							react: MemberAddedBillingEmail({
-								recipientName: recipient.name,
-								prorationAmount: preview?.prorationAmount ?? null,
-								nextInvoiceTotal: preview?.nextInvoiceTotal ?? null,
-								organizationName: organization.name,
-								newMemberName: user.name ?? "New member",
-								newMemberEmail: user.email,
-								addedByName: "A team admin",
-								newSeatCount: quantity,
-								newMonthlyTotal,
-								billingInterval,
-							}),
-						})),
-					);
+					if (resend)
+						await resend.batch.send(
+							recipients.map((recipient) => ({
+								from: NOREPLY_FROM,
+								to: recipient.email,
+								subject: `Billing update: New member added to ${organization.name}`,
+								react: MemberAddedBillingEmail({
+									recipientName: recipient.name,
+									prorationAmount: preview?.prorationAmount ?? null,
+									nextInvoiceTotal: preview?.nextInvoiceTotal ?? null,
+									organizationName: organization.name,
+									newMemberName: user.name ?? "New member",
+									newMemberEmail: user.email,
+									addedByName: "A team admin",
+									newSeatCount: quantity,
+									newMonthlyTotal,
+									billingInterval,
+								}),
+							})),
+						);
 
 					try {
-						await qstash.publishJSON({
+						await qstash?.publishJSON({
 							url: NOTIFY_SLACK_URL,
 							body: {
 								eventType: "seat_added",
@@ -1043,16 +1054,17 @@ export const auth = betterAuth({
 						);
 					}
 
-					await resend.emails.send({
-						from: NOREPLY_FROM,
-						to: user.email,
-						subject: `You've been removed from ${organization.name}`,
-						react: MemberRemovedEmail({
-							memberName: user.name,
-							organizationName: organization.name,
-							removedByName: "A team admin",
-						}),
-					});
+					if (resend)
+						await resend.emails.send({
+							from: NOREPLY_FROM,
+							to: user.email,
+							subject: `You've been removed from ${organization.name}`,
+							react: MemberRemovedEmail({
+								memberName: user.name,
+								organizationName: organization.name,
+								removedByName: "A team admin",
+							}),
+						});
 
 					const subscription = await db.query.subscriptions.findFirst({
 						where: and(
@@ -1061,7 +1073,7 @@ export const auth = betterAuth({
 						),
 					});
 
-					if (!subscription?.stripeSubscriptionId) return;
+					if (!subscription?.stripeSubscriptionId || !stripeClient) return;
 					if (subscription.plan === "enterprise") return;
 					const quantity = Math.max(
 						1,
@@ -1117,28 +1129,29 @@ export const auth = betterAuth({
 							)
 						: null;
 
-					await resend.batch.send(
-						recipients.map((recipient) => ({
-							from: NOREPLY_FROM,
-							to: recipient.email,
-							subject: `Billing update: Member removed from ${organization.name}`,
-							react: MemberRemovedBillingEmail({
-								recipientName: recipient.name,
-								prorationAmount: preview?.prorationAmount ?? null,
-								nextInvoiceTotal: preview?.nextInvoiceTotal ?? null,
-								organizationName: organization.name,
-								removedMemberName: user.name ?? "Former member",
-								removedMemberEmail: user.email,
-								removedByName: "A team admin",
-								newSeatCount: quantity,
-								newMonthlyTotal,
-								billingInterval,
-							}),
-						})),
-					);
+					if (resend)
+						await resend.batch.send(
+							recipients.map((recipient) => ({
+								from: NOREPLY_FROM,
+								to: recipient.email,
+								subject: `Billing update: Member removed from ${organization.name}`,
+								react: MemberRemovedBillingEmail({
+									recipientName: recipient.name,
+									prorationAmount: preview?.prorationAmount ?? null,
+									nextInvoiceTotal: preview?.nextInvoiceTotal ?? null,
+									organizationName: organization.name,
+									removedMemberName: user.name ?? "Former member",
+									removedMemberEmail: user.email,
+									removedByName: "A team admin",
+									newSeatCount: quantity,
+									newMonthlyTotal,
+									billingInterval,
+								}),
+							})),
+						);
 
 					try {
-						await qstash.publishJSON({
+						await qstash?.publishJSON({
 							url: NOTIFY_SLACK_URL,
 							body: {
 								eventType: "seat_removed",
@@ -1257,134 +1270,138 @@ export const auth = betterAuth({
 			},
 			{ user: userOptions },
 		),
-		withAutumnBilling(
-			stripe({
-				stripeClient,
-				stripeWebhookSecret: env.STRIPE_WEBHOOK_SECRET,
-				createCustomerOnSignUp: false,
+		...(stripeClient
+			? [
+					withAutumnBilling(
+						stripe({
+							stripeClient,
+							stripeWebhookSecret: env.STRIPE_WEBHOOK_SECRET,
+							createCustomerOnSignUp: false,
 
-				onEvent: handleStripeBillingEvent,
-				subscription: {
-					enabled: true,
-					plans: [
-						{
-							name: "pro",
-							priceId: env.STRIPE_PRO_MONTHLY_PRICE_ID,
-							annualDiscountPriceId: env.STRIPE_PRO_YEARLY_PRICE_ID,
-						},
-						{
-							name: "enterprise",
-							priceId: env.STRIPE_ENTERPRISE_YEARLY_PRICE_ID,
-						},
-					],
+							onEvent: handleStripeBillingEvent,
+							subscription: {
+								enabled: true,
+								plans: [
+									{
+										name: "pro",
+										priceId: env.STRIPE_PRO_MONTHLY_PRICE_ID,
+										annualDiscountPriceId: env.STRIPE_PRO_YEARLY_PRICE_ID,
+									},
+									{
+										name: "enterprise",
+										priceId: env.STRIPE_ENTERPRISE_YEARLY_PRICE_ID,
+									},
+								],
 
-					authorizeReference: async ({ user, referenceId, action }) => {
-						const member = await db.query.members.findFirst({
-							where: and(
-								eq(members.userId, user.id),
-								eq(members.organizationId, referenceId),
-							),
-						});
+								authorizeReference: async ({ user, referenceId, action }) => {
+									const member = await db.query.members.findFirst({
+										where: and(
+											eq(members.userId, user.id),
+											eq(members.organizationId, referenceId),
+										),
+									});
 
-						if (!member) return false;
+									if (!member) return false;
 
-						if (
-							action === "upgrade-subscription" ||
-							action === "cancel-subscription" ||
-							action === "restore-subscription"
-						) {
-							const enterprise = billingUsesAutumn
-								? (await organizationPlanFromAutumn(referenceId)) ===
-									"enterprise"
-								: (
-										await db.query.subscriptions.findFirst({
-											where: and(
-												eq(subscriptions.referenceId, referenceId),
-												eq(subscriptions.status, "active"),
-											),
-										})
-									)?.plan === "enterprise";
-							if (enterprise) return false;
-						}
+									if (
+										action === "upgrade-subscription" ||
+										action === "cancel-subscription" ||
+										action === "restore-subscription"
+									) {
+										const enterprise = billingUsesAutumn
+											? (await organizationPlanFromAutumn(referenceId)) ===
+												"enterprise"
+											: (
+													await db.query.subscriptions.findFirst({
+														where: and(
+															eq(subscriptions.referenceId, referenceId),
+															eq(subscriptions.status, "active"),
+														),
+													})
+												)?.plan === "enterprise";
+										if (enterprise) return false;
+									}
 
-						switch (action) {
-							case "upgrade-subscription":
-							case "cancel-subscription":
-							case "restore-subscription":
-								return member.role === "owner";
-							case "list-subscription":
-								return member.role === "owner" || member.role === "admin";
-							default:
-								return false;
-						}
-					},
+									switch (action) {
+										case "upgrade-subscription":
+										case "cancel-subscription":
+										case "restore-subscription":
+											return member.role === "owner";
+										case "list-subscription":
+											return member.role === "owner" || member.role === "admin";
+										default:
+											return false;
+									}
+								},
 
-					getCheckoutSessionParams: async (
-						{ user, plan, subscription },
-						_request,
-						ctx,
-					) => {
-						if (plan.name === "enterprise") {
-							throw new Error(
-								`Enterprise subscriptions are managed by admins. Contact ${COMPANY.SUPPORT_EMAIL}.`,
-							);
-						}
+								getCheckoutSessionParams: async (
+									{ user, plan, subscription },
+									_request,
+									ctx,
+								) => {
+									if (plan.name === "enterprise") {
+										throw new Error(
+											`Enterprise subscriptions are managed by admins. Contact ${COMPANY.SUPPORT_EMAIL}.`,
+										);
+									}
 
-						const org = await db.query.organizations.findFirst({
-							where: eq(
-								authSchema.organizations.id,
-								subscription?.referenceId ?? "",
-							),
-						});
+									const org = await db.query.organizations.findFirst({
+										where: eq(
+											authSchema.organizations.id,
+											subscription?.referenceId ?? "",
+										),
+									});
 
-						const annual = Boolean(
-							(ctx?.body as { annual?: boolean } | undefined)?.annual,
-						);
+									const annual = Boolean(
+										(ctx?.body as { annual?: boolean } | undefined)?.annual,
+									);
 
-						return {
-							params: {
-								customer: org?.stripeCustomerId ?? undefined,
-								allow_promotion_codes: !annual,
-								billing_address_collection: "required",
-								tax_id_collection: { enabled: true },
-								...(org?.stripeCustomerId && {
-									customer_update: { name: "auto", address: "auto" },
-								}),
-								metadata: {
-									organizationId: org?.id ?? "",
-									initiatedByUserId: user.id,
+									return {
+										params: {
+											customer: org?.stripeCustomerId ?? undefined,
+											allow_promotion_codes: !annual,
+											billing_address_collection: "required",
+											tax_id_collection: { enabled: true },
+											...(org?.stripeCustomerId && {
+												customer_update: { name: "auto", address: "auto" },
+											}),
+											metadata: {
+												organizationId: org?.id ?? "",
+												initiatedByUserId: user.id,
+											},
+										},
+									};
+								},
+
+								onSubscriptionComplete: async ({
+									subscription,
+									stripeSubscription,
+									plan,
+								}) => {
+									await notifySubscriptionStarted({
+										subscription,
+										stripeSubscription,
+										planName: plan.name,
+									});
+								},
+
+								onSubscriptionCancel: async ({
+									subscription,
+									stripeSubscription,
+									cancellationDetails,
+								}) => {
+									await notifySubscriptionCanceled({
+										subscription,
+										stripeSubscription,
+										cancellationDetails,
+									});
 								},
 							},
-						};
-					},
-
-					onSubscriptionComplete: async ({
-						subscription,
-						stripeSubscription,
-						plan,
-					}) => {
-						await notifySubscriptionStarted({
-							subscription,
-							stripeSubscription,
-							planName: plan.name,
-						});
-					},
-
-					onSubscriptionCancel: async ({
-						subscription,
-						stripeSubscription,
-						cancellationDetails,
-					}) => {
-						await notifySubscriptionCanceled({
-							subscription,
-							stripeSubscription,
-							cancellationDetails,
-						});
-					},
-				},
-			}),
-			{ enabled: billingUsesAutumn, deps: autumnBillingDeps },
-		),
+						}),
+						{ enabled: billingUsesAutumn, deps: autumnBillingDeps },
+					),
+				]
+			: []),
 		acceptInvitationEndpoint,
 		autumnBillingRoutes,
 	],

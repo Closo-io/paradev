@@ -8,7 +8,7 @@ import {
 import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import type Stripe from "stripe";
 import { env } from "../../../env";
-import { stripeClient } from "../../../stripe";
+import { requireStripeClient } from "../../../stripe";
 import { planFromStripePrice } from "../legacy/plan-ids";
 import {
 	notifyPlanUpgraded,
@@ -151,6 +151,7 @@ async function recordFamily(
 	organizationId: string,
 	family: string,
 ): Promise<{ ok: true; previous: string | null } | { ok: false }> {
+	if (!billingRedis) return { ok: true, previous: null };
 	try {
 		const previous = await billingRedis.getset<string>(
 			notifiedFamilyKey(organizationId),
@@ -186,7 +187,7 @@ export async function syncOrganizationSubscription(
 			);
 			const [autumnPlan, listed] = await Promise.all([
 				autumnPlanFor(organizationId),
-				stripeClient.subscriptions.list({
+				requireStripeClient().subscriptions.list({
 					customer: stripeCustomerId,
 					status: "all",
 					limit: RECENT_STRIPE_SUBSCRIPTIONS,
@@ -272,7 +273,7 @@ export async function syncOrganizationSubscription(
 	});
 	if (!sent) {
 		await billingRedis
-			.eval(
+			?.eval(
 				RESTORE_FAMILY_SCRIPT,
 				[notifiedFamilyKey(organizationId)],
 				[plan.family, recorded.previous ?? ""],
@@ -306,7 +307,7 @@ export async function completeCheckout(
 ): Promise<void> {
 	if (!checkoutSessionId.startsWith("cs_")) return;
 	const session =
-		await stripeClient.checkout.sessions.retrieve(checkoutSessionId);
+		await requireStripeClient().checkout.sessions.retrieve(checkoutSessionId);
 	const customerId =
 		typeof session.customer === "string"
 			? session.customer

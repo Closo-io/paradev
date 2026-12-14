@@ -3,11 +3,20 @@ import { env } from "./env";
 
 export const AUTUMN_API_VERSION = "2.4.0";
 
-export const autumnClient = new Autumn({
-	secretKey: env.AUTUMN_SECRET_KEY,
-	xApiVersion: AUTUMN_API_VERSION,
-	failOpen: false,
-});
+export const autumnClient: Autumn | null = env.AUTUMN_SECRET_KEY
+	? new Autumn({
+			secretKey: env.AUTUMN_SECRET_KEY,
+			xApiVersion: AUTUMN_API_VERSION,
+			failOpen: false,
+		})
+	: null;
+
+export function requireAutumnClient(): Autumn {
+	if (!autumnClient) {
+		throw new Error("Autumn billing is not configured on this server.");
+	}
+	return autumnClient;
+}
 
 export const billingUsesAutumn = env.BILLING_PROVIDER === "autumn";
 
@@ -18,6 +27,9 @@ export async function autumnRest<T>(
 	timeoutMs = 5_000,
 	apiVersion = AUTUMN_API_VERSION,
 ): Promise<T> {
+	if (!env.AUTUMN_SECRET_KEY) {
+		throw new Error("Autumn billing is not configured on this server.");
+	}
 	const response = await fetch(`https://api.useautumn.com/v1/${path}`, {
 		method: "POST",
 		headers: {
