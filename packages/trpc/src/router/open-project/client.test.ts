@@ -105,6 +105,34 @@ describe("OpenProject client", () => {
 		expect(task.url).toBe("https://op.closo.io/work_packages/42");
 	});
 
+	test("distinguishes JSON 401/403 token rejections from an HTML 403 edge gateway page", async () => {
+		const clientFor = (response: Response) =>
+			createOpenProjectClient({
+				baseUrl: "https://op.closo.io",
+				token: "tok",
+				authType: "api_key",
+				fetchImpl: async () => response,
+			});
+
+		await expect(
+			clientFor(jsonResponse({}, 401)).listProjects(),
+		).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+		await expect(
+			clientFor(jsonResponse({}, 403)).listProjects(),
+		).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+		await expect(
+			clientFor(
+				new Response("<html>Authelia sign-in</html>", {
+					status: 403,
+					headers: { "Content-Type": "text/html; charset=utf-8" },
+				}),
+			).listProjects(),
+		).rejects.toMatchObject({
+			code: "BAD_GATEWAY",
+			message: expect.stringContaining("OPENPROJECT_INTERNAL_BASE_URL"),
+		});
+	});
+
 	test("maps 401, 404, and network failures to clear TRPC errors", async () => {
 		const unauthorized = createOpenProjectClient({
 			baseUrl: "https://op.closo.io",
