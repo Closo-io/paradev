@@ -640,7 +640,7 @@ export function createOpenProjectClient({
 			const offset = (page - 1) * pageSize;
 			const params = new URLSearchParams({
 				pageSize: String(pageSize),
-				offset: String(offset),
+				offset: String(page),
 				filters: buildWorkPackageFilters(input),
 			});
 			const data = await request<HalCollection<HalWorkPackage>>(
@@ -652,7 +652,7 @@ export function createOpenProjectClient({
 			return {
 				items: elements.map((wp) => mapWorkPackage(wp, normalizedBase)),
 				total,
-				hasMore: offset + count < total,
+				hasMore: elements.length > 0 && offset + count < total,
 			};
 		},
 
@@ -680,7 +680,7 @@ export function createOpenProjectClient({
 			const page = Math.max(options.page ?? 1, 1);
 			const offset = (page - 1) * pageSize;
 			const data = await request<HalCollection<HalActivity>>(
-				`/work_packages/${id}/activities?pageSize=${pageSize}&offset=${offset}`,
+				`/work_packages/${id}/activities?pageSize=${pageSize}&offset=${page}`,
 			);
 			const elements = data._embedded?.elements ?? [];
 			const count = data.count ?? elements.length;
@@ -704,7 +704,7 @@ export function createOpenProjectClient({
 					};
 				}),
 				total,
-				hasMore: offset + count < total,
+				hasMore: elements.length > 0 && offset + count < total,
 			};
 		},
 

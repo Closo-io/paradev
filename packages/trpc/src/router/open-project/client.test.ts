@@ -13,6 +13,31 @@ function jsonResponse(body: unknown, status = 200): Response {
 }
 
 describe("OpenProject client", () => {
+	test("uses one-based HAL page numbers for tasks and activities and stops on an empty page", async () => {
+		const offsets: string[] = [];
+		const client = createOpenProjectClient({
+			baseUrl: "https://example.com",
+			token: "fixture",
+			authType: "api_key",
+			fetchImpl: async (url) => {
+				offsets.push(new URL(String(url)).searchParams.get("offset") ?? "");
+				return jsonResponse({
+					total: 197,
+					count: 0,
+					_embedded: { elements: [] },
+				});
+			},
+		});
+		await client.listWorkPackages();
+		expect(
+			(await client.listWorkPackages({ page: 2, pageSize: 50 })).hasMore,
+		).toBe(false);
+		expect(
+			(await client.listWorkPackageActivities(8, { page: 3, pageSize: 20 }))
+				.hasMore,
+		).toBe(false);
+		expect(offsets).toEqual(["1", "2", "3"]);
+	});
 	test("sends Basic auth for api_key and Bearer for oidc", () => {
 		expect(buildOpenProjectAuthorization("api_key", "secret")).toBe(
 			`Basic ${Buffer.from("apikey:secret").toString("base64")}`,

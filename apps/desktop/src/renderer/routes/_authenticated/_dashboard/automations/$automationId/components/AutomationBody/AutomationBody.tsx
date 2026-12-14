@@ -198,7 +198,7 @@ export function AutomationBody({
 						placeholder={t({
 							message: "Automation title",
 						})}
-						className="min-w-0 flex-1 text-2xl font-semibold"
+						className="min-w-0 flex-1 text-lg font-semibold"
 					/>
 					{dirty && !readOnly && (
 						<div className="flex shrink-0 items-center gap-1.5 pt-1">

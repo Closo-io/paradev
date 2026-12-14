@@ -27,6 +27,7 @@ import {
 	useOpenTemplateGalleryModal,
 } from "renderer/stores/add-repository-modal";
 import { useSidebarSectionsCollapseStore } from "renderer/stores/sidebar-sections-collapse";
+import { useCompanyDirectorOverview } from "../../hooks/useCompanyDirector";
 import { DashboardSidebarSectionHeader } from "../DashboardSidebarSectionHeader";
 import { DashboardSidebarProjectsFilterInput } from "./components/DashboardSidebarProjectsFilterInput";
 import { DashboardSidebarProjectsSortMenu } from "./components/DashboardSidebarProjectsSortMenu";
@@ -51,6 +52,7 @@ export function DashboardSidebarWorkspacesHeader({
 	onFilterQueryChange,
 }: DashboardSidebarWorkspacesHeaderProps) {
 	const { t } = useLingui();
+	const { overview } = useCompanyDirectorOverview();
 	const isSectionCollapsed = useSidebarSectionsCollapseStore(
 		(s) => s.collapsed.workspaces,
 	);
@@ -130,6 +132,30 @@ export function DashboardSidebarWorkspacesHeader({
 				message: "Projects",
 			})}
 			section="workspaces"
+			detail={
+				overview && (
+					<span className="flex gap-2 tabular-nums">
+						<span
+							title={t({ message: `${overview.stats.running} running` })}
+							className={
+								overview.stats.running
+									? "text-primary"
+									: "text-muted-foreground"
+							}
+						>
+							{overview.stats.running}
+						</span>
+						{overview.stats.waiting > 0 && (
+							<span
+								title={t({ message: `${overview.stats.waiting} needs input` })}
+								className="text-amber-700 dark:text-amber-400"
+							>
+								{overview.stats.waiting}
+							</span>
+						)}
+					</span>
+				)
+			}
 			labelHidden={isFilterExpanded}
 		>
 			<DashboardSidebarProjectsFilterInput
@@ -157,8 +183,7 @@ export function DashboardSidebarWorkspacesHeader({
 								onKeyDown={(event) => event.stopPropagation()}
 								className="group/addrepo flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
 							>
-								<VscNewFolder className="size-3.5 group-hover/addrepo:hidden" />
-								<VscFolderOpened className="hidden size-3.5 group-hover/addrepo:block" />
+								<VscNewFolder className="size-3.5" />
 							</button>
 						</DropdownMenuTrigger>
 					</TooltipTrigger>

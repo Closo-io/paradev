@@ -201,7 +201,7 @@ export function CreateOpenProjectTaskDialog({
 							}
 						}}
 						placeholder={t({ message: "Task subject" })}
-						className="w-full bg-transparent text-2xl font-semibold tracking-tight outline-none placeholder:text-muted-foreground/60"
+						className="w-full bg-transparent text-lg font-semibold tracking-tight outline-none placeholder:text-muted-foreground/60"
 					/>
 					<MarkdownEditor
 						content={description}

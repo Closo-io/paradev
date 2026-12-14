@@ -182,7 +182,7 @@ describe("WorkspacesOverview components", () => {
 
 		expect(screen.getByText("Closo")).toBeTruthy();
 		expect(screen.getByText("Project lead")).toBeTruthy();
-		expect(screen.getByText("Руководитель — Closo")).toBeTruthy();
+		expect(screen.getByText("Project lead — Closo")).toBeTruthy();
 		expect(screen.getByText("Fix login redirect")).toBeTruthy();
 		expect(screen.getByText("5 minutes ago")).toBeTruthy();
 		expect(screen.getByRole("button", { name: /All sessions/ })).toBeTruthy();

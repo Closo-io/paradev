@@ -193,7 +193,7 @@ export function ProjectDashboardHeader({
 					</div>
 				) : (
 					<div className="group/title flex items-center gap-2">
-						<h1 className="truncate text-2xl font-semibold tracking-tight">
+						<h1 className="truncate text-lg font-semibold tracking-tight">
 							{project.name}
 						</h1>
 						<button

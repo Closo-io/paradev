@@ -304,6 +304,7 @@ msgid "{0, plural, one {# working} other {# working}}"
 msgstr "{0, plural, one {# đang chạy} other {# đang chạy}}"
 
 #. placeholder {0}: group.workspaceCount
+#. placeholder {0}: project.workspaces.length
 #. placeholder {0}: selectedWorkspaces.length
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# workspace} other {# workspace}}"
@@ -381,10 +382,6 @@ msgstr "{0, plural, one {Chuyển # workspace đã chọn vào một nhóm} othe
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Đang di chuyển cuộc trò chuyện…} other {Đang di chuyển các cuộc trò chuyện…}}"
-
-#. placeholder {0}: tasks.length
-msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
-msgstr "{0, plural, other {tác vụ OpenProject}}"
 
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
@@ -573,6 +570,7 @@ msgid "{0} more. Refine your search"
 msgstr "còn {0} nữa. Hãy thu hẹp tìm kiếm"
 
 #. placeholder {0}: badge.needsInput
+#. placeholder {0}: overview.stats.waiting
 msgid "{0} needs input"
 msgstr "{0} cần nhập"
 
@@ -616,6 +614,7 @@ msgid "{0} projects"
 msgstr "{0} dự án"
 
 #. placeholder {0}: badge.running
+#. placeholder {0}: overview.stats.running
 msgid "{0} running"
 msgstr "{0} đang chạy"
 
@@ -680,10 +679,6 @@ msgstr "{0} thắng sau {1} lượt"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} thắng nhờ sát thương sau {1} lượt"
-
-#. placeholder {0}: project.workspaces.length
-msgid "{0} workspaces"
-msgstr "{0} không gian làm việc"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2345,6 +2340,9 @@ msgstr "Thêm mô tả..."
 msgid "Add environment variables"
 msgstr "Thêm biến môi trường"
 
+msgid "Add existing session"
+msgstr "Thêm phiên hiện có"
+
 msgid "Add extension"
 msgstr "Thêm tiện ích"
 
@@ -3306,6 +3304,9 @@ msgstr "Menu ứng dụng"
 msgid "Applications"
 msgstr "Ứng dụng"
 
+msgid "Applied"
+msgstr "Đã áp dụng"
+
 msgid "Applies safe dependency updates every night and lists the rest."
 msgstr "Áp dụng các bản cập nhật dependency an toàn mỗi đêm và liệt kê phần còn lại."
 
@@ -3339,6 +3340,9 @@ msgstr "Áp dụng mục đã chọn"
 
 msgid "Apply to all unavailable sessions"
 msgstr "Áp dụng cho tất cả phiên không khả dụng"
+
+msgid "Applying…"
+msgstr "Đang áp dụng…"
 
 msgid "Approve edits"
 msgstr "Duyệt chỉnh sửa"
@@ -6192,6 +6196,9 @@ msgstr "cookie và dữ liệu trang"
 msgid "Cookies and site data (signs you out of most sites)"
 msgstr "Cookie và dữ liệu trang (sẽ đăng xuất bạn khỏi hầu hết các trang)"
 
+msgid "Coordinator"
+msgstr "Điều phối viên"
+
 msgid "Copied"
 msgstr "Đã sao chép"
 
@@ -7762,6 +7769,9 @@ msgstr "Theme terminal mặc định"
 
 msgid "Default terminal: {terminalName}"
 msgstr "Terminal mặc định: {terminalName}"
+
+msgid "Delegate to coordinator"
+msgstr "Giao cho điều phối viên"
 
 msgid "Delegated"
 msgstr "Ủy quyền"
@@ -9385,6 +9395,9 @@ msgstr "Không thể thêm thành viên"
 msgid "Failed to add OpenProject comment"
 msgstr "Không thể thêm bình luận OpenProject"
 
+msgid "Failed to apply plan"
+msgstr "Không thể áp dụng kế hoạch"
+
 msgid "Failed to archive automation"
 msgstr "Không thể lưu trữ tự động hóa"
 
@@ -9410,6 +9423,10 @@ msgstr "Không thể xóa trạng thái agent: {0}"
 #. placeholder {0}: port.port
 msgid "Failed to close port {0}"
 msgstr "Không thể đóng cổng {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to complete session: {0}"
+msgstr "Không thể hoàn tất phiên: {0}"
 
 msgid "Failed to connect to Google. Please try again."
 msgstr "Không thể kết nối tới Google. Vui lòng thử lại."
@@ -9494,6 +9511,10 @@ msgstr "Không thể tạo luồng"
 msgid "Failed to create workspace"
 msgstr "Không thể tạo workspace"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to delegate to coordinator: {0}"
+msgstr "Không thể giao cho điều phối viên: {0}"
+
 msgid "Failed to delete"
 msgstr "Không thể xóa"
 
@@ -9527,6 +9548,9 @@ msgstr "Không thể xóa nhóm"
 
 msgid "Failed to discard the new item"
 msgstr "Không thể bỏ mục mới"
+
+msgid "Failed to dismiss plan"
+msgstr "Không thể loại bỏ kế hoạch"
 
 msgid "Failed to download attachment"
 msgstr "Không thể tải tệp đính kèm"
@@ -9588,8 +9612,16 @@ msgid "Failed to move session to project: {0}"
 msgstr "Không thể chuyển phiên sang dự án: {0}"
 
 #. placeholder {0}: errorMessage(error)
+msgid "Failed to open beside: {0}"
+msgstr "Không thể mở bên cạnh: {0}"
+
+#. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
 msgstr "Không thể mở cuộc trò chuyện: {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open coordinator: {0}"
+msgstr "Không thể mở điều phối viên: {0}"
 
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
@@ -9798,6 +9830,9 @@ msgstr "Không thể chuyển tổ chức. Vui lòng thử lại."
 
 msgid "Failed to trigger run"
 msgstr "Không thể kích hoạt lần chạy"
+
+msgid "Failed to undo plan"
+msgstr "Không thể hoàn tác kế hoạch"
 
 msgid "Failed to update automation"
 msgstr "Không thể cập nhật tự động hóa"
@@ -13986,6 +14021,9 @@ msgstr "Các phiên agent mới bắt đầu trong chat thay vì terminal. Bạn
 msgid "New artifact"
 msgstr "Tác phẩm mới"
 
+msgid "New assignment"
+msgstr "Nhiệm vụ mới"
+
 msgid "New automation"
 msgstr "Tự động hóa mới"
 
@@ -14209,6 +14247,9 @@ msgstr "Không có tài khoản. Lượt gọi dùng khóa công ty hoặc Parad
 
 msgid "No active host"
 msgstr "Không có host hoạt động"
+
+msgid "No active host is connected."
+msgstr "Chưa kết nối với máy chủ đang hoạt động."
 
 msgid "No active organization"
 msgstr "Không có tổ chức hoạt động"
@@ -14771,9 +14812,6 @@ msgstr "Không tìm thấy repository."
 
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "Không tìm thấy repository nào. Hãy đảm bảo GitHub App của bạn có quyền truy cập repository."
-
-msgid "No repositories in project"
-msgstr "Không có kho lưu trữ trong dự án"
 
 msgid "No repositories yet."
 msgstr "Chưa có repository nào."
@@ -16718,6 +16756,9 @@ msgstr "Cha đã lưu trữ hoặc bị thiếu; chuyển sang dưới {targetTi
 msgid "Parent is archived or missing; promote to root"
 msgstr "Cha đã lưu trữ hoặc bị thiếu; nâng lên gốc"
 
+msgid "Parent session"
+msgstr "Phiên cha"
+
 msgid "Parent task"
 msgstr "Việc cha"
 
@@ -17036,8 +17077,15 @@ msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "Kế hoạch"
 
+#. placeholder {0}: result.applied
+msgid "Plan applied · {0} changes"
+msgstr "Đã áp dụng kế hoạch · {0} thay đổi"
+
 msgid "Plan restored"
 msgstr "Đã khôi phục gói"
+
+msgid "Plan undone"
+msgstr "Đã hoàn tác kế hoạch"
 
 msgid "Plan updated"
 msgstr "Đã cập nhật gói"
@@ -17094,6 +17142,12 @@ msgstr "Vui lòng nhập tên dự án"
 
 msgid "Please enter a repository URL"
 msgstr "Vui lòng nhập URL repository"
+
+#. placeholder {0}: session.title ?? session.sessionId
+#. placeholder {1}: session.sessionId
+#. placeholder {2}: session.scopeId
+msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
+msgstr "Hãy xem xét và điều phối phiên này: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "Vui lòng chọn vị trí dự án"
@@ -20465,6 +20519,9 @@ msgctxt "Paradev tool"
 msgid "Sent to chat session"
 msgstr "Đã gửi đến phiên trò chuyện"
 
+msgid "Sent to coordinator"
+msgstr "Đã gửi cho điều phối viên"
+
 msgctxt "Paradev tool"
 msgid "Sent to terminal"
 msgstr "Đã gửi tới terminal"
@@ -20496,6 +20553,9 @@ msgstr "Phiên {0}"
 
 msgid "Session audit failed"
 msgstr "Kiểm tra phiên thất bại"
+
+msgid "Session completed"
+msgstr "Đã hoàn tất phiên"
 
 msgid "Session cost"
 msgstr "Chi phí phiên"
@@ -24373,11 +24433,18 @@ msgstr "Hoàn tác tất cả ({pendingCount})"
 msgid "Undo changes"
 msgstr "Hoàn tác thay đổi"
 
+#. placeholder {0}: result.conflicts.length
+msgid "Undo finished with {0} conflicts"
+msgstr "Đã hoàn tác với {0} xung đột"
+
 msgid "Undo the file changes in this card?"
 msgstr "Hoàn tác các thay đổi tệp trong thẻ này?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Hoàn tác lần lưu trữ workspace hoặc đóng cuộc trò chuyện gần nhất"
+
+msgid "Undoing…"
+msgstr "Đang hoàn tác…"
 
 msgid "Undone"
 msgstr "Đã hoàn tác"

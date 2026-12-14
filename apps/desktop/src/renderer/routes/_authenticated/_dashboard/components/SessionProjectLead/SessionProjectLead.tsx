@@ -22,6 +22,7 @@ import {
 	type SessionProject,
 	useOpenChatSession,
 } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionProjects";
+import { leadTitle } from "renderer/routes/_authenticated/_dashboard/utils/leadTitle";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 
 interface SessionProjectLeadProps {
@@ -131,7 +132,7 @@ export function SessionProjectLead({
 							<Bot className="size-3.5" />
 						</span>
 						<span className="flex min-w-0 flex-1 flex-col gap-0.5">
-							<span className="flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-wider text-muted-foreground">
+							<span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
 								<Trans>Project lead</Trans>
 								{isActive && (
 									<span
@@ -148,7 +149,9 @@ export function SessionProjectLead({
 										: "text-foreground/80 group-hover/lead:text-foreground",
 								)}
 							>
-								{lead.title ?? project.name}
+								{lead.title
+									? leadTitle(lead.title, t({ message: "Project lead" }))
+									: project.name}
 							</span>
 						</span>
 					</button>
@@ -169,8 +172,8 @@ export function SessionProjectLead({
 	return (
 		<div
 			className={cn(
-				"flex items-center justify-between gap-3 rounded-md border p-3",
-				lead ? "border-primary/25 bg-primary/5" : "border-dashed bg-muted/30",
+				"flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3",
+				lead ? "border-border/60 bg-muted/30" : "border-dashed bg-muted/30",
 			)}
 		>
 			<div className="flex min-w-0 items-center gap-3">
@@ -184,7 +187,11 @@ export function SessionProjectLead({
 				<div className="min-w-0">
 					<div className="text-sm font-medium">
 						{lead ? (
-							(lead.title ?? project.name)
+							lead.title ? (
+								leadTitle(lead.title, t({ message: "Project lead" }))
+							) : (
+								project.name
+							)
 						) : (
 							<Trans>No project lead yet</Trans>
 						)}

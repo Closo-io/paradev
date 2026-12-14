@@ -45,7 +45,7 @@ export function FeatureHeader({
 	return (
 		<div className="flex flex-wrap items-center justify-between gap-3">
 			<div className="flex items-center gap-1.5">
-				<h1 className="font-semibold text-xl tracking-tight">{title}</h1>
+				<h1 className="text-lg font-semibold tracking-tight">{title}</h1>
 				<Tooltip>
 					<TooltipTrigger asChild>
 						<Button

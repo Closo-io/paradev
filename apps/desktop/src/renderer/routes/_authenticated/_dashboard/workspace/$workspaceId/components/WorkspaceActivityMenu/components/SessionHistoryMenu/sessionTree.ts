@@ -106,6 +106,7 @@ function sourceKey(session: SessionTreeRecord): string | null {
 
 export function buildSessionTree<T extends SessionTreeRecord>(
 	sessions: readonly T[],
+	canonicalById = new Map<string, string>(),
 ): SessionTreeNode<T>[] {
 	const groups = new Map<string, T[]>();
 	for (const session of sessions) {
@@ -114,7 +115,7 @@ export function buildSessionTree<T extends SessionTreeRecord>(
 		group.push(session);
 		groups.set(key, group);
 	}
-	const canonicalById = new Map<string, string>();
+
 	const unique: T[] = [];
 	for (const group of groups.values()) {
 		const chosen = pickCanonicalGroup(group);

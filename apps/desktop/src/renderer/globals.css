@@ -254,48 +254,28 @@
 		--fill-hover 360ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-:root.theme-color-transition
-	:is(
-		body,
-		header,
-		nav,
-		aside,
-		main,
-		section,
-		footer,
-		button,
-		a,
-		input,
-		textarea,
-		[data-slot="card"],
-		[data-slot="button"]
-	) {
-	transition:
-		background-color 360ms cubic-bezier(0.4, 0, 0.2, 1),
-		border-color 360ms cubic-bezier(0.4, 0, 0.2, 1),
-		color 360ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
 @media (prefers-reduced-motion: reduce) {
-	:root.theme-color-transition,
-	:root.theme-color-transition
-		:is(
-			body,
-			header,
-			nav,
-			aside,
-			main,
-			section,
-			footer,
-			button,
-			a,
-			input,
-			textarea,
-			[data-slot="card"],
-			[data-slot="button"]
-		) {
+	:root.theme-color-transition {
 		transition: none;
 	}
+}
+
+@font-face {
+	font-family: Geist;
+	src: url("./assets/fonts/geist/Geist-Variable.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+@theme {
+	--text-sm: 13px;
+	--text-sm--line-height: 20px;
+}
+:root[data-shell="next"] body {
+	--font-sans: Geist, system-ui, sans-serif;
+	--font-display: var(--font-sans);
+	--fill-hover: color-mix(in srgb, var(--foreground) 6%, transparent);
+	font-family: var(--font-sans);
+	font-size: 13px;
 }
 
 /* Light theme fallback values - applied before hydration if user has light theme saved */

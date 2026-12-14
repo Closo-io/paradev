@@ -1,0 +1,26 @@
+.sidebar-command {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 30px;
+	padding: 0 10px 0 24px;
+	text-align: left;
+	border-radius: 7px;
+	font-size: 13px;
+	line-height: 20px;
+	color: color-mix(in srgb, var(--foreground) 88%, transparent);
+	transition: background-color 150ms ease-out;
+}
+.sidebar-command:hover {
+	background-color: var(--fill-hover);
+}
+.sidebar-command[aria-current] {
+	background-color: var(--fill-selected);
+	color: var(--foreground);
+	font-weight: 550;
+}
+@media (prefers-reduced-motion: reduce) {
+	.sidebar-command {
+		transition: none;
+	}
+}

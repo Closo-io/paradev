@@ -136,9 +136,18 @@ export function WorkspacesOverview({
 		overview.projects.length === 0 &&
 		overview.standaloneWorkspaces.length === 0;
 	const hostPending = hostServiceStatus !== "running";
+	const failed = [
+		sessionProjectsQuery,
+		unassignedSessionsQuery,
+		...folderSessionQueries,
+	].filter((q) => q.isError);
+	const filtered =
+		!!searchQuery?.trim() ||
+		!!statusFilters?.length ||
+		!!projectFilters?.length;
 
 	return (
-		<div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
+		<div className="mx-auto min-h-0 w-full max-w-[1440px] flex-1 overflow-y-auto px-6 py-5">
 			{hostPending && (
 				<div className="mb-4 flex items-center gap-2 rounded-lg border border-border/70 bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
 					<SpinningIcon
@@ -149,7 +158,29 @@ export function WorkspacesOverview({
 					<Trans>Connecting to host…</Trans>
 				</div>
 			)}
-			{isEmpty ? (
+			{failed.length > 0 && (
+				<div
+					role="alert"
+					className="mb-3 flex items-center gap-3 rounded-lg border px-3 py-2 text-sm"
+				>
+					{failed[0]?.error?.message}
+					<Button
+						size="sm"
+						variant="outline"
+						onClick={() => {
+							for (const query of failed) void query.refetch();
+						}}
+					>
+						<Trans>Try again</Trans>
+					</Button>
+				</div>
+			)}
+			{isEmpty && (failed.length > 0 || hostPending) ? null : isEmpty &&
+				filtered ? (
+				<div className="py-12 text-center text-sm text-muted-foreground">
+					<Trans>No results found.</Trans>
+				</div>
+			) : isEmpty ? (
 				<div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border px-6 py-16 text-center">
 					<span className="flex size-12 items-center justify-center rounded-xl border border-border bg-muted text-muted-foreground">
 						<FolderPlus className="size-5.5" />
@@ -183,7 +214,7 @@ export function WorkspacesOverview({
 			) : (
 				<>
 					{overview.projects.length > 0 && (
-						<div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+						<div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,430px),1fr))] items-start gap-4">
 							{overview.projects.map((project) => (
 								<ProjectOverviewCard key={project.key} project={project} />
 							))}

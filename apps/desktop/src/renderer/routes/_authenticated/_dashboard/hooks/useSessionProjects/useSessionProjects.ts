@@ -15,6 +15,8 @@ export type SessionProject = SessionProjectRow;
 export type ProjectSession = ChatSessionRow & {
 	runCount?: number;
 	live?: boolean;
+	runningSince?: number | null;
+	familySessionIds?: readonly string[];
 	hasUserMessages?: boolean;
 };
 
@@ -33,7 +35,7 @@ export function useSessionProjects() {
 	});
 }
 
-export function useProjectSessions(projectId: string) {
+export function useProjectSessions(projectId: string, followActivity = false) {
 	const { activeHostUrl } = useLocalHostService();
 	return useQuery({
 		queryKey: ["project-sessions", activeHostUrl, projectId],
@@ -46,6 +48,19 @@ export function useProjectSessions(projectId: string) {
 			});
 		},
 		enabled: Boolean(activeHostUrl && projectId),
+		// Events are primary. Only poll a visible running tree to recover a missed stop.
+		refetchInterval: (query) =>
+			followActivity &&
+			query.state.data?.some(
+				(row) =>
+					row.live &&
+					!row.closedByUser &&
+					(row.status === "running" ||
+						row.status === "starting" ||
+						row.status === "awaiting_input"),
+			)
+				? 5000
+				: false,
 	});
 }
 

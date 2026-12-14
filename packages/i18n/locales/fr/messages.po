@@ -304,6 +304,7 @@ msgid "{0, plural, one {# working} other {# working}}"
 msgstr "{0, plural, one {# en cours} other {# en cours}}"
 
 #. placeholder {0}: group.workspaceCount
+#. placeholder {0}: project.workspaces.length
 #. placeholder {0}: selectedWorkspaces.length
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# espace de travail} other {# espaces de travail}}"
@@ -381,10 +382,6 @@ msgstr "{0, plural, one {Déplacer # espace de travail sélectionné vers un gro
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Déplacement de sa discussion…} other {Déplacement de ses discussions…}}"
-
-#. placeholder {0}: tasks.length
-msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
-msgstr "{0, plural, one {tâche OpenProject} other {tâches OpenProject}}"
 
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
@@ -573,6 +570,7 @@ msgid "{0} more. Refine your search"
 msgstr "{0} de plus. Affinez votre recherche"
 
 #. placeholder {0}: badge.needsInput
+#. placeholder {0}: overview.stats.waiting
 msgid "{0} needs input"
 msgstr "{0} en attente de saisie"
 
@@ -616,6 +614,7 @@ msgid "{0} projects"
 msgstr "{0} projets"
 
 #. placeholder {0}: badge.running
+#. placeholder {0}: overview.stats.running
 msgid "{0} running"
 msgstr "{0} en cours"
 
@@ -680,10 +679,6 @@ msgstr "{0} l'emporte en {1} tours"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} l'emporte aux dégâts après {1} tours"
-
-#. placeholder {0}: project.workspaces.length
-msgid "{0} workspaces"
-msgstr "{0} espaces de travail"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2345,6 +2340,9 @@ msgstr "Ajouter une description..."
 msgid "Add environment variables"
 msgstr "Ajouter des variables d'environnement"
 
+msgid "Add existing session"
+msgstr "Ajouter une session existante"
+
 msgid "Add extension"
 msgstr "Ajouter l'extension"
 
@@ -3306,6 +3304,9 @@ msgstr "Menu de l'application"
 msgid "Applications"
 msgstr "Applications"
 
+msgid "Applied"
+msgstr "Appliqué"
+
 msgid "Applies safe dependency updates every night and lists the rest."
 msgstr "Applique chaque nuit les mises à jour de dépendances sûres et liste le reste."
 
@@ -3339,6 +3340,9 @@ msgstr "Appliquer la sélection"
 
 msgid "Apply to all unavailable sessions"
 msgstr "Appliquer à toutes les sessions indisponibles"
+
+msgid "Applying…"
+msgstr "Application…"
 
 msgid "Approve edits"
 msgstr "Approuver les modifications"
@@ -6192,6 +6196,9 @@ msgstr "cookies et données de site"
 msgid "Cookies and site data (signs you out of most sites)"
 msgstr "Cookies et données de site (vous déconnecte de la plupart des sites)"
 
+msgid "Coordinator"
+msgstr "Coordinateur"
+
 msgid "Copied"
 msgstr "Copié"
 
@@ -7762,6 +7769,9 @@ msgstr "Thème de terminal par défaut"
 
 msgid "Default terminal: {terminalName}"
 msgstr "Terminal par défaut : {terminalName}"
+
+msgid "Delegate to coordinator"
+msgstr "Déléguer au coordinateur"
 
 msgid "Delegated"
 msgstr "Délégué"
@@ -9385,6 +9395,9 @@ msgstr "Échec de l'ajout du membre"
 msgid "Failed to add OpenProject comment"
 msgstr "Échec de l'ajout du commentaire OpenProject"
 
+msgid "Failed to apply plan"
+msgstr "Impossible d’appliquer le plan"
+
 msgid "Failed to archive automation"
 msgstr "Impossible d'archiver l'automatisation"
 
@@ -9410,6 +9423,10 @@ msgstr "Échec de l'effacement du statut de l'agent : {0}"
 #. placeholder {0}: port.port
 msgid "Failed to close port {0}"
 msgstr "Échec de la fermeture du port {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to complete session: {0}"
+msgstr "Impossible de terminer la session: {0}"
 
 msgid "Failed to connect to Google. Please try again."
 msgstr "Échec de la connexion à Google. Veuillez réessayer."
@@ -9494,6 +9511,10 @@ msgstr "Échec de la création du fil"
 msgid "Failed to create workspace"
 msgstr "Échec de la création de l'espace de travail"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to delegate to coordinator: {0}"
+msgstr "Impossible de déléguer au coordinateur: {0}"
+
 msgid "Failed to delete"
 msgstr "Échec de la suppression"
 
@@ -9527,6 +9548,9 @@ msgstr "Échec de la suppression de l'équipe"
 
 msgid "Failed to discard the new item"
 msgstr "Échec de l'abandon du nouvel élément"
+
+msgid "Failed to dismiss plan"
+msgstr "Impossible de rejeter le plan"
 
 msgid "Failed to download attachment"
 msgstr "Échec du téléchargement de la pièce jointe"
@@ -9588,8 +9612,16 @@ msgid "Failed to move session to project: {0}"
 msgstr "Impossible de déplacer la session vers le projet : {0}"
 
 #. placeholder {0}: errorMessage(error)
+msgid "Failed to open beside: {0}"
+msgstr "Impossible d’ouvrir à côté: {0}"
+
+#. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
 msgstr "Impossible d'ouvrir la conversation : {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open coordinator: {0}"
+msgstr "Impossible d’ouvrir le coordinateur: {0}"
 
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
@@ -9798,6 +9830,9 @@ msgstr "Échec du changement d'organisation. Veuillez réessayer."
 
 msgid "Failed to trigger run"
 msgstr "Échec du déclenchement de l'exécution"
+
+msgid "Failed to undo plan"
+msgstr "Impossible d’annuler le plan"
 
 msgid "Failed to update automation"
 msgstr "Échec de la mise à jour de l'automatisation"
@@ -13986,6 +14021,9 @@ msgstr "Les nouvelles sessions d’agent démarrent dans le chat plutôt que dan
 msgid "New artifact"
 msgstr "Nouvel artefact"
 
+msgid "New assignment"
+msgstr "Nouvelle mission"
+
 msgid "New automation"
 msgstr "Nouvelle automatisation"
 
@@ -14209,6 +14247,9 @@ msgstr "Aucun compte. Les appels passent par les clés de l’entreprise ou Para
 
 msgid "No active host"
 msgstr "Aucun hôte actif"
+
+msgid "No active host is connected."
+msgstr "Aucun hôte actif connecté."
 
 msgid "No active organization"
 msgstr "Aucune organisation active"
@@ -14771,9 +14812,6 @@ msgstr "Aucun dépôt trouvé."
 
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "Aucun dépôt trouvé. Vérifiez que votre GitHub App a accès à des dépôts."
-
-msgid "No repositories in project"
-msgstr "Aucun dépôt dans le projet"
 
 msgid "No repositories yet."
 msgstr "Aucun dépôt pour l'instant."
@@ -16718,6 +16756,9 @@ msgstr "Le parent est archivé ou absent ; déplacer sous {targetTitle}"
 msgid "Parent is archived or missing; promote to root"
 msgstr "Le parent est archivé ou absent ; promouvoir à la racine"
 
+msgid "Parent session"
+msgstr "Session parente"
+
 msgid "Parent task"
 msgstr "Tâche parente"
 
@@ -17036,8 +17077,15 @@ msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "Plan"
 
+#. placeholder {0}: result.applied
+msgid "Plan applied · {0} changes"
+msgstr "Plan appliqué · {0} modifications"
+
 msgid "Plan restored"
 msgstr "Forfait rétabli"
+
+msgid "Plan undone"
+msgstr "Plan annulé"
 
 msgid "Plan updated"
 msgstr "Forfait mis à jour"
@@ -17094,6 +17142,12 @@ msgstr "Veuillez saisir un nom de projet"
 
 msgid "Please enter a repository URL"
 msgstr "Veuillez saisir l'URL d'un dépôt"
+
+#. placeholder {0}: session.title ?? session.sessionId
+#. placeholder {1}: session.sessionId
+#. placeholder {2}: session.scopeId
+msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
+msgstr "Vérifiez et coordonnez cette session: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "Veuillez sélectionner un emplacement de projet"
@@ -20465,6 +20519,9 @@ msgctxt "Paradev tool"
 msgid "Sent to chat session"
 msgstr "Envoyé à la session de chat"
 
+msgid "Sent to coordinator"
+msgstr "Envoyé au coordinateur"
+
 msgctxt "Paradev tool"
 msgid "Sent to terminal"
 msgstr "Envoyé au terminal"
@@ -20496,6 +20553,9 @@ msgstr "Session {0}"
 
 msgid "Session audit failed"
 msgstr "Échec de l'audit des sessions"
+
+msgid "Session completed"
+msgstr "Session terminée"
 
 msgid "Session cost"
 msgstr "Coût de la session"
@@ -24373,11 +24433,18 @@ msgstr "Tout annuler ({pendingCount})"
 msgid "Undo changes"
 msgstr "Annuler les modifications"
 
+#. placeholder {0}: result.conflicts.length
+msgid "Undo finished with {0} conflicts"
+msgstr "Annulation terminée avec {0} conflits"
+
 msgid "Undo the file changes in this card?"
 msgstr "Annuler les modifications de fichiers de cette carte ?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Annuler le dernier espace de travail archivé ou les chats fermés"
+
+msgid "Undoing…"
+msgstr "Annulation…"
 
 msgid "Undone"
 msgstr "Annulé"

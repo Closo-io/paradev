@@ -53,6 +53,7 @@ import {
 import { consumeTerminalBackgroundIntent } from "renderer/lib/terminal/terminal-background-intents";
 import { writeTerminalClipboard } from "renderer/lib/terminal/terminal-clipboard";
 import { terminalRuntimeRegistry } from "renderer/lib/terminal/terminal-runtime-registry";
+import { leadTitle } from "renderer/routes/_authenticated/_dashboard/utils/leadTitle";
 import type { OpenFile } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/types";
 import { useWorkspace } from "renderer/routes/_authenticated/_dashboard/workspace/providers/WorkspaceProvider";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
@@ -982,7 +983,10 @@ export function usePaneRegistry({
 						const { chatTitle } = pane.data as ChatPaneData;
 						return {
 							subscribe: () => () => {},
-							getSnapshot: () => chatTitle,
+							getSnapshot: () =>
+								chatTitle
+									? leadTitle(chatTitle, t({ message: "Project lead" }))
+									: chatTitle,
 						};
 					},
 					onAfterClose: (pane) => {
