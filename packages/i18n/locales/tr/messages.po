@@ -11789,9 +11789,6 @@ msgstr "oturum açtı."
 msgid "Is there a free plan?"
 msgstr "Ücretsiz plan var mı?"
 
-msgid "Isolate work in git worktrees and branch chats without losing context."
-msgstr "Git worktree’lerinde çalışmayı izole edin ve bağlamı kaybetmeden sohbetleri dallandırın."
-
 msgid "Issue"
 msgstr "Issue"
 
@@ -12058,6 +12055,9 @@ msgstr "Terminal oturumunu sonlandır"
 
 msgid "Kimi Code & ChatGPT Codex"
 msgstr "Kimi Code ve ChatGPT Codex"
+
+msgid "Kimi Code, Codex, and team agents — from task to pull request."
+msgstr "Kimi Code, Codex ve ekip ajanları — görevden pull request’e kadar."
 
 msgid "Knock out some TODOs"
 msgstr "Birkaç TODO'yu bitir"
@@ -12438,8 +12438,8 @@ msgstr "Bağlantı kopyalandı"
 msgid "Link organization"
 msgstr "Kuruluşu bağla"
 
-msgid "Link PRs to tasks and publish interactive pages to your team domain."
-msgstr "PR’ları görevlere bağlayın ve ekibinizin alan adında etkileşimli sayfalar yayınlayın."
+msgid "Link PRs to tasks and publish team pages."
+msgstr "PR’ları görevlere bağlayın ve ekip sayfaları yayınlayın."
 
 msgid "Link task"
 msgstr "Görev bağla"
@@ -16547,6 +16547,9 @@ msgstr "Paralel ajanlar"
 msgid "Parallel agents guide"
 msgstr "Paralel ajanlar rehberi"
 
+msgid "Parallel AI agents for your team"
+msgstr "Ekibiniz için paralel yapay zeka ajanları"
+
 msgid "Parallel sessions & sub-sessions"
 msgstr "Paralel oturumlar ve alt oturumlar"
 
@@ -16832,9 +16835,6 @@ msgstr "{hostName} üzerindeki proje worktree klasörünü seçin."
 
 msgid "Pick the repositories it checks out. An agent in a cloud workspace works out what to install and gets it running."
 msgstr "Alınacak depoları seçin. Bulut çalışma alanındaki bir ajan neyin kurulacağını belirler ve çalışır hale getirir."
-
-msgid "Pick the right model per task and switch providers mid-session."
-msgstr "Her görev için doğru modeli seçin ve oturum ortasında sağlayıcı değiştirin."
 
 msgid "Pick the worktree folder on {hostName}."
 msgstr "{hostName} üzerindeki worktree klasörünü seçin."
@@ -19324,9 +19324,6 @@ msgstr "Çalışma alanında çalıştır"
 msgid "run issues in workspaces"
 msgstr "issue'ları çalışma alanlarında çalıştırma"
 
-msgid "Run Kimi Code, Codex, and your team's agents side by side — from task to reviewed pull request."
-msgstr "Kimi Code, Codex ve ekibinizin ajanlarını yan yana çalıştırın — görevden incelenmiş pull request’e kadar."
-
 msgid "Run now"
 msgstr "Şimdi çalıştır"
 
@@ -20642,9 +20639,6 @@ msgstr "Shimmer · Shimmer etiketi"
 
 msgid "Ship every week"
 msgstr "Her hafta yayınlıyoruz"
-
-msgid "Ship faster with parallel coding agents"
-msgstr "Paralel kodlama ajanlarıyla daha hızlı teslim edin"
 
 msgid "Ship It"
 msgstr "Teslim edildi"
@@ -22005,6 +21999,9 @@ msgstr "Host değiştir"
 
 msgid "Switch in four steps"
 msgstr "Dört adımda geçiş"
+
+msgid "Switch models mid-session per task."
+msgstr "Göreve göre oturum ortasında model değiştirin."
 
 msgid "Switch organization"
 msgstr "Kuruluş değiştir"
@@ -25437,6 +25434,9 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "Boyut"
 
+msgid "Windows"
+msgstr "Windows"
+
 msgid "Windows build is coming soon"
 msgstr "Windows sürümü yakında çıkacak"
 
@@ -25642,6 +25642,9 @@ msgstr "Görev başına worktree"
 
 msgid "Worktrees"
 msgstr "Worktree'ler"
+
+msgid "Worktrees and branch chats without losing context."
+msgstr "Bağlamı kaybetmeden worktree’ler ve dallanmış sohbetler."
 
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "Worktree'ler diskten kaldırılır; projenin checkout'undaki çalışma alanları yalnızca kapanır. Checkout'taki dosyalar olduğu gibi kalır."

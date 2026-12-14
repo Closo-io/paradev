@@ -11789,9 +11789,6 @@ msgstr "ist angemeldet."
 msgid "Is there a free plan?"
 msgstr "Gibt es einen kostenlosen Tarif?"
 
-msgid "Isolate work in git worktrees and branch chats without losing context."
-msgstr "Isolieren Sie Arbeit in Git-Worktrees und verzweigen Sie Chats ohne Kontextverlust."
-
 msgid "Issue"
 msgstr "Issue"
 
@@ -12058,6 +12055,9 @@ msgstr "Terminal-Sitzung beenden"
 
 msgid "Kimi Code & ChatGPT Codex"
 msgstr "Kimi Code & ChatGPT Codex"
+
+msgid "Kimi Code, Codex, and team agents — from task to pull request."
+msgstr "Kimi Code, Codex und Team-Agents — von der Aufgabe bis zum Pull Request."
 
 msgid "Knock out some TODOs"
 msgstr "Ein paar TODOs abarbeiten"
@@ -12438,8 +12438,8 @@ msgstr "Link kopiert"
 msgid "Link organization"
 msgstr "Organisation verknüpfen"
 
-msgid "Link PRs to tasks and publish interactive pages to your team domain."
-msgstr "Verknüpfen Sie PRs mit Aufgaben und veröffentlichen Sie interaktive Seiten auf Ihrer Team-Domain."
+msgid "Link PRs to tasks and publish team pages."
+msgstr "Verknüpfen Sie PRs mit Aufgaben und veröffentlichen Sie Team-Seiten."
 
 msgid "Link task"
 msgstr "Aufgabe verknüpfen"
@@ -16547,6 +16547,9 @@ msgstr "Parallele Agenten"
 msgid "Parallel agents guide"
 msgstr "Leitfaden zu parallelen Agenten"
 
+msgid "Parallel AI agents for your team"
+msgstr "Parallele Coding-Agents für Ihr Team"
+
 msgid "Parallel sessions & sub-sessions"
 msgstr "Parallele Sitzungen & Untersitzungen"
 
@@ -16832,9 +16835,6 @@ msgstr "Wähle den Worktree-Ordner des Projekts auf {hostName}."
 
 msgid "Pick the repositories it checks out. An agent in a cloud workspace works out what to install and gets it running."
 msgstr "Wähle die Repositories, die sie auscheckt. Ein Agent in einem Cloud-Workspace findet heraus, was installiert werden muss, und bringt sie zum Laufen."
-
-msgid "Pick the right model per task and switch providers mid-session."
-msgstr "Wählen Sie das passende Modell pro Aufgabe und wechseln Sie Anbieter mitten in der Sitzung."
 
 msgid "Pick the worktree folder on {hostName}."
 msgstr "Wähle den Worktree-Ordner auf {hostName}."
@@ -19324,9 +19324,6 @@ msgstr "Im Arbeitsbereich ausführen"
 msgid "run issues in workspaces"
 msgstr "Issues in Arbeitsbereichen ausführen"
 
-msgid "Run Kimi Code, Codex, and your team's agents side by side — from task to reviewed pull request."
-msgstr "Führen Sie Kimi Code, Codex und Ihre Team-Agents parallel aus — von der Aufgabe bis zum geprüften Pull Request."
-
 msgid "Run now"
 msgstr "Jetzt ausführen"
 
@@ -20642,9 +20639,6 @@ msgstr "Shimmer · Shimmer-Label"
 
 msgid "Ship every week"
 msgstr "Jede Woche ausliefern"
-
-msgid "Ship faster with parallel coding agents"
-msgstr "Liefern Sie schneller mit parallelen Coding-Agents"
 
 msgid "Ship It"
 msgstr "Ausgeliefert"
@@ -22005,6 +21999,9 @@ msgstr "Host wechseln"
 
 msgid "Switch in four steps"
 msgstr "In vier Schritten wechseln"
+
+msgid "Switch models mid-session per task."
+msgstr "Wechseln Sie je nach Aufgabe mitten in der Sitzung das Modell."
 
 msgid "Switch organization"
 msgstr "Organisation wechseln"
@@ -25437,6 +25434,9 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "Größe"
 
+msgid "Windows"
+msgstr "Windows"
+
 msgid "Windows build is coming soon"
 msgstr "Die Windows-Version erscheint bald"
 
@@ -25642,6 +25642,9 @@ msgstr "Ein Worktree pro Aufgabe"
 
 msgid "Worktrees"
 msgstr "Worktrees"
+
+msgid "Worktrees and branch chats without losing context."
+msgstr "Worktrees und verzweigte Chats ohne Kontextverlust."
 
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "Worktrees werden von der Festplatte entfernt; Arbeitsbereiche auf dem Checkout des Projekts werden nur geschlossen. Dateien im Checkout bleiben unverändert."

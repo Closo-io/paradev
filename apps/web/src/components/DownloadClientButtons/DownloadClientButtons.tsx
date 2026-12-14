@@ -62,8 +62,8 @@ export function DownloadClientButtons({
 				size="sm"
 				className={cn(
 					"gap-2 whitespace-nowrap",
-					variant === "sidebar" && "w-full justify-start",
-					variant === "auth" && "w-full justify-center px-2 text-xs",
+					variant === "sidebar" && "w-full min-w-0 justify-start",
+					variant === "auth" && "w-full min-w-0 justify-center px-2 text-xs",
 				)}
 			>
 				<a
@@ -72,7 +72,13 @@ export function DownloadClientButtons({
 					rel="noopener noreferrer"
 				>
 					<FaApple className="size-4 shrink-0" />
-					<Trans>Download for macOS</Trans>
+					<span className="min-w-0 truncate">
+						{variant === "sidebar" || variant === "auth" ? (
+							<Trans>macOS</Trans>
+						) : (
+							<Trans>Download for macOS</Trans>
+						)}
+					</span>
 				</a>
 			</Button>
 			<Button
@@ -82,12 +88,18 @@ export function DownloadClientButtons({
 				title={soonTitle}
 				className={cn(
 					"gap-2 whitespace-nowrap",
-					variant === "sidebar" && "w-full justify-start",
-					variant === "auth" && "w-full justify-center px-2 text-xs",
+					variant === "sidebar" && "w-full min-w-0 justify-start",
+					variant === "auth" && "w-full min-w-0 justify-center px-2 text-xs",
 				)}
 			>
 				<FaWindows className="size-4 shrink-0" />
-				<Trans>Download for Windows</Trans>
+				<span className="min-w-0 truncate">
+					{variant === "sidebar" || variant === "auth" ? (
+						<Trans>Windows</Trans>
+					) : (
+						<Trans>Download for Windows</Trans>
+					)}
+				</span>
 				<Badge
 					variant="secondary"
 					className={cn(

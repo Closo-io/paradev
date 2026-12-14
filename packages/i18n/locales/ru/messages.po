@@ -11789,9 +11789,6 @@ msgstr "вошёл в систему."
 msgid "Is there a free plan?"
 msgstr "Есть ли бесплатный тариф?"
 
-msgid "Isolate work in git worktrees and branch chats without losing context."
-msgstr "Изолируйте работу в git-worktree и ветвите чаты без потери контекста."
-
 msgid "Issue"
 msgstr "Задача"
 
@@ -12058,6 +12055,9 @@ msgstr "Завершить сессию терминала"
 
 msgid "Kimi Code & ChatGPT Codex"
 msgstr "Kimi Code и ChatGPT Codex"
+
+msgid "Kimi Code, Codex, and team agents — from task to pull request."
+msgstr "Kimi Code, Codex и агенты команды — от задачи до pull request."
 
 msgid "Knock out some TODOs"
 msgstr "Разобрать несколько TODO"
@@ -12438,8 +12438,8 @@ msgstr "Ссылка скопирована"
 msgid "Link organization"
 msgstr "Привязать организацию"
 
-msgid "Link PRs to tasks and publish interactive pages to your team domain."
-msgstr "Связывайте PR с задачами и публикуйте интерактивные страницы на домене вашей команды."
+msgid "Link PRs to tasks and publish team pages."
+msgstr "Связывайте PR с задачами и публикуйте страницы команды."
 
 msgid "Link task"
 msgstr "Привязать задачу"
@@ -16547,6 +16547,9 @@ msgstr "Параллельные агенты"
 msgid "Parallel agents guide"
 msgstr "Руководство по параллельным агентам"
 
+msgid "Parallel AI agents for your team"
+msgstr "Параллельные AI-агенты для вашей команды"
+
 msgid "Parallel sessions & sub-sessions"
 msgstr "Параллельные сессии и подсессии"
 
@@ -16832,9 +16835,6 @@ msgstr "Выберите папку worktree проекта на {hostName}."
 
 msgid "Pick the repositories it checks out. An agent in a cloud workspace works out what to install and gets it running."
 msgstr "Выберите репозитории для загрузки. Агент в облачном рабочем пространстве определит, что установить, и запустит окружение."
-
-msgid "Pick the right model per task and switch providers mid-session."
-msgstr "Выбирайте модель под каждую задачу и переключайте провайдеров прямо в сессии."
 
 msgid "Pick the worktree folder on {hostName}."
 msgstr "Выберите папку worktree на {hostName}."
@@ -19324,9 +19324,6 @@ msgstr "Запустить в рабочей области"
 msgid "run issues in workspaces"
 msgstr "запустить задачи GitHub в рабочих областях"
 
-msgid "Run Kimi Code, Codex, and your team's agents side by side — from task to reviewed pull request."
-msgstr "Запускайте Kimi Code, Codex и агентов вашей команды параллельно — от задачи до проверенного pull request."
-
 msgid "Run now"
 msgstr "Запустить сейчас"
 
@@ -20642,9 +20639,6 @@ msgstr "Мерцание · метка мерцания"
 
 msgid "Ship every week"
 msgstr "Релизы каждую неделю"
-
-msgid "Ship faster with parallel coding agents"
-msgstr "Выпускайте быстрее с параллельными AI-агентами"
 
 msgid "Ship It"
 msgstr "Выпущено"
@@ -22005,6 +21999,9 @@ msgstr "Сменить хост"
 
 msgid "Switch in four steps"
 msgstr "Переход в четыре шага"
+
+msgid "Switch models mid-session per task."
+msgstr "Переключайте модели прямо в сессии под каждую задачу."
 
 msgid "Switch organization"
 msgstr "Сменить организацию"
@@ -25437,6 +25434,9 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "Размер"
 
+msgid "Windows"
+msgstr "Windows"
+
 msgid "Windows build is coming soon"
 msgstr "Сборка для Windows скоро появится"
 
@@ -25642,6 +25642,9 @@ msgstr "Worktree на задачу"
 
 msgid "Worktrees"
 msgstr "Worktree"
+
+msgid "Worktrees and branch chats without losing context."
+msgstr "Worktree и ветвление чатов без потери контекста."
 
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "Worktree удаляются с диска; рабочие области на checkout проекта только закрываются. Файлы в checkout останутся без изменений."

@@ -11789,9 +11789,6 @@ msgstr "がサインインしました。"
 msgid "Is there a free plan?"
 msgstr "無料プランはありますか?"
 
-msgid "Isolate work in git worktrees and branch chats without losing context."
-msgstr "Git worktree で作業を分離し、コンテキストを失わずにチャットを分岐できます。"
-
 msgid "Issue"
 msgstr "Issue"
 
@@ -12058,6 +12055,9 @@ msgstr "ターミナルセッションを終了"
 
 msgid "Kimi Code & ChatGPT Codex"
 msgstr "Kimi Code & ChatGPT Codex"
+
+msgid "Kimi Code, Codex, and team agents — from task to pull request."
+msgstr "Kimi Code、Codex、チームのエージェント — タスクからプルリクエストまで。"
 
 msgid "Knock out some TODOs"
 msgstr "TODOを片付ける"
@@ -12438,8 +12438,8 @@ msgstr "リンクをコピーしました"
 msgid "Link organization"
 msgstr "組織をリンク"
 
-msgid "Link PRs to tasks and publish interactive pages to your team domain."
-msgstr "PR をタスクに紐付け、チームのドメインでインタラクティブなページを公開できます。"
+msgid "Link PRs to tasks and publish team pages."
+msgstr "PR をタスクに紐付け、チームページを公開できます。"
 
 msgid "Link task"
 msgstr "タスクをリンク"
@@ -16547,6 +16547,9 @@ msgstr "並列エージェント"
 msgid "Parallel agents guide"
 msgstr "並列エージェントガイド"
 
+msgid "Parallel AI agents for your team"
+msgstr "チームのための並列 AI エージェント"
+
 msgid "Parallel sessions & sub-sessions"
 msgstr "並列セッションとサブセッション"
 
@@ -16832,9 +16835,6 @@ msgstr "{hostName}のプロジェクトのワークツリーフォルダを選�
 
 msgid "Pick the repositories it checks out. An agent in a cloud workspace works out what to install and gets it running."
 msgstr "チェックアウトするリポジトリを選択します。クラウドワークスペースのエージェントが、インストールが必要なものを判断して動作させます。"
-
-msgid "Pick the right model per task and switch providers mid-session."
-msgstr "タスクごとに最適なモデルを選び、セッション中にプロバイダーを切り替えられます。"
 
 msgid "Pick the worktree folder on {hostName}."
 msgstr "{hostName}のワークツリーフォルダを選択してください。"
@@ -19324,9 +19324,6 @@ msgstr "ワークスペースで実行"
 msgid "run issues in workspaces"
 msgstr "issueをワークスペースで実行する"
 
-msgid "Run Kimi Code, Codex, and your team's agents side by side — from task to reviewed pull request."
-msgstr "Kimi Code、Codex、チームのエージェントを並列実行 — タスクからレビュー済みプルリクエストまで。"
-
 msgid "Run now"
 msgstr "今すぐ実行"
 
@@ -20642,9 +20639,6 @@ msgstr "Shimmer · Shimmer Label"
 
 msgid "Ship every week"
 msgstr "毎週リリース"
-
-msgid "Ship faster with parallel coding agents"
-msgstr "並列コーディングエージェントで開発を加速"
 
 msgid "Ship It"
 msgstr "出荷"
@@ -22005,6 +21999,9 @@ msgstr "ホストを切り替え"
 
 msgid "Switch in four steps"
 msgstr "4ステップで乗り換え"
+
+msgid "Switch models mid-session per task."
+msgstr "タスクに合わせてセッション中にモデルを切り替えられます。"
 
 msgid "Switch organization"
 msgstr "組織を切り替え"
@@ -25437,6 +25434,9 @@ msgctxt "context window size"
 msgid "Window"
 msgstr "サイズ"
 
+msgid "Windows"
+msgstr "Windows"
+
 msgid "Windows build is coming soon"
 msgstr "Windows 版は近日公開予定です"
 
@@ -25642,6 +25642,9 @@ msgstr "タスクごとのワークツリー"
 
 msgid "Worktrees"
 msgstr "ワークツリー"
+
+msgid "Worktrees and branch chats without losing context."
+msgstr "ワークツリーとチャットの分岐でコンテキストを失いません。"
 
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "ワークツリーはディスクから削除され、プロジェクトのチェックアウト上のワークスペースは閉じるだけです。チェックアウト内のファイルはそのまま残ります。"

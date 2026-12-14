@@ -26,11 +26,10 @@ export function extractSsoGroups(profile: Record<string, unknown>): string[] {
 	return [];
 }
 
-export function mapSsoGroupsToRole(
+export function mapSsoGroupsToExplicitRole(
 	groups: readonly string[],
 	roleMapping: Record<string, OrganizationRole> | null | undefined,
-	defaultRole: OrganizationRole,
-): OrganizationRole {
+): OrganizationRole | null {
 	const mappedRoles = new Set<OrganizationRole>();
 	for (const group of groups) {
 		const role = roleMapping?.[group];
@@ -39,5 +38,16 @@ export function mapSsoGroupsToRole(
 	for (const role of ROLE_PRIORITY) {
 		if (mappedRoles.has(role)) return role;
 	}
-	return isOrganizationRole(defaultRole) ? defaultRole : "member";
+	return null;
+}
+
+export function mapSsoGroupsToRole(
+	groups: readonly string[],
+	roleMapping: Record<string, OrganizationRole> | null | undefined,
+	defaultRole: OrganizationRole,
+): OrganizationRole {
+	return (
+		mapSsoGroupsToExplicitRole(groups, roleMapping) ??
+		(isOrganizationRole(defaultRole) ? defaultRole : "member")
+	);
 }
