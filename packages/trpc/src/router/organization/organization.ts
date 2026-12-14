@@ -30,6 +30,7 @@ import {
 	computeOrgActivityBadge,
 	DEFAULT_COMPANY_SEEDS,
 	grayThemeCss,
+	shouldSeedBrandLogo,
 } from "@superset/shared/company-workspaces";
 import { CLOSO_DEFAULT_PROFILE } from "@superset/shared/organization-profile";
 import { TRPCError, type TRPCRouterRecord } from "@trpc/server";
@@ -835,7 +836,7 @@ export const organizationRouter = {
 						.set({ name: seed.name })
 						.where(eq(organizations.id, existing.organizationId));
 				}
-				if (!existing.logo && brandLogo) {
+				if (shouldSeedBrandLogo(existing.logo, brandLogo)) {
 					await db
 						.update(organizations)
 						.set({ logo: brandLogo })

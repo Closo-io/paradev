@@ -1,6 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { computeOrgActivityBadge, organizationIdsFromRows } from "./activity";
 import {
+	APPZ_BRAND_LOGO,
+	CLOSO_BRAND_LOGO,
+	LEGACY_BRAND_LOGOS,
+	shouldSeedBrandLogo,
+} from "./brand-logos";
+import {
 	credentialProfileToEnv,
 	maskCredentialSecret,
 	selectCredentialProfileForLaunch,
@@ -65,6 +71,27 @@ describe("computeOrgActivityBadge", () => {
 			1,
 		]);
 		expect(organizationIdsFromRows(rows, null)).toEqual([]);
+	});
+});
+
+describe("shouldSeedBrandLogo", () => {
+	test("upgrades missing and legacy built-in logos while keeping custom uploads", () => {
+		const legacyCloso = CLOSO_BRAND_LOGO.replace(
+			encodeURIComponent('fill="#7C3AED"'),
+			encodeURIComponent('fill="#5865F2"'),
+		);
+		expect(LEGACY_BRAND_LOGOS.has(legacyCloso)).toBe(true);
+		expect(LEGACY_BRAND_LOGOS.size).toBe(2);
+		expect(shouldSeedBrandLogo(null, APPZ_BRAND_LOGO)).toBe(true);
+		expect(shouldSeedBrandLogo("", APPZ_BRAND_LOGO)).toBe(true);
+		expect(shouldSeedBrandLogo(legacyCloso, CLOSO_BRAND_LOGO)).toBe(true);
+		expect(
+			[...LEGACY_BRAND_LOGOS].some((logo) => logo.includes("36.346")),
+		).toBe(true);
+		expect(shouldSeedBrandLogo(APPZ_BRAND_LOGO, APPZ_BRAND_LOGO)).toBe(false);
+		expect(
+			shouldSeedBrandLogo("https://example.com/custom.png", APPZ_BRAND_LOGO),
+		).toBe(false);
 	});
 });
 
