@@ -12,6 +12,30 @@ export const INTEGRA_BRAND_LOGO = svgDataUri(
 	'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#ffffff"/><svg x="2" y="2" width="28" height="28" viewBox="-4 -4 208 208"><path fill="#11877E" fill-rule="evenodd" d="M106 89.61 106 10.39 174.6 50ZM123 20.21 135 27.14 135 52.86 123 52.86ZM112 100 180.6 60.39 180.6 139.61ZM180.6 80.02 180.6 93.88 158.32 106.74 152.32 96.35ZM106 110.39 174.6 150 106 189.61ZM157.6 159.81 145.6 166.74 123.32 153.88 129.32 143.49ZM94 110.39 94 189.61 25.4 150ZM77 179.79 65 172.86 65 147.14 77 147.14ZM88 100 19.4 139.61 19.4 60.39ZM19.4 119.98 19.4 106.12 41.68 93.26 47.68 103.65ZM94 89.61 25.4 50 94 10.39ZM42.4 40.19 54.4 33.26 76.68 46.12 70.68 56.51Z"/></svg></svg>',
 );
 
+const LEGACY_CLOSO_BRAND_LOGO = CLOSO_BRAND_LOGO.replace(
+	encodeURIComponent('fill="#7C3AED"'),
+	encodeURIComponent('fill="#5865F2"'),
+);
+
+const LEGACY_APPZ_BRAND_LOGO = svgDataUri(
+	'<svg xmlns="http://www.w3.org/2000/svg" width="36.346" height="30" viewBox="0 0 36.346 30" fill="none"><path d="M 4.373 7.549 L 4.373 0.006 L 17.564 0.006 C 20.556 -0.042 23.546 0.197 26.49 0.718 C 28.557 1.061 30.531 1.811 32.292 2.923 C 33.691 3.842 34.776 5.15 35.407 6.678 C 36.068 8.417 36.386 10.263 36.342 12.117 L 36.342 29.995 L 10.844 29.995 C 9.071 30.034 7.3 29.848 5.575 29.442 C 4.332 29.162 3.179 28.586 2.219 27.766 C 1.367 26.968 0.771 25.946 0.503 24.824 C 0.144 23.404 -0.023 21.944 0.005 20.482 C -0.032 19.069 0.136 17.658 0.503 16.291 C 0.781 15.256 1.381 14.331 2.219 13.643 C 3.202 12.908 4.354 12.419 5.575 12.218 C 7.312 11.903 9.078 11.76 10.844 11.79 L 25.632 11.79 L 25.632 11.539 C 25.644 10.918 25.533 10.3 25.306 9.72 C 25.049 9.167 24.603 8.72 24.044 8.455 C 23.231 8.082 22.361 7.842 21.469 7.742 C 20.017 7.572 18.555 7.496 17.092 7.516 L 4.373 7.549 Z M 25.657 23.164 L 25.657 17.59 L 13.325 17.59 C 12.494 17.5 11.658 17.708 10.973 18.177 C 10.732 18.464 10.551 18.794 10.442 19.15 C 10.333 19.505 10.298 19.878 10.338 20.247 C 10.254 21.053 10.48 21.86 10.973 22.51 C 11.302 22.765 11.679 22.954 12.082 23.066 C 12.486 23.179 12.908 23.212 13.325 23.164 L 25.657 23.164 Z" fill="#ff3d00" fill-rule="nonzero"></path></svg>',
+);
+
+/** Earlier built-in brand marks replaced on `organization.seedDefaults`; custom uploads are kept. */
+export const LEGACY_BRAND_LOGOS: ReadonlySet<string> = new Set([
+	LEGACY_CLOSO_BRAND_LOGO,
+	LEGACY_APPZ_BRAND_LOGO,
+]);
+
+export function shouldSeedBrandLogo(
+	currentLogo: string | null | undefined,
+	brandLogo: string | null | undefined,
+): brandLogo is string {
+	return Boolean(
+		brandLogo && (!currentLogo || LEGACY_BRAND_LOGOS.has(currentLogo)),
+	);
+}
+
 export const BRAND_LOGO_BY_SLUG: Readonly<Record<string, string>> = {
 	closo: CLOSO_BRAND_LOGO,
 	allpaypayz: APPZ_BRAND_LOGO,
