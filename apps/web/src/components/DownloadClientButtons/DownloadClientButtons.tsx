@@ -10,7 +10,7 @@ import { FaApple, FaWindows } from "react-icons/fa";
 export function DownloadClientButtons({
 	variant = "sidebar",
 }: {
-	variant?: "sidebar" | "icon" | "footer";
+	variant?: "sidebar" | "icon" | "footer" | "auth";
 }) {
 	const { t } = useLingui();
 	const soonTitle = t({ message: "Windows build is coming soon" });
@@ -50,17 +50,21 @@ export function DownloadClientButtons({
 	return (
 		<div
 			className={cn(
-				"flex gap-2",
-				variant === "sidebar"
-					? "flex-col pb-1.5"
-					: "flex-wrap items-center justify-center",
+				"gap-2",
+				variant === "sidebar" && "flex flex-col pb-1.5",
+				variant === "footer" && "flex flex-wrap items-center justify-center",
+				variant === "auth" && "grid w-full grid-cols-2",
 			)}
 		>
 			<Button
 				asChild
 				variant="outline"
 				size="sm"
-				className={cn("gap-2", variant === "sidebar" && "w-full justify-start")}
+				className={cn(
+					"gap-2 whitespace-nowrap",
+					variant === "sidebar" && "w-full justify-start",
+					variant === "auth" && "w-full justify-center px-2 text-xs",
+				)}
 			>
 				<a
 					href={DESKTOP_DOWNLOAD_LINKS.macArm64}
@@ -76,15 +80,20 @@ export function DownloadClientButtons({
 				size="sm"
 				disabled
 				title={soonTitle}
-				className={cn("gap-2", variant === "sidebar" && "w-full justify-start")}
+				className={cn(
+					"gap-2 whitespace-nowrap",
+					variant === "sidebar" && "w-full justify-start",
+					variant === "auth" && "w-full justify-center px-2 text-xs",
+				)}
 			>
 				<FaWindows className="size-4 shrink-0" />
 				<Trans>Download for Windows</Trans>
 				<Badge
 					variant="secondary"
 					className={cn(
-						"px-1.5 py-0 text-[10px]",
+						"shrink-0 px-1.5 py-0 text-[10px]",
 						variant === "sidebar" && "ml-auto",
+						variant === "auth" && "px-1 text-[9px]",
 					)}
 				>
 					<Trans>Soon</Trans>

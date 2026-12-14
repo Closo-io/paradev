@@ -18,33 +18,12 @@ import { FcGoogle } from "react-icons/fc";
 import { DownloadClientButtons } from "@/components/DownloadClientButtons";
 import { env } from "@/env";
 import { resolveCallbackUrl } from "../../../../utils/resolveCallbackUrl";
-
-const LAST_USED_METHOD_KEY = "superset-last-auth-method";
-const ERROR_CODE = /^[A-Za-z0-9_-]{1,64}$/;
-
-type AuthMethod = "github" | "google" | "dev" | "company-sso";
-
-function readLastUsedMethod(): AuthMethod | null {
-	try {
-		const stored = window.localStorage.getItem(LAST_USED_METHOD_KEY);
-		return stored === "github" ||
-			stored === "google" ||
-			stored === "dev" ||
-			stored === "company-sso"
-			? stored
-			: null;
-	} catch {
-		return null;
-	}
-}
-
-function rememberLastUsedMethod(method: AuthMethod) {
-	try {
-		window.localStorage.setItem(LAST_USED_METHOD_KEY, method);
-	} catch {
-		// localStorage unavailable; skip persisting
-	}
-}
+import {
+	type AuthMethod,
+	parseCallbackErrorCode,
+	readLastUsedMethod,
+	rememberLastUsedMethod,
+} from "./auth-methods";
 
 export function SignInForm({
 	redirect,
@@ -71,13 +50,12 @@ export function SignInForm({
 		adminUrl: env.NEXT_PUBLIC_ADMIN_URL,
 	});
 
-	const callbackError =
-		callbackErrorParam && ERROR_CODE.test(callbackErrorParam)
-			? callbackErrorParam
-			: null;
+	const callbackError = parseCallbackErrorCode(callbackErrorParam);
 
 	const [isLoadingGoogle, setIsLoadingGoogle] = useState(false);
 	const [isLoadingGithub, setIsLoadingGithub] = useState(false);
+	const [isLoadingSso, setIsLoadingSso] = useState(false);
+	const [isLoadingDev, setIsLoadingDev] = useState(false);
 	const [error, setError] = useState<string | null>(() => {
 		if (!callbackError) return null;
 		if (callbackError === "account_not_linked") {
@@ -86,9 +64,8 @@ export function SignInForm({
 					"This email is already registered with another sign-in method, and the provider did not confirm it as verified. Sign in with the method you used before.",
 			});
 		}
-		const reason = callbackError;
 		return t({
-			message: `Sign-in failed (${reason}). Please try again.`,
+			message: `Sign-in failed (${callbackError}). Please try again.`,
 		});
 	});
 	const [lastUsedMethod, setLastUsedMethod] = useState<AuthMethod | null>(null);
@@ -110,11 +87,7 @@ export function SignInForm({
 			if (error) throw error;
 		} catch (err) {
 			console.error("Sign in failed:", err);
-			setError(
-				t({
-					message: "Failed to sign in. Please try again.",
-				}),
-			);
+			setError(t({ message: "Failed to sign in. Please try again." }));
 			setIsLoadingGoogle(false);
 		}
 	};
@@ -132,16 +105,10 @@ export function SignInForm({
 			if (error) throw error;
 		} catch (err) {
 			console.error("Sign in failed:", err);
-			setError(
-				t({
-					message: "Failed to sign in. Please try again.",
-				}),
-			);
+			setError(t({ message: "Failed to sign in. Please try again." }));
 			setIsLoadingGithub(false);
 		}
 	};
-
-	const [isLoadingSso, setIsLoadingSso] = useState(false);
 
 	const signInWithCompanySso = async () => {
 		setIsLoadingSso(true);
@@ -156,16 +123,10 @@ export function SignInForm({
 			if (error) throw error;
 		} catch (err) {
 			console.error("Company SSO sign in failed:", err);
-			setError(
-				t({
-					message: "Failed to sign in. Please try again.",
-				}),
-			);
+			setError(t({ message: "Failed to sign in. Please try again." }));
 			setIsLoadingSso(false);
 		}
 	};
-
-	const [isLoadingDev, setIsLoadingDev] = useState(false);
 
 	const signInAsDev = async () => {
 		setIsLoadingDev(true);
@@ -204,16 +165,24 @@ export function SignInForm({
 
 	const isLoading =
 		isLoadingGoogle || isLoadingGithub || isLoadingDev || isLoadingSso;
+	const ssoIsPrimary = Boolean(ssoIssuer && !hasGithub && !hasGoogle);
 
-	const lastUsedBadge = (
-		<span className="bg-muted text-muted-foreground absolute right-3 rounded-full px-2 py-0.5 text-xs">
+	const renderLastUsedBadge = (primary: boolean) => (
+		<span
+			className={cn(
+				"ml-auto shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium",
+				primary
+					? "bg-primary-foreground/15 text-primary-foreground"
+					: "bg-muted text-muted-foreground",
+			)}
+		>
 			<Trans>Last used</Trans>
 		</span>
 	);
 
 	return (
-		<div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
-			<div className="flex flex-col space-y-2 text-center">
+		<div className="mx-auto flex w-full max-w-sm flex-col justify-center space-y-6">
+			<div className="space-y-2 text-left">
 				<h1 className="text-2xl font-semibold tracking-tight">
 					{connectorName ? (
 						<Trans>Sign in to connect {connectorName}</Trans>
@@ -221,10 +190,10 @@ export function SignInForm({
 						<Trans>Welcome back</Trans>
 					)}
 				</h1>
-				<div className="grid text-sm">
+				<div className="grid min-h-10 text-sm">
 					<p
 						className={cn(
-							"text-muted-foreground [grid-area:1/1]",
+							"leading-relaxed text-muted-foreground [grid-area:1/1]",
 							error && "invisible",
 						)}
 					>
@@ -247,50 +216,59 @@ export function SignInForm({
 							<Trans>Sign in to continue to Paradev</Trans>
 						)}
 					</p>
-					<p role="alert" className="text-destructive [grid-area:1/1]">
+					<p
+						role="alert"
+						className="leading-relaxed text-destructive [grid-area:1/1]"
+					>
 						{error}
 					</p>
 				</div>
 			</div>
-			<div className="grid gap-4">
+
+			<div className="grid gap-2.5">
 				{process.env.NODE_ENV === "development" && (
 					<Button
 						variant="outline"
 						disabled={isLoading}
 						onClick={signInAsDev}
-						className="relative w-full"
+						className="w-full justify-start gap-2.5 px-3"
 					>
-						{isLoadingDev ? (
-							<Trans>Signing in...</Trans>
-						) : (
-							<Trans>Sign in as Local Admin (dev)</Trans>
-						)}
-						{lastUsedMethod === "dev" && lastUsedBadge}
+						<span className="truncate">
+							{isLoadingDev ? (
+								<Trans>Signing in...</Trans>
+							) : (
+								<Trans>Sign in as Local Admin (dev)</Trans>
+							)}
+						</span>
+						{lastUsedMethod === "dev" && renderLastUsedBadge(false)}
 					</Button>
 				)}
 				{ssoIssuer && (
 					<Button
-						variant={!hasGithub && !hasGoogle ? "default" : "outline"}
+						variant={ssoIsPrimary ? "default" : "outline"}
 						disabled={isLoading}
 						onClick={signInWithCompanySso}
 						aria-busy={isLoadingSso}
-						className="relative w-full"
+						className="w-full justify-start gap-2.5 px-3"
 					>
 						{isLoadingSso ? (
 							<SpinningIcon
 								icon={Loader2Icon}
 								aria-hidden
-								className="mr-2 size-4 animate-spin"
+								className="size-4 shrink-0 animate-spin"
 							/>
 						) : (
-							<Building2Icon className="mr-2 size-4" />
+							<Building2Icon className="size-4 shrink-0" aria-hidden />
 						)}
-						{isLoadingSso ? (
-							<Trans>Opening Company SSO…</Trans>
-						) : (
-							<Trans>Continue with Company SSO</Trans>
-						)}
-						{lastUsedMethod === "company-sso" && lastUsedBadge}
+						<span className="truncate">
+							{isLoadingSso ? (
+								<Trans>Opening Company SSO…</Trans>
+							) : (
+								<Trans>Continue with Company SSO</Trans>
+							)}
+						</span>
+						{lastUsedMethod === "company-sso" &&
+							renderLastUsedBadge(ssoIsPrimary)}
 					</Button>
 				)}
 				{hasGithub && (
@@ -299,23 +277,25 @@ export function SignInForm({
 						disabled={isLoading}
 						onClick={signInWithGithub}
 						aria-busy={isLoadingGithub}
-						className="relative w-full"
+						className="w-full justify-start gap-2.5 px-3"
 					>
 						{isLoadingGithub ? (
 							<SpinningIcon
 								icon={Loader2Icon}
 								aria-hidden
-								className="mr-2 size-4 animate-spin"
+								className="size-4 shrink-0 animate-spin"
 							/>
 						) : (
-							<FaGithub className="mr-2 size-4" />
+							<FaGithub className="size-4 shrink-0" aria-hidden />
 						)}
-						{isLoadingGithub ? (
-							<Trans>Opening GitHub…</Trans>
-						) : (
-							<Trans>Sign in with GitHub</Trans>
-						)}
-						{lastUsedMethod === "github" && lastUsedBadge}
+						<span className="truncate">
+							{isLoadingGithub ? (
+								<Trans>Opening GitHub…</Trans>
+							) : (
+								<Trans>Sign in with GitHub</Trans>
+							)}
+						</span>
+						{lastUsedMethod === "github" && renderLastUsedBadge(false)}
 					</Button>
 				)}
 				{hasGoogle && (
@@ -324,33 +304,55 @@ export function SignInForm({
 						disabled={isLoading}
 						onClick={signInWithGoogle}
 						aria-busy={isLoadingGoogle}
-						className="relative w-full"
+						className="w-full justify-start gap-2.5 px-3"
 					>
 						{isLoadingGoogle ? (
 							<SpinningIcon
 								icon={Loader2Icon}
 								aria-hidden
-								className="mr-2 size-4 animate-spin"
+								className="size-4 shrink-0 animate-spin"
 							/>
 						) : (
-							<FcGoogle className="mr-2 size-4" />
+							<FcGoogle className="size-4 shrink-0" aria-hidden />
 						)}
-						{isLoadingGoogle ? (
-							<Trans>Opening Google…</Trans>
-						) : (
-							<Trans>Sign in with Google</Trans>
-						)}
-						{lastUsedMethod === "google" && lastUsedBadge}
+						<span className="truncate">
+							{isLoadingGoogle ? (
+								<Trans>Opening Google…</Trans>
+							) : (
+								<Trans>Sign in with Google</Trans>
+							)}
+						</span>
+						{lastUsedMethod === "google" && renderLastUsedBadge(false)}
 					</Button>
 				)}
-				<p className="text-muted-foreground px-8 text-center text-sm">
+			</div>
+
+			<div className="space-y-3 pt-1">
+				<div className="relative">
+					<div
+						className="absolute inset-0 flex items-center"
+						aria-hidden="true"
+					>
+						<span className="w-full border-t border-border" />
+					</div>
+					<div className="relative flex justify-center text-xs">
+						<span className="bg-background px-2 text-muted-foreground">
+							<Trans>Download desktop client</Trans>
+						</span>
+					</div>
+				</div>
+				<DownloadClientButtons variant="auth" />
+			</div>
+
+			<div className="space-y-3 text-center text-xs text-muted-foreground">
+				<p className="leading-relaxed">
 					<Trans>
 						By clicking continue, you agree to our{" "}
 						<a
 							href={`${env.NEXT_PUBLIC_MARKETING_URL}/terms`}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="hover:text-primary underline underline-offset-4"
+							className="underline underline-offset-4 hover:text-primary"
 						>
 							Terms of Service
 						</a>{" "}
@@ -359,7 +361,7 @@ export function SignInForm({
 							href={`${env.NEXT_PUBLIC_MARKETING_URL}/privacy`}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="hover:text-primary underline underline-offset-4"
+							className="underline underline-offset-4 hover:text-primary"
 						>
 							Privacy Policy
 						</a>
@@ -367,21 +369,18 @@ export function SignInForm({
 					</Trans>
 				</p>
 				{(hasGithub || hasGoogle || !ssoIssuer) && (
-					<p className="text-center text-sm">
+					<p>
 						<Trans>
 							Don&apos;t have an account?{" "}
 							<Link
 								href="/sign-up"
-								className="hover:text-primary underline underline-offset-4"
+								className="underline underline-offset-4 hover:text-primary"
 							>
 								Sign up
 							</Link>
 						</Trans>
 					</p>
 				)}
-			</div>
-			<div className="flex justify-center pt-2">
-				<DownloadClientButtons variant="footer" />
 			</div>
 		</div>
 	);

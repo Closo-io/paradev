@@ -2623,6 +2623,9 @@ msgstr "Xếp hạng mức dùng agent"
 msgid "Agent-driven previews"
 msgstr "Bản xem trước do agent điều khiển"
 
+msgid "Agent-first development workspace"
+msgstr "Môi trường phát triển lấy tác tử AI làm trung tâm"
+
 msgid "Agents"
 msgstr "Agent"
 
@@ -11786,6 +11789,9 @@ msgstr "đã đăng nhập."
 msgid "Is there a free plan?"
 msgstr "Có gói miễn phí không?"
 
+msgid "Isolate work in git worktrees and branch chats without losing context."
+msgstr "Cô lập công việc trong worktree Git và tách nhánh trò chuyện mà không mất ngữ cảnh."
+
 msgid "Issue"
 msgstr "Issue"
 
@@ -12049,6 +12055,9 @@ msgstr "Kiet Ho, Satya Patel và Avi Peltz thuyết trình tại YC"
 
 msgid "Kill Terminal Session"
 msgstr "Kết thúc phiên terminal"
+
+msgid "Kimi Code & ChatGPT Codex"
+msgstr "Kimi Code & ChatGPT Codex"
 
 msgid "Knock out some TODOs"
 msgstr "Xử lý bớt vài TODO"
@@ -12428,6 +12437,9 @@ msgstr "Đã sao chép liên kết"
 
 msgid "Link organization"
 msgstr "Liên kết tổ chức"
+
+msgid "Link PRs to tasks and publish interactive pages to your team domain."
+msgstr "Liên kết PR với công việc và xuất bản trang tương tác trên tên miền của đội ngũ bạn."
 
 msgid "Link task"
 msgstr "Liên kết tác vụ"
@@ -15957,6 +15969,9 @@ msgstr "OpenProject chưa được kết nối cho tổ chức này."
 msgid "OpenProject settings saved"
 msgstr "Đã lưu cài đặt OpenProject"
 
+msgid "OpenProject tasks & shared artifacts"
+msgstr "Công việc OpenProject & tác phẩm chia sẻ"
+
 msgid "Opens your browser. Uses your Claude plan."
 msgstr "Mở trình duyệt. Dùng gói Claude của bạn."
 
@@ -16313,6 +16328,9 @@ msgstr "PaneHeaderActions.tsx"
 msgid "Paradev"
 msgstr "Paradev"
 
+msgid "Paradev · Agent-first workspace"
+msgstr "Paradev · Không gian làm việc lấy tác tử AI làm trung tâm"
+
 msgid "Paradev {version}"
 msgstr "Paradev {version}"
 
@@ -16528,6 +16546,9 @@ msgstr "Agent song song"
 
 msgid "Parallel agents guide"
 msgstr "Hướng dẫn agent song song"
+
+msgid "Parallel sessions & sub-sessions"
+msgstr "Phiên song song & phiên con"
 
 msgid "Parallel sessions per developer doubling every seven months, crossing the Operator, Plant Manager and Henry Ford thresholds between August 2026 and August 2028"
 msgstr "Số phiên song song trên mỗi nhà phát triển tăng gấp đôi sau mỗi bảy tháng, vượt các ngưỡng Người vận hành, Quản lý nhà máy và Henry Ford từ tháng 8 năm 2026 đến tháng 8 năm 2028"
@@ -16811,6 +16832,9 @@ msgstr "Chọn thư mục worktree của dự án trên {hostName}."
 
 msgid "Pick the repositories it checks out. An agent in a cloud workspace works out what to install and gets it running."
 msgstr "Chọn các repository cần checkout. Một agent trong workspace trên cloud sẽ tìm ra những gì cần cài và giúp mọi thứ chạy được."
+
+msgid "Pick the right model per task and switch providers mid-session."
+msgstr "Chọn mô hình phù hợp cho từng việc và chuyển nhà cung cấp ngay trong phiên."
 
 msgid "Pick the worktree folder on {hostName}."
 msgstr "Chọn thư mục worktree trên {hostName}."
@@ -19300,6 +19324,9 @@ msgstr "Chạy trong workspace"
 msgid "run issues in workspaces"
 msgstr "chạy issue trong workspace"
 
+msgid "Run Kimi Code, Codex, and your team's agents side by side — from task to reviewed pull request."
+msgstr "Chạy Kimi Code, Codex và các tác tử của đội ngũ song song — từ việc đến pull request đã duyệt."
+
 msgid "Run now"
 msgstr "Chạy ngay"
 
@@ -20151,6 +20178,9 @@ msgstr "Tự lưu trữ"
 msgid "Self-hosted OpenProject instance and pull request rules for this organization."
 msgstr "Phiên bản OpenProject tự lưu trữ và quy tắc pull request cho tổ chức này."
 
+msgid "Self-hosted with Company SSO · Your code stays on your machines"
+msgstr "Tự lưu trữ với Company SSO · Mã của bạn nằm trên máy của bạn"
+
 msgid "Send"
 msgstr "Gửi"
 
@@ -20613,6 +20643,9 @@ msgstr "Shimmer · Shimmer Label"
 msgid "Ship every week"
 msgstr "Phát hành mỗi tuần"
 
+msgid "Ship faster with parallel coding agents"
+msgstr "Phát hành nhanh hơn với các tác tử lập trình song song"
+
 msgid "Ship It"
 msgstr "Đã giao"
 
@@ -20978,8 +21011,8 @@ msgstr "Đăng nhập đã hết hạn. Hãy chạy"
 msgid "Sign-in failed"
 msgstr "Đăng nhập thất bại"
 
-msgid "Sign-in failed ({reason}). Please try again."
-msgstr "Đăng nhập thất bại ({reason}). Vui lòng thử lại."
+msgid "Sign-in failed ({callbackError}). Please try again."
+msgstr "Đăng nhập thất bại ({callbackError}). Vui lòng thử lại."
 
 msgid "Sign-in rejected"
 msgstr "Đăng nhập bị từ chối"

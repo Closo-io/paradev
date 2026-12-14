@@ -2623,6 +2623,9 @@ msgstr "エージェント使用量ランキング"
 msgid "Agent-driven previews"
 msgstr "エージェントが操作するプレビュー"
 
+msgid "Agent-first development workspace"
+msgstr "AI エージェント中心の開発環境"
+
 msgid "Agents"
 msgstr "エージェント"
 
@@ -11786,6 +11789,9 @@ msgstr "がサインインしました。"
 msgid "Is there a free plan?"
 msgstr "無料プランはありますか?"
 
+msgid "Isolate work in git worktrees and branch chats without losing context."
+msgstr "Git worktree で作業を分離し、コンテキストを失わずにチャットを分岐できます。"
+
 msgid "Issue"
 msgstr "Issue"
 
@@ -12049,6 +12055,9 @@ msgstr "YC でプレゼンする Kiet Ho、Satya Patel、Avi Peltz"
 
 msgid "Kill Terminal Session"
 msgstr "ターミナルセッションを終了"
+
+msgid "Kimi Code & ChatGPT Codex"
+msgstr "Kimi Code & ChatGPT Codex"
 
 msgid "Knock out some TODOs"
 msgstr "TODOを片付ける"
@@ -12428,6 +12437,9 @@ msgstr "リンクをコピーしました"
 
 msgid "Link organization"
 msgstr "組織をリンク"
+
+msgid "Link PRs to tasks and publish interactive pages to your team domain."
+msgstr "PR をタスクに紐付け、チームのドメインでインタラクティブなページを公開できます。"
 
 msgid "Link task"
 msgstr "タスクをリンク"
@@ -15957,6 +15969,9 @@ msgstr "この組織では OpenProject が接続されていません。"
 msgid "OpenProject settings saved"
 msgstr "OpenProject の設定を保存しました"
 
+msgid "OpenProject tasks & shared artifacts"
+msgstr "OpenProject タスクと共有アーティファクト"
+
 msgid "Opens your browser. Uses your Claude plan."
 msgstr "ブラウザが開きます。Claude のプランを使用します。"
 
@@ -16313,6 +16328,9 @@ msgstr "PaneHeaderActions.tsx"
 msgid "Paradev"
 msgstr "Paradev"
 
+msgid "Paradev · Agent-first workspace"
+msgstr "Paradev · AI エージェント中心のワークスペース"
+
 msgid "Paradev {version}"
 msgstr "Paradev {version}"
 
@@ -16528,6 +16546,9 @@ msgstr "並列エージェント"
 
 msgid "Parallel agents guide"
 msgstr "並列エージェントガイド"
+
+msgid "Parallel sessions & sub-sessions"
+msgstr "並列セッションとサブセッション"
 
 msgid "Parallel sessions per developer doubling every seven months, crossing the Operator, Plant Manager and Henry Ford thresholds between August 2026 and August 2028"
 msgstr "開発者あたりの並列セッション数は7か月ごとに倍増し、2026年8月から2028年8月の間にオペレーター、工場長、Henry Fordの基準を超えます"
@@ -16811,6 +16832,9 @@ msgstr "{hostName}のプロジェクトのワークツリーフォルダを選�
 
 msgid "Pick the repositories it checks out. An agent in a cloud workspace works out what to install and gets it running."
 msgstr "チェックアウトするリポジトリを選択します。クラウドワークスペースのエージェントが、インストールが必要なものを判断して動作させます。"
+
+msgid "Pick the right model per task and switch providers mid-session."
+msgstr "タスクごとに最適なモデルを選び、セッション中にプロバイダーを切り替えられます。"
 
 msgid "Pick the worktree folder on {hostName}."
 msgstr "{hostName}のワークツリーフォルダを選択してください。"
@@ -19300,6 +19324,9 @@ msgstr "ワークスペースで実行"
 msgid "run issues in workspaces"
 msgstr "issueをワークスペースで実行する"
 
+msgid "Run Kimi Code, Codex, and your team's agents side by side — from task to reviewed pull request."
+msgstr "Kimi Code、Codex、チームのエージェントを並列実行 — タスクからレビュー済みプルリクエストまで。"
+
 msgid "Run now"
 msgstr "今すぐ実行"
 
@@ -20151,6 +20178,9 @@ msgstr "セルフホスト"
 msgid "Self-hosted OpenProject instance and pull request rules for this organization."
 msgstr "この組織のセルフホスト OpenProject インスタンスとプルリクエストルール。"
 
+msgid "Self-hosted with Company SSO · Your code stays on your machines"
+msgstr "Company SSO 対応セルフホスト · コードはお使いのマシンに保存されます"
+
 msgid "Send"
 msgstr "送信"
 
@@ -20613,6 +20643,9 @@ msgstr "Shimmer · Shimmer Label"
 msgid "Ship every week"
 msgstr "毎週リリース"
 
+msgid "Ship faster with parallel coding agents"
+msgstr "並列コーディングエージェントで開発を加速"
+
 msgid "Ship It"
 msgstr "出荷"
 
@@ -20978,8 +21011,8 @@ msgstr "サインインの期限切れ。次を実行:"
 msgid "Sign-in failed"
 msgstr "サインインに失敗しました"
 
-msgid "Sign-in failed ({reason}). Please try again."
-msgstr "サインインに失敗しました（{reason}）。もう一度お試しください。"
+msgid "Sign-in failed ({callbackError}). Please try again."
+msgstr "サインインに失敗しました（{callbackError}）。もう一度お試しください。"
 
 msgid "Sign-in rejected"
 msgstr "サインインが拒否されました"

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { authClient } from "@superset/auth/client";
 import { expect, mocked, userEvent, waitFor, within } from "storybook/test";
+import { AuthBrandPanel } from "@/app/(auth)/components/AuthBrandPanel";
 import { SignInForm } from "./SignInForm";
 
 const meta = {
@@ -11,14 +12,20 @@ const meta = {
 		callbackErrorParam: null,
 		connectorName: null,
 		sessionExpired: false,
-		ssoIssuer: null,
-		hasGithub: true,
-		hasGoogle: true,
+		ssoIssuer: "https://auth.closo.io",
+		hasGithub: false,
+		hasGoogle: false,
+	},
+	parameters: {
+		layout: "fullscreen",
 	},
 	decorators: [
 		(Story) => (
-			<div className="flex min-h-screen items-center justify-center p-6">
-				<Story />
+			<div className="grid min-h-screen bg-background lg:grid-cols-[1.05fr_1fr]">
+				<AuthBrandPanel />
+				<div className="flex min-h-screen items-center justify-center p-6 lg:p-10">
+					<Story />
+				</div>
 			</div>
 		),
 	],
@@ -27,37 +34,98 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const CompanySsoOnly: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await expect(canvas.getByText("Welcome back")).toBeVisible();
-		await expect(
-			canvas.getByRole("button", { name: "Sign in with GitHub" }),
-		).toBeEnabled();
-		await expect(
-			canvas.getByRole("button", { name: "Sign in with Google" }),
-		).toBeEnabled();
-	},
-};
-
-export const CompanySsoOnly: Story = {
-	args: {
-		ssoIssuer: "https://auth.closo.io",
-		hasGithub: false,
-		hasGoogle: false,
-	},
-	play: async ({ canvasElement }) => {
-		const canvas = within(canvasElement);
 		await expect(
 			canvas.getByRole("button", { name: "Continue with Company SSO" }),
 		).toBeEnabled();
 		await expect(canvas.queryByRole("button", { name: /GitHub/ })).toBeNull();
 		await expect(canvas.queryByRole("button", { name: /Google/ })).toBeNull();
 		await expect(canvas.queryByText(/Don't have an account/)).toBeNull();
+		await expect(canvas.getByText("Download for macOS")).toBeVisible();
+		await expect(canvas.getByText("Download for Windows")).toBeVisible();
 	},
 };
 
-export const CompanySsoWithSocial: Story = {
+export const CompanySsoLastUsed: Story = {
+	beforeEach: () => {
+		window.localStorage.setItem("superset-last-auth-method", "company-sso");
+		mocked(authClient.signIn.oauth2).mockResolvedValue({
+			data: null,
+			error: null,
+		} as never);
+		return () => window.localStorage.removeItem("superset-last-auth-method");
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const ssoButton = canvas.getByRole("button", {
+			name: /Continue with Company SSO/,
+		});
+		const badge = await within(ssoButton).findByText("Last used");
+		await expect(badge).toBeVisible();
+		await expect(badge).toHaveClass("ml-auto");
+		await expect(badge).not.toHaveClass("absolute");
+
+		await userEvent.click(ssoButton);
+		await waitFor(() =>
+			expect(mocked(authClient.signIn.oauth2)).toHaveBeenCalledWith(
+				expect.objectContaining({ providerId: "company-sso" }),
+			),
+		);
+	},
+};
+
+export const CompanySsoLoading: Story = {
+	beforeEach: () => {
+		window.localStorage.removeItem("superset-last-auth-method");
+		mocked(authClient.signIn.oauth2).mockImplementation(
+			() => new Promise(() => {}),
+		);
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await userEvent.click(
+			canvas.getByRole("button", { name: "Continue with Company SSO" }),
+		);
+		const pending = await canvas.findByRole("button", {
+			name: "Opening Company SSO…",
+		});
+		await expect(pending).toHaveAttribute("aria-busy", "true");
+		await expect(pending).toBeDisabled();
+	},
+};
+
+export const CompanySsoFailed: Story = {
+	beforeEach: () => {
+		window.localStorage.removeItem("superset-last-auth-method");
+		mocked(authClient.signIn.oauth2).mockResolvedValue({
+			data: null,
+			error: { message: "SSO state mismatch", status: 400 },
+		} as never);
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const sso = canvas.getByRole("button", {
+			name: "Continue with Company SSO",
+		});
+		const top = sso.getBoundingClientRect().top;
+		await userEvent.click(sso);
+		await waitFor(() =>
+			expect(canvas.getByRole("alert")).toHaveTextContent(
+				"Failed to sign in. Please try again.",
+			),
+		);
+		await expect(
+			canvas
+				.getByRole("button", { name: "Continue with Company SSO" })
+				.getBoundingClientRect().top,
+		).toBe(top);
+	},
+};
+
+export const WithGitHubAndGoogle: Story = {
 	args: {
 		ssoIssuer: "https://auth.closo.io",
 		hasGithub: true,
@@ -69,8 +137,29 @@ export const CompanySsoWithSocial: Story = {
 			canvas.getByRole("button", { name: "Continue with Company SSO" }),
 		).toBeVisible();
 		await expect(
-			canvas.getByRole("button", { name: /Sign in with GitHub/ }),
-		).toBeVisible();
+			canvas.getByRole("button", { name: "Sign in with GitHub" }),
+		).toBeEnabled();
+		await expect(
+			canvas.getByRole("button", { name: "Sign in with Google" }),
+		).toBeEnabled();
+		await expect(canvas.getByText(/Don't have an account/)).toBeVisible();
+	},
+};
+
+export const SocialOnly: Story = {
+	args: {
+		ssoIssuer: null,
+		hasGithub: true,
+		hasGoogle: true,
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(
+			canvas.getByRole("button", { name: "Sign in with GitHub" }),
+		).toBeEnabled();
+		await expect(
+			canvas.getByRole("button", { name: "Sign in with Google" }),
+		).toBeEnabled();
 	},
 };
 
@@ -132,6 +221,7 @@ export const AccountNotLinked: Story = {
 };
 
 export const LastUsedGitHub: Story = {
+	args: { hasGithub: true, hasGoogle: true },
 	beforeEach: () => {
 		window.localStorage.setItem("superset-last-auth-method", "github");
 		return () => window.localStorage.removeItem("superset-last-auth-method");
@@ -147,6 +237,7 @@ export const LastUsedGitHub: Story = {
 };
 
 export const SigningInWithGitHub: Story = {
+	args: { hasGithub: true, hasGoogle: true },
 	beforeEach: () => {
 		window.localStorage.removeItem("superset-last-auth-method");
 		mocked(authClient.signIn.social).mockImplementation(
@@ -170,6 +261,7 @@ export const SigningInWithGitHub: Story = {
 };
 
 export const SignInFailed: Story = {
+	args: { hasGithub: true, hasGoogle: true },
 	beforeEach: () => {
 		window.localStorage.removeItem("superset-last-auth-method");
 		mocked(authClient.signIn.social).mockResolvedValue({
