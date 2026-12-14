@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, test } from "bun:test";
 import { db } from "@superset/db/client";
 import * as dbUtils from "@superset/db/utils";
-import { open } from "@superset/shared/secret-box";
+import { open, seal } from "@superset/shared/secret-box";
+import { TRPCError } from "@trpc/server";
 import { stub } from "../../../test/stub";
 import type { OpenProjectClient } from "./client";
 import { draftOpenProjectComment } from "./draft";
@@ -17,6 +18,13 @@ let role = "member";
 let stored: Record<string, unknown> | undefined;
 const fakeClient: OpenProjectClient = {
 	listProjects: async () => [],
+	listStatuses: async () => [],
+	listPriorities: async () => [],
+	listTypes: async () => [],
+	listUsers: async () => [],
+	listProjectVersions: async () => [],
+	listProjectTypes: async () => [],
+	listProjectMembers: async () => [],
 	listWorkPackages: async () => ({ items: [], total: 0, hasMore: false }),
 	getWorkPackage: async (id) => ({
 		id,
@@ -26,10 +34,46 @@ const fakeClient: OpenProjectClient = {
 		status: { id: 1, name: "New", isClosed: false },
 		project: { id: 1, name: "Core" },
 		assignee: null,
+		lockVersion: 3,
 		url: `https://op.closo.io/work_packages/${id}`,
 		updatedAt: null,
 	}),
 	addWorkPackageComment: async (id) => ({ id }),
+	listWorkPackageActivities: async () => ({
+		items: [],
+		total: 0,
+		hasMore: false,
+	}),
+	createWorkPackage: async (input) => ({
+		id: 900,
+		key: "OP-900",
+		subject: input.subject,
+		description: input.description ?? "",
+		status: { id: 1, name: "New", isClosed: false },
+		project: { id: input.projectId, name: "Core" },
+		assignee: null,
+		lockVersion: 0,
+		url: `https://op.closo.io/work_packages/900`,
+		updatedAt: null,
+	}),
+	updateWorkPackage: async (id) => ({
+		id,
+		key: `OP-${id}`,
+		subject: "Fix login",
+		description: "Details",
+		status: { id: 1, name: "New", isClosed: false },
+		project: { id: 1, name: "Core" },
+		assignee: null,
+		lockVersion: 4,
+		url: `https://op.closo.io/work_packages/${id}`,
+		updatedAt: null,
+	}),
+	listWorkPackageAttachments: async () => [],
+	getAttachmentContent: async (id) => ({
+		fileName: `file-${id}.txt`,
+		contentType: "text/plain",
+		base64: Buffer.from("hello").toString("base64"),
+	}),
 };
 
 stub(dbUtils, {
@@ -227,5 +271,139 @@ describe("openProject router", () => {
 			text: "Fixed the redirect loop on the login page.",
 			source: "model",
 		});
+	});
+
+	test("forwards createTask and updateTask patches with nullable links", async () => {
+		stored = {
+			baseUrl: "https://op.closo.io",
+			encryptedApiToken: seal("tok", openProjectTokenAad(ORG)),
+			authType: "api_key",
+			requireTaskLink: false,
+			prTitleTemplate: null,
+			requireTaskComment: false,
+		};
+		const calls: Array<{ method: string; args: unknown[] }> = [];
+		const customClient: OpenProjectClient = {
+			...fakeClient,
+			createWorkPackage: async (input) => {
+				calls.push({ method: "create", args: [input] });
+				return fakeClient.createWorkPackage(input);
+			},
+			updateWorkPackage: async (id, patch) => {
+				calls.push({ method: "update", args: [id, patch] });
+				return fakeClient.updateWorkPackage(id, patch);
+			},
+		};
+		const customCaller = createCallerFactory(
+			createTRPCRouter({
+				openProject: createOpenProjectRouter({
+					clientFactory: () => customClient,
+				}),
+			}),
+		)(
+			createTRPCContext({
+				session: {
+					user: { id: "user-1", email: "me@closo.io" },
+					session: { activeOrganizationId: ORG },
+				} as never,
+				auth: {} as never,
+				headers: new Headers(),
+			}),
+		);
+
+		await customCaller.openProject.createTask({
+			projectId: 3,
+			subject: "Ship kanban",
+			assigneeId: null,
+		});
+		expect(calls[0]).toEqual({
+			method: "create",
+			args: [{ projectId: 3, subject: "Ship kanban", assigneeId: null }],
+		});
+
+		await customCaller.openProject.updateTask({
+			id: 42,
+			lockVersion: 7,
+			statusId: 2,
+			assigneeId: null,
+			dueDate: null,
+		});
+		expect(calls[1]).toEqual({
+			method: "update",
+			args: [
+				42,
+				{
+					lockVersion: 7,
+					statusId: 2,
+					assigneeId: null,
+					dueDate: null,
+				},
+			],
+		});
+	});
+
+	test("bulkUpdateTasks fetches fresh lockVersions and reports partial failures", async () => {
+		stored = {
+			baseUrl: "https://op.closo.io",
+			encryptedApiToken: seal("tok", openProjectTokenAad(ORG)),
+			authType: "api_key",
+			requireTaskLink: false,
+			prTitleTemplate: null,
+			requireTaskComment: false,
+		};
+		const updated: Array<{ id: number; lockVersion: number }> = [];
+		const customClient: OpenProjectClient = {
+			...fakeClient,
+			getWorkPackage: async (id) => {
+				if (id === 2) {
+					throw new TRPCError({
+						code: "NOT_FOUND",
+						message: "Missing task 2",
+					});
+				}
+				return fakeClient.getWorkPackage(id);
+			},
+			updateWorkPackage: async (id, patch) => {
+				updated.push({ id, lockVersion: patch.lockVersion });
+				if (id === 3) {
+					throw new TRPCError({
+						code: "CONFLICT",
+						message: "Stale lockVersion",
+					});
+				}
+				return fakeClient.updateWorkPackage(id, patch);
+			},
+		};
+		const customCaller = createCallerFactory(
+			createTRPCRouter({
+				openProject: createOpenProjectRouter({
+					clientFactory: () => customClient,
+				}),
+			}),
+		)(
+			createTRPCContext({
+				session: {
+					user: { id: "user-1", email: "me@closo.io" },
+					session: { activeOrganizationId: ORG },
+				} as never,
+				auth: {} as never,
+				headers: new Headers(),
+			}),
+		);
+
+		const result = await customCaller.openProject.bulkUpdateTasks({
+			ids: [1, 2, 3],
+			patch: { statusId: 2, dueDate: null },
+		});
+
+		expect(result.succeeded).toEqual([1]);
+		expect(result.failed).toEqual([
+			{ id: 2, message: "Missing task 2" },
+			{ id: 3, message: "Stale lockVersion" },
+		]);
+		expect(updated).toEqual([
+			{ id: 1, lockVersion: 3 },
+			{ id: 3, lockVersion: 3 },
+		]);
 	});
 });

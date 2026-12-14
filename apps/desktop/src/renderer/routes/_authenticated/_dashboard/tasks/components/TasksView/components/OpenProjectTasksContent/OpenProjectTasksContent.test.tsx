@@ -6,7 +6,13 @@ import {
 	createRouter,
 	RouterProvider,
 } from "@tanstack/react-router";
-import { act, cleanup, render, screen } from "@testing-library/react";
+import {
+	act,
+	cleanup,
+	fireEvent,
+	render,
+	screen,
+} from "@testing-library/react";
 import type { TRPCLink } from "@trpc/client";
 import { observable } from "@trpc/server/observable";
 import { PostHogProvider } from "posthog-js/react";
@@ -29,7 +35,7 @@ afterEach(cleanup);
 
 async function renderTasks(handlers: {
 	getConfig: () => Promise<unknown>;
-	listTasks: () => Promise<unknown>;
+	listTasks: (input: Record<string, unknown>) => Promise<unknown>;
 }) {
 	const link: TRPCLink<never> = () => (op) =>
 		observable((observer) => {
@@ -37,7 +43,7 @@ async function renderTasks(handlers: {
 				op.op.path === "openProject.getConfig"
 					? handlers.getConfig()
 					: op.op.path === "openProject.listTasks"
-						? handlers.listTasks()
+						? handlers.listTasks(op.op.input as Record<string, unknown>)
 						: Promise.resolve([]);
 			void resolve.then((data) => {
 				observer.next({ result: { data } });
@@ -146,5 +152,79 @@ describe("OpenProjectTasksContent", () => {
 		});
 		expect(await screen.findByText("Fix checkout")).toBeTruthy();
 		expect(screen.getByText("OP-42")).toBeTruthy();
+	});
+
+	test("loads the next page when Load more is clicked", async () => {
+		await renderTasks({
+			getConfig: async () => configWithToken,
+			listTasks: async (input) => {
+				if (input.cursor === 2) {
+					return {
+						items: [
+							{
+								id: 43,
+								key: "OP-43",
+								subject: "Second page task",
+								description: "",
+								url: "https://op.example.com/work_packages/43",
+								status: { id: 1, name: "Open" },
+								project: { id: 1, name: "Shop" },
+							},
+						],
+						total: 2,
+						hasMore: false,
+					};
+				}
+				return {
+					items: [
+						{
+							id: 42,
+							key: "OP-42",
+							subject: "First page task",
+							description: "",
+							url: "https://op.example.com/work_packages/42",
+							status: { id: 1, name: "Open" },
+							project: { id: 1, name: "Shop" },
+						},
+					],
+					total: 2,
+					hasMore: true,
+				};
+			},
+		});
+		expect(await screen.findByText("First page task")).toBeTruthy();
+		fireEvent.click(await screen.findByRole("button", { name: "Load more" }));
+		expect(await screen.findByText("Second page task")).toBeTruthy();
+		expect(screen.getByText("First page task")).toBeTruthy();
+	});
+
+	test("shows the bulk bar with combined and separate session actions when a task is selected", async () => {
+		await renderTasks({
+			getConfig: async () => configWithToken,
+			listTasks: async () => ({
+				items: [
+					{
+						id: 42,
+						key: "OP-42",
+						subject: "Fix checkout",
+						description: "",
+						url: "https://op.example.com/work_packages/42",
+						status: { id: 1, name: "Open" },
+						project: { id: 1, name: "Shop" },
+					},
+				],
+				total: 1,
+				hasMore: false,
+			}),
+		});
+		const checkbox = await screen.findByRole("checkbox", {
+			name: "Select OP-42",
+		});
+		fireEvent.click(checkbox);
+		expect(await screen.findByText("1 task selected")).toBeTruthy();
+		expect(screen.getByRole("button", { name: "In one session" })).toBeTruthy();
+		expect(
+			screen.getByRole("button", { name: "In separate sessions" }),
+		).toBeTruthy();
 	});
 });

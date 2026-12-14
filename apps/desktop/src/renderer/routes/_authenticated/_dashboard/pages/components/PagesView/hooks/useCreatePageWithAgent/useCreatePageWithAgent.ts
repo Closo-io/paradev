@@ -8,7 +8,16 @@ import { AGENT_STORAGE_KEY } from "renderer/routes/_authenticated/components/Das
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { useWorkspaceCreates } from "renderer/stores/workspace-creates";
 
-export function useCreatePageWithAgent() {
+export interface CreatePageWithAgentOptions {
+	projectId?: string | null;
+	projectName?: string | null;
+	initialBrief?: string;
+}
+
+export function useCreatePageWithAgent(
+	options: CreatePageWithAgentOptions = {},
+) {
+	const { projectId = null, projectName = null, initialBrief } = options;
 	const { t } = useLingui();
 	const navigate = useNavigate();
 	const { machineId, activeHostUrl, hostServiceStatus } = useLocalHostService();
@@ -45,8 +54,16 @@ export function useCreatePageWithAgent() {
 			hostId: machineId,
 			snapshot: {
 				id: crypto.randomUUID(),
-				projectId: null,
-				agents: [{ agent, prompt: buildPageAgentPrompt() }],
+				projectId: projectId ?? null,
+				...(initialBrief
+					? { name: initialBrief.split("\n")[0]?.slice(0, 80) || undefined }
+					: {}),
+				agents: [
+					{
+						agent,
+						prompt: buildPageAgentPrompt(initialBrief, projectName),
+					},
+				],
 			},
 		});
 		// The store shows creation failures on the optimistic sidebar row; this

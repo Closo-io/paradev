@@ -283,6 +283,10 @@ msgstr "{0, plural, other {# subagen}}"
 msgid "{0, plural, one {# successful} other {# successful}}"
 msgstr "{0, plural, one {# berhasil} other {# berhasil}}"
 
+#. placeholder {0}: tasks.length
+msgid "{0, plural, one {# task selected} other {# tasks selected}}"
+msgstr "{0, plural, one {# tugas dipilih} other {# tugas dipilih}}"
+
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
 msgstr "{0, plural, one {# tugas} other {# tugas}}"
@@ -378,7 +382,7 @@ msgstr "{0, plural, one {Pindahkan # workspace terpilih ke grup} other {Pindahka
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Memindahkan chat…} other {Memindahkan chat…}}"
 
-#. placeholder {0}: items.length
+#. placeholder {0}: tasks.length
 msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
 msgstr "{0, plural, other {tugas OpenProject}}"
 
@@ -403,6 +407,10 @@ msgstr "{0, plural, one {# otomatisasi dipulihkan} other {# otomatisasi dipulihk
 msgid "{0, plural, one {Run # Workspace} other {Run # Workspaces}}"
 msgstr "{0, plural, one {Jalankan # Workspace} other {Jalankan # Workspace}}"
 
+#. placeholder {0}: tasks.length
+msgid "{0, plural, one {Run 1 Workspace (1 task)} other {Run 1 Workspace (# tasks)}}"
+msgstr "{0, plural, one {Jalankan 1 ruang kerja (# tugas)} other {Jalankan 1 ruang kerja (# tugas)}}"
+
 #. placeholder {0}: lineCount - MAX_OUTPUT_LINES
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
@@ -411,6 +419,10 @@ msgstr "{0, plural, one {Tampilkan # baris lagi} other {Tampilkan # baris lagi}}
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {Workspace ini sudah dipindahkan. # chat-nya tetap di sini.} other {Workspace ini sudah dipindahkan. # chat-nya tetap di sini.}}"
+
+#. placeholder {0}: result.succeeded.length
+msgid "{0, plural, one {Updated # task} other {Updated # tasks}}"
+msgstr "{0, plural, one {# tugas diperbarui} other {# tugas diperbarui}}"
 
 #. placeholder {0}: resolved.length
 msgid "{0, plural, one {View # resolved comment} other {View # resolved comments}}"
@@ -1656,6 +1668,9 @@ msgstr "Batas {windowLabel}: {percent} terpakai"
 msgid "{withAccounts} of {0}"
 msgstr "{withAccounts} dari {0}"
 
+msgid "{workspaceCount, plural, one {Creating # workspace...} other {Creating # workspaces...}}"
+msgstr "{workspaceCount, plural, one {Membuat # ruang kerja...} other {Membuat # ruang kerja...}}"
+
 msgid "{workspaceName}: host is unavailable"
 msgstr "{workspaceName}: host tidak tersedia"
 
@@ -2196,6 +2211,9 @@ msgstr "Sesi aktif"
 msgid "Activity"
 msgstr "Aktivitas"
 
+msgid "Activity & comments"
+msgstr "Aktivitas & komentar"
+
 msgid "Adaptive layout mapping"
 msgstr "Pemetaan tata letak adaptif"
 
@@ -2311,6 +2329,9 @@ msgstr "Tambah perintah"
 
 msgid "Add comment"
 msgstr "Tambah komentar"
+
+msgid "Add comment to selected tasks"
+msgstr "Tambahkan komentar ke tugas yang dipilih"
 
 msgid "Add custom audio"
 msgstr "Tambah audio kustom"
@@ -2499,6 +2520,10 @@ msgstr "{key} ditambahkan"
 
 msgid "Added 1 file to {where}"
 msgstr "Menambahkan 1 file ke {where}"
+
+#. placeholder {0}: selectedTasks.length
+msgid "Added comment to {ok} of {0} tasks"
+msgstr "Komentar ditambahkan ke {ok} dari {0} tugas"
 
 msgid "Added only when launching with a prompt, e.g. <0>--</0>, <1>--prompt</1>, <2>-i</2>."
 msgstr "Ditambahkan hanya saat menjalankan dengan prompt, mis. <0>--</0>, <1>--prompt</1>, <2>-i</2>."
@@ -2864,6 +2889,9 @@ msgstr "Semua sesi dipertahankan sepanjang upgrade."
 
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "Semua sesi ditutup dan daemon baru sedang berjalan."
+
+msgid "All statuses"
+msgstr "Semua status"
 
 msgid "All tasks"
 msgstr "Semua tugas"
@@ -3855,6 +3883,9 @@ msgstr "Kembali ke Linear"
 msgid "Back to main chat"
 msgstr "Kembali ke obrolan utama"
 
+msgid "Back to OpenProject"
+msgstr "Kembali ke OpenProject"
+
 msgid "Back to pages"
 msgstr "Kembali ke halaman"
 
@@ -4211,6 +4242,9 @@ msgstr "Dibuat untuk dikendalikan oleh agen"
 msgid "builtin"
 msgstr "bawaan"
 
+msgid "Bulk update failed"
+msgstr "Pembaruan massal gagal"
+
 msgid "Bullet list"
 msgstr "Daftar berpoin"
 
@@ -4554,6 +4588,7 @@ msgid "Change state"
 msgstr "Ubah status"
 
 #. placeholder {0}: issue.state.name
+#. placeholder {0}: task.status.name
 msgid "Change status from {0}"
 msgstr "Ubah status (saat ini: {0})"
 
@@ -4884,6 +4919,9 @@ msgstr "Pilih model"
 
 msgid "Choose the organization that AWS Marketplace will bill. Each subscription links to one organization."
 msgstr "Pilih organisasi yang akan ditagih oleh AWS Marketplace. Setiap langganan terhubung ke satu organisasi."
+
+msgid "Choose the Paradev project for the new page workspace:"
+msgstr "Pilih proyek Paradev untuk ruang kerja halaman baru:"
 
 msgid "Choose the primary repository"
 msgstr "Pilih repositori utama"
@@ -5522,6 +5560,9 @@ msgstr "Tindakan komentar"
 msgid "Comment added"
 msgstr "Komentar ditambahkan"
 
+msgid "Comment all"
+msgstr "Komentari semua"
+
 msgid "Comment mentions user"
 msgstr "Komentar menyebut pengguna"
 
@@ -5631,6 +5672,12 @@ msgstr "selesai"
 
 msgid "Complete {title}"
 msgstr "Selesaikan {title}"
+
+msgid "Complete the following OpenProject tasks in this workspace:"
+msgstr "Selesaikan tugas OpenProject berikut di ruang kerja ini:"
+
+msgid "Complete the following tasks in this workspace:"
+msgstr "Selesaikan tugas berikut di ruang kerja ini:"
 
 msgid "Complete weeks only, from developers on the public leaderboard. A model with fewer than {minDevelopers} developers in a week is not shown on its own for that week."
 msgstr "Hanya minggu yang sudah lengkap, dari developer di papan peringkat publik. Model yang dipakai kurang dari {minDevelopers} developer dalam seminggu tidak ditampilkan tersendiri untuk minggu itu."
@@ -7120,6 +7167,9 @@ msgstr "Buat proyek baru dengan meng-clone repositori atau path lokal."
 msgid "Create a new task from the desktop tasks view."
 msgstr "Buat tugas baru dari tampilan tugas desktop."
 
+msgid "Create a new work package in OpenProject."
+msgstr "Membuat paket kerja baru di OpenProject."
+
 msgid "Create a new workspace for your team. You can invite members after creating it."
 msgstr "Buat ruang kerja baru untuk tim Anda. Anda dapat mengundang anggota setelah membuatnya."
 
@@ -7189,11 +7239,20 @@ msgstr "Buat proyek baru"
 msgid "Create one to start a cloud workspace from it."
 msgstr "Buat satu untuk memulai workspace cloud dari sana."
 
+msgid "Create OpenProject task"
+msgstr "Buat tugas OpenProject"
+
 msgid "Create organization"
 msgstr "Buat organisasi"
 
 msgid "Create Organization"
 msgstr "Buat Organisasi"
+
+msgid "Create page from task"
+msgstr "Buat halaman dari tugas"
+
+msgid "Create page workspace"
+msgstr "Buat ruang kerja halaman"
 
 msgid "Create Parallel Branches"
 msgstr "Buat Branch Paralel"
@@ -7299,6 +7358,9 @@ msgstr "Membuat {createdDirs} folder di {where}"
 msgid "Created 1 folder in {where}"
 msgstr "Membuat 1 folder di {where}"
 
+msgid "Created 1 workspace"
+msgstr "1 ruang kerja dibuat"
+
 msgctxt "Paradev tool"
 msgid "Created automation"
 msgstr "Otomatisasi dibuat"
@@ -7347,6 +7409,9 @@ msgstr "Membuat"
 msgctxt "file change"
 msgid "Creating"
 msgstr "Membuat"
+
+msgid "Creating 1 workspace..."
+msgstr "Membuat 1 ruang kerja..."
 
 msgid "Creating a task"
 msgstr "Membuat tugas"
@@ -7650,8 +7715,14 @@ msgstr "Lokasi bawaan untuk workspace worktree baru di host ini."
 msgid "Default model"
 msgstr "Model bawaan"
 
+msgid "Default priority"
+msgstr "Prioritas default"
+
 msgid "Default profile per company and agent"
 msgstr "Profil default per perusahaan dan agen"
+
+msgid "Default status"
+msgstr "Status default"
 
 msgid "Default team for new tasks"
 msgstr "Tim bawaan untuk tugas baru"
@@ -8347,6 +8418,9 @@ msgstr "Dokumentasi"
 msgid "Documentation"
 msgstr "Dokumentasi"
 
+msgid "Documents & files"
+msgstr "Dokumen & file"
+
 msgid "Does it run on Windows?"
 msgstr "Apakah bisa berjalan di Windows?"
 
@@ -8389,6 +8463,7 @@ msgid "Download"
 msgstr "Unduh"
 
 #. placeholder {0}: BRAND.NAME
+#. placeholder {0}: file.fileName
 msgid "Download {0}"
 msgstr "Unduh {0}"
 
@@ -8416,6 +8491,9 @@ msgstr "Unduhan tidak dimulai?"
 
 msgid "Download failed"
 msgstr "Unduhan gagal"
+
+msgid "Download file"
+msgstr "Unduh file"
 
 msgid "Download for {platformName}"
 msgstr "Unduh untuk {platformName}"
@@ -8561,6 +8639,9 @@ msgstr "Menu Dropdown"
 
 msgid "Dropdown, context, and application menus"
 msgstr "Menu dropdown, konteks, dan aplikasi"
+
+msgid "Due"
+msgstr "Tenggat"
 
 msgid "Due date"
 msgstr "Tenggat"
@@ -9271,6 +9352,9 @@ msgstr "Gagal menambah agen"
 msgid "Failed to add member"
 msgstr "Gagal menambah anggota"
 
+msgid "Failed to add OpenProject comment"
+msgstr "Gagal menambahkan komentar OpenProject"
+
 msgid "Failed to archive automation"
 msgstr "Gagal mengarsipkan otomatisasi"
 
@@ -9356,6 +9440,9 @@ msgstr "Gagal membuat tech lead: {0}"
 msgid "Failed to create Linear issue"
 msgstr "Gagal membuat issue Linear"
 
+msgid "Failed to create OpenProject task"
+msgstr "Gagal membuat tugas OpenProject"
+
 msgid "Failed to create organization"
 msgstr "Gagal membuat organisasi"
 
@@ -9410,6 +9497,9 @@ msgstr "Gagal menghapus tim"
 
 msgid "Failed to discard the new item"
 msgstr "Gagal membuang item baru"
+
+msgid "Failed to download attachment"
+msgstr "Gagal mengunduh lampiran"
 
 msgid "Failed to enable relay access"
 msgstr "Gagal mengaktifkan akses relay"
@@ -9710,6 +9800,9 @@ msgstr "Gagal memperbarui logo"
 
 msgid "Failed to update name"
 msgstr "Gagal memperbarui nama"
+
+msgid "Failed to update OpenProject task"
+msgstr "Gagal memperbarui tugas OpenProject"
 
 msgid "Failed to update organization"
 msgstr "Gagal memperbarui organisasi"
@@ -11335,6 +11428,9 @@ msgstr "Di workspace lokal, kode dan sesi agen Anda tetap di mesin Anda. Workspa
 msgid "In manual mode, Paradev doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
 msgstr "Dalam mode manual, Paradev tidak melakukan login untuk agen ini. Minta skrip Anda login lagi, lalu lanjutkan, atau matikan mode manual di pengaturan agen."
 
+msgid "In one session"
+msgstr "Dalam satu sesi"
+
 msgid "In person in San Francisco, five days a week. You work directly with the founders."
 msgstr "Bekerja langsung di kantor San Francisco, lima hari seminggu. Anda bekerja langsung dengan para pendiri."
 
@@ -11354,6 +11450,9 @@ msgstr "Sedang berjalan"
 
 msgid "In review"
 msgstr "Dalam review"
+
+msgid "In separate sessions"
+msgstr "Dalam sesi terpisah"
 
 msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
 msgstr "Di aplikasi desktop {appName}, buka Pengaturan → Akses Jarak Jauh dan aktifkan “Izinkan akses jarak jauh ke perangkat ini melalui relay”."
@@ -11387,9 +11486,6 @@ msgstr "Browser dalam aplikasi"
 
 msgid "In-app PR merge"
 msgstr "Merge PR di dalam aplikasi"
-
-msgid "Include closed"
-msgstr "Sertakan yang ditutup"
 
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "Sertakan id tiket Linear dari prompt di nama branch (mis. bin-344-fix-login). Beri prefix fix/ atau feat/ sesuai tugasnya."
@@ -11674,6 +11770,9 @@ msgstr "Label tidak valid"
 
 msgid "Invalid OAuth response. Please try again."
 msgstr "Respons OAuth tidak valid. Silakan coba lagi."
+
+msgid "Invalid OpenProject task ID."
+msgstr "ID tugas OpenProject tidak valid."
 
 msgid "Invalid Request"
 msgstr "Permintaan Tidak Valid"
@@ -12723,6 +12822,9 @@ msgstr "Muat pesan sebelumnya"
 msgid "Load more"
 msgstr "Muat lagi"
 
+msgid "Load older activity"
+msgstr "Muat aktivitas yang lebih lama"
+
 msgid "Loader"
 msgstr "Loader"
 
@@ -12791,6 +12893,9 @@ msgstr "Memuat lagi..."
 
 msgid "Loading more…"
 msgstr "Memuat lagi…"
+
+msgid "Loading OpenProject task…"
+msgstr "Memuat tugas OpenProject…"
 
 msgid "Loading OpenProject…"
 msgstr "Memuat OpenProject…"
@@ -13905,6 +14010,9 @@ msgstr "Issue baru"
 msgid "New layout"
 msgstr "Tata letak baru"
 
+msgid "New OpenProject task"
+msgstr "Tugas OpenProject baru"
+
 msgid "New page"
 msgstr "Halaman baru"
 
@@ -14083,6 +14191,9 @@ msgstr "Tidak ada layanan aktif"
 
 msgid "No active terminal sessions"
 msgstr "Tidak ada sesi terminal aktif"
+
+msgid "No activity yet."
+msgstr "Belum ada aktivitas."
 
 msgid "No agent"
 msgstr "Tanpa agen"
@@ -14291,6 +14402,9 @@ msgstr "Tidak ada eksekusi yang gagal."
 msgid "No favorite models"
 msgstr "Tidak ada model favorit"
 
+msgid "No files attached yet."
+msgstr "Belum ada file terlampir."
+
 msgid "No files found"
 msgstr "File tidak ditemukan"
 
@@ -14498,6 +14612,9 @@ msgstr "Belum ada halaman"
 msgid "No panes open"
 msgstr "Tidak ada panel yang terbuka"
 
+msgid "No parent"
+msgstr "Tidak ada tugas induk"
+
 msgid "No payload is stored for this run."
 msgstr "Tidak ada payload yang tersimpan untuk run ini."
 
@@ -14625,6 +14742,9 @@ msgstr "Tidak ada repositori di proyek"
 msgid "No repositories yet."
 msgstr "Belum ada repositori."
 
+msgid "No responsible"
+msgstr "Tidak ada penanggung jawab"
+
 msgid "No results"
 msgstr "Tidak ada hasil"
 
@@ -14703,6 +14823,9 @@ msgstr "Belum ada sesi mandiri. Sesi yang dimulai tanpa proyek akan muncul di si
 msgid "No stars in this range."
 msgstr "Tidak ada star di rentang ini."
 
+msgid "No statuses available"
+msgstr "Tidak ada status tersedia"
+
 msgid "No Stripe customer found"
 msgstr "Tidak ada pelanggan Stripe yang ditemukan"
 
@@ -14780,6 +14903,9 @@ msgstr "Tidak ada skrip terminal v1."
 
 msgid "No valid environment variables found in file"
 msgstr "Tidak ada variabel environment yang valid di file"
+
+msgid "No version"
+msgstr "Tidak ada versi"
 
 msgid "No versions yet"
 msgstr "Belum ada versi"
@@ -15725,9 +15851,6 @@ msgstr "Sedang dibuka"
 msgid "Open on GitHub"
 msgstr "Buka di GitHub"
 
-msgid "Open only"
-msgstr "Hanya yang terbuka"
-
 msgid "Open OpenProject"
 msgstr "Buka OpenProject"
 
@@ -15968,6 +16091,9 @@ msgstr "OpenProject belum terhubung untuk organisasi ini."
 
 msgid "OpenProject settings saved"
 msgstr "Pengaturan OpenProject disimpan"
+
+msgid "OpenProject task not found."
+msgstr "Tugas OpenProject tidak ditemukan."
 
 msgid "OpenProject tasks & shared artifacts"
 msgstr "Tugas OpenProject & artefak bersama"
@@ -16571,6 +16697,9 @@ msgstr "Induk diarsipkan atau tidak ada; pindahkan ke bawah {targetTitle}"
 msgid "Parent is archived or missing; promote to root"
 msgstr "Induk diarsipkan atau tidak ada; jadikan akar"
 
+msgid "Parent task"
+msgstr "Tugas induk"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "Sebagian catatan, sebagian taruhan. Dua entri pertama sudah terjadi. Sisanya dinyatakan cukup konkret untuk bisa dinyatakan salah."
 
@@ -17047,8 +17176,14 @@ msgstr "Posting"
 msgid "Post comment"
 msgstr "Kirim komentar"
 
+msgid "Post comments"
+msgstr "Kirim komentar"
+
 msgid "Post reply"
 msgstr "Kirim balasan"
+
+msgid "Posting…"
+msgstr "Mengirim…"
 
 msgid "PR"
 msgstr "PR"
@@ -18797,6 +18932,9 @@ msgstr "Sumber daya"
 msgid "Response"
 msgstr "Respons"
 
+msgid "Responsible"
+msgstr "Penanggung jawab"
+
 msgid "Restack"
 msgstr "Restack"
 
@@ -20016,6 +20154,7 @@ msgid "Select"
 msgstr "Select"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: task.key
 msgid "Select {0}"
 msgstr "Pilih {0}"
 
@@ -20414,6 +20553,9 @@ msgstr "Setel warna ke {0}"
 msgid "Set date"
 msgstr "Atur tanggal"
 
+msgid "Set due date for selected tasks"
+msgstr "Atur tenggat untuk tugas yang dipilih"
+
 msgctxt "Paradev tool"
 msgid "Set environment secrets"
 msgstr "Secret environment diatur"
@@ -20427,6 +20569,9 @@ msgstr "Setel ikon menjadi {0}"
 
 msgid "Set project…"
 msgstr "Tetapkan proyek…"
+
+msgid "Set responsible…"
+msgstr "Atur penanggung jawab…"
 
 msgid "Set Run"
 msgstr "Setel Run"
@@ -20550,9 +20695,6 @@ msgstr "Porsi"
 
 msgid "Share artifact"
 msgstr "Bagikan artifact"
-
-msgid "Share designs and reports. Let your agent handle the feedback."
-msgstr "Bagikan desain dan laporan. Biarkan agen Anda menangani masukan."
 
 msgid "Share of developers"
 msgstr "Porsi developer"
@@ -22268,6 +22410,9 @@ msgstr "Manajemen Tugas"
 msgid "Task not found"
 msgstr "Tugas tidak ditemukan"
 
+msgid "Task subject"
+msgstr "Subjek tugas"
+
 msgid "Task synced to Linear"
 msgstr "Tugas disinkronkan ke Linear"
 
@@ -23533,6 +23678,9 @@ msgstr "Langganan ini sudah terhubung ke organisasi lain."
 msgid "This tab is not part of your organization profile."
 msgstr "Tab ini bukan bagian dari profil organisasi Anda."
 
+msgid "This task was updated in OpenProject. Refreshing the latest version…"
+msgstr "Tugas ini diperbarui di OpenProject. Memuat versi terbaru…"
+
 msgid "This terminal has no output to hand over yet."
 msgstr "Terminal ini belum punya keluaran untuk diserahkan."
 
@@ -24500,6 +24648,12 @@ msgstr "Diperbarui"
 msgid "Updated {0}"
 msgstr "Diperbarui {0}"
 
+#. placeholder {0}: result.succeeded.length
+#. placeholder {1}: result.succeeded.length + result.failed.length
+#. placeholder {2}: result.failed[0]?.message ?? "Unknown error"
+msgid "Updated {0} of {1} tasks. First error: {2}"
+msgstr "Memperbarui {0} dari {1} tugas. Kesalahan pertama: {2}"
+
 msgid "Updated {date}"
 msgstr "Diperbarui {date}"
 
@@ -24844,6 +24998,9 @@ msgstr "Versi {version} tersedia"
 
 msgid "Version {version} is the latest version."
 msgstr "Versi {version} adalah versi terbaru."
+
+msgid "Version / Sprint"
+msgstr "Versi / Sprint"
 
 msgid "Version Control"
 msgstr "Version Control"
@@ -25473,9 +25630,6 @@ msgstr "Kerja"
 msgid "Work from tickets"
 msgstr "Bekerja dari tiket"
 
-msgid "Work packages from your organization's OpenProject"
-msgstr "Paket kerja dari OpenProject organisasi Anda"
-
 msgid "Work subscription"
 msgstr "Langganan kerja"
 
@@ -25657,6 +25811,9 @@ msgstr "Bungkus baris"
 
 msgid "Write a comment"
 msgstr "Tulis komentar"
+
+msgid "Write a comment in OpenProject…"
+msgstr "Tulis komentar di OpenProject…"
 
 msgid "Write a comment…"
 msgstr "Tulis komentar…"
@@ -25990,6 +26147,12 @@ msgstr "Agen Anda bisa membuka halaman apa pun dan menjelajahinya dengan perinta
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "Agen Anda menerbitkan desain dan laporan untuk ditinjau tim Anda. Saat seseorang berkomentar, agen langsung mengerjakan masukannya."
+
+msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "Agen Anda menerbitkan desain dan laporan ke {artifactDomain}, tempat tim Anda dapat membukanya dan meninggalkan komentar tersemat."
+
+msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "Agen Anda menerbitkan desain dan laporan ke domain halaman organisasi Anda, tempat tim Anda dapat membukanya dan meninggalkan komentar tersemat."
 
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "Agen Anda menerbitkan desain dan laporan. Tim Anda berkomentar, lalu agen mulai bekerja."

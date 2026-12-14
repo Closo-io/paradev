@@ -283,6 +283,10 @@ msgstr "{0, plural, other {サブエージェント # 件}}"
 msgid "{0, plural, one {# successful} other {# successful}}"
 msgstr "{0, plural, one {#件成功} other {#件成功}}"
 
+#. placeholder {0}: tasks.length
+msgid "{0, plural, one {# task selected} other {# tasks selected}}"
+msgstr "{0, plural, one {#件のタスクを選択中} other {#件のタスクを選択中}}"
+
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
 msgstr "{0, plural, one {#件のタスク} other {#件のタスク}}"
@@ -378,7 +382,7 @@ msgstr "{0, plural, one {選択した#件のワークスペースをグループ
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {チャットを移動しています…} other {チャットを移動しています…}}"
 
-#. placeholder {0}: items.length
+#. placeholder {0}: tasks.length
 msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
 msgstr "{0, plural, one {OpenProject タスク} other {OpenProject タスク}}"
 
@@ -403,6 +407,10 @@ msgstr "{0, plural, one {#件のオートメーションを復元しました} o
 msgid "{0, plural, one {Run # Workspace} other {Run # Workspaces}}"
 msgstr "{0, plural, one {#件のワークスペースで実行} other {#件のワークスペースで実行}}"
 
+#. placeholder {0}: tasks.length
+msgid "{0, plural, one {Run 1 Workspace (1 task)} other {Run 1 Workspace (# tasks)}}"
+msgstr "{0, plural, one {1つのワークスペースを実行（#件のタスク）} other {1つのワークスペースを実行（#件のタスク）}}"
+
 #. placeholder {0}: lineCount - MAX_OUTPUT_LINES
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
@@ -411,6 +419,10 @@ msgstr "{0, plural, one {さらに#行を表示} other {さらに#行を表示}}
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {このワークスペースは移動しました。#件のチャットはここに残りました。} other {このワークスペースは移動しました。#件のチャットはここに残りました。}}"
+
+#. placeholder {0}: result.succeeded.length
+msgid "{0, plural, one {Updated # task} other {Updated # tasks}}"
+msgstr "{0, plural, one {#件のタスクを更新しました} other {#件のタスクを更新しました}}"
 
 #. placeholder {0}: resolved.length
 msgid "{0, plural, one {View # resolved comment} other {View # resolved comments}}"
@@ -1656,6 +1668,9 @@ msgstr "{windowLabel} の上限: {percent} 使用済み"
 msgid "{withAccounts} of {0}"
 msgstr "{0} 人中 {withAccounts} 人"
 
+msgid "{workspaceCount, plural, one {Creating # workspace...} other {Creating # workspaces...}}"
+msgstr "{workspaceCount, plural, one {#件のワークスペースを作成中...} other {#件のワークスペースを作成中...}}"
+
 msgid "{workspaceName}: host is unavailable"
 msgstr "{workspaceName}: ホストが利用できません"
 
@@ -2196,6 +2211,9 @@ msgstr "アクティブなセッション"
 msgid "Activity"
 msgstr "アクティビティ"
 
+msgid "Activity & comments"
+msgstr "アクティビティとコメント"
+
 msgid "Adaptive layout mapping"
 msgstr "アダプティブレイアウトマッピング"
 
@@ -2311,6 +2329,9 @@ msgstr "コマンドを追加"
 
 msgid "Add comment"
 msgstr "コメントを追加"
+
+msgid "Add comment to selected tasks"
+msgstr "選択したタスクにコメントを追加"
 
 msgid "Add custom audio"
 msgstr "カスタム音声を追加"
@@ -2499,6 +2520,10 @@ msgstr "{key} を追加しました"
 
 msgid "Added 1 file to {where}"
 msgstr "1件のファイルを{where}に追加しました"
+
+#. placeholder {0}: selectedTasks.length
+msgid "Added comment to {ok} of {0} tasks"
+msgstr "{0}件中{ok}件のタスクにコメントを追加しました"
 
 msgid "Added only when launching with a prompt, e.g. <0>--</0>, <1>--prompt</1>, <2>-i</2>."
 msgstr "プロンプト付きで起動するときのみ追加されます、例: <0>--</0>、<1>--prompt</1>、<2>-i</2>。"
@@ -2864,6 +2889,9 @@ msgstr "アップグレード後もすべてのセッションが維持されま
 
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "すべてのセッションを閉じ、新しいデーモンが動作しています。"
+
+msgid "All statuses"
+msgstr "すべてのステータス"
 
 msgid "All tasks"
 msgstr "すべてのタスク"
@@ -3855,6 +3883,9 @@ msgstr "Linearに戻る"
 msgid "Back to main chat"
 msgstr "メインのチャットに戻る"
 
+msgid "Back to OpenProject"
+msgstr "OpenProject に戻る"
+
 msgid "Back to pages"
 msgstr "ページ"
 
@@ -4211,6 +4242,9 @@ msgstr "エージェントが操作するために作られています"
 msgid "builtin"
 msgstr "ビルトイン"
 
+msgid "Bulk update failed"
+msgstr "一括更新に失敗しました"
+
 msgid "Bullet list"
 msgstr "箇条書きリスト"
 
@@ -4554,6 +4588,7 @@ msgid "Change state"
 msgstr "状態を変更"
 
 #. placeholder {0}: issue.state.name
+#. placeholder {0}: task.status.name
 msgid "Change status from {0}"
 msgstr "ステータスを変更（現在: {0}）"
 
@@ -4884,6 +4919,9 @@ msgstr "モデルを選択"
 
 msgid "Choose the organization that AWS Marketplace will bill. Each subscription links to one organization."
 msgstr "AWS Marketplace が請求する組織を選択してください。1 つのサブスクリプションには 1 つの組織をリンクできます。"
+
+msgid "Choose the Paradev project for the new page workspace:"
+msgstr "新しいページのワークスペースに使う Paradev プロジェクトを選択してください："
 
 msgid "Choose the primary repository"
 msgstr "メインのリポジトリを選択"
@@ -5522,6 +5560,9 @@ msgstr "コメントの操作"
 msgid "Comment added"
 msgstr "コメント追加"
 
+msgid "Comment all"
+msgstr "すべてにコメント"
+
 msgid "Comment mentions user"
 msgstr "コメントでユーザーをメンション"
 
@@ -5631,6 +5672,12 @@ msgstr "終了"
 
 msgid "Complete {title}"
 msgstr "{title} を完了"
+
+msgid "Complete the following OpenProject tasks in this workspace:"
+msgstr "このワークスペースで次の OpenProject タスクを完了してください："
+
+msgid "Complete the following tasks in this workspace:"
+msgstr "このワークスペースで次のタスクを完了してください："
 
 msgid "Complete weeks only, from developers on the public leaderboard. A model with fewer than {minDevelopers} developers in a week is not shown on its own for that week."
 msgstr "完了した週のみ、公開リーダーボードの開発者のデータです。ある週の開発者が{minDevelopers}人未満のモデルは、その週は個別に表示されません。"
@@ -7120,6 +7167,9 @@ msgstr "リポジトリまたはローカルパスをクローンして新しい
 msgid "Create a new task from the desktop tasks view."
 msgstr "デスクトップのタスクビューから新しいタスクを作成します。"
 
+msgid "Create a new work package in OpenProject."
+msgstr "OpenProject に新しいワークパッケージを作成します。"
+
 msgid "Create a new workspace for your team. You can invite members after creating it."
 msgstr "チームの新しいワークスペースを作成します。作成後にメンバーを招待できます。"
 
@@ -7189,11 +7239,20 @@ msgstr "新規プロジェクトを作成"
 msgid "Create one to start a cloud workspace from it."
 msgstr "クラウドワークスペースを開始するには、環境を作成してください。"
 
+msgid "Create OpenProject task"
+msgstr "OpenProject タスクを作成"
+
 msgid "Create organization"
 msgstr "組織を作成"
 
 msgid "Create Organization"
 msgstr "組織を作成"
+
+msgid "Create page from task"
+msgstr "タスクからページを作成"
+
+msgid "Create page workspace"
+msgstr "ページワークスペースを作成"
 
 msgid "Create Parallel Branches"
 msgstr "並列ブランチを作成"
@@ -7299,6 +7358,9 @@ msgstr "{createdDirs}件のフォルダを{where}に作成しました"
 msgid "Created 1 folder in {where}"
 msgstr "1件のフォルダを{where}に作成しました"
 
+msgid "Created 1 workspace"
+msgstr "1件のワークスペースを作成しました"
+
 msgctxt "Paradev tool"
 msgid "Created automation"
 msgstr "オートメーションを作成しました"
@@ -7347,6 +7409,9 @@ msgstr "作成中"
 msgctxt "file change"
 msgid "Creating"
 msgstr "作成中"
+
+msgid "Creating 1 workspace..."
+msgstr "1件のワークスペースを作成中..."
 
 msgid "Creating a task"
 msgstr "タスクを作成中"
@@ -7650,8 +7715,14 @@ msgstr "このホストの新規ワークツリーワークスペースの既定
 msgid "Default model"
 msgstr "デフォルトのモデル"
 
+msgid "Default priority"
+msgstr "デフォルトの優先度"
+
 msgid "Default profile per company and agent"
 msgstr "会社およびエージェントごとのデフォルトプロファイル"
+
+msgid "Default status"
+msgstr "デフォルトのステータス"
 
 msgid "Default team for new tasks"
 msgstr "新しいタスクの既定チーム"
@@ -8347,6 +8418,9 @@ msgstr "ドキュメント"
 msgid "Documentation"
 msgstr "ドキュメント"
 
+msgid "Documents & files"
+msgstr "ドキュメントとファイル"
+
 msgid "Does it run on Windows?"
 msgstr "Windows で動きますか？"
 
@@ -8389,6 +8463,7 @@ msgid "Download"
 msgstr "ダウンロード"
 
 #. placeholder {0}: BRAND.NAME
+#. placeholder {0}: file.fileName
 msgid "Download {0}"
 msgstr "{0} をダウンロード"
 
@@ -8416,6 +8491,9 @@ msgstr "ダウンロードが始まりませんか？"
 
 msgid "Download failed"
 msgstr "ダウンロードに失敗しました"
+
+msgid "Download file"
+msgstr "ファイルをダウンロード"
 
 msgid "Download for {platformName}"
 msgstr "{platformName} 版をダウンロード"
@@ -8561,6 +8639,9 @@ msgstr "Dropdown Menu"
 
 msgid "Dropdown, context, and application menus"
 msgstr "ドロップダウン、コンテキスト、アプリケーションメニュー"
+
+msgid "Due"
+msgstr "期限"
 
 msgid "Due date"
 msgstr "期限"
@@ -9271,6 +9352,9 @@ msgstr "エージェントの追加に失敗しました"
 msgid "Failed to add member"
 msgstr "メンバーの追加に失敗しました"
 
+msgid "Failed to add OpenProject comment"
+msgstr "OpenProject へのコメント追加に失敗しました"
+
 msgid "Failed to archive automation"
 msgstr "オートメーションをアーカイブできませんでした"
 
@@ -9356,6 +9440,9 @@ msgstr "テックリードの作成に失敗しました: {0}"
 msgid "Failed to create Linear issue"
 msgstr "Linear issueを作成できませんでした"
 
+msgid "Failed to create OpenProject task"
+msgstr "OpenProject タスクの作成に失敗しました"
+
 msgid "Failed to create organization"
 msgstr "組織を作成できませんでした"
 
@@ -9410,6 +9497,9 @@ msgstr "チームの削除に失敗しました"
 
 msgid "Failed to discard the new item"
 msgstr "新しいアイテムの破棄に失敗しました"
+
+msgid "Failed to download attachment"
+msgstr "添付ファイルのダウンロードに失敗しました"
 
 msgid "Failed to enable relay access"
 msgstr "リレーアクセスを有効にできませんでした"
@@ -9710,6 +9800,9 @@ msgstr "ロゴの更新に失敗しました"
 
 msgid "Failed to update name"
 msgstr "名前の更新に失敗しました"
+
+msgid "Failed to update OpenProject task"
+msgstr "OpenProject タスクの更新に失敗しました"
 
 msgid "Failed to update organization"
 msgstr "組織を更新できませんでした"
@@ -11335,6 +11428,9 @@ msgstr "ローカルワークスペースでは、コードとエージェント
 msgid "In manual mode, Paradev doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
 msgstr "手動モードでは、Paradev はこのエージェントにサインインしません。スクリプトで再度サインインさせてから続行するか、エージェント設定で手動モードをオフにしてください。"
 
+msgid "In one session"
+msgstr "1つのセッションで"
+
 msgid "In person in San Francisco, five days a week. You work directly with the founders."
 msgstr "サンフランシスコのオフィスで週5日勤務。創業者と直接一緒に働きます。"
 
@@ -11354,6 +11450,9 @@ msgstr "進行中"
 
 msgid "In review"
 msgstr "レビュー中"
+
+msgid "In separate sessions"
+msgstr "個別のセッションで"
 
 msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
 msgstr "{appName}デスクトップアプリで設定 → リモートアクセスを開き、「リレー経由でこのデバイスへのリモートアクセスを許可」をオンにしてください。"
@@ -11387,9 +11486,6 @@ msgstr "アプリ内ブラウザ"
 
 msgid "In-app PR merge"
 msgstr "アプリ内でのPRマージ"
-
-msgid "Include closed"
-msgstr "クローズ済みを含む"
 
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "プロンプトのLinearチケットIDをブランチ名に含める(例: bin-344-fix-login)。タスクに応じてブランチにfix/またはfeat/を付ける。"
@@ -11674,6 +11770,9 @@ msgstr "無効なラベル"
 
 msgid "Invalid OAuth response. Please try again."
 msgstr "OAuthのレスポンスが無効です。もう一度お試しください。"
+
+msgid "Invalid OpenProject task ID."
+msgstr "OpenProject タスク ID が無効です。"
 
 msgid "Invalid Request"
 msgstr "無効なリクエスト"
@@ -12723,6 +12822,9 @@ msgstr "以前のメッセージを読み込む"
 msgid "Load more"
 msgstr "もっと見る"
 
+msgid "Load older activity"
+msgstr "古いアクティビティを読み込む"
+
 msgid "Loader"
 msgstr "ローダー"
 
@@ -12791,6 +12893,9 @@ msgstr "さらに読み込み中..."
 
 msgid "Loading more…"
 msgstr "さらに読み込み中…"
+
+msgid "Loading OpenProject task…"
+msgstr "OpenProject タスクを読み込み中…"
 
 msgid "Loading OpenProject…"
 msgstr "OpenProject を読み込み中…"
@@ -13905,6 +14010,9 @@ msgstr "新規issue"
 msgid "New layout"
 msgstr "新しいレイアウト"
 
+msgid "New OpenProject task"
+msgstr "新しい OpenProject タスク"
+
 msgid "New page"
 msgstr "新しいページ"
 
@@ -14083,6 +14191,9 @@ msgstr "アクティブなサービスはありません"
 
 msgid "No active terminal sessions"
 msgstr "アクティブなターミナルセッションはありません"
+
+msgid "No activity yet."
+msgstr "まだアクティビティはありません。"
 
 msgid "No agent"
 msgstr "エージェントなし"
@@ -14291,6 +14402,9 @@ msgstr "失敗した実行はありません。"
 msgid "No favorite models"
 msgstr "お気に入りのモデルはありません"
 
+msgid "No files attached yet."
+msgstr "まだ添付ファイルはありません。"
+
 msgid "No files found"
 msgstr "ファイルが見つかりません"
 
@@ -14498,6 +14612,9 @@ msgstr "ページはまだありません"
 msgid "No panes open"
 msgstr "開いているペインはありません"
 
+msgid "No parent"
+msgstr "親タスクなし"
+
 msgid "No payload is stored for this run."
 msgstr "この実行のペイロードは保存されていません。"
 
@@ -14625,6 +14742,9 @@ msgstr "プロジェクトにリポジトリがありません"
 msgid "No repositories yet."
 msgstr "リポジトリはまだありません。"
 
+msgid "No responsible"
+msgstr "担当者なし"
+
 msgid "No results"
 msgstr "結果がありません"
 
@@ -14703,6 +14823,9 @@ msgstr "スタンドアロンのセッションはまだありません。プロ
 msgid "No stars in this range."
 msgstr "この期間にスターはありません。"
 
+msgid "No statuses available"
+msgstr "利用可能なステータスがありません"
+
 msgid "No Stripe customer found"
 msgstr "Stripeの顧客が見つかりません"
 
@@ -14780,6 +14903,9 @@ msgstr "v1ターミナルスクリプトが見つかりません。"
 
 msgid "No valid environment variables found in file"
 msgstr "ファイルに有効な環境変数が見つかりませんでした"
+
+msgid "No version"
+msgstr "バージョンなし"
 
 msgid "No versions yet"
 msgstr "バージョンはまだありません"
@@ -15725,9 +15851,6 @@ msgstr "開いています"
 msgid "Open on GitHub"
 msgstr "GitHubで開く"
 
-msgid "Open only"
-msgstr "オープンのみ"
-
 msgid "Open OpenProject"
 msgstr "OpenProject を開く"
 
@@ -15968,6 +16091,9 @@ msgstr "この組織では OpenProject が接続されていません。"
 
 msgid "OpenProject settings saved"
 msgstr "OpenProject の設定を保存しました"
+
+msgid "OpenProject task not found."
+msgstr "OpenProject タスクが見つかりません。"
 
 msgid "OpenProject tasks & shared artifacts"
 msgstr "OpenProject タスクと共有アーティファクト"
@@ -16571,6 +16697,9 @@ msgstr "親がアーカイブ済みまたは存在しません。{targetTitle} �
 msgid "Parent is archived or missing; promote to root"
 msgstr "親がアーカイブ済みまたは存在しません。ルートへ昇格"
 
+msgid "Parent task"
+msgstr "親タスク"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "半分は記録、半分は賭けです。最初の2項目はすでに起きています。残りは、外れたと判定できる程度に具体的に書いてあります。"
 
@@ -17047,8 +17176,14 @@ msgstr "ポスト"
 msgid "Post comment"
 msgstr "コメントを投稿"
 
+msgid "Post comments"
+msgstr "コメントを投稿"
+
 msgid "Post reply"
 msgstr "返信を投稿"
+
+msgid "Posting…"
+msgstr "投稿中…"
 
 msgid "PR"
 msgstr "PR"
@@ -18797,6 +18932,9 @@ msgstr "リソース"
 msgid "Response"
 msgstr "レスポンス"
 
+msgid "Responsible"
+msgstr "担当責任者"
+
 msgid "Restack"
 msgstr "リスタック"
 
@@ -20016,6 +20154,7 @@ msgid "Select"
 msgstr "Select"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: task.key
 msgid "Select {0}"
 msgstr "{0} を選択"
 
@@ -20414,6 +20553,9 @@ msgstr "色を{0}に設定"
 msgid "Set date"
 msgstr "日付を設定"
 
+msgid "Set due date for selected tasks"
+msgstr "選択したタスクの期限を設定"
+
 msgctxt "Paradev tool"
 msgid "Set environment secrets"
 msgstr "環境のシークレットを設定しました"
@@ -20427,6 +20569,9 @@ msgstr "アイコンを{0}に設定"
 
 msgid "Set project…"
 msgstr "プロジェクトを設定…"
+
+msgid "Set responsible…"
+msgstr "担当責任者を設定…"
 
 msgid "Set Run"
 msgstr "実行を設定"
@@ -20550,9 +20695,6 @@ msgstr "割合"
 
 msgid "Share artifact"
 msgstr "アーティファクトを共有"
-
-msgid "Share designs and reports. Let your agent handle the feedback."
-msgstr "デザインやレポートを共有しましょう。フィードバックへの対応はエージェントに任せられます。"
 
 msgid "Share of developers"
 msgstr "開発者の割合"
@@ -22268,6 +22410,9 @@ msgstr "タスク管理"
 msgid "Task not found"
 msgstr "タスクが見つかりません"
 
+msgid "Task subject"
+msgstr "タスクの件名"
+
 msgid "Task synced to Linear"
 msgstr "タスクをLinearに同期しました"
 
@@ -23533,6 +23678,9 @@ msgstr "このサブスクリプションはすでに別の組織にリンクさ
 msgid "This tab is not part of your organization profile."
 msgstr "このタブは組織プロファイルに含まれていません。"
 
+msgid "This task was updated in OpenProject. Refreshing the latest version…"
+msgstr "このタスクは OpenProject で更新されました。最新のバージョンを読み込んでいます…"
+
 msgid "This terminal has no output to hand over yet."
 msgstr "このターミナルには引き継げる出力がまだありません。"
 
@@ -24500,6 +24648,12 @@ msgstr "更新済み"
 msgid "Updated {0}"
 msgstr "更新: {0}"
 
+#. placeholder {0}: result.succeeded.length
+#. placeholder {1}: result.succeeded.length + result.failed.length
+#. placeholder {2}: result.failed[0]?.message ?? "Unknown error"
+msgid "Updated {0} of {1} tasks. First error: {2}"
+msgstr "{1}件中{0}件のタスクを更新しました。最初のエラー: {2}"
+
 msgid "Updated {date}"
 msgstr "{date}に更新"
 
@@ -24844,6 +24998,9 @@ msgstr "バージョン{version}が利用可能です"
 
 msgid "Version {version} is the latest version."
 msgstr "バージョン{version}が最新です。"
+
+msgid "Version / Sprint"
+msgstr "バージョン / スプリント"
 
 msgid "Version Control"
 msgstr "バージョン管理"
@@ -25473,9 +25630,6 @@ msgstr "仕事"
 msgid "Work from tickets"
 msgstr "チケットから作業を始める"
 
-msgid "Work packages from your organization's OpenProject"
-msgstr "組織の OpenProject の作業パッケージ"
-
 msgid "Work subscription"
 msgstr "業務用サブスクリプション"
 
@@ -25657,6 +25811,9 @@ msgstr "行を折り返す"
 
 msgid "Write a comment"
 msgstr "コメントを書く"
+
+msgid "Write a comment in OpenProject…"
+msgstr "OpenProject にコメントを書く…"
 
 msgid "Write a comment…"
 msgstr "コメントを入力…"
@@ -25990,6 +26147,12 @@ msgstr "エージェントは superset browser コマンドで任意のページ
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "エージェントがデザインやレポートを公開し、チームがレビューします。誰かがコメントすると、エージェントがすぐにフィードバックへの対応を始めます。"
+
+msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "エージェントがデザインやレポートを {artifactDomain} に公開します。チームはそこで開いてピン留めコメントを残せます。"
+
+msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "エージェントがデザインやレポートを組織のページドメインに公開します。チームはそこで開いてピン留めコメントを残せます。"
 
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "エージェントがデザインやレポートを公開します。チームがコメントすると、エージェントが作業を始めます。"

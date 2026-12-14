@@ -283,6 +283,10 @@ msgstr "{0, plural, other {서브 에이전트 #개}}"
 msgid "{0, plural, one {# successful} other {# successful}}"
 msgstr "{0, plural, one {#개 성공} other {#개 성공}}"
 
+#. placeholder {0}: tasks.length
+msgid "{0, plural, one {# task selected} other {# tasks selected}}"
+msgstr "{0, plural, one {작업 #개 선택됨} other {작업 #개 선택됨}}"
+
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
 msgstr "{0, plural, one {작업 #개} other {작업 #개}}"
@@ -378,7 +382,7 @@ msgstr "{0, plural, one {선택한 워크스페이스 #개를 그룹으로 이�
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {채팅을 이동하는 중…} other {채팅을 이동하는 중…}}"
 
-#. placeholder {0}: items.length
+#. placeholder {0}: tasks.length
 msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
 msgstr "{0, plural, one {OpenProject 작업} other {OpenProject 작업}}"
 
@@ -403,6 +407,10 @@ msgstr "{0, plural, one {자동화 #개를 복원했습니다} other {자동화 
 msgid "{0, plural, one {Run # Workspace} other {Run # Workspaces}}"
 msgstr "{0, plural, one {워크스페이스 #개 실행} other {워크스페이스 #개 실행}}"
 
+#. placeholder {0}: tasks.length
+msgid "{0, plural, one {Run 1 Workspace (1 task)} other {Run 1 Workspace (# tasks)}}"
+msgstr "{0, plural, one {워크스페이스 1개 실행 (작업 #개)} other {워크스페이스 1개 실행 (작업 #개)}}"
+
 #. placeholder {0}: lineCount - MAX_OUTPUT_LINES
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
@@ -411,6 +419,10 @@ msgstr "{0, plural, one {#줄 더 보기} other {#줄 더 보기}}"
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {이 워크스페이스를 옮겼습니다. 채팅 #개는 여기에 남았습니다.} other {이 워크스페이스를 옮겼습니다. 채팅 #개는 여기에 남았습니다.}}"
+
+#. placeholder {0}: result.succeeded.length
+msgid "{0, plural, one {Updated # task} other {Updated # tasks}}"
+msgstr "{0, plural, one {작업 #개 업데이트됨} other {작업 #개 업데이트됨}}"
 
 #. placeholder {0}: resolved.length
 msgid "{0, plural, one {View # resolved comment} other {View # resolved comments}}"
@@ -1656,6 +1668,9 @@ msgstr "{windowLabel} 한도: {percent} 사용됨"
 msgid "{withAccounts} of {0}"
 msgstr "{0}명 중 {withAccounts}명"
 
+msgid "{workspaceCount, plural, one {Creating # workspace...} other {Creating # workspaces...}}"
+msgstr "{workspaceCount, plural, one {워크스페이스 #개 생성 중...} other {워크스페이스 #개 생성 중...}}"
+
 msgid "{workspaceName}: host is unavailable"
 msgstr "{workspaceName}: 호스트를 사용할 수 없습니다"
 
@@ -2196,6 +2211,9 @@ msgstr "활성 세션"
 msgid "Activity"
 msgstr "활동"
 
+msgid "Activity & comments"
+msgstr "활동 및 댓글"
+
 msgid "Adaptive layout mapping"
 msgstr "적응형 레이아웃 매핑"
 
@@ -2311,6 +2329,9 @@ msgstr "명령 추가"
 
 msgid "Add comment"
 msgstr "코멘트 추가"
+
+msgid "Add comment to selected tasks"
+msgstr "선택한 작업에 댓글 추가"
 
 msgid "Add custom audio"
 msgstr "사용자 지정 오디오 추가"
@@ -2499,6 +2520,10 @@ msgstr "{key} 추가됨"
 
 msgid "Added 1 file to {where}"
 msgstr "{where}에 파일 1개를 추가했습니다"
+
+#. placeholder {0}: selectedTasks.length
+msgid "Added comment to {ok} of {0} tasks"
+msgstr "{0}개 중 {ok}개 작업에 댓글을 추가했습니다"
 
 msgid "Added only when launching with a prompt, e.g. <0>--</0>, <1>--prompt</1>, <2>-i</2>."
 msgstr "프롬프트와 함께 실행할 때만 추가됩니다, 예: <0>--</0>, <1>--prompt</1>, <2>-i</2>."
@@ -2864,6 +2889,9 @@ msgstr "업그레이드 과정에서 모든 세션이 유지되었습니다."
 
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "모든 세션이 닫히고 새 데몬이 실행 중입니다."
+
+msgid "All statuses"
+msgstr "모든 상태"
 
 msgid "All tasks"
 msgstr "모든 작업"
@@ -3855,6 +3883,9 @@ msgstr "Linear로 돌아가기"
 msgid "Back to main chat"
 msgstr "기본 채팅으로 돌아가기"
 
+msgid "Back to OpenProject"
+msgstr "OpenProject로 돌아가기"
+
 msgid "Back to pages"
 msgstr "페이지로 돌아가기"
 
@@ -4211,6 +4242,9 @@ msgstr "에이전트가 구동하도록 만들어졌습니다"
 msgid "builtin"
 msgstr "기본 제공"
 
+msgid "Bulk update failed"
+msgstr "일괄 업데이트 실패"
+
 msgid "Bullet list"
 msgstr "글머리 기호 목록"
 
@@ -4554,6 +4588,7 @@ msgid "Change state"
 msgstr "상태 변경"
 
 #. placeholder {0}: issue.state.name
+#. placeholder {0}: task.status.name
 msgid "Change status from {0}"
 msgstr "상태 변경 (현재: {0})"
 
@@ -4884,6 +4919,9 @@ msgstr "모델 선택"
 
 msgid "Choose the organization that AWS Marketplace will bill. Each subscription links to one organization."
 msgstr "AWS Marketplace가 청구할 조직을 선택하세요. 구독 하나에는 조직 하나만 연결할 수 있습니다."
+
+msgid "Choose the Paradev project for the new page workspace:"
+msgstr "새 페이지 워크스페이스에 사용할 Paradev 프로젝트를 선택하세요:"
 
 msgid "Choose the primary repository"
 msgstr "기본 리포지토리 선택"
@@ -5522,6 +5560,9 @@ msgstr "댓글 작업"
 msgid "Comment added"
 msgstr "댓글 추가됨"
 
+msgid "Comment all"
+msgstr "모두 댓글 달기"
+
 msgid "Comment mentions user"
 msgstr "댓글이 사용자를 멘션함"
 
@@ -5631,6 +5672,12 @@ msgstr "종료"
 
 msgid "Complete {title}"
 msgstr "{title} 완료"
+
+msgid "Complete the following OpenProject tasks in this workspace:"
+msgstr "이 워크스페이스에서 다음 OpenProject 작업을 완료하세요:"
+
+msgid "Complete the following tasks in this workspace:"
+msgstr "이 워크스페이스에서 다음 작업을 완료하세요:"
 
 msgid "Complete weeks only, from developers on the public leaderboard. A model with fewer than {minDevelopers} developers in a week is not shown on its own for that week."
 msgstr "완료된 주만 포함하며, 공개 리더보드에 있는 개발자의 데이터입니다. 한 주에 개발자가 {minDevelopers}명 미만인 모델은 해당 주에 따로 표시되지 않습니다."
@@ -7120,6 +7167,9 @@ msgstr "리포지토리나 로컬 경로를 클론해 새 프로젝트를 만듭
 msgid "Create a new task from the desktop tasks view."
 msgstr "데스크톱 작업 화면에서 새 작업을 만듭니다."
 
+msgid "Create a new work package in OpenProject."
+msgstr "OpenProject에 새 작업 패키지를 만듭니다."
+
 msgid "Create a new workspace for your team. You can invite members after creating it."
 msgstr "팀을 위한 새 워크스페이스를 만드세요. 생성 후에 멤버를 초대할 수 있습니다."
 
@@ -7189,11 +7239,20 @@ msgstr "새 프로젝트 만들기"
 msgid "Create one to start a cloud workspace from it."
 msgstr "환경을 만들면 이를 기반으로 클라우드 워크스페이스를 시작할 수 있습니다."
 
+msgid "Create OpenProject task"
+msgstr "OpenProject 작업 만들기"
+
 msgid "Create organization"
 msgstr "조직 만들기"
 
 msgid "Create Organization"
 msgstr "조직 만들기"
+
+msgid "Create page from task"
+msgstr "작업에서 페이지 만들기"
+
+msgid "Create page workspace"
+msgstr "페이지 워크스페이스 만들기"
 
 msgid "Create Parallel Branches"
 msgstr "병렬 브랜치 만들기"
@@ -7299,6 +7358,9 @@ msgstr "{where}에 폴더 {createdDirs}개를 만들었습니다"
 msgid "Created 1 folder in {where}"
 msgstr "{where}에 폴더 1개를 만들었습니다"
 
+msgid "Created 1 workspace"
+msgstr "워크스페이스 1개를 만들었습니다"
+
 msgctxt "Paradev tool"
 msgid "Created automation"
 msgstr "자동화 생성 완료"
@@ -7347,6 +7409,9 @@ msgstr "만드는 중"
 msgctxt "file change"
 msgid "Creating"
 msgstr "만드는 중"
+
+msgid "Creating 1 workspace..."
+msgstr "워크스페이스 1개 생성 중..."
 
 msgid "Creating a task"
 msgstr "작업 생성 중"
@@ -7650,8 +7715,14 @@ msgstr "이 호스트에서 새 worktree 워크스페이스의 기본 위치입�
 msgid "Default model"
 msgstr "기본 모델"
 
+msgid "Default priority"
+msgstr "기본 우선순위"
+
 msgid "Default profile per company and agent"
 msgstr "회사 및 에이전트별 기본 프로필"
+
+msgid "Default status"
+msgstr "기본 상태"
 
 msgid "Default team for new tasks"
 msgstr "새 작업의 기본 팀"
@@ -8347,6 +8418,9 @@ msgstr "문서"
 msgid "Documentation"
 msgstr "문서"
 
+msgid "Documents & files"
+msgstr "문서 및 파일"
+
 msgid "Does it run on Windows?"
 msgstr "Windows에서 실행되나요?"
 
@@ -8389,6 +8463,7 @@ msgid "Download"
 msgstr "다운로드"
 
 #. placeholder {0}: BRAND.NAME
+#. placeholder {0}: file.fileName
 msgid "Download {0}"
 msgstr "{0} 다운로드"
 
@@ -8416,6 +8491,9 @@ msgstr "다운로드가 시작되지 않았나요?"
 
 msgid "Download failed"
 msgstr "다운로드 실패"
+
+msgid "Download file"
+msgstr "파일 다운로드"
 
 msgid "Download for {platformName}"
 msgstr "{platformName}용 다운로드"
@@ -8561,6 +8639,9 @@ msgstr "드롭다운 메뉴"
 
 msgid "Dropdown, context, and application menus"
 msgstr "드롭다운, 컨텍스트, 애플리케이션 메뉴"
+
+msgid "Due"
+msgstr "마감일"
 
 msgid "Due date"
 msgstr "마감일"
@@ -9271,6 +9352,9 @@ msgstr "에이전트를 추가하지 못했습니다"
 msgid "Failed to add member"
 msgstr "멤버를 추가하지 못했습니다"
 
+msgid "Failed to add OpenProject comment"
+msgstr "OpenProject 댓글을 추가하지 못했습니다"
+
 msgid "Failed to archive automation"
 msgstr "자동화를 보관하지 못했습니다"
 
@@ -9356,6 +9440,9 @@ msgstr "테크 리드를 만들지 못했습니다: {0}"
 msgid "Failed to create Linear issue"
 msgstr "Linear 이슈를 만들지 못했습니다"
 
+msgid "Failed to create OpenProject task"
+msgstr "OpenProject 작업을 만들지 못했습니다"
+
 msgid "Failed to create organization"
 msgstr "조직을 만들지 못했습니다"
 
@@ -9410,6 +9497,9 @@ msgstr "팀을 삭제하지 못했습니다"
 
 msgid "Failed to discard the new item"
 msgstr "새 항목을 버리지 못했습니다"
+
+msgid "Failed to download attachment"
+msgstr "첨부 파일을 다운로드하지 못했습니다"
 
 msgid "Failed to enable relay access"
 msgstr "릴레이 접근을 활성화하지 못했습니다"
@@ -9710,6 +9800,9 @@ msgstr "로고를 업데이트하지 못했습니다"
 
 msgid "Failed to update name"
 msgstr "이름을 업데이트하지 못했습니다"
+
+msgid "Failed to update OpenProject task"
+msgstr "OpenProject 작업을 업데이트하지 못했습니다"
 
 msgid "Failed to update organization"
 msgstr "조직을 업데이트하지 못했습니다"
@@ -11335,6 +11428,9 @@ msgstr "로컬 워크스페이스에서는 코드와 에이전트 세션이 당�
 msgid "In manual mode, Paradev doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
 msgstr "수동 모드에서는 Paradev가 이 에이전트를 로그인시키지 않습니다. 스크립트로 다시 로그인시킨 뒤 계속하거나, 에이전트 설정에서 수동 모드를 끄세요."
 
+msgid "In one session"
+msgstr "하나의 세션에서"
+
 msgid "In person in San Francisco, five days a week. You work directly with the founders."
 msgstr "샌프란시스코 사무실에서 주 5일 근무합니다. 창업자와 직접 함께 일합니다."
 
@@ -11354,6 +11450,9 @@ msgstr "진행 중"
 
 msgid "In review"
 msgstr "리뷰 중"
+
+msgid "In separate sessions"
+msgstr "개별 세션에서"
 
 msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
 msgstr "{appName} 데스크톱 앱에서 설정 → 원격 액세스을 열고 “릴레이를 통해 이 기기에 원격 액세스 허용”을 켜세요."
@@ -11387,9 +11486,6 @@ msgstr "앱 내 브라우저"
 
 msgid "In-app PR merge"
 msgstr "앱 내 PR 머지"
-
-msgid "Include closed"
-msgstr "닫힌 항목 포함"
 
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "프롬프트에 있는 Linear 티켓 id를 브랜치 이름에 포함하세요 (예: bin-344-fix-login). 작업에 따라 브랜치 이름 앞에 fix/ 또는 feat/를 붙이세요."
@@ -11674,6 +11770,9 @@ msgstr "잘못된 라벨"
 
 msgid "Invalid OAuth response. Please try again."
 msgstr "OAuth 응답이 올바르지 않습니다. 다시 시도해 주세요."
+
+msgid "Invalid OpenProject task ID."
+msgstr "OpenProject 작업 ID가 올바르지 않습니다."
 
 msgid "Invalid Request"
 msgstr "잘못된 요청"
@@ -12723,6 +12822,9 @@ msgstr "이전 메시지 불러오기"
 msgid "Load more"
 msgstr "더 보기"
 
+msgid "Load older activity"
+msgstr "이전 활동 불러오기"
+
 msgid "Loader"
 msgstr "로더"
 
@@ -12791,6 +12893,9 @@ msgstr "더 불러오는 중..."
 
 msgid "Loading more…"
 msgstr "더 불러오는 중…"
+
+msgid "Loading OpenProject task…"
+msgstr "OpenProject 작업 불러오는 중…"
 
 msgid "Loading OpenProject…"
 msgstr "OpenProject 로드 중…"
@@ -13905,6 +14010,9 @@ msgstr "새 이슈"
 msgid "New layout"
 msgstr "새 레이아웃"
 
+msgid "New OpenProject task"
+msgstr "새 OpenProject 작업"
+
 msgid "New page"
 msgstr "새 페이지"
 
@@ -14083,6 +14191,9 @@ msgstr "활성 서비스 없음"
 
 msgid "No active terminal sessions"
 msgstr "활성 터미널 세션 없음"
+
+msgid "No activity yet."
+msgstr "아직 활동이 없습니다."
 
 msgid "No agent"
 msgstr "에이전트 없음"
@@ -14291,6 +14402,9 @@ msgstr "실패한 실행이 없습니다."
 msgid "No favorite models"
 msgstr "즐겨찾는 모델이 없습니다"
 
+msgid "No files attached yet."
+msgstr "아직 첨부된 파일이 없습니다."
+
 msgid "No files found"
 msgstr "파일을 찾을 수 없음"
 
@@ -14498,6 +14612,9 @@ msgstr "아직 페이지가 없습니다"
 msgid "No panes open"
 msgstr "열린 패널이 없습니다"
 
+msgid "No parent"
+msgstr "상위 작업 없음"
+
 msgid "No payload is stored for this run."
 msgstr "이 실행에 저장된 페이로드가 없습니다."
 
@@ -14625,6 +14742,9 @@ msgstr "프로젝트에 저장소가 없습니다"
 msgid "No repositories yet."
 msgstr "아직 리포지토리가 없습니다."
 
+msgid "No responsible"
+msgstr "책임자 없음"
+
 msgid "No results"
 msgstr "결과 없음"
 
@@ -14703,6 +14823,9 @@ msgstr "아직 독립 세션이 없습니다. 프로젝트 없이 시작한 세�
 msgid "No stars in this range."
 msgstr "이 기간에는 스타가 없습니다."
 
+msgid "No statuses available"
+msgstr "사용 가능한 상태가 없습니다"
+
 msgid "No Stripe customer found"
 msgstr "Stripe 고객을 찾을 수 없습니다"
 
@@ -14780,6 +14903,9 @@ msgstr "v1 터미널 스크립트를 찾을 수 없습니다."
 
 msgid "No valid environment variables found in file"
 msgstr "파일에서 유효한 환경 변수를 찾지 못했습니다"
+
+msgid "No version"
+msgstr "버전 없음"
 
 msgid "No versions yet"
 msgstr "아직 버전이 없습니다"
@@ -15725,9 +15851,6 @@ msgstr "현재 열림"
 msgid "Open on GitHub"
 msgstr "GitHub에서 열기"
 
-msgid "Open only"
-msgstr "열린 항목만"
-
 msgid "Open OpenProject"
 msgstr "OpenProject 열기"
 
@@ -15968,6 +16091,9 @@ msgstr "이 조직에 OpenProject가 연결되어 있지 않습니다."
 
 msgid "OpenProject settings saved"
 msgstr "OpenProject 설정이 저장됨"
+
+msgid "OpenProject task not found."
+msgstr "OpenProject 작업을 찾을 수 없습니다."
 
 msgid "OpenProject tasks & shared artifacts"
 msgstr "OpenProject 작업 및 공유 아티팩트"
@@ -16571,6 +16697,9 @@ msgstr "상위 세션이 보관되었거나 없음. {targetTitle} 아래로 이�
 msgid "Parent is archived or missing; promote to root"
 msgstr "상위 세션이 보관되었거나 없음. 루트로 승격"
 
+msgid "Parent task"
+msgstr "상위 작업"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "일부는 기록이고 일부는 베팅입니다. 앞의 두 항목은 이미 일어나고 있습니다. 나머지는 틀릴 수 있을 만큼 구체적으로 적었습니다."
 
@@ -17047,8 +17176,14 @@ msgstr "게시"
 msgid "Post comment"
 msgstr "댓글 게시"
 
+msgid "Post comments"
+msgstr "댓글 게시"
+
 msgid "Post reply"
 msgstr "답글 게시"
+
+msgid "Posting…"
+msgstr "게시 중…"
 
 msgid "PR"
 msgstr "PR"
@@ -18797,6 +18932,9 @@ msgstr "리소스"
 msgid "Response"
 msgstr "응답"
 
+msgid "Responsible"
+msgstr "책임자"
+
 msgid "Restack"
 msgstr "리스택"
 
@@ -20016,6 +20154,7 @@ msgid "Select"
 msgstr "선택"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: task.key
 msgid "Select {0}"
 msgstr "{0} 선택"
 
@@ -20414,6 +20553,9 @@ msgstr "색상을 {0}(으)로 설정"
 msgid "Set date"
 msgstr "날짜 설정"
 
+msgid "Set due date for selected tasks"
+msgstr "선택한 작업의 마감일 설정"
+
 msgctxt "Paradev tool"
 msgid "Set environment secrets"
 msgstr "환경 시크릿 설정 완료"
@@ -20427,6 +20569,9 @@ msgstr "아이콘을 {0}(으)로 설정"
 
 msgid "Set project…"
 msgstr "프로젝트 설정…"
+
+msgid "Set responsible…"
+msgstr "책임자 설정…"
 
 msgid "Set Run"
 msgstr "실행 설정"
@@ -20550,9 +20695,6 @@ msgstr "비율"
 
 msgid "Share artifact"
 msgstr "아티팩트 공유"
-
-msgid "Share designs and reports. Let your agent handle the feedback."
-msgstr "디자인과 보고서를 공유하세요. 피드백 처리는 에이전트에게 맡기세요."
 
 msgid "Share of developers"
 msgstr "개발자 비중"
@@ -22268,6 +22410,9 @@ msgstr "작업 관리"
 msgid "Task not found"
 msgstr "작업을 찾을 수 없습니다"
 
+msgid "Task subject"
+msgstr "작업 제목"
+
 msgid "Task synced to Linear"
 msgstr "작업이 Linear에 동기화됨"
 
@@ -23533,6 +23678,9 @@ msgstr "이 구독은 이미 다른 조직에 연결되어 있습니다."
 msgid "This tab is not part of your organization profile."
 msgstr "이 탭은 조직 프로필의 일부가 아닙니다."
 
+msgid "This task was updated in OpenProject. Refreshing the latest version…"
+msgstr "이 작업은 OpenProject에서 업데이트되었습니다. 최신 버전을 불러오는 중…"
+
 msgid "This terminal has no output to hand over yet."
 msgstr "이 터미널에는 아직 넘길 출력이 없습니다."
 
@@ -24500,6 +24648,12 @@ msgstr "업데이트됨"
 msgid "Updated {0}"
 msgstr "{0} 업데이트됨"
 
+#. placeholder {0}: result.succeeded.length
+#. placeholder {1}: result.succeeded.length + result.failed.length
+#. placeholder {2}: result.failed[0]?.message ?? "Unknown error"
+msgid "Updated {0} of {1} tasks. First error: {2}"
+msgstr "{1}개 중 {0}개 작업을 업데이트했습니다. 첫 번째 오류: {2}"
+
 msgid "Updated {date}"
 msgstr "{date} 업데이트"
 
@@ -24844,6 +24998,9 @@ msgstr "버전 {version} 사용 가능"
 
 msgid "Version {version} is the latest version."
 msgstr "버전 {version}이 최신 버전입니다."
+
+msgid "Version / Sprint"
+msgstr "버전 / 스프린트"
 
 msgid "Version Control"
 msgstr "버전 관리"
@@ -25473,9 +25630,6 @@ msgstr "업무"
 msgid "Work from tickets"
 msgstr "티켓에서 바로 작업"
 
-msgid "Work packages from your organization's OpenProject"
-msgstr "조직의 OpenProject 작업 패키지"
-
 msgid "Work subscription"
 msgstr "업무 구독"
 
@@ -25657,6 +25811,9 @@ msgstr "줄 바꿈"
 
 msgid "Write a comment"
 msgstr "댓글 작성"
+
+msgid "Write a comment in OpenProject…"
+msgstr "OpenProject에 댓글을 작성하세요…"
 
 msgid "Write a comment…"
 msgstr "댓글을 작성하세요…"
@@ -25990,6 +26147,12 @@ msgstr "에이전트는 superset browser 명령으로 어떤 페이지든 열고
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "에이전트가 디자인과 보고서를 게시하면 팀이 검토합니다. 누군가 댓글을 달면 에이전트가 바로 피드백 작업을 시작합니다."
+
+msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "에이전트가 디자인과 보고서를 {artifactDomain}에 게시하며, 팀은 여기서 열어보고 핀 고정 댓글을 남길 수 있습니다."
+
+msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "에이전트가 디자인과 보고서를 조직의 페이지 도메인에 게시하며, 팀은 여기서 열어보고 핀 고정 댓글을 남길 수 있습니다."
 
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "에이전트가 디자인과 보고서를 게시합니다. 팀이 댓글을 달면 에이전트가 작업을 시작합니다."

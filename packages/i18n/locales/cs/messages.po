@@ -283,6 +283,10 @@ msgstr "{0, plural, one {# subagent} few {# subagenti} many {# subagenta} other 
 msgid "{0, plural, one {# successful} other {# successful}}"
 msgstr "{0, plural, one {# úspěšná} few {# úspěšné} many {# úspěšných} other {# úspěšných}}"
 
+#. placeholder {0}: tasks.length
+msgid "{0, plural, one {# task selected} other {# tasks selected}}"
+msgstr "{0, plural, one {Vybrán # úkol} few {Vybrány # úkoly} many {Vybráno # úkolů} other {Vybráno # úkolů}}"
+
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
 msgstr "{0, plural, one {# úkol} few {# úkoly} many {# úkolu} other {# úkolů}}"
@@ -378,7 +382,7 @@ msgstr "{0, plural, one {Přesunout # vybraný pracovní prostor do skupiny} few
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Přesouvání chatu…} few {Přesouvání chatů…} many {Přesouvání chatů…} other {Přesouvání chatů…}}"
 
-#. placeholder {0}: items.length
+#. placeholder {0}: tasks.length
 msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
 msgstr "{0, plural, one {úkol OpenProject} few {úkoly OpenProject} many {úkolů OpenProject} other {úkolů OpenProject}}"
 
@@ -403,6 +407,10 @@ msgstr "{0, plural, one {# automatizace obnovena} few {# automatizace obnoveny} 
 msgid "{0, plural, one {Run # Workspace} other {Run # Workspaces}}"
 msgstr "{0, plural, one {Spustit # pracovní prostor} few {Spustit # pracovní prostory} many {Spustit # pracovního prostoru} other {Spustit # pracovních prostorů}}"
 
+#. placeholder {0}: tasks.length
+msgid "{0, plural, one {Run 1 Workspace (1 task)} other {Run 1 Workspace (# tasks)}}"
+msgstr "{0, plural, one {Spustit 1 pracovní prostor (1 úkol)} few {Spustit 1 pracovní prostor (# úkoly)} many {Spustit 1 pracovní prostor (# úkolů)} other {Spustit 1 pracovní prostor (# úkolů)}}"
+
 #. placeholder {0}: lineCount - MAX_OUTPUT_LINES
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
@@ -411,6 +419,10 @@ msgstr "{0, plural, one {Zobrazit ještě # řádek} few {Zobrazit ještě # ř�
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {Tento pracovní prostor byl přesunut. Jeho # chat zůstal tady.} few {Tento pracovní prostor byl přesunut. Jeho # chaty zůstaly tady.} many {Tento pracovní prostor byl přesunut. Jeho # chatu zůstalo tady.} other {Tento pracovní prostor byl přesunut. Jeho # chatů zůstalo tady.}}"
+
+#. placeholder {0}: result.succeeded.length
+msgid "{0, plural, one {Updated # task} other {Updated # tasks}}"
+msgstr "{0, plural, one {Aktualizován # úkol} few {Aktualizovány # úkoly} many {Aktualizováno # úkolů} other {Aktualizováno # úkolů}}"
 
 #. placeholder {0}: resolved.length
 msgid "{0, plural, one {View # resolved comment} other {View # resolved comments}}"
@@ -1656,6 +1668,9 @@ msgstr "Limit {windowLabel}: využito {percent}"
 msgid "{withAccounts} of {0}"
 msgstr "{withAccounts} z {0}"
 
+msgid "{workspaceCount, plural, one {Creating # workspace...} other {Creating # workspaces...}}"
+msgstr "{workspaceCount, plural, one {Vytváření # pracovního prostoru...} other {Vytváření # pracovních prostorů...}}"
+
 msgid "{workspaceName}: host is unavailable"
 msgstr "{workspaceName}: host není dostupný"
 
@@ -2196,6 +2211,9 @@ msgstr "Aktivní relace"
 msgid "Activity"
 msgstr "Aktivita"
 
+msgid "Activity & comments"
+msgstr "Aktivita a komentáře"
+
 msgid "Adaptive layout mapping"
 msgstr "Mapování podle rozložení klávesnice"
 
@@ -2311,6 +2329,9 @@ msgstr "Přidat příkaz"
 
 msgid "Add comment"
 msgstr "Přidat komentář"
+
+msgid "Add comment to selected tasks"
+msgstr "Přidat komentář k vybraným úkolům"
 
 msgid "Add custom audio"
 msgstr "Přidat vlastní zvuk"
@@ -2499,6 +2520,10 @@ msgstr "{key} přidáno"
 
 msgid "Added 1 file to {where}"
 msgstr "Přidán 1 soubor do {where}"
+
+#. placeholder {0}: selectedTasks.length
+msgid "Added comment to {ok} of {0} tasks"
+msgstr "Komentář přidán k {ok} z {0} úkolů"
 
 msgid "Added only when launching with a prompt, e.g. <0>--</0>, <1>--prompt</1>, <2>-i</2>."
 msgstr "Přidá se jen při spuštění s promptem, např. <0>--</0>, <1>--prompt</1>, <2>-i</2>."
@@ -2864,6 +2889,9 @@ msgstr "Všechny relace přežily aktualizaci."
 
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "Všechny relace byly zavřeny a běží čerstvý démon."
+
+msgid "All statuses"
+msgstr "Všechny stavy"
 
 msgid "All tasks"
 msgstr "Všechny úkoly"
@@ -3855,6 +3883,9 @@ msgstr "Zpět na Linear"
 msgid "Back to main chat"
 msgstr "Zpět na hlavní chat"
 
+msgid "Back to OpenProject"
+msgstr "Zpět na OpenProject"
+
 msgid "Back to pages"
 msgstr "Zpět na stránky"
 
@@ -4211,6 +4242,9 @@ msgstr "Stvořeno k tomu, aby ho řídili agenti"
 msgid "builtin"
 msgstr "vestavěný"
 
+msgid "Bulk update failed"
+msgstr "Hromadná aktualizace selhala"
+
 msgid "Bullet list"
 msgstr "Odrážkový seznam"
 
@@ -4554,6 +4588,7 @@ msgid "Change state"
 msgstr "Změnit stav"
 
 #. placeholder {0}: issue.state.name
+#. placeholder {0}: task.status.name
 msgid "Change status from {0}"
 msgstr "Změnit stav (aktuálně: {0})"
 
@@ -4884,6 +4919,9 @@ msgstr "Vybrat model"
 
 msgid "Choose the organization that AWS Marketplace will bill. Each subscription links to one organization."
 msgstr "Vyberte organizaci, které bude AWS Marketplace účtovat. Každé předplatné je propojeno s jednou organizací."
+
+msgid "Choose the Paradev project for the new page workspace:"
+msgstr "Vyberte projekt Paradev pro pracovní prostor nové stránky:"
 
 msgid "Choose the primary repository"
 msgstr "Vyberte hlavní repozitář"
@@ -5522,6 +5560,9 @@ msgstr "Akce komentáře"
 msgid "Comment added"
 msgstr "Přidán komentář"
 
+msgid "Comment all"
+msgstr "Komentovat vše"
+
 msgid "Comment mentions user"
 msgstr "Komentář zmiňuje uživatele"
 
@@ -5631,6 +5672,12 @@ msgstr "dokončeno"
 
 msgid "Complete {title}"
 msgstr "Dokončit {title}"
+
+msgid "Complete the following OpenProject tasks in this workspace:"
+msgstr "Dokončete následující úkoly OpenProject v tomto pracovním prostoru:"
+
+msgid "Complete the following tasks in this workspace:"
+msgstr "Dokončete následující úkoly v tomto pracovním prostoru:"
 
 msgid "Complete weeks only, from developers on the public leaderboard. A model with fewer than {minDevelopers} developers in a week is not shown on its own for that week."
 msgstr "Pouze celé týdny, s daty vývojářů ve veřejném žebříčku. Model, který v daném týdnu používalo méně než {minDevelopers} vývojářů, se za ten týden nezobrazuje samostatně."
@@ -7120,6 +7167,9 @@ msgstr "Vytvořte nový projekt naklonováním repozitáře nebo z lokální ces
 msgid "Create a new task from the desktop tasks view."
 msgstr "Vytvořte nový úkol z desktopového zobrazení úkolů."
 
+msgid "Create a new work package in OpenProject."
+msgstr "Vytvoří nový pracovní balík v OpenProject."
+
 msgid "Create a new workspace for your team. You can invite members after creating it."
 msgstr "Vytvořte nový pracovní prostor pro váš tým. Členy můžete pozvat po jeho vytvoření."
 
@@ -7189,11 +7239,20 @@ msgstr "Vytvořit nový projekt"
 msgid "Create one to start a cloud workspace from it."
 msgstr "Vytvořte jedno, abyste z něj mohli spustit cloudový pracovní prostor."
 
+msgid "Create OpenProject task"
+msgstr "Vytvořit úkol OpenProject"
+
 msgid "Create organization"
 msgstr "Vytvořit organizaci"
 
 msgid "Create Organization"
 msgstr "Vytvořit organizaci"
+
+msgid "Create page from task"
+msgstr "Vytvořit stránku z úkolu"
+
+msgid "Create page workspace"
+msgstr "Vytvořit pracovní prostor stránky"
 
 msgid "Create Parallel Branches"
 msgstr "Vytvářejte paralelní větve"
@@ -7299,6 +7358,9 @@ msgstr "Vytvořeno {createdDirs} složek v {where}"
 msgid "Created 1 folder in {where}"
 msgstr "Vytvořena 1 složka v {where}"
 
+msgid "Created 1 workspace"
+msgstr "Vytvořen 1 pracovní prostor"
+
 msgctxt "Paradev tool"
 msgid "Created automation"
 msgstr "Automatizace vytvořena"
@@ -7347,6 +7409,9 @@ msgstr "Vytvářím"
 msgctxt "file change"
 msgid "Creating"
 msgstr "Vytváření"
+
+msgid "Creating 1 workspace..."
+msgstr "Vytváření 1 pracovního prostoru..."
 
 msgid "Creating a task"
 msgstr "Vytváří se úkol"
@@ -7650,8 +7715,14 @@ msgstr "Výchozí umístění nových pracovních prostorů s worktree na tomto 
 msgid "Default model"
 msgstr "Výchozí model"
 
+msgid "Default priority"
+msgstr "Výchozí priorita"
+
 msgid "Default profile per company and agent"
 msgstr "Výchozí profil na společnost a agenta"
+
+msgid "Default status"
+msgstr "Výchozí stav"
 
 msgid "Default team for new tasks"
 msgstr "Výchozí tým pro nové úkoly"
@@ -8347,6 +8418,9 @@ msgstr "Dokumentace"
 msgid "Documentation"
 msgstr "Dokumentace"
 
+msgid "Documents & files"
+msgstr "Dokumenty a soubory"
+
 msgid "Does it run on Windows?"
 msgstr "Běží na Windows?"
 
@@ -8389,6 +8463,7 @@ msgid "Download"
 msgstr "Stáhnout"
 
 #. placeholder {0}: BRAND.NAME
+#. placeholder {0}: file.fileName
 msgid "Download {0}"
 msgstr "Stáhnout {0}"
 
@@ -8416,6 +8491,9 @@ msgstr "Stahování nezačalo?"
 
 msgid "Download failed"
 msgstr "Stažení selhalo"
+
+msgid "Download file"
+msgstr "Stáhnout soubor"
 
 msgid "Download for {platformName}"
 msgstr "Stáhnout pro {platformName}"
@@ -8561,6 +8639,9 @@ msgstr "Rozbalovací nabídka"
 
 msgid "Dropdown, context, and application menus"
 msgstr "Rozbalovací, kontextové a aplikační nabídky"
+
+msgid "Due"
+msgstr "Termín"
 
 msgid "Due date"
 msgstr "Termín"
@@ -9271,6 +9352,9 @@ msgstr "Nepodařilo se přidat agenta"
 msgid "Failed to add member"
 msgstr "Nepodařilo se přidat člena"
 
+msgid "Failed to add OpenProject comment"
+msgstr "Nepodařilo se přidat komentář do OpenProject"
+
 msgid "Failed to archive automation"
 msgstr "Automatizaci se nepodařilo archivovat"
 
@@ -9356,6 +9440,9 @@ msgstr "Tech leada se nepodařilo vytvořit: {0}"
 msgid "Failed to create Linear issue"
 msgstr "Linear issue se nepodařilo vytvořit"
 
+msgid "Failed to create OpenProject task"
+msgstr "Nepodařilo se vytvořit úkol OpenProject"
+
 msgid "Failed to create organization"
 msgstr "Nepodařilo se vytvořit organizaci"
 
@@ -9410,6 +9497,9 @@ msgstr "Nepodařilo se smazat tým"
 
 msgid "Failed to discard the new item"
 msgstr "Nepodařilo se zahodit novou položku"
+
+msgid "Failed to download attachment"
+msgstr "Nepodařilo se stáhnout přílohu"
 
 msgid "Failed to enable relay access"
 msgstr "Nepodařilo se povolit přístup přes relay"
@@ -9710,6 +9800,9 @@ msgstr "Nepodařilo se aktualizovat logo"
 
 msgid "Failed to update name"
 msgstr "Nepodařilo se aktualizovat jméno"
+
+msgid "Failed to update OpenProject task"
+msgstr "Nepodařilo se aktualizovat úkol OpenProject"
 
 msgid "Failed to update organization"
 msgstr "Nepodařilo se aktualizovat organizaci"
@@ -11335,6 +11428,9 @@ msgstr "V lokálních pracovních prostorech zůstávají váš kód a relace ag
 msgid "In manual mode, Paradev doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
 msgstr "V ručním režimu Paradev tohoto agenta nepřihlašuje. Nechte svůj skript, ať ho znovu přihlásí, a pokračujte, nebo vypněte ruční režim v nastavení agentů."
 
+msgid "In one session"
+msgstr "V jedné relaci"
+
 msgid "In person in San Francisco, five days a week. You work directly with the founders."
 msgstr "Osobně v San Franciscu, pět dní v týdnu. Pracujete přímo se zakladateli."
 
@@ -11354,6 +11450,9 @@ msgstr "Probíhá"
 
 msgid "In review"
 msgstr "V revizi"
+
+msgid "In separate sessions"
+msgstr "V samostatných relacích"
 
 msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
 msgstr "V desktopové aplikaci {appName} otevřete Nastavení → Vzdálený přístup a zapněte „Povolit vzdálený přístup k tomuto zařízení přes relay“."
@@ -11387,9 +11486,6 @@ msgstr "Prohlížeč v aplikaci"
 
 msgid "In-app PR merge"
 msgstr "Slučování PR přímo v aplikaci"
-
-msgid "Include closed"
-msgstr "Zahrnout uzavřené"
 
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "Zahrň do názvu větve id ticketu z Linearu uvedené v promptu (např. bin-344-fix-login). Podle úkolu předřaď větvi fix/ nebo feat/."
@@ -11674,6 +11770,9 @@ msgstr "Neplatný štítek"
 
 msgid "Invalid OAuth response. Please try again."
 msgstr "Neplatná odpověď OAuth. Zkuste to prosím znovu."
+
+msgid "Invalid OpenProject task ID."
+msgstr "Neplatné ID úkolu OpenProject."
 
 msgid "Invalid Request"
 msgstr "Neplatný požadavek"
@@ -12723,6 +12822,9 @@ msgstr "Načíst starší zprávy"
 msgid "Load more"
 msgstr "Načíst další"
 
+msgid "Load older activity"
+msgstr "Načíst starší aktivitu"
+
 msgid "Loader"
 msgstr "Načítání"
 
@@ -12791,6 +12893,9 @@ msgstr "Načítám další..."
 
 msgid "Loading more…"
 msgstr "Načítám další…"
+
+msgid "Loading OpenProject task…"
+msgstr "Načítání úkolu OpenProject…"
 
 msgid "Loading OpenProject…"
 msgstr "Načítání OpenProject…"
@@ -13905,6 +14010,9 @@ msgstr "Nová issue"
 msgid "New layout"
 msgstr "Nové rozvržení"
 
+msgid "New OpenProject task"
+msgstr "Nový úkol OpenProject"
+
 msgid "New page"
 msgstr "Nová stránka"
 
@@ -14083,6 +14191,9 @@ msgstr "Žádné aktivní služby"
 
 msgid "No active terminal sessions"
 msgstr "Žádné aktivní relace terminálu"
+
+msgid "No activity yet."
+msgstr "Zatím žádná aktivita."
 
 msgid "No agent"
 msgstr "Žádný agent"
@@ -14291,6 +14402,9 @@ msgstr "Žádná neúspěšná spuštění."
 msgid "No favorite models"
 msgstr "Žádné oblíbené modely"
 
+msgid "No files attached yet."
+msgstr "Zatím žádné přiložené soubory."
+
 msgid "No files found"
 msgstr "Nenalezeny žádné soubory"
 
@@ -14498,6 +14612,9 @@ msgstr "Zatím žádné stránky"
 msgid "No panes open"
 msgstr "Žádné otevřené panely"
 
+msgid "No parent"
+msgstr "Bez nadřazeného úkolu"
+
 msgid "No payload is stored for this run."
 msgstr "Pro tento běh nejsou uložena žádná data."
 
@@ -14625,6 +14742,9 @@ msgstr "V projektu nejsou žádné repozitáře"
 msgid "No repositories yet."
 msgstr "Zatím žádné repozitáře."
 
+msgid "No responsible"
+msgstr "Bez odpovědné osoby"
+
 msgid "No results"
 msgstr "Žádné výsledky"
 
@@ -14703,6 +14823,9 @@ msgstr "Zatím žádné samostatné relace. Relace spuštěné bez projektu se z
 msgid "No stars in this range."
 msgstr "V tomto období žádné hvězdy."
 
+msgid "No statuses available"
+msgstr "Nejsou dostupné žádné stavy"
+
 msgid "No Stripe customer found"
 msgstr "Nenalezen žádný zákazník ve Stripe"
 
@@ -14780,6 +14903,9 @@ msgstr "Nebyly nalezeny žádné terminálové skripty v1."
 
 msgid "No valid environment variables found in file"
 msgstr "V souboru nebyly nalezeny žádné platné proměnné prostředí"
+
+msgid "No version"
+msgstr "Bez verze"
 
 msgid "No versions yet"
 msgstr "Zatím žádné verze"
@@ -15725,9 +15851,6 @@ msgstr "Nyní otevřeno"
 msgid "Open on GitHub"
 msgstr "Otevřít na GitHubu"
 
-msgid "Open only"
-msgstr "Pouze otevřené"
-
 msgid "Open OpenProject"
 msgstr "Otevřít OpenProject"
 
@@ -15968,6 +16091,9 @@ msgstr "OpenProject není pro tuto organizaci připojen."
 
 msgid "OpenProject settings saved"
 msgstr "Nastavení OpenProject uložena"
+
+msgid "OpenProject task not found."
+msgstr "Úkol OpenProject nebyl nalezen."
 
 msgid "OpenProject tasks & shared artifacts"
 msgstr "Úkoly OpenProject a sdílené artefakty"
@@ -16571,6 +16697,9 @@ msgstr "Rodič je v archivu nebo chybí; přesunout pod {targetTitle}"
 msgid "Parent is archived or missing; promote to root"
 msgstr "Rodič je v archivu nebo chybí; povýšit na kořen"
 
+msgid "Parent task"
+msgstr "Nadřazený úkol"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "Zčásti záznam, zčásti sázka. První dvě položky se už dějí. Zbytek je popsaný dost konkrétně na to, abychom se v něm mohli mýlit."
 
@@ -17047,8 +17176,14 @@ msgstr "Zveřejnit"
 msgid "Post comment"
 msgstr "Odeslat komentář"
 
+msgid "Post comments"
+msgstr "Publikovat komentáře"
+
 msgid "Post reply"
 msgstr "Odeslat odpověď"
+
+msgid "Posting…"
+msgstr "Publikování…"
 
 msgid "PR"
 msgstr "PR"
@@ -18797,6 +18932,9 @@ msgstr "Prostředky"
 msgid "Response"
 msgstr "Odpověď"
 
+msgid "Responsible"
+msgstr "Odpovědný"
+
 msgid "Restack"
 msgstr "Přeskládat"
 
@@ -20016,6 +20154,7 @@ msgid "Select"
 msgstr "Výběr"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: task.key
 msgid "Select {0}"
 msgstr "Vybrat {0}"
 
@@ -20414,6 +20553,9 @@ msgstr "Nastavit barvu na {0}"
 msgid "Set date"
 msgstr "Nastavit datum"
 
+msgid "Set due date for selected tasks"
+msgstr "Nastavit termín pro vybrané úkoly"
+
 msgctxt "Paradev tool"
 msgid "Set environment secrets"
 msgstr "Tajné hodnoty prostředí nastaveny"
@@ -20427,6 +20569,9 @@ msgstr "Nastavit ikonu na {0}"
 
 msgid "Set project…"
 msgstr "Nastavit projekt…"
+
+msgid "Set responsible…"
+msgstr "Nastavit odpovědnou osobu…"
 
 msgid "Set Run"
 msgstr "Nastavit spuštění"
@@ -20550,9 +20695,6 @@ msgstr "Podíl"
 
 msgid "Share artifact"
 msgstr "Sdílet artefakt"
-
-msgid "Share designs and reports. Let your agent handle the feedback."
-msgstr "Sdílejte návrhy a zprávy. Zpětnou vazbu nechte na svém agentovi."
 
 msgid "Share of developers"
 msgstr "Podíl vývojářů"
@@ -22268,6 +22410,9 @@ msgstr "Správa úkolů"
 msgid "Task not found"
 msgstr "Úkol nenalezen"
 
+msgid "Task subject"
+msgstr "Předmět úkolu"
+
 msgid "Task synced to Linear"
 msgstr "Úkol synchronizován do Linearu"
 
@@ -23533,6 +23678,9 @@ msgstr "Toto předplatné je už propojeno s jinou organizací."
 msgid "This tab is not part of your organization profile."
 msgstr "Tato karta není součástí profilu vaší organizace."
 
+msgid "This task was updated in OpenProject. Refreshing the latest version…"
+msgstr "Tento úkol byl aktualizován v OpenProject. Načítá se nejnovější verze…"
+
 msgid "This terminal has no output to hand over yet."
 msgstr "Tento terminál zatím nemá žádný výstup k předání."
 
@@ -24500,6 +24648,12 @@ msgstr "Aktualizováno"
 msgid "Updated {0}"
 msgstr "Aktualizováno {0}"
 
+#. placeholder {0}: result.succeeded.length
+#. placeholder {1}: result.succeeded.length + result.failed.length
+#. placeholder {2}: result.failed[0]?.message ?? "Unknown error"
+msgid "Updated {0} of {1} tasks. First error: {2}"
+msgstr "Aktualizováno {0} z {1} úkolů. První chyba: {2}"
+
 msgid "Updated {date}"
 msgstr "Aktualizováno {date}"
 
@@ -24844,6 +24998,9 @@ msgstr "Je k dispozici verze {version}"
 
 msgid "Version {version} is the latest version."
 msgstr "Verze {version} je nejnovější."
+
+msgid "Version / Sprint"
+msgstr "Verze / Sprint"
 
 msgid "Version Control"
 msgstr "Správa verzí"
@@ -25473,9 +25630,6 @@ msgstr "Práce"
 msgid "Work from tickets"
 msgstr "Práce z ticketů"
 
-msgid "Work packages from your organization's OpenProject"
-msgstr "Pracovní balíky z OpenProject vaší organizace"
-
 msgid "Work subscription"
 msgstr "Pracovní předplatné"
 
@@ -25657,6 +25811,9 @@ msgstr "Zalamovat řádky"
 
 msgid "Write a comment"
 msgstr "Napsat komentář"
+
+msgid "Write a comment in OpenProject…"
+msgstr "Napište komentář do OpenProject…"
 
 msgid "Write a comment…"
 msgstr "Napište komentář…"
@@ -25990,6 +26147,12 @@ msgstr "Agent může otevřít libovolnou stránku a projít ji pomocí příkaz
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "Váš agent publikuje návrhy a reporty, které tým zkontroluje. Když někdo přidá komentář, agent začne na zpětné vazbě pracovat."
+
+msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "Váš agent publikuje návrhy a zprávy na {artifactDomain}, kde si je váš tým může otevřít a zanechat připnuté komentáře."
+
+msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "Váš agent publikuje návrhy a zprávy na doméně stránek vaší organizace, kde si je váš tým může otevřít a zanechat připnuté komentáře."
 
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "Váš agent publikuje návrhy a reporty. Tým je okomentuje a agent se pustí do práce."

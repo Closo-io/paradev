@@ -41,18 +41,19 @@ import { useLocalHostService } from "renderer/routes/_authenticated/providers/Lo
 import { deriveBranchName } from "renderer/routes/_authenticated/utils/deriveBranchName";
 import { useWorkspaceCreateDefaultsStore } from "renderer/stores/workspace-create-defaults";
 import { useWorkspaceCreates } from "renderer/stores/workspace-creates";
-import type { TaskWithStatus } from "../TasksView/hooks/useTasksTable";
+import {
+	combinedWorkspaceBranch,
+	combinedWorkspaceName,
+	combineTaskPrompt,
+	type RunnableTask,
+	synthesizeTaskPrompt,
+} from "./utils/combineTasks";
+
+export type { RunnableTask } from "./utils/combineTasks";
 
 const AGENT_STORAGE_KEY = "lastSelectedV2TaskBatchAgent";
 const NONE = "none" as const;
 type SelectedAgent = string | typeof NONE;
-
-type RunnableTask = Omit<
-	Pick<TaskWithStatus, "id" | "slug" | "title" | "description" | "branch">,
-	"id"
-> & {
-	id?: string | null;
-};
 
 interface RunInWorkspacePopoverV2Props {
 	tasks: RunnableTask[];
@@ -60,12 +61,8 @@ interface RunInWorkspacePopoverV2Props {
 	/** Replaces the default "Run in Workspace" button. */
 	trigger?: ReactNode;
 	align?: "start" | "end";
-}
-
-function synthesizeTaskPrompt(task: RunnableTask): string {
-	const header = `${task.slug}: ${task.title}`;
-	const body = task.description?.trim();
-	return body ? `${header}\n\n${body}` : header;
+	mode?: "separate" | "combined";
+	combinedHeader?: string;
 }
 
 function readStoredAgent(): SelectedAgent {
@@ -79,6 +76,8 @@ export function RunInWorkspacePopover({
 	onComplete,
 	trigger,
 	align = "start",
+	mode = "separate",
+	combinedHeader,
 }: RunInWorkspacePopoverV2Props) {
 	const { t } = useLingui();
 	const hostService = useLocalHostService();
@@ -264,7 +263,35 @@ export function RunInWorkspacePopover({
 		t,
 	]);
 
+	const isCombined = mode === "combined";
+	const resolvedCombinedHeader =
+		combinedHeader ??
+		t({ message: "Complete the following tasks in this workspace:" });
+	const workspaceCount = isCombined ? 1 : tasks.length;
+
 	const runInCloud = (environment: { id: string }, organizationId: string) => {
+		if (isCombined) {
+			const first = tasks[0];
+			const prompt = combineTaskPrompt(tasks, resolvedCombinedHeader).slice(
+				0,
+				20_000,
+			);
+			return Promise.allSettled([
+				createCloudWorkspace(
+					{
+						organizationId,
+						environmentId: environment.id,
+						name: combinedWorkspaceName(tasks) || first?.title || "Batch",
+						...(selectedAgent === NONE ? {} : { agent: selectedAgent, prompt }),
+					},
+					{ prompt },
+				),
+			]).then((results) => {
+				const failure = results.find((result) => result.status === "rejected");
+				if (failure) throw failure.reason;
+				return 1;
+			});
+		}
 		const promise = Promise.allSettled(
 			tasks.map((task) => {
 				const prompt = synthesizeTaskPrompt(task).slice(0, 20_000);
@@ -302,7 +329,7 @@ export function RunInWorkspacePopover({
 			}
 			toast.promise(runInCloud(selectedEnvironment, organizationId), {
 				loading: t({
-					message: plural(tasks.length, {
+					message: plural(workspaceCount, {
 						one: "Creating # workspace...",
 						other: "Creating # workspaces...",
 					}),
@@ -341,6 +368,45 @@ export function RunInWorkspacePopover({
 		const openAsChat =
 			agentChoice !== undefined &&
 			(await resolveOpenAsChat(agentLaunchPreset(agentChoice)));
+
+		if (isCombined) {
+			const first = tasks[0];
+			const prompt = combineTaskPrompt(tasks, resolvedCombinedHeader);
+			const handle = submit({
+				hostId,
+				snapshot: {
+					id: crypto.randomUUID(),
+					projectId: selectedProjectId,
+					name: combinedWorkspaceName(tasks) || first?.title || "Batch",
+					branch: deriveBranchName({
+						slug: first?.slug ?? "batch",
+						title: first?.title ?? "Batch",
+						branch: combinedWorkspaceBranch(tasks),
+					}),
+					skipBranchPrefix: true,
+					agents:
+						selectedAgent === NONE
+							? undefined
+							: [
+									{
+										agent: selectedAgent,
+										prompt,
+										...(openAsChat ? { surface: "chat" as const } : {}),
+									},
+								],
+				},
+			});
+			const promise = handle.completed.then((outcome) => {
+				if (!outcome.ok) throw new Error(outcome.error);
+				return 1;
+			});
+			toast.promise(promise, {
+				loading: t({ message: "Creating 1 workspace..." }),
+				success: () => t({ message: "Created 1 workspace" }),
+				error: (err) => errorMessage(err),
+			});
+			return;
+		}
 
 		const handles = tasks.map((task) =>
 			submit({
@@ -594,11 +660,19 @@ export function RunInWorkspacePopover({
 						disabled={!!submitBlocker}
 						onClick={handleRun}
 					>
-						<Plural
-							value={tasks.length}
-							one="Run # Workspace"
-							other="Run # Workspaces"
-						/>
+						{isCombined ? (
+							<Plural
+								value={tasks.length}
+								one="Run 1 Workspace (1 task)"
+								other="Run 1 Workspace (# tasks)"
+							/>
+						) : (
+							<Plural
+								value={tasks.length}
+								one="Run # Workspace"
+								other="Run # Workspaces"
+							/>
+						)}
 					</Button>
 					{submitBlocker && (
 						<p className="px-1 pt-1.5 text-xs text-muted-foreground">

@@ -283,6 +283,10 @@ msgstr "{0, plural, other {# 個子代理程式}}"
 msgid "{0, plural, one {# successful} other {# successful}}"
 msgstr "{0, plural, one {#項成功} other {#項成功}}"
 
+#. placeholder {0}: tasks.length
+msgid "{0, plural, one {# task selected} other {# tasks selected}}"
+msgstr "{0, plural, one {已選取 # 個任務} other {已選取 # 個任務}}"
+
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
 msgstr "{0, plural, one {#個任務} other {#個任務}}"
@@ -378,7 +382,7 @@ msgstr "{0, plural, one {把選中的#個工作區移動到群組} other {把選
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {正在移動聊天…} other {正在移動聊天…}}"
 
-#. placeholder {0}: items.length
+#. placeholder {0}: tasks.length
 msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
 msgstr "{0, plural, other {OpenProject 任務}}"
 
@@ -403,6 +407,10 @@ msgstr "{0, plural, one {已恢復 # 個自動化} other {已恢復 # 個自動�
 msgid "{0, plural, one {Run # Workspace} other {Run # Workspaces}}"
 msgstr "{0, plural, one {執行#個工作區} other {執行#個工作區}}"
 
+#. placeholder {0}: tasks.length
+msgid "{0, plural, one {Run 1 Workspace (1 task)} other {Run 1 Workspace (# tasks)}}"
+msgstr "{0, plural, one {執行 1 個工作區（# 個任務）} other {執行 1 個工作區（# 個任務）}}"
+
 #. placeholder {0}: lineCount - MAX_OUTPUT_LINES
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
@@ -411,6 +419,10 @@ msgstr "{0, plural, one {再顯示#行} other {再顯示#行}}"
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {此工作區已移動。它的 # 個聊天留在了這裡。} other {此工作區已移動。它的 # 個聊天留在了這裡。}}"
+
+#. placeholder {0}: result.succeeded.length
+msgid "{0, plural, one {Updated # task} other {Updated # tasks}}"
+msgstr "{0, plural, one {已更新 # 個任務} other {已更新 # 個任務}}"
 
 #. placeholder {0}: resolved.length
 msgid "{0, plural, one {View # resolved comment} other {View # resolved comments}}"
@@ -1656,6 +1668,9 @@ msgstr "{windowLabel} 額度：已使用 {percent}"
 msgid "{withAccounts} of {0}"
 msgstr "{withAccounts} / {0}"
 
+msgid "{workspaceCount, plural, one {Creating # workspace...} other {Creating # workspaces...}}"
+msgstr "{workspaceCount, plural, one {正在建立 # 個工作區...} other {正在建立 # 個工作區...}}"
+
 msgid "{workspaceName}: host is unavailable"
 msgstr "{workspaceName}：主機不可用"
 
@@ -2196,6 +2211,9 @@ msgstr "活動會話"
 msgid "Activity"
 msgstr "動態"
 
+msgid "Activity & comments"
+msgstr "動態與留言"
+
 msgid "Adaptive layout mapping"
 msgstr "自適應佈局對映"
 
@@ -2311,6 +2329,9 @@ msgstr "新增命令"
 
 msgid "Add comment"
 msgstr "新增評論"
+
+msgid "Add comment to selected tasks"
+msgstr "為選取的任務新增留言"
 
 msgid "Add custom audio"
 msgstr "新增自訂音訊"
@@ -2499,6 +2520,10 @@ msgstr "已新增 {key}"
 
 msgid "Added 1 file to {where}"
 msgstr "已向{where}新增1個檔案"
+
+#. placeholder {0}: selectedTasks.length
+msgid "Added comment to {ok} of {0} tasks"
+msgstr "已為 {0} 個任務中的 {ok} 個新增留言"
 
 msgid "Added only when launching with a prompt, e.g. <0>--</0>, <1>--prompt</1>, <2>-i</2>."
 msgstr "僅在帶提示詞啟動時新增，例如<0>--</0>、<1>--prompt</1>、<2>-i</2>。"
@@ -2864,6 +2889,9 @@ msgstr "升級過程中所有會話都已保留。"
 
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "所有會話已關閉，全新的守護程式正在執行。"
+
+msgid "All statuses"
+msgstr "所有狀態"
 
 msgid "All tasks"
 msgstr "全部任務"
@@ -3855,6 +3883,9 @@ msgstr "返回Linear"
 msgid "Back to main chat"
 msgstr "返回主聊天"
 
+msgid "Back to OpenProject"
+msgstr "返回 OpenProject"
+
 msgid "Back to pages"
 msgstr "返回頁面"
 
@@ -4211,6 +4242,9 @@ msgstr "為代理程式驅動而打造"
 msgid "builtin"
 msgstr "內建"
 
+msgid "Bulk update failed"
+msgstr "批次更新失敗"
+
 msgid "Bullet list"
 msgstr "專案符號列表"
 
@@ -4554,6 +4588,7 @@ msgid "Change state"
 msgstr "變更狀態"
 
 #. placeholder {0}: issue.state.name
+#. placeholder {0}: task.status.name
 msgid "Change status from {0}"
 msgstr "變更狀態（目前：{0}）"
 
@@ -4884,6 +4919,9 @@ msgstr "選擇模型"
 
 msgid "Choose the organization that AWS Marketplace will bill. Each subscription links to one organization."
 msgstr "選擇由 AWS Marketplace 計費的組織。每個訂閱只能連結一個組織。"
+
+msgid "Choose the Paradev project for the new page workspace:"
+msgstr "為新頁面的工作區選擇 Paradev 專案："
 
 msgid "Choose the primary repository"
 msgstr "選擇主要儲存庫"
@@ -5522,6 +5560,9 @@ msgstr "留言操作"
 msgid "Comment added"
 msgstr "添加了評論"
 
+msgid "Comment all"
+msgstr "全部留言"
+
 msgid "Comment mentions user"
 msgstr "評論提及使用者"
 
@@ -5631,6 +5672,12 @@ msgstr "已結束"
 
 msgid "Complete {title}"
 msgstr "完成 {title}"
+
+msgid "Complete the following OpenProject tasks in this workspace:"
+msgstr "在此工作區中完成以下 OpenProject 任務："
+
+msgid "Complete the following tasks in this workspace:"
+msgstr "在此工作區中完成以下任務："
 
 msgid "Complete weeks only, from developers on the public leaderboard. A model with fewer than {minDevelopers} developers in a week is not shown on its own for that week."
 msgstr "僅統計完整的週，資料來自公開排行榜上的開發者。某週開發者少於 {minDevelopers} 人的模型，該週不會單獨顯示。"
@@ -7120,6 +7167,9 @@ msgstr "通過克隆儲存庫或本地路徑來建立新專案。"
 msgid "Create a new task from the desktop tasks view."
 msgstr "在桌面端任務檢視中建立新任務。"
 
+msgid "Create a new work package in OpenProject."
+msgstr "在 OpenProject 中建立新的工作套件。"
+
 msgid "Create a new workspace for your team. You can invite members after creating it."
 msgstr "為您的團隊建立新的工作區。建立後即可邀請成員。"
 
@@ -7189,11 +7239,20 @@ msgstr "新建專案"
 msgid "Create one to start a cloud workspace from it."
 msgstr "建立一個環境，即可從中啟動雲端工作區。"
 
+msgid "Create OpenProject task"
+msgstr "建立 OpenProject 任務"
+
 msgid "Create organization"
 msgstr "建立組織"
 
 msgid "Create Organization"
 msgstr "建立組織"
+
+msgid "Create page from task"
+msgstr "根據任務建立頁面"
+
+msgid "Create page workspace"
+msgstr "建立頁面工作區"
 
 msgid "Create Parallel Branches"
 msgstr "建立並行分支"
@@ -7299,6 +7358,9 @@ msgstr "已在{where}建立{createdDirs}個資料夾"
 msgid "Created 1 folder in {where}"
 msgstr "已在{where}建立1個資料夾"
 
+msgid "Created 1 workspace"
+msgstr "已建立 1 個工作區"
+
 msgctxt "Paradev tool"
 msgid "Created automation"
 msgstr "已建立自動化"
@@ -7347,6 +7409,9 @@ msgstr "建立中"
 msgctxt "file change"
 msgid "Creating"
 msgstr "建立中"
+
+msgid "Creating 1 workspace..."
+msgstr "正在建立 1 個工作區..."
 
 msgid "Creating a task"
 msgstr "正在建立任務"
@@ -7650,8 +7715,14 @@ msgstr "此主機上新建worktree工作區的預設位置。"
 msgid "Default model"
 msgstr "預設模型"
 
+msgid "Default priority"
+msgstr "預設優先順序"
+
 msgid "Default profile per company and agent"
 msgstr "每個公司和代理的預設設定檔"
+
+msgid "Default status"
+msgstr "預設狀態"
 
 msgid "Default team for new tasks"
 msgstr "新任務的預設團隊"
@@ -8347,6 +8418,9 @@ msgstr "文件"
 msgid "Documentation"
 msgstr "文件"
 
+msgid "Documents & files"
+msgstr "文件與檔案"
+
 msgid "Does it run on Windows?"
 msgstr "支援 Windows 嗎？"
 
@@ -8389,6 +8463,7 @@ msgid "Download"
 msgstr "下載"
 
 #. placeholder {0}: BRAND.NAME
+#. placeholder {0}: file.fileName
 msgid "Download {0}"
 msgstr "下載 {0}"
 
@@ -8416,6 +8491,9 @@ msgstr "下載沒有開始？"
 
 msgid "Download failed"
 msgstr "下載失敗"
+
+msgid "Download file"
+msgstr "下載檔案"
 
 msgid "Download for {platformName}"
 msgstr "下載 {platformName} 版"
@@ -8561,6 +8639,9 @@ msgstr "下拉選單"
 
 msgid "Dropdown, context, and application menus"
 msgstr "下拉選單、右鍵選單和應用程式選單"
+
+msgid "Due"
+msgstr "截止日期"
 
 msgid "Due date"
 msgstr "截止日期"
@@ -9271,6 +9352,9 @@ msgstr "新增代理程式失敗"
 msgid "Failed to add member"
 msgstr "新增成員失敗"
 
+msgid "Failed to add OpenProject comment"
+msgstr "無法新增 OpenProject 留言"
+
 msgid "Failed to archive automation"
 msgstr "無法歸檔自動化"
 
@@ -9356,6 +9440,9 @@ msgstr "建立技術負責人失敗：{0}"
 msgid "Failed to create Linear issue"
 msgstr "無法建立Linear議題"
 
+msgid "Failed to create OpenProject task"
+msgstr "無法建立 OpenProject 任務"
+
 msgid "Failed to create organization"
 msgstr "建立組織失敗"
 
@@ -9410,6 +9497,9 @@ msgstr "刪除團隊失敗"
 
 msgid "Failed to discard the new item"
 msgstr "放棄新建項失敗"
+
+msgid "Failed to download attachment"
+msgstr "無法下載附件"
 
 msgid "Failed to enable relay access"
 msgstr "啟用中繼存取失敗"
@@ -9710,6 +9800,9 @@ msgstr "更新logo失敗"
 
 msgid "Failed to update name"
 msgstr "更新姓名失敗"
+
+msgid "Failed to update OpenProject task"
+msgstr "無法更新 OpenProject 任務"
 
 msgid "Failed to update organization"
 msgstr "無法更新組織"
@@ -11335,6 +11428,9 @@ msgstr "在本機工作區中，你的程式碼和代理程式工作階段都留
 msgid "In manual mode, Paradev doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
 msgstr "在手動模式下，Paradev 不會為此代理程式登入。請讓你的腳本重新登入後繼續，或在代理程式設定中關閉手動模式。"
 
+msgid "In one session"
+msgstr "在同一個工作階段中"
+
 msgid "In person in San Francisco, five days a week. You work directly with the founders."
 msgstr "在舊金山辦公室實體上班，每週五天。你將直接與創辦人共事。"
 
@@ -11354,6 +11450,9 @@ msgstr "進行中"
 
 msgid "In review"
 msgstr "審查中"
+
+msgid "In separate sessions"
+msgstr "在個別工作階段中"
 
 msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
 msgstr "在{appName}桌面應用程式中開啟「設定 → 遠端存取」，開啟「允許遠端工作區通過中繼存取此裝置」。"
@@ -11387,9 +11486,6 @@ msgstr "應用程式內瀏覽器"
 
 msgid "In-app PR merge"
 msgstr "應用程式內合併PR"
-
-msgid "Include closed"
-msgstr "包含已關閉"
 
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "在分支名中包含提示詞裡的Linear工單ID（例如bin-344-fix-login）。根據任務為分支加上fix/或feat/字首。"
@@ -11674,6 +11770,9 @@ msgstr "無效的標籤"
 
 msgid "Invalid OAuth response. Please try again."
 msgstr "OAuth響應無效。請重試。"
+
+msgid "Invalid OpenProject task ID."
+msgstr "OpenProject 任務 ID 無效。"
 
 msgid "Invalid Request"
 msgstr "無效請求"
@@ -12723,6 +12822,9 @@ msgstr "載入更早的訊息"
 msgid "Load more"
 msgstr "載入更多"
 
+msgid "Load older activity"
+msgstr "載入較早的動態"
+
 msgid "Loader"
 msgstr "載入器"
 
@@ -12791,6 +12893,9 @@ msgstr "正在載入更多..."
 
 msgid "Loading more…"
 msgstr "正在載入更多…"
+
+msgid "Loading OpenProject task…"
+msgstr "正在載入 OpenProject 任務…"
 
 msgid "Loading OpenProject…"
 msgstr "正在載入 OpenProject…"
@@ -13905,6 +14010,9 @@ msgstr "新建議題"
 msgid "New layout"
 msgstr "新版面配置"
 
+msgid "New OpenProject task"
+msgstr "新建 OpenProject 任務"
+
 msgid "New page"
 msgstr "新增頁面"
 
@@ -14083,6 +14191,9 @@ msgstr "沒有活動的服務"
 
 msgid "No active terminal sessions"
 msgstr "沒有活動的終端會話"
+
+msgid "No activity yet."
+msgstr "暫無動態。"
 
 msgid "No agent"
 msgstr "無代理程式"
@@ -14291,6 +14402,9 @@ msgstr "沒有失敗的執行。"
 msgid "No favorite models"
 msgstr "沒有最愛的模型"
 
+msgid "No files attached yet."
+msgstr "暫無附件。"
+
 msgid "No files found"
 msgstr "未找到檔案"
 
@@ -14498,6 +14612,9 @@ msgstr "還沒有頁面"
 msgid "No panes open"
 msgstr "沒有開啟的窗格"
 
+msgid "No parent"
+msgstr "無父任務"
+
 msgid "No payload is stored for this run."
 msgstr "此次執行未儲存酬載。"
 
@@ -14625,6 +14742,9 @@ msgstr "專案中沒有儲存庫"
 msgid "No repositories yet."
 msgstr "尚無儲存庫。"
 
+msgid "No responsible"
+msgstr "無負責人"
+
 msgid "No results"
 msgstr "無結果"
 
@@ -14703,6 +14823,9 @@ msgstr "尚無獨立工作階段。您在不指定專案時啟動的工作階段
 msgid "No stars in this range."
 msgstr "此區間內沒有星標。"
 
+msgid "No statuses available"
+msgstr "沒有可用的狀態"
+
 msgid "No Stripe customer found"
 msgstr "未找到Stripe客戶"
 
@@ -14780,6 +14903,9 @@ msgstr "找不到 v1 終端機指令碼。"
 
 msgid "No valid environment variables found in file"
 msgstr "檔案中找不到有效的環境變數"
+
+msgid "No version"
+msgstr "無版本"
 
 msgid "No versions yet"
 msgstr "還沒有版本"
@@ -15725,9 +15851,6 @@ msgstr "目前已開啟"
 msgid "Open on GitHub"
 msgstr "在GitHub上開啟"
 
-msgid "Open only"
-msgstr "僅開啟的"
-
 msgid "Open OpenProject"
 msgstr "開啟 OpenProject"
 
@@ -15968,6 +16091,9 @@ msgstr "此組織未連線 OpenProject。"
 
 msgid "OpenProject settings saved"
 msgstr "OpenProject 設定已儲存"
+
+msgid "OpenProject task not found."
+msgstr "找不到 OpenProject 任務。"
 
 msgid "OpenProject tasks & shared artifacts"
 msgstr "OpenProject 任務與共享成品"
@@ -16571,6 +16697,9 @@ msgstr "父工作階段已封存或缺失；移至 {targetTitle} 下"
 msgid "Parent is archived or missing; promote to root"
 msgstr "父工作階段已封存或缺失；提升為根工作階段"
 
+msgid "Parent task"
+msgstr "父任務"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "一半是記錄，一半是下注。前兩條已經在發生。其餘的寫得足夠具體，足以被證明是錯的。"
 
@@ -17047,8 +17176,14 @@ msgstr "釋出"
 msgid "Post comment"
 msgstr "發表評論"
 
+msgid "Post comments"
+msgstr "發布留言"
+
 msgid "Post reply"
 msgstr "發表回覆"
+
+msgid "Posting…"
+msgstr "發布中…"
 
 msgid "PR"
 msgstr "PR"
@@ -18797,6 +18932,9 @@ msgstr "資源"
 msgid "Response"
 msgstr "響應"
 
+msgid "Responsible"
+msgstr "負責人"
+
 msgid "Restack"
 msgstr "重建堆疊"
 
@@ -20016,6 +20154,7 @@ msgid "Select"
 msgstr "選擇框"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: task.key
 msgid "Select {0}"
 msgstr "選取 {0}"
 
@@ -20414,6 +20553,9 @@ msgstr "將顏色設為{0}"
 msgid "Set date"
 msgstr "設定日期"
 
+msgid "Set due date for selected tasks"
+msgstr "為選取的任務設定截止日期"
+
 msgctxt "Paradev tool"
 msgid "Set environment secrets"
 msgstr "已設定環境密鑰"
@@ -20427,6 +20569,9 @@ msgstr "將圖示設為{0}"
 
 msgid "Set project…"
 msgstr "設定專案…"
+
+msgid "Set responsible…"
+msgstr "設定負責人…"
 
 msgid "Set Run"
 msgstr "設定執行命令"
@@ -20550,9 +20695,6 @@ msgstr "占比"
 
 msgid "Share artifact"
 msgstr "分享工件"
-
-msgid "Share designs and reports. Let your agent handle the feedback."
-msgstr "分享設計和報告，讓你的代理程式處理回饋。"
 
 msgid "Share of developers"
 msgstr "開發者佔比"
@@ -22268,6 +22410,9 @@ msgstr "任務管理"
 msgid "Task not found"
 msgstr "未找到任務"
 
+msgid "Task subject"
+msgstr "任務主旨"
+
 msgid "Task synced to Linear"
 msgstr "任務已同步到Linear"
 
@@ -23533,6 +23678,9 @@ msgstr "此訂閱已連結到另一個組織。"
 msgid "This tab is not part of your organization profile."
 msgstr "此分頁不屬於您的組織設定檔。"
 
+msgid "This task was updated in OpenProject. Refreshing the latest version…"
+msgstr "此任務已在 OpenProject 中更新。正在重新整理至最新版本…"
+
 msgid "This terminal has no output to hand over yet."
 msgstr "這個終端還沒有可交接的輸出。"
 
@@ -24500,6 +24648,12 @@ msgstr "已更新"
 msgid "Updated {0}"
 msgstr "更新於{0}"
 
+#. placeholder {0}: result.succeeded.length
+#. placeholder {1}: result.succeeded.length + result.failed.length
+#. placeholder {2}: result.failed[0]?.message ?? "Unknown error"
+msgid "Updated {0} of {1} tasks. First error: {2}"
+msgstr "已更新 {1} 個任務中的 {0} 個。第一個錯誤：{2}"
+
 msgid "Updated {date}"
 msgstr "更新於{date}"
 
@@ -24844,6 +24998,9 @@ msgstr "版本{version}現已可用"
 
 msgid "Version {version} is the latest version."
 msgstr "版本{version}已是最新版本。"
+
+msgid "Version / Sprint"
+msgstr "版本 / 衝刺"
 
 msgid "Version Control"
 msgstr "版本控制"
@@ -25473,9 +25630,6 @@ msgstr "工作"
 msgid "Work from tickets"
 msgstr "從工單開始工作"
 
-msgid "Work packages from your organization's OpenProject"
-msgstr "來自您組織 OpenProject 的工作套件"
-
 msgid "Work subscription"
 msgstr "工作訂閱"
 
@@ -25657,6 +25811,9 @@ msgstr "自動換行"
 
 msgid "Write a comment"
 msgstr "撰寫留言"
+
+msgid "Write a comment in OpenProject…"
+msgstr "在 OpenProject 中寫下留言…"
 
 msgid "Write a comment…"
 msgstr "寫下評論…"
@@ -25990,6 +26147,12 @@ msgstr "你的代理程式可以用 superset browser 指令開啟任何頁面並
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "你的代理程式發布設計和報告，供團隊審閱。有人留言後，代理程式會立即依據回饋開始修改。"
+
+msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "你的代理程式會將設計和報告發布到 {artifactDomain}，你的團隊可以在那裡開啟並留下固定留言。"
+
+msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "你的代理程式會將設計和報告發布到你所在組織的頁面網域，你的團隊可以在那裡開啟並留下固定留言。"
 
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "你的代理程式發布設計和報告。團隊留言，代理程式隨即開始工作。"

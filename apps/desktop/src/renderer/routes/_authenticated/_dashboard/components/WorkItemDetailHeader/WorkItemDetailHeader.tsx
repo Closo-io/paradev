@@ -13,6 +13,7 @@ interface WorkItemDetailHeaderProps {
 	url: string | null;
 	onBack: () => void;
 	onAddToWorkspace: (() => void) | null;
+	actions?: ReactNode;
 }
 
 export function WorkItemDetailHeader({
@@ -23,6 +24,7 @@ export function WorkItemDetailHeader({
 	url,
 	onBack,
 	onAddToWorkspace,
+	actions,
 }: WorkItemDetailHeaderProps) {
 	const { t } = useLingui();
 	return (
@@ -47,7 +49,8 @@ export function WorkItemDetailHeader({
 				</>
 			}
 			end={
-				<div className="flex shrink-0 items-center gap-1">
+				<div className="flex shrink-0 items-center gap-2">
+					{actions}
 					{url && (
 						<Button variant="ghost" size="icon" className="size-8" asChild>
 							<a

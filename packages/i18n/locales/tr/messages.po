@@ -283,6 +283,10 @@ msgstr "{0, plural, one {# alt ajan} other {# alt ajan}}"
 msgid "{0, plural, one {# successful} other {# successful}}"
 msgstr "{0, plural, one {# başarılı} other {# başarılı}}"
 
+#. placeholder {0}: tasks.length
+msgid "{0, plural, one {# task selected} other {# tasks selected}}"
+msgstr "{0, plural, one {# görev seçildi} other {# görev seçildi}}"
+
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
 msgstr "{0, plural, one {# görev} other {# görev}}"
@@ -378,7 +382,7 @@ msgstr "{0, plural, one {Seçili # çalışma alanını bir gruba taşı} other 
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Sohbeti taşınıyor…} other {Sohbetleri taşınıyor…}}"
 
-#. placeholder {0}: items.length
+#. placeholder {0}: tasks.length
 msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
 msgstr "{0, plural, one {OpenProject görevi} other {OpenProject görevleri}}"
 
@@ -403,6 +407,10 @@ msgstr "{0, plural, one {# otomasyon geri yüklendi} other {# otomasyon geri yü
 msgid "{0, plural, one {Run # Workspace} other {Run # Workspaces}}"
 msgstr "{0, plural, one {# çalışma alanı çalıştır} other {# çalışma alanı çalıştır}}"
 
+#. placeholder {0}: tasks.length
+msgid "{0, plural, one {Run 1 Workspace (1 task)} other {Run 1 Workspace (# tasks)}}"
+msgstr "{0, plural, one {1 çalışma alanı çalıştır (# görev)} other {1 çalışma alanı çalıştır (# görev)}}"
+
 #. placeholder {0}: lineCount - MAX_OUTPUT_LINES
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
@@ -411,6 +419,10 @@ msgstr "{0, plural, one {# satır daha göster} other {# satır daha göster}}"
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {Bu çalışma alanı taşındı. # sohbeti burada kaldı.} other {Bu çalışma alanı taşındı. # sohbeti burada kaldı.}}"
+
+#. placeholder {0}: result.succeeded.length
+msgid "{0, plural, one {Updated # task} other {Updated # tasks}}"
+msgstr "{0, plural, one {# görev güncellendi} other {# görev güncellendi}}"
 
 #. placeholder {0}: resolved.length
 msgid "{0, plural, one {View # resolved comment} other {View # resolved comments}}"
@@ -1656,6 +1668,9 @@ msgstr "{windowLabel} sınırı: {percent} kullanıldı"
 msgid "{withAccounts} of {0}"
 msgstr "{withAccounts} / {0}"
 
+msgid "{workspaceCount, plural, one {Creating # workspace...} other {Creating # workspaces...}}"
+msgstr "{workspaceCount, plural, one {# çalışma alanı oluşturuluyor...} other {# çalışma alanı oluşturuluyor...}}"
+
 msgid "{workspaceName}: host is unavailable"
 msgstr "{workspaceName}: host kullanılamıyor"
 
@@ -2196,6 +2211,9 @@ msgstr "Etkin oturumlar"
 msgid "Activity"
 msgstr "Etkinlik"
 
+msgid "Activity & comments"
+msgstr "Etkinlik ve yorumlar"
+
 msgid "Adaptive layout mapping"
 msgstr "Uyarlanabilir düzen eşlemesi"
 
@@ -2311,6 +2329,9 @@ msgstr "Komut ekle"
 
 msgid "Add comment"
 msgstr "Yorum ekle"
+
+msgid "Add comment to selected tasks"
+msgstr "Seçili görevlere yorum ekle"
 
 msgid "Add custom audio"
 msgstr "Özel ses ekle"
@@ -2499,6 +2520,10 @@ msgstr "{key} eklendi"
 
 msgid "Added 1 file to {where}"
 msgstr "{where} konumuna 1 dosya eklendi"
+
+#. placeholder {0}: selectedTasks.length
+msgid "Added comment to {ok} of {0} tasks"
+msgstr "{0} görevden {ok} tanesine yorum eklendi"
 
 msgid "Added only when launching with a prompt, e.g. <0>--</0>, <1>--prompt</1>, <2>-i</2>."
 msgstr "Yalnızca istemle başlatılırken eklenir, örn. <0>--</0>, <1>--prompt</1>, <2>-i</2>."
@@ -2864,6 +2889,9 @@ msgstr "Yükseltme boyunca tüm oturumlar korundu."
 
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "Tüm oturumlar kapatıldı ve yeni bir daemon çalışıyor."
+
+msgid "All statuses"
+msgstr "Tüm durumlar"
 
 msgid "All tasks"
 msgstr "Tüm görevler"
@@ -3855,6 +3883,9 @@ msgstr "Linear'a dön"
 msgid "Back to main chat"
 msgstr "Ana sohbete dön"
 
+msgid "Back to OpenProject"
+msgstr "OpenProject'e dön"
+
 msgid "Back to pages"
 msgstr "Sayfalara dön"
 
@@ -4211,6 +4242,9 @@ msgstr "Ajanlar tarafından yönetilmek üzere tasarlandı"
 msgid "builtin"
 msgstr "yerleşik"
 
+msgid "Bulk update failed"
+msgstr "Toplu güncelleme başarısız oldu"
+
 msgid "Bullet list"
 msgstr "Madde işaretli liste"
 
@@ -4554,6 +4588,7 @@ msgid "Change state"
 msgstr "Durumu değiştir"
 
 #. placeholder {0}: issue.state.name
+#. placeholder {0}: task.status.name
 msgid "Change status from {0}"
 msgstr "Durumu değiştir (şu an: {0})"
 
@@ -4884,6 +4919,9 @@ msgstr "Modeli seç"
 
 msgid "Choose the organization that AWS Marketplace will bill. Each subscription links to one organization."
 msgstr "AWS Marketplace'in faturalandıracağı kuruluşu seçin. Her abonelik tek bir kuruluşa bağlanır."
+
+msgid "Choose the Paradev project for the new page workspace:"
+msgstr "Yeni sayfa çalışma alanı için Paradev projesini seçin:"
 
 msgid "Choose the primary repository"
 msgstr "Birincil depoyu seçin"
@@ -5522,6 +5560,9 @@ msgstr "Yorum işlemleri"
 msgid "Comment added"
 msgstr "Yorum eklendi"
 
+msgid "Comment all"
+msgstr "Tümüne yorum yap"
+
 msgid "Comment mentions user"
 msgstr "Yorumda kullanıcıdan bahsedildi"
 
@@ -5631,6 +5672,12 @@ msgstr "tamamlandı"
 
 msgid "Complete {title}"
 msgstr "{title} görevini tamamla"
+
+msgid "Complete the following OpenProject tasks in this workspace:"
+msgstr "Bu çalışma alanında aşağıdaki OpenProject görevlerini tamamlayın:"
+
+msgid "Complete the following tasks in this workspace:"
+msgstr "Bu çalışma alanında aşağıdaki görevleri tamamlayın:"
 
 msgid "Complete weeks only, from developers on the public leaderboard. A model with fewer than {minDevelopers} developers in a week is not shown on its own for that week."
 msgstr "Yalnızca tamamlanmış haftalar; herkese açık lider tablosundaki geliştiricilerden. Bir haftada {minDevelopers} geliştiriciden azının kullandığı bir model o hafta ayrı gösterilmez."
@@ -7120,6 +7167,9 @@ msgstr "Bir depoyu veya yerel yolu klonlayarak yeni bir proje oluşturun."
 msgid "Create a new task from the desktop tasks view."
 msgstr "Masaüstü görevler görünümünden yeni bir görev oluşturun."
 
+msgid "Create a new work package in OpenProject."
+msgstr "OpenProject'te yeni bir iş paketi oluşturur."
+
 msgid "Create a new workspace for your team. You can invite members after creating it."
 msgstr "Ekibiniz için yeni bir çalışma alanı oluşturun. Oluşturduktan sonra üye davet edebilirsiniz."
 
@@ -7189,11 +7239,20 @@ msgstr "Yeni proje oluştur"
 msgid "Create one to start a cloud workspace from it."
 msgstr "Ondan bir bulut çalışma alanı başlatmak için bir tane oluşturun."
 
+msgid "Create OpenProject task"
+msgstr "OpenProject görevi oluştur"
+
 msgid "Create organization"
 msgstr "Kuruluş oluştur"
 
 msgid "Create Organization"
 msgstr "Kuruluş oluştur"
+
+msgid "Create page from task"
+msgstr "Görevden sayfa oluştur"
+
+msgid "Create page workspace"
+msgstr "Sayfa çalışma alanı oluştur"
 
 msgid "Create Parallel Branches"
 msgstr "Paralel dallar oluşturun"
@@ -7299,6 +7358,9 @@ msgstr "{where} konumunda {createdDirs} klasör oluşturuldu"
 msgid "Created 1 folder in {where}"
 msgstr "{where} konumunda 1 klasör oluşturuldu"
 
+msgid "Created 1 workspace"
+msgstr "1 çalışma alanı oluşturuldu"
+
 msgctxt "Paradev tool"
 msgid "Created automation"
 msgstr "Otomasyon oluşturuldu"
@@ -7347,6 +7409,9 @@ msgstr "Oluşturuluyor"
 msgctxt "file change"
 msgid "Creating"
 msgstr "Oluşturuluyor"
+
+msgid "Creating 1 workspace..."
+msgstr "1 çalışma alanı oluşturuluyor..."
 
 msgid "Creating a task"
 msgstr "Görev oluşturuluyor"
@@ -7650,8 +7715,14 @@ msgstr "Bu host'taki yeni worktree çalışma alanları için varsayılan konum.
 msgid "Default model"
 msgstr "Varsayılan model"
 
+msgid "Default priority"
+msgstr "Varsayılan öncelik"
+
 msgid "Default profile per company and agent"
 msgstr "Şirket ve ajan başına varsayılan profil"
+
+msgid "Default status"
+msgstr "Varsayılan durum"
 
 msgid "Default team for new tasks"
 msgstr "Yeni görevler için varsayılan takım"
@@ -8347,6 +8418,9 @@ msgstr "Belgeler"
 msgid "Documentation"
 msgstr "Belgeler"
 
+msgid "Documents & files"
+msgstr "Belgeler ve dosyalar"
+
 msgid "Does it run on Windows?"
 msgstr "Windows'ta çalışıyor mu?"
 
@@ -8389,6 +8463,7 @@ msgid "Download"
 msgstr "İndir"
 
 #. placeholder {0}: BRAND.NAME
+#. placeholder {0}: file.fileName
 msgid "Download {0}"
 msgstr "{0} indir"
 
@@ -8416,6 +8491,9 @@ msgstr "İndirme başlamadı mı?"
 
 msgid "Download failed"
 msgstr "İndirilemedi"
+
+msgid "Download file"
+msgstr "Dosyayı indir"
 
 msgid "Download for {platformName}"
 msgstr "{platformName} için indir"
@@ -8561,6 +8639,9 @@ msgstr "Açılır menü"
 
 msgid "Dropdown, context, and application menus"
 msgstr "Açılır, bağlam ve uygulama menüleri"
+
+msgid "Due"
+msgstr "Son tarih"
 
 msgid "Due date"
 msgstr "Son tarih"
@@ -9271,6 +9352,9 @@ msgstr "Ajan eklenemedi"
 msgid "Failed to add member"
 msgstr "Üye eklenemedi"
 
+msgid "Failed to add OpenProject comment"
+msgstr "OpenProject yorumu eklenemedi"
+
 msgid "Failed to archive automation"
 msgstr "Otomasyon arşivlenemedi"
 
@@ -9356,6 +9440,9 @@ msgstr "Tech lead oluşturulamadı: {0}"
 msgid "Failed to create Linear issue"
 msgstr "Linear issue'su oluşturulamadı"
 
+msgid "Failed to create OpenProject task"
+msgstr "OpenProject görevi oluşturulamadı"
+
 msgid "Failed to create organization"
 msgstr "Kuruluş oluşturulamadı"
 
@@ -9410,6 +9497,9 @@ msgstr "Takım silinemedi"
 
 msgid "Failed to discard the new item"
 msgstr "Yeni öğe atılamadı"
+
+msgid "Failed to download attachment"
+msgstr "Ek indirilemedi"
 
 msgid "Failed to enable relay access"
 msgstr "Röle erişimi etkinleştirilemedi"
@@ -9710,6 +9800,9 @@ msgstr "Logo güncellenemedi"
 
 msgid "Failed to update name"
 msgstr "Ad güncellenemedi"
+
+msgid "Failed to update OpenProject task"
+msgstr "OpenProject görevi güncellenemedi"
 
 msgid "Failed to update organization"
 msgstr "Organizasyon güncellenemedi"
@@ -11335,6 +11428,9 @@ msgstr "Yerel çalışma alanlarında kodunuz ve ajan oturumlarınız makinenizd
 msgid "In manual mode, Paradev doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
 msgstr "Manuel modda Paradev bu ajanın oturumunu açmaz. Betiğinizin yeniden oturum açmasını sağlayıp devam edin ya da ajan ayarlarından manuel modu kapatın."
 
+msgid "In one session"
+msgstr "Tek oturumda"
+
 msgid "In person in San Francisco, five days a week. You work directly with the founders."
 msgstr "Haftada beş gün San Francisco'da ofisten çalışıyoruz. Doğrudan kurucularla çalışırsınız."
 
@@ -11354,6 +11450,9 @@ msgstr "Devam ediyor"
 
 msgid "In review"
 msgstr "İncelemede"
+
+msgid "In separate sessions"
+msgstr "Ayrı oturumlarda"
 
 msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
 msgstr "{appName} masaüstü uygulamasında Ayarlar → Uzaktan erişim bölümünü açın ve “Bu cihaza röle üzerinden uzaktan erişime izin ver” seçeneğini açın."
@@ -11387,9 +11486,6 @@ msgstr "Uygulama içi tarayıcı"
 
 msgid "In-app PR merge"
 msgstr "Uygulama içi PR birleştirme"
-
-msgid "Include closed"
-msgstr "Kapalıları dahil et"
 
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "Dal adına istemdeki Linear bilet kimliğini ekle (örn. bin-344-fix-login). Göreve göre dallara fix/ veya feat/ ön eki koy."
@@ -11674,6 +11770,9 @@ msgstr "Geçersiz etiket"
 
 msgid "Invalid OAuth response. Please try again."
 msgstr "Geçersiz OAuth yanıtı. Lütfen yeniden deneyin."
+
+msgid "Invalid OpenProject task ID."
+msgstr "Geçersiz OpenProject görev kimliği."
 
 msgid "Invalid Request"
 msgstr "Geçersiz istek"
@@ -12723,6 +12822,9 @@ msgstr "Daha eski mesajları yükle"
 msgid "Load more"
 msgstr "Daha fazla yükle"
 
+msgid "Load older activity"
+msgstr "Daha eski etkinlikleri yükle"
+
 msgid "Loader"
 msgstr "Yükleyici"
 
@@ -12791,6 +12893,9 @@ msgstr "Daha fazlası yükleniyor..."
 
 msgid "Loading more…"
 msgstr "Daha fazlası yükleniyor…"
+
+msgid "Loading OpenProject task…"
+msgstr "OpenProject görevi yükleniyor…"
 
 msgid "Loading OpenProject…"
 msgstr "OpenProject yükleniyor…"
@@ -13905,6 +14010,9 @@ msgstr "Yeni issue"
 msgid "New layout"
 msgstr "Yeni düzen"
 
+msgid "New OpenProject task"
+msgstr "Yeni OpenProject görevi"
+
 msgid "New page"
 msgstr "Yeni sayfa"
 
@@ -14083,6 +14191,9 @@ msgstr "Etkin hizmet yok"
 
 msgid "No active terminal sessions"
 msgstr "Etkin terminal oturumu yok"
+
+msgid "No activity yet."
+msgstr "Henüz etkinlik yok."
 
 msgid "No agent"
 msgstr "Ajan yok"
@@ -14291,6 +14402,9 @@ msgstr "Başarısız çalıştırma yok."
 msgid "No favorite models"
 msgstr "Favori model yok"
 
+msgid "No files attached yet."
+msgstr "Henüz ekli dosya yok."
+
 msgid "No files found"
 msgstr "Dosya bulunamadı"
 
@@ -14498,6 +14612,9 @@ msgstr "Henüz sayfa yok"
 msgid "No panes open"
 msgstr "Açık bölme yok"
 
+msgid "No parent"
+msgstr "Üst görev yok"
+
 msgid "No payload is stored for this run."
 msgstr "Bu çalıştırma için saklanan yük yok."
 
@@ -14625,6 +14742,9 @@ msgstr "Projede depo yok"
 msgid "No repositories yet."
 msgstr "Henüz depo yok."
 
+msgid "No responsible"
+msgstr "Sorumlu yok"
+
 msgid "No results"
 msgstr "Sonuç yok"
 
@@ -14703,6 +14823,9 @@ msgstr "Henüz bağımsız oturum yok. Proje olmadan başlattığınız oturumla
 msgid "No stars in this range."
 msgstr "Bu aralıkta yıldız yok."
 
+msgid "No statuses available"
+msgstr "Kullanılabilir durum yok"
+
 msgid "No Stripe customer found"
 msgstr "Stripe müşterisi bulunamadı"
 
@@ -14780,6 +14903,9 @@ msgstr "v1 terminal betiği bulunamadı."
 
 msgid "No valid environment variables found in file"
 msgstr "Dosyada geçerli ortam değişkeni bulunamadı"
+
+msgid "No version"
+msgstr "Sürüm yok"
 
 msgid "No versions yet"
 msgstr "Henüz sürüm yok"
@@ -15725,9 +15851,6 @@ msgstr "Şu an açık"
 msgid "Open on GitHub"
 msgstr "GitHub'da aç"
 
-msgid "Open only"
-msgstr "Yalnızca açık"
-
 msgid "Open OpenProject"
 msgstr "OpenProject'i aç"
 
@@ -15968,6 +16091,9 @@ msgstr "OpenProject bu kuruluş için bağlı değil."
 
 msgid "OpenProject settings saved"
 msgstr "OpenProject ayarları kaydedildi"
+
+msgid "OpenProject task not found."
+msgstr "OpenProject görevi bulunamadı."
 
 msgid "OpenProject tasks & shared artifacts"
 msgstr "OpenProject görevleri ve paylaşılan yapıtlar"
@@ -16571,6 +16697,9 @@ msgstr "Üst oturum arşivde veya eksik; {targetTitle} altına taşı"
 msgid "Parent is archived or missing; promote to root"
 msgstr "Üst oturum arşivde veya eksik; köke yükselt"
 
+msgid "Parent task"
+msgstr "Üst görev"
+
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "Bir kısmı kayıt, bir kısmı bahis. İlk iki madde zaten gerçekleşiyor. Gerisi, yanılabileceğimiz kadar somut ifade edildi."
 
@@ -17047,8 +17176,14 @@ msgstr "Paylaş"
 msgid "Post comment"
 msgstr "Yorum gönder"
 
+msgid "Post comments"
+msgstr "Yorumları yayınla"
+
 msgid "Post reply"
 msgstr "Yanıt gönder"
+
+msgid "Posting…"
+msgstr "Yayınlanıyor…"
 
 msgid "PR"
 msgstr "PR"
@@ -18797,6 +18932,9 @@ msgstr "Kaynaklar"
 msgid "Response"
 msgstr "Yanıt"
 
+msgid "Responsible"
+msgstr "Sorumlu"
+
 msgid "Restack"
 msgstr "Yeniden yığ"
 
@@ -20016,6 +20154,7 @@ msgid "Select"
 msgstr "Seçim"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: task.key
 msgid "Select {0}"
 msgstr "{0} öğesini seç"
 
@@ -20414,6 +20553,9 @@ msgstr "Rengi şuna ayarla: {0}"
 msgid "Set date"
 msgstr "Tarih belirle"
 
+msgid "Set due date for selected tasks"
+msgstr "Seçili görevler için son tarih belirle"
+
 msgctxt "Paradev tool"
 msgid "Set environment secrets"
 msgstr "Ortam gizli değerleri ayarlandı"
@@ -20427,6 +20569,9 @@ msgstr "Simgeyi şuna ayarla: {0}"
 
 msgid "Set project…"
 msgstr "Projeyi ayarla…"
+
+msgid "Set responsible…"
+msgstr "Sorumlu belirle…"
 
 msgid "Set Run"
 msgstr "Çalıştırmayı ayarla"
@@ -20550,9 +20695,6 @@ msgstr "Pay"
 
 msgid "Share artifact"
 msgstr "Artifact'ı paylaş"
-
-msgid "Share designs and reports. Let your agent handle the feedback."
-msgstr "Tasarımları ve raporları paylaşın. Geri bildirimleri ajanınız ele alsın."
 
 msgid "Share of developers"
 msgstr "Geliştirici payı"
@@ -22268,6 +22410,9 @@ msgstr "Görev yönetimi"
 msgid "Task not found"
 msgstr "Görev bulunamadı"
 
+msgid "Task subject"
+msgstr "Görev konusu"
+
 msgid "Task synced to Linear"
 msgstr "Görev Linear'a eşitlendi"
 
@@ -23533,6 +23678,9 @@ msgstr "Bu abonelik zaten başka bir kuruluşa bağlı."
 msgid "This tab is not part of your organization profile."
 msgstr "Bu sekme kuruluş profilinizin bir parçası değil."
 
+msgid "This task was updated in OpenProject. Refreshing the latest version…"
+msgstr "Bu görev OpenProject'te güncellendi. En son sürüm yükleniyor…"
+
 msgid "This terminal has no output to hand over yet."
 msgstr "Bu terminalde henüz devredilecek çıktı yok."
 
@@ -24500,6 +24648,12 @@ msgstr "Güncellendi"
 msgid "Updated {0}"
 msgstr "{0} güncellendi"
 
+#. placeholder {0}: result.succeeded.length
+#. placeholder {1}: result.succeeded.length + result.failed.length
+#. placeholder {2}: result.failed[0]?.message ?? "Unknown error"
+msgid "Updated {0} of {1} tasks. First error: {2}"
+msgstr "{1} görevden {0} tanesi güncellendi. İlk hata: {2}"
+
 msgid "Updated {date}"
 msgstr "Güncelleme: {date}"
 
@@ -24844,6 +24998,9 @@ msgstr "{version} sürümü kullanılabilir"
 
 msgid "Version {version} is the latest version."
 msgstr "{version} sürümü en son sürümdür."
+
+msgid "Version / Sprint"
+msgstr "Sürüm / Sprint"
 
 msgid "Version Control"
 msgstr "Sürüm kontrolü"
@@ -25473,9 +25630,6 @@ msgstr "İş"
 msgid "Work from tickets"
 msgstr "Biletlerden çalışma"
 
-msgid "Work packages from your organization's OpenProject"
-msgstr "Kuruluşunuzun OpenProject'inden iş paketleri"
-
 msgid "Work subscription"
 msgstr "İş aboneliği"
 
@@ -25657,6 +25811,9 @@ msgstr "Satırları kaydır"
 
 msgid "Write a comment"
 msgstr "Yorum yaz"
+
+msgid "Write a comment in OpenProject…"
+msgstr "OpenProject'e bir yorum yazın…"
 
 msgid "Write a comment…"
 msgstr "Bir yorum yazın…"
@@ -25990,6 +26147,12 @@ msgstr "Ajanınız superset browser komutlarıyla herhangi bir sayfayı açıp i
 
 msgid "Your agent publishes designs and reports for your team to review. When someone comments, the agent starts working on the feedback."
 msgstr "Ajanınız ekibinizin incelemesi için tasarımlar ve raporlar yayınlar. Biri yorum yaptığında ajan geri bildirim üzerinde çalışmaya başlar."
+
+msgid "Your agent publishes designs and reports to {artifactDomain}, where your team can open them and leave pinned comments."
+msgstr "Ajanınız tasarımları ve raporları {artifactDomain} üzerinde yayınlar; ekibiniz burada açıp sabitlenmiş yorumlar bırakabilir."
+
+msgid "Your agent publishes designs and reports to your organization's pages domain, where your team can open them and leave pinned comments."
+msgstr "Ajanınız tasarımları ve raporları kuruluşunuzun sayfa alan adında yayınlar; ekibiniz burada açıp sabitlenmiş yorumlar bırakabilir."
 
 msgid "Your agent publishes designs and reports. Your team comments, and it gets to work."
 msgstr "Ajanınız tasarımlar ve raporlar yayınlar. Ekibiniz yorum yapar, ajan işe koyulur."
