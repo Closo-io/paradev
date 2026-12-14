@@ -2623,6 +2623,9 @@ msgstr "Classifiche d'uso degli agenti"
 msgid "Agent-driven previews"
 msgstr "Anteprime guidate dall'agente"
 
+msgid "Agent-first development workspace"
+msgstr "Ambiente di sviluppo incentrato sugli agenti"
+
 msgid "Agents"
 msgstr "Agenti"
 
@@ -11786,6 +11789,9 @@ msgstr "ha effettuato l'accesso."
 msgid "Is there a free plan?"
 msgstr "Esiste un piano gratuito?"
 
+msgid "Isolate work in git worktrees and branch chats without losing context."
+msgstr "Isola il lavoro in worktree Git e dirama le chat senza perdere contesto."
+
 msgid "Issue"
 msgstr "Issue"
 
@@ -12049,6 +12055,9 @@ msgstr "Kiet Ho, Satya Patel e Avi Peltz durante una presentazione a YC"
 
 msgid "Kill Terminal Session"
 msgstr "Termina la sessione del terminale"
+
+msgid "Kimi Code & ChatGPT Codex"
+msgstr "Kimi Code e ChatGPT Codex"
 
 msgid "Knock out some TODOs"
 msgstr "Elimina qualche TODO"
@@ -12428,6 +12437,9 @@ msgstr "Link copiato"
 
 msgid "Link organization"
 msgstr "Collega organizzazione"
+
+msgid "Link PRs to tasks and publish interactive pages to your team domain."
+msgstr "Collega le PR alle attività e pubblica pagine interattive sul dominio del tuo team."
 
 msgid "Link task"
 msgstr "Collega un task"
@@ -15957,6 +15969,9 @@ msgstr "OpenProject non è connesso per questa organizzazione."
 msgid "OpenProject settings saved"
 msgstr "Impostazioni di OpenProject salvate"
 
+msgid "OpenProject tasks & shared artifacts"
+msgstr "Attività OpenProject e artefatti condivisi"
+
 msgid "Opens your browser. Uses your Claude plan."
 msgstr "Apre il browser. Usa il tuo piano Claude."
 
@@ -16313,6 +16328,9 @@ msgstr "PaneHeaderActions.tsx"
 msgid "Paradev"
 msgstr "Paradev"
 
+msgid "Paradev · Agent-first workspace"
+msgstr "Paradev · Spazio di lavoro incentrato sugli agenti"
+
 msgid "Paradev {version}"
 msgstr "Paradev {version}"
 
@@ -16528,6 +16546,9 @@ msgstr "Agenti in parallelo"
 
 msgid "Parallel agents guide"
 msgstr "Guida agli agenti in parallelo"
+
+msgid "Parallel sessions & sub-sessions"
+msgstr "Sessioni parallele e sotto-sessioni"
 
 msgid "Parallel sessions per developer doubling every seven months, crossing the Operator, Plant Manager and Henry Ford thresholds between August 2026 and August 2028"
 msgstr "Le sessioni parallele per sviluppatore raddoppiano ogni sette mesi, superando le soglie di Operatore, Direttore di stabilimento e Henry Ford tra agosto 2026 e agosto 2028"
@@ -16811,6 +16832,9 @@ msgstr "Scegli la cartella dei worktree del progetto su {hostName}."
 
 msgid "Pick the repositories it checks out. An agent in a cloud workspace works out what to install and gets it running."
 msgstr "Scegli i repository da clonare. Un agente in un workspace cloud capisce cosa installare e lo fa funzionare."
+
+msgid "Pick the right model per task and switch providers mid-session."
+msgstr "Scegli il modello giusto per ogni attività e cambia provider a metà sessione."
 
 msgid "Pick the worktree folder on {hostName}."
 msgstr "Scegli la cartella dei worktree su {hostName}."
@@ -19300,6 +19324,9 @@ msgstr "Esegui nel workspace"
 msgid "run issues in workspaces"
 msgstr "eseguire le issue nei workspace"
 
+msgid "Run Kimi Code, Codex, and your team's agents side by side — from task to reviewed pull request."
+msgstr "Esegui Kimi Code, Codex e gli agenti del tuo team in parallelo — dall’attività alla pull request revisionata."
+
 msgid "Run now"
 msgstr "Esegui ora"
 
@@ -20151,6 +20178,9 @@ msgstr "Self-hosted"
 msgid "Self-hosted OpenProject instance and pull request rules for this organization."
 msgstr "Istanza OpenProject self-hosted e regole sulle pull request per questa organizzazione."
 
+msgid "Self-hosted with Company SSO · Your code stays on your machines"
+msgstr "Self-hosted con Company SSO · Il tuo codice resta sulle tue macchine"
+
 msgid "Send"
 msgstr "Invia"
 
@@ -20613,6 +20643,9 @@ msgstr "Shimmer · Shimmer Label"
 msgid "Ship every week"
 msgstr "Rilasciare ogni settimana"
 
+msgid "Ship faster with parallel coding agents"
+msgstr "Rilascia più velocemente con agenti di coding paralleli"
+
 msgid "Ship It"
 msgstr "Consegnato"
 
@@ -20978,8 +21011,8 @@ msgstr "Accesso scaduto. Esegui"
 msgid "Sign-in failed"
 msgstr "Accesso non riuscito"
 
-msgid "Sign-in failed ({reason}). Please try again."
-msgstr "Accesso non riuscito ({reason}). Riprova."
+msgid "Sign-in failed ({callbackError}). Please try again."
+msgstr "Accesso non riuscito ({callbackError}). Riprova."
 
 msgid "Sign-in rejected"
 msgstr "Accesso rifiutato"

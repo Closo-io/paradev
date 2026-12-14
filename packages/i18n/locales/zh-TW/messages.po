@@ -2623,6 +2623,9 @@ msgstr "代理程式使用量排行"
 msgid "Agent-driven previews"
 msgstr "由代理程式驅動的預覽"
 
+msgid "Agent-first development workspace"
+msgstr "以 AI 代理程式為核心的開發環境"
+
 msgid "Agents"
 msgstr "代理程式"
 
@@ -11786,6 +11789,9 @@ msgstr "已登入。"
 msgid "Is there a free plan?"
 msgstr "有免費方案嗎？"
 
+msgid "Isolate work in git worktrees and branch chats without losing context."
+msgstr "在 Git worktree 中隔離工作，並在不遺失脈絡的情況下分支對話。"
+
 msgid "Issue"
 msgstr "議題"
 
@@ -12049,6 +12055,9 @@ msgstr "Kiet Ho、Satya Patel 和 Avi Peltz 在 YC 演講"
 
 msgid "Kill Terminal Session"
 msgstr "終止終端會話"
+
+msgid "Kimi Code & ChatGPT Codex"
+msgstr "Kimi Code 與 ChatGPT Codex"
 
 msgid "Knock out some TODOs"
 msgstr "清掉一些TODO"
@@ -12428,6 +12437,9 @@ msgstr "連結已複製"
 
 msgid "Link organization"
 msgstr "連結組織"
+
+msgid "Link PRs to tasks and publish interactive pages to your team domain."
+msgstr "將 PR 連結到任務，並在團隊網域上發布互動式頁面。"
 
 msgid "Link task"
 msgstr "關聯任務"
@@ -15957,6 +15969,9 @@ msgstr "此組織未連線 OpenProject。"
 msgid "OpenProject settings saved"
 msgstr "OpenProject 設定已儲存"
 
+msgid "OpenProject tasks & shared artifacts"
+msgstr "OpenProject 任務與共享成品"
+
 msgid "Opens your browser. Uses your Claude plan."
 msgstr "將開啟瀏覽器。使用你的 Claude 方案。"
 
@@ -16313,6 +16328,9 @@ msgstr "PaneHeaderActions.tsx"
 msgid "Paradev"
 msgstr "Paradev"
 
+msgid "Paradev · Agent-first workspace"
+msgstr "Paradev · 以代理程式為核心的工作區"
+
 msgid "Paradev {version}"
 msgstr "Paradev {version}"
 
@@ -16528,6 +16546,9 @@ msgstr "平行代理程式"
 
 msgid "Parallel agents guide"
 msgstr "並行代理程式指南"
+
+msgid "Parallel sessions & sub-sessions"
+msgstr "並行工作階段與子工作階段"
 
 msgid "Parallel sessions per developer doubling every seven months, crossing the Operator, Plant Manager and Henry Ford thresholds between August 2026 and August 2028"
 msgstr "每位開發者的並行工作階段數每七個月翻倍，在 2026 年 8 月至 2028 年 8 月期間跨越操作員、廠長和 Henry Ford 等級門檻"
@@ -16811,6 +16832,9 @@ msgstr "在{hostName}上選擇專案的worktree資料夾。"
 
 msgid "Pick the repositories it checks out. An agent in a cloud workspace works out what to install and gets it running."
 msgstr "選擇要簽出的儲存庫。雲端工作區中的代理程式會判斷需要安裝的內容並讓它執行起來。"
+
+msgid "Pick the right model per task and switch providers mid-session."
+msgstr "為每項任務選擇合適的模型，並在工作階段中隨時切換供應商。"
 
 msgid "Pick the worktree folder on {hostName}."
 msgstr "在{hostName}上選擇worktree資料夾。"
@@ -19300,6 +19324,9 @@ msgstr "在工作區中執行"
 msgid "run issues in workspaces"
 msgstr "在工作區中執行議題"
 
+msgid "Run Kimi Code, Codex, and your team's agents side by side — from task to reviewed pull request."
+msgstr "並行執行 Kimi Code、Codex 與團隊代理程式 —— 從任務到已審查的拉取請求。"
+
 msgid "Run now"
 msgstr "立即執行"
 
@@ -20151,6 +20178,9 @@ msgstr "自行託管"
 msgid "Self-hosted OpenProject instance and pull request rules for this organization."
 msgstr "此組織的自行託管 OpenProject 執行個體和 Pull Request 規則。"
 
+msgid "Self-hosted with Company SSO · Your code stays on your machines"
+msgstr "支援 Company SSO 的自我託管 · 程式碼保留在您的機器上"
+
 msgid "Send"
 msgstr "傳送"
 
@@ -20613,6 +20643,9 @@ msgstr "微光 · 微光標籤"
 msgid "Ship every week"
 msgstr "每週發布"
 
+msgid "Ship faster with parallel coding agents"
+msgstr "用並行編碼代理程式更快交付"
+
 msgid "Ship It"
 msgstr "交付"
 
@@ -20978,8 +21011,8 @@ msgstr "登入已過期。請執行"
 msgid "Sign-in failed"
 msgstr "登入失敗"
 
-msgid "Sign-in failed ({reason}). Please try again."
-msgstr "登入失敗（{reason}）。請再試一次。"
+msgid "Sign-in failed ({callbackError}). Please try again."
+msgstr "登入失敗（{callbackError}）。請再試一次。"
 
 msgid "Sign-in rejected"
 msgstr "登入遭拒"

@@ -2623,6 +2623,9 @@ msgstr "Рейтинги использования агентов"
 msgid "Agent-driven previews"
 msgstr "Превью под управлением агента"
 
+msgid "Agent-first development workspace"
+msgstr "Среда разработки с AI-агентами в центре"
+
 msgid "Agents"
 msgstr "Агенты"
 
@@ -11786,6 +11789,9 @@ msgstr "вошёл в систему."
 msgid "Is there a free plan?"
 msgstr "Есть ли бесплатный тариф?"
 
+msgid "Isolate work in git worktrees and branch chats without losing context."
+msgstr "Изолируйте работу в git-worktree и ветвите чаты без потери контекста."
+
 msgid "Issue"
 msgstr "Задача"
 
@@ -12049,6 +12055,9 @@ msgstr "Kiet Ho, Satya Patel и Avi Peltz выступают в YC"
 
 msgid "Kill Terminal Session"
 msgstr "Завершить сессию терминала"
+
+msgid "Kimi Code & ChatGPT Codex"
+msgstr "Kimi Code и ChatGPT Codex"
 
 msgid "Knock out some TODOs"
 msgstr "Разобрать несколько TODO"
@@ -12428,6 +12437,9 @@ msgstr "Ссылка скопирована"
 
 msgid "Link organization"
 msgstr "Привязать организацию"
+
+msgid "Link PRs to tasks and publish interactive pages to your team domain."
+msgstr "Связывайте PR с задачами и публикуйте интерактивные страницы на домене вашей команды."
 
 msgid "Link task"
 msgstr "Привязать задачу"
@@ -15957,6 +15969,9 @@ msgstr "OpenProject не подключён для этой организаци
 msgid "OpenProject settings saved"
 msgstr "Настройки OpenProject сохранены"
 
+msgid "OpenProject tasks & shared artifacts"
+msgstr "Задачи OpenProject и общие артефакты"
+
 msgid "Opens your browser. Uses your Claude plan."
 msgstr "Откроется браузер. Используется ваш тариф Claude."
 
@@ -16313,6 +16328,9 @@ msgstr "PaneHeaderActions.tsx"
 msgid "Paradev"
 msgstr "Paradev"
 
+msgid "Paradev · Agent-first workspace"
+msgstr "Paradev · Среда разработки с AI-агентами"
+
 msgid "Paradev {version}"
 msgstr "Paradev {version}"
 
@@ -16528,6 +16546,9 @@ msgstr "Параллельные агенты"
 
 msgid "Parallel agents guide"
 msgstr "Руководство по параллельным агентам"
+
+msgid "Parallel sessions & sub-sessions"
+msgstr "Параллельные сессии и подсессии"
 
 msgid "Parallel sessions per developer doubling every seven months, crossing the Operator, Plant Manager and Henry Ford thresholds between August 2026 and August 2028"
 msgstr "Число параллельных сессий на разработчика удваивается каждые семь месяцев, преодолевая пороги Оператора, Директора завода и Henry Ford с августа 2026 по август 2028 года"
@@ -16811,6 +16832,9 @@ msgstr "Выберите папку worktree проекта на {hostName}."
 
 msgid "Pick the repositories it checks out. An agent in a cloud workspace works out what to install and gets it running."
 msgstr "Выберите репозитории для загрузки. Агент в облачном рабочем пространстве определит, что установить, и запустит окружение."
+
+msgid "Pick the right model per task and switch providers mid-session."
+msgstr "Выбирайте модель под каждую задачу и переключайте провайдеров прямо в сессии."
 
 msgid "Pick the worktree folder on {hostName}."
 msgstr "Выберите папку worktree на {hostName}."
@@ -19300,6 +19324,9 @@ msgstr "Запустить в рабочей области"
 msgid "run issues in workspaces"
 msgstr "запустить задачи GitHub в рабочих областях"
 
+msgid "Run Kimi Code, Codex, and your team's agents side by side — from task to reviewed pull request."
+msgstr "Запускайте Kimi Code, Codex и агентов вашей команды параллельно — от задачи до проверенного pull request."
+
 msgid "Run now"
 msgstr "Запустить сейчас"
 
@@ -20151,6 +20178,9 @@ msgstr "Собственный хостинг"
 msgid "Self-hosted OpenProject instance and pull request rules for this organization."
 msgstr "Self-hosted инстанс OpenProject и правила pull request для этой организации."
 
+msgid "Self-hosted with Company SSO · Your code stays on your machines"
+msgstr "Self-hosted с Company SSO · Ваш код остаётся на ваших машинах"
+
 msgid "Send"
 msgstr "Отправить"
 
@@ -20613,6 +20643,9 @@ msgstr "Мерцание · метка мерцания"
 msgid "Ship every week"
 msgstr "Релизы каждую неделю"
 
+msgid "Ship faster with parallel coding agents"
+msgstr "Выпускайте быстрее с параллельными AI-агентами"
+
 msgid "Ship It"
 msgstr "Выпущено"
 
@@ -20978,8 +21011,8 @@ msgstr "Срок входа истёк. Выполните"
 msgid "Sign-in failed"
 msgstr "Не удалось войти"
 
-msgid "Sign-in failed ({reason}). Please try again."
-msgstr "Не удалось войти ({reason}). Попробуйте ещё раз."
+msgid "Sign-in failed ({callbackError}). Please try again."
+msgstr "Не удалось войти ({callbackError}). Попробуйте ещё раз."
 
 msgid "Sign-in rejected"
 msgstr "Вход отклонён"
