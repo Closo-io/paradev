@@ -1873,6 +1873,9 @@ msgstr "3 změněné soubory, 2 testy prošly"
 msgid "3 running"
 msgstr "3 běží"
 
+msgid "3–50 characters: lowercase letters, numbers, and hyphens."
+msgstr "3–50 znaků: malá písmena, číslice a spojovníky."
+
 msgid "3+ concurrent workstreams per engineer"
 msgstr "3+ souběžné proudy práce na inženýra"
 
@@ -2625,6 +2628,9 @@ msgstr "Agenti"
 
 msgid "Agents and workspaces"
 msgstr "Agenti a pracovní prostory"
+
+msgid "Agents are not configured on this server"
+msgstr "Agenti nejsou na tomto serveru nakonfigurováni"
 
 #. placeholder {0}: displayName(name)
 msgid "Agents cannot reach {0}'s tools"
@@ -3440,6 +3446,9 @@ msgstr "Doména artefaktů"
 msgid "Artifact domain saved"
 msgstr "Doména artefaktů uložena"
 
+msgid "Artifact hosting and OpenProject task tracker for this organization."
+msgstr "Hostování artefaktů a sledování úkolů OpenProject pro tuto organizaci."
+
 msgid "As last reported. The host must be online to update."
 msgstr "Podle posledního hlášení. Hostitel musí být online, aby se mohl aktualizovat."
 
@@ -3884,6 +3893,9 @@ msgstr "Základní adresář pro nové pracovní prostory s worktree na tomto ho
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Základní adresář pro nové worktree na {selectedHostName}."
+
+msgid "Base URL"
+msgstr "Základní URL"
 
 msgid "Base URL (optional)"
 msgstr "Základní URL (volitelné)"
@@ -5256,6 +5268,9 @@ msgstr "Cloud"
 
 msgid "Cloud · us-east"
 msgstr "Cloud · us-east"
+
+msgid "Cloud agents are disabled in this deployment. Set AGENTS_URL on the web server to enable them."
+msgstr "Cloudoví agenti jsou v tomto nasazení vypnuti. Nastavte na webovém serveru AGENTS_URL pro jejich zapnutí."
 
 msgid "Cloud agents get no MCP servers in this environment."
 msgstr "Cloudoví agenti v tomto prostředí nemají žádné MCP servery."
@@ -7102,6 +7117,9 @@ msgstr "Vytvořte nový projekt naklonováním repozitáře nebo z lokální ces
 msgid "Create a new task from the desktop tasks view."
 msgstr "Vytvořte nový úkol z desktopového zobrazení úkolů."
 
+msgid "Create a new workspace for your team. You can invite members after creating it."
+msgstr "Vytvořte nový pracovní prostor pro váš tým. Členy můžete pozvat po jeho vytvoření."
+
 msgid "Create a project to group tasks and cloud workspaces."
 msgstr "Vytvořte projekt a seskupte do něj úkoly a cloudové pracovní prostory."
 
@@ -8863,6 +8881,9 @@ msgstr "Zadejte celé číslo"
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "Zadejte částku od {minimum} do {maximum}."
 
+msgid "Enter API token"
+msgstr "Zadejte API token"
+
 msgid "Enter new value"
 msgstr "Zadejte novou hodnotu"
 
@@ -9594,11 +9615,17 @@ msgstr "Nepodařilo se spustit příkaz pracovního prostoru"
 msgid "Failed to save"
 msgstr "Nepodařilo se uložit"
 
+msgid "Failed to save artifact domain"
+msgstr "Nepodařilo se uložit doménu artefaktů"
+
 msgid "Failed to save environment variables"
 msgstr "Proměnné prostředí se nepodařilo uložit"
 
 msgid "Failed to save installation. Please try again."
 msgstr "Nepodařilo se uložit instalaci. Zkuste to prosím znovu."
+
+msgid "Failed to save OpenProject settings"
+msgstr "Nepodařilo se uložit nastavení OpenProject"
 
 msgid "Failed to save prompt"
 msgstr "Nepodařilo se uložit prompt"
@@ -9680,6 +9707,9 @@ msgstr "Nepodařilo se aktualizovat logo"
 
 msgid "Failed to update name"
 msgstr "Nepodařilo se aktualizovat jméno"
+
+msgid "Failed to update organization"
+msgstr "Nepodařilo se aktualizovat organizaci"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to update project: {0}"
@@ -11663,6 +11693,9 @@ msgstr "Odkaz s pozvánkou neexistuje"
 msgid "Invitation not found"
 msgstr "Pozvánka nenalezena"
 
+msgid "Invitation sent"
+msgstr "Pozvánka odeslána"
+
 msgid "Invitation sent to {email}"
 msgstr "Pozvánka odeslána na {email}"
 
@@ -11671,6 +11704,9 @@ msgstr "Pozvat"
 
 msgid "Invite ({pickCount})"
 msgstr "Pozvat ({pickCount})"
+
+msgid "Invite by email"
+msgstr "Pozvat e-mailem"
 
 msgid "Invite member"
 msgstr "Pozvat člena"
@@ -11695,6 +11731,9 @@ msgstr "Pozván(a)"
 
 msgid "Invited By"
 msgstr "Pozval"
+
+msgid "Inviting…"
+msgstr "Zvání…"
 
 msgid "iOS and Android"
 msgstr "iOS a Android"
@@ -12201,6 +12240,9 @@ msgstr "Napište shrnutí…"
 
 msgid "Leave and delete"
 msgstr "Odejít a smazat"
+
+msgid "Leave blank to keep the current token"
+msgstr "Ponechte prázdné pro zachování stávajícího tokenu"
 
 msgid "Leave comment mode"
 msgstr "Opustit režim komentářů"
@@ -12851,6 +12893,9 @@ msgstr "přihlášení přeskočena (přístup ke Klíčence odepřen)"
 msgid "Logo"
 msgstr "Logo"
 
+msgid "Logo must be 2 MB or smaller"
+msgstr "Logo musí mít nejvýše 2 MB"
+
 msgid "Logo updated"
 msgstr "Logo aktualizováno"
 
@@ -12999,6 +13044,9 @@ msgstr "Spravujte úkoly z konverzací ve Slacku."
 msgid "Manage Terminal Scripts"
 msgstr "Spravovat terminálové skripty"
 
+msgid "Manage who belongs to this organization and their roles."
+msgstr "Spravujte členy této organizace a jejich role."
+
 msgid "Manage your account settings"
 msgstr "Spravujte nastavení svého účtu"
 
@@ -13007,6 +13055,9 @@ msgstr "Spravovat aplikace, rozšíření a motivy"
 
 msgid "Manage your downloads"
 msgstr "Spravovat stahování"
+
+msgid "Manage your organization, members, and integrations."
+msgstr "Spravujte svou organizaci, členy a integrace."
 
 msgid "Manage your organization's branding and members."
 msgstr "Spravujte vzhled a členy své organizace."
@@ -15277,6 +15328,9 @@ msgstr "Cloudovým pracovním prostorům může přístup povolit jen vlastník 
 msgid "Only the host owner can set its wake command"
 msgstr "Příkaz k probuzení může nastavit jen vlastník hosta"
 
+msgid "Only the organization owner can edit these settings."
+msgstr "Pouze vlastník organizace může upravovat toto nastavení."
+
 msgid "Only the owner can change this"
 msgstr "Změnit to může jen vlastník"
 
@@ -15977,6 +16031,9 @@ msgstr "Organizace {id}"
 msgid "Organization already exists"
 msgstr "Organizace již existuje"
 
+msgid "Organization created"
+msgstr "Organizace vytvořena"
+
 msgid "Organization created successfully!"
 msgstr "Organizace byla vytvořena!"
 
@@ -16007,11 +16064,17 @@ msgstr "Balíček organizace"
 msgid "Organization plugins"
 msgstr "Pluginy organizace"
 
+msgid "Organization settings"
+msgstr "Nastavení organizace"
+
 msgid "Organization slug"
 msgstr "Slug organizace"
 
 msgid "Organization templates"
 msgstr "Šablony organizace"
+
+msgid "Organization updated"
+msgstr "Organizace aktualizována"
 
 msgid "Organization URL updated!"
 msgstr "URL organizace změněna!"
@@ -16595,6 +16658,9 @@ msgstr "PDF"
 msgid "Peak pace"
 msgstr "Nejvyšší tempo"
 
+msgid "Pending invitations"
+msgstr "Čekající pozvánky"
+
 msgid "Pending Invitations"
 msgstr "Čekající pozvánky"
 
@@ -16893,6 +16959,9 @@ msgstr "Pluginy, které může používat vaším jménem"
 
 msgid "Plugins, themes, and agents"
 msgstr "Pluginy, motivy a agenti"
+
+msgid "PNG, JPG, or SVG up to 2 MB."
+msgstr "PNG, JPG nebo SVG do 2 MB."
 
 msgid "Point at the page. Your agent makes the change."
 msgstr "Ukažte na stránku. Změnu provede váš agent."
@@ -17419,6 +17488,9 @@ msgstr "Publikujte stránky"
 msgctxt "github release action"
 msgid "Published"
 msgstr "Publikováno"
+
+msgid "Published organization pages are served from this domain."
+msgstr "Publikované stránky organizace jsou poskytovány z této domény."
 
 msgctxt "Paradev tool"
 msgid "Published page"
@@ -18201,6 +18273,10 @@ msgstr "Odebrat"
 msgid "Remove {0}"
 msgstr "Odebrat {0}"
 
+#. placeholder {0}: member.user.email ?? "this member"
+msgid "Remove {0} from the organization?"
+msgstr "Odebrat {0} z organizace?"
+
 msgid "Remove {label}"
 msgstr "Odebrat {label}"
 
@@ -18573,6 +18649,9 @@ msgstr "Vyžadovat komentář v OpenProject při vytváření pull requestu"
 
 msgid "Require an OpenProject task link in every pull request"
 msgstr "Vyžadovat odkaz na úkol OpenProject v každém pull requestu"
+
+msgid "Require an OpenProject task link in PR titles"
+msgstr "Vyžadovat odkaz na úkol OpenProject v názvech PR"
 
 msgid "required"
 msgstr "povinné"
@@ -19957,6 +20036,9 @@ msgstr "Vyberte editor z nabídky"
 
 msgid "Select an organization"
 msgstr "Vyberte organizaci"
+
+msgid "Select an organization to manage its settings."
+msgstr "Vyberte organizaci pro správu jejího nastavení."
 
 msgid "Select base branch…"
 msgstr "Vyberte základní větev…"
@@ -24378,6 +24460,9 @@ msgstr "Aktualizujte tohoto hostitele, abyste mohli posílat zprávy subagentům
 msgid "Update this host to move subagents to the background"
 msgstr "Aktualizujte tohoto hostitele, abyste mohli přesouvat subagenty na pozadí"
 
+msgid "Update your organization's name and logo."
+msgstr "Aktualizujte název a logo své organizace."
+
 msgid "Updated"
 msgstr "Aktualizováno"
 
@@ -24480,6 +24565,9 @@ msgstr "Nahrát obrázek"
 
 msgid "Upload image…"
 msgstr "Nahrát obrázek…"
+
+msgid "Upload logo"
+msgstr "Nahrát logo"
 
 msgid "Uploading…"
 msgstr "Nahrávání…"

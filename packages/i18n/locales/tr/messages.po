@@ -1873,6 +1873,9 @@ msgstr "3 dosya değişti, 2 test geçiyor"
 msgid "3 running"
 msgstr "3 çalışıyor"
 
+msgid "3–50 characters: lowercase letters, numbers, and hyphens."
+msgstr "3–50 karakter: küçük harfler, rakamlar ve tireler."
+
 msgid "3+ concurrent workstreams per engineer"
 msgstr "Mühendis başına 3+ eşzamanlı iş akışı"
 
@@ -2625,6 +2628,9 @@ msgstr "Ajanlar"
 
 msgid "Agents and workspaces"
 msgstr "Ajanlar ve çalışma alanları"
+
+msgid "Agents are not configured on this server"
+msgstr "Bu sunucuda aracılar yapılandırılmamış"
 
 #. placeholder {0}: displayName(name)
 msgid "Agents cannot reach {0}'s tools"
@@ -3440,6 +3446,9 @@ msgstr "Artifact alan adı"
 msgid "Artifact domain saved"
 msgstr "Artifact alan adı kaydedildi"
 
+msgid "Artifact hosting and OpenProject task tracker for this organization."
+msgstr "Bu organizasyon için yapıt barındırma ve OpenProject görev takibi."
+
 msgid "As last reported. The host must be online to update."
 msgstr "Son bildirildiği gibi. Güncellemek için ana makine çevrimiçi olmalı."
 
@@ -3884,6 +3893,9 @@ msgstr "Bu host'taki yeni worktree çalışma alanları için temel dizin."
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "{selectedHostName} üzerindeki yeni worktree'ler için temel dizin."
+
+msgid "Base URL"
+msgstr "Temel URL"
 
 msgid "Base URL (optional)"
 msgstr "Temel URL (isteğe bağlı)"
@@ -5256,6 +5268,9 @@ msgstr "Bulut"
 
 msgid "Cloud · us-east"
 msgstr "Bulut · us-east"
+
+msgid "Cloud agents are disabled in this deployment. Set AGENTS_URL on the web server to enable them."
+msgstr "Bulut aracıları bu dağıtımda devre dışı. Etkinleştirmek için web sunucusunda AGENTS_URL değerini ayarlayın."
 
 msgid "Cloud agents get no MCP servers in this environment."
 msgstr "Bulut ajanları bu ortamda MCP sunucusu kullanamaz."
@@ -7102,6 +7117,9 @@ msgstr "Bir depoyu veya yerel yolu klonlayarak yeni bir proje oluşturun."
 msgid "Create a new task from the desktop tasks view."
 msgstr "Masaüstü görevler görünümünden yeni bir görev oluşturun."
 
+msgid "Create a new workspace for your team. You can invite members after creating it."
+msgstr "Ekibiniz için yeni bir çalışma alanı oluşturun. Oluşturduktan sonra üye davet edebilirsiniz."
+
 msgid "Create a project to group tasks and cloud workspaces."
 msgstr "Görevleri ve bulut çalışma alanlarını gruplamak için bir proje oluşturun."
 
@@ -8863,6 +8881,9 @@ msgstr "Bir tam sayı girin"
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "{minimum} ile {maximum} arasında bir tutar girin."
 
+msgid "Enter API token"
+msgstr "API jetonunu girin"
+
 msgid "Enter new value"
 msgstr "Yeni değer girin"
 
@@ -9594,11 +9615,17 @@ msgstr "Çalışma alanı komutu çalıştırılamadı"
 msgid "Failed to save"
 msgstr "Kaydedilemedi"
 
+msgid "Failed to save artifact domain"
+msgstr "Yapıt alanı adı kaydedilemedi"
+
 msgid "Failed to save environment variables"
 msgstr "Ortam değişkenleri kaydedilemedi"
 
 msgid "Failed to save installation. Please try again."
 msgstr "Kurulum kaydedilemedi. Lütfen yeniden deneyin."
+
+msgid "Failed to save OpenProject settings"
+msgstr "OpenProject ayarları kaydedilemedi"
 
 msgid "Failed to save prompt"
 msgstr "İstem kaydedilemedi"
@@ -9680,6 +9707,9 @@ msgstr "Logo güncellenemedi"
 
 msgid "Failed to update name"
 msgstr "Ad güncellenemedi"
+
+msgid "Failed to update organization"
+msgstr "Organizasyon güncellenemedi"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to update project: {0}"
@@ -11663,6 +11693,9 @@ msgstr "Davet bağlantısı mevcut değil"
 msgid "Invitation not found"
 msgstr "Davet bulunamadı"
 
+msgid "Invitation sent"
+msgstr "Davet gönderildi"
+
 msgid "Invitation sent to {email}"
 msgstr "{email} adresine davet gönderildi"
 
@@ -11671,6 +11704,9 @@ msgstr "Davet et"
 
 msgid "Invite ({pickCount})"
 msgstr "Davet et ({pickCount})"
+
+msgid "Invite by email"
+msgstr "E-posta ile davet et"
 
 msgid "Invite member"
 msgstr "Üye davet et"
@@ -11695,6 +11731,9 @@ msgstr "Davet edildi"
 
 msgid "Invited By"
 msgstr "Davet eden"
+
+msgid "Inviting…"
+msgstr "Davet ediliyor…"
 
 msgid "iOS and Android"
 msgstr "iOS ve Android"
@@ -12201,6 +12240,9 @@ msgstr "Bir özet bırakın…"
 
 msgid "Leave and delete"
 msgstr "Ayrıl ve sil"
+
+msgid "Leave blank to keep the current token"
+msgstr "Mevcut jetonu korumak için boş bırakın"
 
 msgid "Leave comment mode"
 msgstr "Yorum modundan çık"
@@ -12851,6 +12893,9 @@ msgstr "oturum bilgileri atlandı (Anahtar Zinciri erişimi reddedildi)"
 msgid "Logo"
 msgstr "Logo"
 
+msgid "Logo must be 2 MB or smaller"
+msgstr "Logo en fazla 2 MB olmalıdır"
+
 msgid "Logo updated"
 msgstr "Logo güncellendi"
 
@@ -12999,6 +13044,9 @@ msgstr "Görevleri Slack konuşmalarından yönetin."
 msgid "Manage Terminal Scripts"
 msgstr "Terminal betiklerini yönet"
 
+msgid "Manage who belongs to this organization and their roles."
+msgstr "Bu organizasyona kimlerin dahil olduğunu ve rollerini yönetin."
+
 msgid "Manage your account settings"
 msgstr "Hesap ayarlarınızı yönetin"
 
@@ -13007,6 +13055,9 @@ msgstr "Uygulamalarınızı, uzantılarınızı ve temalarınızı yönetme"
 
 msgid "Manage your downloads"
 msgstr "İndirmelerinizi yönetme"
+
+msgid "Manage your organization, members, and integrations."
+msgstr "Organizasyonunuzu, üyeleri ve entegrasyonları yönetin."
 
 msgid "Manage your organization's branding and members."
 msgstr "Kuruluşunuzun marka görünümünü ve üyelerini yönetin."
@@ -15277,6 +15328,9 @@ msgstr "Bulut çalışma alanlarının erişimine yalnızca host'un sahibi izin 
 msgid "Only the host owner can set its wake command"
 msgstr "Uyandırma komutunu yalnızca host sahibi ayarlayabilir"
 
+msgid "Only the organization owner can edit these settings."
+msgstr "Bu ayarları yalnızca organizasyon sahibi düzenleyebilir."
+
 msgid "Only the owner can change this"
 msgstr "Bunu yalnızca sahibi değiştirebilir"
 
@@ -15977,6 +16031,9 @@ msgstr "{id} kuruluşu"
 msgid "Organization already exists"
 msgstr "Kuruluş zaten var"
 
+msgid "Organization created"
+msgstr "Organizasyon oluşturuldu"
+
 msgid "Organization created successfully!"
 msgstr "Kuruluş oluşturuldu!"
 
@@ -16007,11 +16064,17 @@ msgstr "Kuruluş paketi"
 msgid "Organization plugins"
 msgstr "Kuruluş eklentileri"
 
+msgid "Organization settings"
+msgstr "Organizasyon ayarları"
+
 msgid "Organization slug"
 msgstr "Kuruluş slug'ı"
 
 msgid "Organization templates"
 msgstr "Kuruluş şablonları"
+
+msgid "Organization updated"
+msgstr "Organizasyon güncellendi"
 
 msgid "Organization URL updated!"
 msgstr "Kuruluş URL'si güncellendi!"
@@ -16595,6 +16658,9 @@ msgstr "PDF"
 msgid "Peak pace"
 msgstr "Zirve hız"
 
+msgid "Pending invitations"
+msgstr "Bekleyen davetler"
+
 msgid "Pending Invitations"
 msgstr "Bekleyen davetler"
 
@@ -16893,6 +16959,9 @@ msgstr "Sizin adınıza kullanabileceği eklentiler"
 
 msgid "Plugins, themes, and agents"
 msgstr "Eklentiler, temalar ve ajanlar"
+
+msgid "PNG, JPG, or SVG up to 2 MB."
+msgstr "En fazla 2 MB PNG, JPG veya SVG."
 
 msgid "Point at the page. Your agent makes the change."
 msgstr "Sayfayı işaret edin. Ajanınız değişikliği yapar."
@@ -17419,6 +17488,9 @@ msgstr "Sayfaları yayınlayın"
 msgctxt "github release action"
 msgid "Published"
 msgstr "Yayınlandı"
+
+msgid "Published organization pages are served from this domain."
+msgstr "Yayınlanan organizasyon sayfaları bu alan adından sunulur."
 
 msgctxt "Paradev tool"
 msgid "Published page"
@@ -18201,6 +18273,10 @@ msgstr "Kaldır"
 msgid "Remove {0}"
 msgstr "{0} kişisini kaldır"
 
+#. placeholder {0}: member.user.email ?? "this member"
+msgid "Remove {0} from the organization?"
+msgstr "{0} organizasyondan kaldırılsın mı?"
+
 msgid "Remove {label}"
 msgstr "{label} kaldır"
 
@@ -18573,6 +18649,9 @@ msgstr "Pull request oluştururken OpenProject yorumu gerektir"
 
 msgid "Require an OpenProject task link in every pull request"
 msgstr "Her pull request'te OpenProject görev bağlantısı gerektir"
+
+msgid "Require an OpenProject task link in PR titles"
+msgstr "PR başlıklarında OpenProject görev bağlantısı zorunlu olsun"
 
 msgid "required"
 msgstr "gerekli"
@@ -19957,6 +20036,9 @@ msgstr "Açılır menüden bir düzenleyici seçin"
 
 msgid "Select an organization"
 msgstr "Bir kuruluş seçin"
+
+msgid "Select an organization to manage its settings."
+msgstr "Ayarlarını yönetmek için bir organizasyon seçin."
 
 msgid "Select base branch…"
 msgstr "Temel dal seçin…"
@@ -24378,6 +24460,9 @@ msgstr "Alt ajanlara mesaj göndermek için bu host'u güncelleyin. Metniniz ana
 msgid "Update this host to move subagents to the background"
 msgstr "Alt ajanları arka plana taşımak için bu ana makineyi güncelleyin"
 
+msgid "Update your organization's name and logo."
+msgstr "Organizasyonunuzun adını ve logosunu güncelleyin."
+
 msgid "Updated"
 msgstr "Güncellendi"
 
@@ -24480,6 +24565,9 @@ msgstr "Görsel yükle"
 
 msgid "Upload image…"
 msgstr "Görsel yükle…"
+
+msgid "Upload logo"
+msgstr "Logo yükle"
 
 msgid "Uploading…"
 msgstr "Yükleniyor…"

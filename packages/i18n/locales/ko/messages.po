@@ -1873,6 +1873,9 @@ msgstr "파일 3개 변경, 테스트 2개 통과"
 msgid "3 running"
 msgstr "3개 실행 중"
 
+msgid "3–50 characters: lowercase letters, numbers, and hyphens."
+msgstr "3~50자: 소문자, 숫자, 하이픈."
+
 msgid "3+ concurrent workstreams per engineer"
 msgstr "엔지니어당 동시 작업 흐름 3개 이상"
 
@@ -2625,6 +2628,9 @@ msgstr "에이전트"
 
 msgid "Agents and workspaces"
 msgstr "에이전트 및 워크스페이스"
+
+msgid "Agents are not configured on this server"
+msgstr "이 서버에 에이전트가 구성되어 있지 않습니다"
 
 #. placeholder {0}: displayName(name)
 msgid "Agents cannot reach {0}'s tools"
@@ -3440,6 +3446,9 @@ msgstr "아티팩트 도메인"
 msgid "Artifact domain saved"
 msgstr "아티팩트 도메인이 저장됨"
 
+msgid "Artifact hosting and OpenProject task tracker for this organization."
+msgstr "이 조직의 아티팩트 호스팅 및 OpenProject 작업 추적."
+
 msgid "As last reported. The host must be online to update."
 msgstr "마지막으로 보고된 값입니다. 업데이트하려면 호스트가 온라인이어야 합니다."
 
@@ -3884,6 +3893,9 @@ msgstr "이 호스트에서 새 worktree 워크스페이스가 만들어질 기�
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "{selectedHostName}에서 새 worktree를 만들 기본 디렉터리입니다."
+
+msgid "Base URL"
+msgstr "기본 URL"
 
 msgid "Base URL (optional)"
 msgstr "기본 URL(선택 사항)"
@@ -5256,6 +5268,9 @@ msgstr "클라우드"
 
 msgid "Cloud · us-east"
 msgstr "클라우드 · us-east"
+
+msgid "Cloud agents are disabled in this deployment. Set AGENTS_URL on the web server to enable them."
+msgstr "이 배포에서는 클라우드 에이전트가 비활성화되어 있습니다. 활성화하려면 웹 서버에서 AGENTS_URL을 설정하세요."
 
 msgid "Cloud agents get no MCP servers in this environment."
 msgstr "이 환경에서는 클라우드 에이전트가 MCP 서버를 사용할 수 없습니다."
@@ -7102,6 +7117,9 @@ msgstr "리포지토리나 로컬 경로를 클론해 새 프로젝트를 만듭
 msgid "Create a new task from the desktop tasks view."
 msgstr "데스크톱 작업 화면에서 새 작업을 만듭니다."
 
+msgid "Create a new workspace for your team. You can invite members after creating it."
+msgstr "팀을 위한 새 워크스페이스를 만드세요. 생성 후에 멤버를 초대할 수 있습니다."
+
 msgid "Create a project to group tasks and cloud workspaces."
 msgstr "작업과 클라우드 워크스페이스를 묶는 프로젝트를 만드세요."
 
@@ -8863,6 +8881,9 @@ msgstr "정수 입력"
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "{minimum}~{maximum} 사이의 금액을 입력하세요."
 
+msgid "Enter API token"
+msgstr "API 토큰 입력"
+
 msgid "Enter new value"
 msgstr "새 값 입력"
 
@@ -9594,11 +9615,17 @@ msgstr "워크스페이스 명령을 실행하지 못했습니다"
 msgid "Failed to save"
 msgstr "저장하지 못했습니다"
 
+msgid "Failed to save artifact domain"
+msgstr "아티팩트 도메인을 저장하지 못했습니다"
+
 msgid "Failed to save environment variables"
 msgstr "환경 변수를 저장하지 못했습니다"
 
 msgid "Failed to save installation. Please try again."
 msgstr "설치를 저장하지 못했습니다. 다시 시도해 주세요."
+
+msgid "Failed to save OpenProject settings"
+msgstr "OpenProject 설정을 저장하지 못했습니다"
 
 msgid "Failed to save prompt"
 msgstr "프롬프트를 저장하지 못했습니다"
@@ -9680,6 +9707,9 @@ msgstr "로고를 업데이트하지 못했습니다"
 
 msgid "Failed to update name"
 msgstr "이름을 업데이트하지 못했습니다"
+
+msgid "Failed to update organization"
+msgstr "조직을 업데이트하지 못했습니다"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to update project: {0}"
@@ -11663,6 +11693,9 @@ msgstr "초대 링크가 존재하지 않습니다"
 msgid "Invitation not found"
 msgstr "초대를 찾을 수 없습니다"
 
+msgid "Invitation sent"
+msgstr "초대를 병냈습니다"
+
 msgid "Invitation sent to {email}"
 msgstr "{email}(으)로 초대를 보냈습니다"
 
@@ -11671,6 +11704,9 @@ msgstr "초대"
 
 msgid "Invite ({pickCount})"
 msgstr "초대 ({pickCount})"
+
+msgid "Invite by email"
+msgstr "이메일로 초대"
 
 msgid "Invite member"
 msgstr "멤버 초대"
@@ -11695,6 +11731,9 @@ msgstr "초대됨"
 
 msgid "Invited By"
 msgstr "초대한 사람"
+
+msgid "Inviting…"
+msgstr "초대 중…"
 
 msgid "iOS and Android"
 msgstr "iOS 및 Android"
@@ -12201,6 +12240,9 @@ msgstr "요약을 남겨 주세요…"
 
 msgid "Leave and delete"
 msgstr "나가고 삭제"
+
+msgid "Leave blank to keep the current token"
+msgstr "현재 토큰을 유지하려면 비워 두세요"
 
 msgid "Leave comment mode"
 msgstr "댓글 모드 나가기"
@@ -12851,6 +12893,9 @@ msgstr "로그인 건너뜀 (키체인 접근 거부됨)"
 msgid "Logo"
 msgstr "로고"
 
+msgid "Logo must be 2 MB or smaller"
+msgstr "로고는 최대 2MB까지 가능합니다"
+
 msgid "Logo updated"
 msgstr "로고를 업데이트했습니다"
 
@@ -12999,6 +13044,9 @@ msgstr "Slack 대화에서 작업을 관리합니다."
 msgid "Manage Terminal Scripts"
 msgstr "터미널 스크립트 관리"
 
+msgid "Manage who belongs to this organization and their roles."
+msgstr "이 조직의 멤버와 역할을 관리하세요."
+
 msgid "Manage your account settings"
 msgstr "계정 설정을 관리합니다"
 
@@ -13007,6 +13055,9 @@ msgstr "앱, 확장 프로그램, 테마 관리"
 
 msgid "Manage your downloads"
 msgstr "다운로드 관리"
+
+msgid "Manage your organization, members, and integrations."
+msgstr "조직, 멤버 및 통합을 관리하세요."
 
 msgid "Manage your organization's branding and members."
 msgstr "조직의 브랜딩과 멤버를 관리합니다."
@@ -15277,6 +15328,9 @@ msgstr "호스트 소유자만 클라우드 워크스페이스의 접근을 허�
 msgid "Only the host owner can set its wake command"
 msgstr "호스트 소유자만 wake 명령을 설정할 수 있습니다"
 
+msgid "Only the organization owner can edit these settings."
+msgstr "조직 소유자만 이 설정을 편집할 수 있습니다."
+
 msgid "Only the owner can change this"
 msgstr "소유자만 변경할 수 있습니다"
 
@@ -15977,6 +16031,9 @@ msgstr "조직 {id}"
 msgid "Organization already exists"
 msgstr "조직이 이미 존재합니다"
 
+msgid "Organization created"
+msgstr "조직이 생성되었습니다"
+
 msgid "Organization created successfully!"
 msgstr "조직을 만들었습니다!"
 
@@ -16007,11 +16064,17 @@ msgstr "조직 팩"
 msgid "Organization plugins"
 msgstr "조직 플러그인"
 
+msgid "Organization settings"
+msgstr "조직 설정"
+
 msgid "Organization slug"
 msgstr "조직 슬러그"
 
 msgid "Organization templates"
 msgstr "조직 템플릿"
+
+msgid "Organization updated"
+msgstr "조직이 업데이트되었습니다"
 
 msgid "Organization URL updated!"
 msgstr "조직 URL을 업데이트했습니다!"
@@ -16595,6 +16658,9 @@ msgstr "PDF"
 msgid "Peak pace"
 msgstr "최고 속도"
 
+msgid "Pending invitations"
+msgstr "대기 중인 초대"
+
 msgid "Pending Invitations"
 msgstr "대기 중인 초대"
 
@@ -16893,6 +16959,9 @@ msgstr "나를 대신해 사용할 수 있는 플러그인"
 
 msgid "Plugins, themes, and agents"
 msgstr "플러그인, 테마, 에이전트"
+
+msgid "PNG, JPG, or SVG up to 2 MB."
+msgstr "최대 2MB의 PNG, JPG 또는 SVG."
 
 msgid "Point at the page. Your agent makes the change."
 msgstr "페이지를 가리키면 에이전트가 변경합니다."
@@ -17419,6 +17488,9 @@ msgstr "페이지 게시"
 msgctxt "github release action"
 msgid "Published"
 msgstr "게시됨"
+
+msgid "Published organization pages are served from this domain."
+msgstr "게시된 조직 페이지는 이 도메인에서 제공됩니다."
 
 msgctxt "Paradev tool"
 msgid "Published page"
@@ -18201,6 +18273,10 @@ msgstr "제거"
 msgid "Remove {0}"
 msgstr "{0} 제거"
 
+#. placeholder {0}: member.user.email ?? "this member"
+msgid "Remove {0} from the organization?"
+msgstr "{0}님을 조직에서 제거할까요?"
+
 msgid "Remove {label}"
 msgstr "{label} 제거"
 
@@ -18573,6 +18649,9 @@ msgstr "풀 리퀘스트 생성 시 OpenProject 댓글 필수"
 
 msgid "Require an OpenProject task link in every pull request"
 msgstr "모든 풀 리퀘스트에 OpenProject 작업 링크 필수"
+
+msgid "Require an OpenProject task link in PR titles"
+msgstr "PR 제목에 OpenProject 작업 링크 요구"
 
 msgid "required"
 msgstr "필수"
@@ -19957,6 +20036,9 @@ msgstr "드롭다운에서 편집기를 선택하세요"
 
 msgid "Select an organization"
 msgstr "조직을 선택하세요"
+
+msgid "Select an organization to manage its settings."
+msgstr "설정을 관리할 조직을 선택하세요."
 
 msgid "Select base branch…"
 msgstr "기준 브랜치 선택…"
@@ -24378,6 +24460,9 @@ msgstr "서브 에이전트에게 메시지를 보내려면 이 호스트를 업
 msgid "Update this host to move subagents to the background"
 msgstr "서브 에이전트를 백그라운드로 옮기려면 이 호스트를 업데이트하세요"
 
+msgid "Update your organization's name and logo."
+msgstr "조직의 이름과 로고를 업데이트하세요."
+
 msgid "Updated"
 msgstr "업데이트됨"
 
@@ -24480,6 +24565,9 @@ msgstr "이미지 업로드"
 
 msgid "Upload image…"
 msgstr "이미지 업로드…"
+
+msgid "Upload logo"
+msgstr "로고 업로드"
 
 msgid "Uploading…"
 msgstr "업로드 중…"

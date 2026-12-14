@@ -75,6 +75,11 @@ export function isAgentsRoute(pathname: string): boolean {
 	return matchesRouteOrChild(pathname, "/agents");
 }
 
+export function readAgentsUrl(value: string | undefined): string | null {
+	const trimmed = value?.trim();
+	return trimmed ? trimmed.replace(/\/+$/, "") : null;
+}
+
 export function agentsRewriteUrl(url: URL, agentsUrl: string): URL {
 	return new URL(`${url.pathname}${url.search}`, agentsUrl);
 }

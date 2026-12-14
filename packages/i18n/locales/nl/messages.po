@@ -1873,6 +1873,9 @@ msgstr "3 bestanden gewijzigd, 2 tests geslaagd"
 msgid "3 running"
 msgstr "3 actief"
 
+msgid "3–50 characters: lowercase letters, numbers, and hyphens."
+msgstr "3–50 tekens: kleine letters, cijfers en koppeltekens."
+
 msgid "3+ concurrent workstreams per engineer"
 msgstr "3+ gelijktijdige werkstromen per engineer"
 
@@ -2625,6 +2628,9 @@ msgstr "Agents"
 
 msgid "Agents and workspaces"
 msgstr "Agents en werkruimtes"
+
+msgid "Agents are not configured on this server"
+msgstr "Agents zijn niet geconfigureerd op deze server"
 
 #. placeholder {0}: displayName(name)
 msgid "Agents cannot reach {0}'s tools"
@@ -3440,6 +3446,9 @@ msgstr "Artifactdomein"
 msgid "Artifact domain saved"
 msgstr "Artifactdomein opgeslagen"
 
+msgid "Artifact hosting and OpenProject task tracker for this organization."
+msgstr "Artefacthosting en OpenProject-taakbeheer voor deze organisatie."
+
 msgid "As last reported. The host must be online to update."
 msgstr "Zoals laatst gemeld. De host moet online zijn om bij te werken."
 
@@ -3884,6 +3893,9 @@ msgstr "Basismap voor nieuwe worktree-werkruimtes op deze host."
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Basismap voor nieuwe worktrees op {selectedHostName}."
+
+msgid "Base URL"
+msgstr "Basis-URL"
 
 msgid "Base URL (optional)"
 msgstr "Basis-URL (optioneel)"
@@ -5256,6 +5268,9 @@ msgstr "Cloud"
 
 msgid "Cloud · us-east"
 msgstr "Cloud · us-east"
+
+msgid "Cloud agents are disabled in this deployment. Set AGENTS_URL on the web server to enable them."
+msgstr "Cloud-agents zijn uitgeschakeld in deze implementatie. Stel AGENTS_URL in op de webserver om ze in te schakelen."
 
 msgid "Cloud agents get no MCP servers in this environment."
 msgstr "Cloudagents krijgen in deze omgeving geen MCP-servers."
@@ -7102,6 +7117,9 @@ msgstr "Maak een nieuw project door een repository of lokaal pad te klonen."
 msgid "Create a new task from the desktop tasks view."
 msgstr "Maak een nieuwe taak vanuit de takenweergave op de desktop."
 
+msgid "Create a new workspace for your team. You can invite members after creating it."
+msgstr "Maak een nieuwe werkruimte voor je team. Je kunt na het aanmaken leden uitnodigen."
+
 msgid "Create a project to group tasks and cloud workspaces."
 msgstr "Maak een project om taken en cloudwerkruimtes te groeperen."
 
@@ -8863,6 +8881,9 @@ msgstr "Voer een geheel getal in"
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "Voer een bedrag in van {minimum} tot {maximum}."
 
+msgid "Enter API token"
+msgstr "API-token invoeren"
+
 msgid "Enter new value"
 msgstr "Nieuwe waarde invoeren"
 
@@ -9594,11 +9615,17 @@ msgstr "Uitvoeren van werkruimtecommando mislukt"
 msgid "Failed to save"
 msgstr "Opslaan mislukt"
 
+msgid "Failed to save artifact domain"
+msgstr "Kan artefactdomein niet opslaan"
+
 msgid "Failed to save environment variables"
 msgstr "Kan omgevingsvariabelen niet opslaan"
 
 msgid "Failed to save installation. Please try again."
 msgstr "Opslaan van de installatie mislukt. Probeer het opnieuw."
+
+msgid "Failed to save OpenProject settings"
+msgstr "Kan OpenProject-instellingen niet opslaan"
 
 msgid "Failed to save prompt"
 msgstr "Opslaan van prompt mislukt"
@@ -9680,6 +9707,9 @@ msgstr "Bijwerken van logo mislukt"
 
 msgid "Failed to update name"
 msgstr "Bijwerken van naam mislukt"
+
+msgid "Failed to update organization"
+msgstr "Kan organisatie niet bijwerken"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to update project: {0}"
@@ -11663,6 +11693,9 @@ msgstr "Uitnodigingslink bestaat niet"
 msgid "Invitation not found"
 msgstr "Uitnodiging niet gevonden"
 
+msgid "Invitation sent"
+msgstr "Uitnodiging verzonden"
+
 msgid "Invitation sent to {email}"
 msgstr "Uitnodiging verstuurd naar {email}"
 
@@ -11671,6 +11704,9 @@ msgstr "Uitnodigen"
 
 msgid "Invite ({pickCount})"
 msgstr "Uitnodigen ({pickCount})"
+
+msgid "Invite by email"
+msgstr "Uitnodigen per e-mail"
 
 msgid "Invite member"
 msgstr "Lid uitnodigen"
@@ -11695,6 +11731,9 @@ msgstr "Uitgenodigd"
 
 msgid "Invited By"
 msgstr "Uitgenodigd door"
+
+msgid "Inviting…"
+msgstr "Uitnodigen…"
 
 msgid "iOS and Android"
 msgstr "iOS en Android"
@@ -12201,6 +12240,9 @@ msgstr "Laat een samenvatting achter…"
 
 msgid "Leave and delete"
 msgstr "Verlaten en verwijderen"
+
+msgid "Leave blank to keep the current token"
+msgstr "Laat leeg om het huidige token te behouden"
 
 msgid "Leave comment mode"
 msgstr "Opmerkingsmodus verlaten"
@@ -12851,6 +12893,9 @@ msgstr "logins overgeslagen (toegang tot Sleutelhanger geweigerd)"
 msgid "Logo"
 msgstr "Logo"
 
+msgid "Logo must be 2 MB or smaller"
+msgstr "Logo moet maximaal 2 MB zijn"
+
 msgid "Logo updated"
 msgstr "Logo bijgewerkt"
 
@@ -12999,6 +13044,9 @@ msgstr "Beheer taken vanuit Slack-gesprekken."
 msgid "Manage Terminal Scripts"
 msgstr "Terminalscripts beheren"
 
+msgid "Manage who belongs to this organization and their roles."
+msgstr "Beheer wie tot deze organisatie behoort en hun rollen."
+
 msgid "Manage your account settings"
 msgstr "Beheer je accountinstellingen"
 
@@ -13007,6 +13055,9 @@ msgstr "Je apps, extensies en thema's beheren"
 
 msgid "Manage your downloads"
 msgstr "Je downloads beheren"
+
+msgid "Manage your organization, members, and integrations."
+msgstr "Beheer je organisatie, leden en integraties."
 
 msgid "Manage your organization's branding and members."
 msgstr "Beheer de branding en leden van je organisatie."
@@ -15277,6 +15328,9 @@ msgstr "Alleen de eigenaar van de host kan cloudwerkruimtes er toegang toe geven
 msgid "Only the host owner can set its wake command"
 msgstr "Alleen de eigenaar van de host kan het wake-commando instellen"
 
+msgid "Only the organization owner can edit these settings."
+msgstr "Alleen de eigenaar van de organisatie kan deze instellingen bewerken."
+
 msgid "Only the owner can change this"
 msgstr "Alleen de eigenaar kan dit wijzigen"
 
@@ -15977,6 +16031,9 @@ msgstr "Organisatie {id}"
 msgid "Organization already exists"
 msgstr "Organisatie bestaat al"
 
+msgid "Organization created"
+msgstr "Organisatie aangemaakt"
+
 msgid "Organization created successfully!"
 msgstr "Organisatie aangemaakt!"
 
@@ -16007,11 +16064,17 @@ msgstr "Organisatiepakket"
 msgid "Organization plugins"
 msgstr "Plugins van de organisatie"
 
+msgid "Organization settings"
+msgstr "Organisatie-instellingen"
+
 msgid "Organization slug"
 msgstr "Slug van organisatie"
 
 msgid "Organization templates"
 msgstr "Organisatiesjablonen"
+
+msgid "Organization updated"
+msgstr "Organisatie bijgewerkt"
 
 msgid "Organization URL updated!"
 msgstr "URL van organisatie bijgewerkt!"
@@ -16595,6 +16658,9 @@ msgstr "PDF"
 msgid "Peak pace"
 msgstr "Piektempo"
 
+msgid "Pending invitations"
+msgstr "Openstaande uitnodigingen"
+
 msgid "Pending Invitations"
 msgstr "Openstaande uitnodigingen"
 
@@ -16893,6 +16959,9 @@ msgstr "Plugins die hij namens jou mag gebruiken"
 
 msgid "Plugins, themes, and agents"
 msgstr "Plugins, thema's en agents"
+
+msgid "PNG, JPG, or SVG up to 2 MB."
+msgstr "PNG, JPG of SVG tot 2 MB."
 
 msgid "Point at the page. Your agent makes the change."
 msgstr "Wijs naar de pagina. Je agent voert de wijziging door."
@@ -17419,6 +17488,9 @@ msgstr "Pagina's publiceren"
 msgctxt "github release action"
 msgid "Published"
 msgstr "Gepubliceerd"
+
+msgid "Published organization pages are served from this domain."
+msgstr "Gepubliceerde pagina’s van de organisatie worden vanaf dit domein geserveerd."
 
 msgctxt "Paradev tool"
 msgid "Published page"
@@ -18201,6 +18273,10 @@ msgstr "Verwijderen"
 msgid "Remove {0}"
 msgstr "{0} verwijderen"
 
+#. placeholder {0}: member.user.email ?? "this member"
+msgid "Remove {0} from the organization?"
+msgstr "{0} uit de organisatie verwijderen?"
+
 msgid "Remove {label}"
 msgstr "{label} verwijderen"
 
@@ -18573,6 +18649,9 @@ msgstr "OpenProject-opmerking vereisen bij het aanmaken van een pull request"
 
 msgid "Require an OpenProject task link in every pull request"
 msgstr "OpenProject-taaklink vereisen in elke pull request"
+
+msgid "Require an OpenProject task link in PR titles"
+msgstr "Een OpenProject-taaklink in PR-titels vereisen"
 
 msgid "required"
 msgstr "verplicht"
@@ -19957,6 +20036,9 @@ msgstr "Kies een editor in het dropdownmenu"
 
 msgid "Select an organization"
 msgstr "Kies een organisatie"
+
+msgid "Select an organization to manage its settings."
+msgstr "Selecteer een organisatie om de instellingen ervan te beheren."
 
 msgid "Select base branch…"
 msgstr "Kies basisbranch…"
@@ -24378,6 +24460,9 @@ msgstr "Werk deze host bij om subagents berichten te sturen. Je tekst staat weer
 msgid "Update this host to move subagents to the background"
 msgstr "Werk deze host bij om subagents naar de achtergrond te verplaatsen"
 
+msgid "Update your organization's name and logo."
+msgstr "Werk de naam en het logo van je organisatie bij."
+
 msgid "Updated"
 msgstr "Bijgewerkt"
 
@@ -24480,6 +24565,9 @@ msgstr "Afbeelding uploaden"
 
 msgid "Upload image…"
 msgstr "Afbeelding uploaden…"
+
+msgid "Upload logo"
+msgstr "Logo uploaden"
 
 msgid "Uploading…"
 msgstr "Bezig met uploaden…"

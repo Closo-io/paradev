@@ -19,12 +19,21 @@ import {
 import { Skeleton } from "@superset/ui/skeleton";
 import { toast } from "@superset/ui/sonner";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Check, ChevronsUpDown, ExternalLink, LogOut } from "lucide-react";
+import {
+	Check,
+	ChevronsUpDown,
+	ExternalLink,
+	LogOut,
+	Plus,
+	Settings,
+} from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { env } from "@/env";
 import { useTRPC } from "@/trpc/react";
+import { CreateOrganizationDialog } from "./components/CreateOrganizationDialog";
 
 export function OrganizationMenu() {
 	const { t } = useLingui();
@@ -33,6 +42,7 @@ export function OrganizationMenu() {
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
 	const [actionInFlight, setActionInFlight] = useState(false);
+	const [createDialogOpen, setCreateDialogOpen] = useState(false);
 
 	const { data: organizations, isPending: organizationsPending } = useQuery(
 		trpc.user.myOrganizations.queryOptions(),
@@ -95,121 +105,146 @@ export function OrganizationMenu() {
 	};
 
 	return (
-		<DropdownMenu>
-			<DropdownMenuTrigger asChild>
-				<button
-					type="button"
-					className="group flex w-full min-w-0 items-center gap-2 rounded-md px-2 py-1 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
+		<>
+			<DropdownMenu>
+				<DropdownMenuTrigger asChild>
+					<button
+						type="button"
+						className="group flex w-full min-w-0 items-center gap-2 rounded-md px-2 py-1 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
+					>
+						<span className="sr-only">
+							{t({ message: "Organization menu" })}
+						</span>
+						{organizationsPending ? (
+							<>
+								<Skeleton className="size-4 shrink-0 rounded" />
+								<Skeleton className="h-3 w-24" />
+							</>
+						) : (
+							<>
+								<Avatar aria-hidden className="size-4 shrink-0 rounded">
+									<AvatarImage
+										src={activeOrganization?.logo ?? undefined}
+										alt=""
+									/>
+									<AvatarFallback className="rounded text-[9px]">
+										{displayName.charAt(0)}
+									</AvatarFallback>
+								</Avatar>
+								<span className="truncate">{displayName}</span>
+							</>
+						)}
+						{planLabel && (
+							<Badge
+								variant="default"
+								className="h-3.5 px-1 py-0 text-[9px] uppercase leading-none tracking-wide"
+							>
+								{planLabel}
+							</Badge>
+						)}
+						<ChevronsUpDown className="ml-auto size-3.5 shrink-0" />
+					</button>
+				</DropdownMenuTrigger>
+				<DropdownMenuContent
+					align="start"
+					className="w-[var(--radix-dropdown-menu-trigger-width)] min-w-56"
 				>
-					<span className="sr-only">{t({ message: "Organization menu" })}</span>
-					{organizationsPending ? (
+					<DropdownMenuLabel>
+						<div className="flex flex-col space-y-1">
+							<p className="text-sm font-medium">{user?.name}</p>
+							<p className="text-xs text-muted-foreground">{user?.email}</p>
+						</div>
+					</DropdownMenuLabel>
+					<DropdownMenuSeparator />
+					{organizations && organizations.length > 1 && (
 						<>
-							<Skeleton className="size-4 shrink-0 rounded" />
-							<Skeleton className="h-3 w-24" />
-						</>
-					) : (
-						<>
-							<Avatar aria-hidden className="size-4 shrink-0 rounded">
-								<AvatarImage
-									src={activeOrganization?.logo ?? undefined}
-									alt=""
-								/>
-								<AvatarFallback className="rounded text-[9px]">
-									{displayName.charAt(0)}
-								</AvatarFallback>
-							</Avatar>
-							<span className="truncate">{displayName}</span>
+							<DropdownMenuSub>
+								<DropdownMenuSubTrigger className="cursor-pointer">
+									<Trans>Switch organization</Trans>
+								</DropdownMenuSubTrigger>
+								<DropdownMenuSubContent>
+									{organizations.map((org) => (
+										<DropdownMenuItem
+											key={org.id}
+											className="cursor-pointer gap-2"
+											disabled={actionInFlight}
+											onSelect={(event) => {
+												event.preventDefault();
+												handleSwitchOrganization(org.id);
+											}}
+										>
+											<Avatar aria-hidden className="size-4 rounded">
+												<AvatarImage src={org.logo ?? undefined} alt="" />
+												<AvatarFallback className="rounded text-[8px]">
+													{org.name?.charAt(0) ?? "O"}
+												</AvatarFallback>
+											</Avatar>
+											<span className="flex-1 truncate">{org.name}</span>
+											{org.id === activeOrganizationId && (
+												<Check className="size-4 text-primary" />
+											)}
+										</DropdownMenuItem>
+									))}
+								</DropdownMenuSubContent>
+							</DropdownMenuSub>
+							<DropdownMenuSeparator />
 						</>
 					)}
-					{planLabel && (
-						<Badge
-							variant="default"
-							className="h-3.5 px-1 py-0 text-[9px] uppercase leading-none tracking-wide"
+					<DropdownMenuItem
+						className="cursor-pointer gap-2"
+						onSelect={(event) => {
+							event.preventDefault();
+							setCreateDialogOpen(true);
+						}}
+					>
+						<Plus className="size-4" />
+						<Trans>Create organization</Trans>
+					</DropdownMenuItem>
+					<DropdownMenuItem asChild className="cursor-pointer gap-2">
+						<Link href="/settings/organization">
+							<Settings className="size-4" />
+							<Trans>Organization settings</Trans>
+						</Link>
+					</DropdownMenuItem>
+					<DropdownMenuSeparator />
+					<DropdownMenuItem asChild className="cursor-pointer gap-2">
+						<a
+							href={`${env.NEXT_PUBLIC_MARKETING_URL}/terms`}
+							target="_blank"
+							rel="noopener noreferrer"
 						>
-							{planLabel}
-						</Badge>
-					)}
-					<ChevronsUpDown className="ml-auto size-3.5 shrink-0" />
-				</button>
-			</DropdownMenuTrigger>
-			<DropdownMenuContent
-				align="start"
-				className="w-[var(--radix-dropdown-menu-trigger-width)] min-w-56"
-			>
-				<DropdownMenuLabel>
-					<div className="flex flex-col space-y-1">
-						<p className="text-sm font-medium">{user?.name}</p>
-						<p className="text-xs text-muted-foreground">{user?.email}</p>
-					</div>
-				</DropdownMenuLabel>
-				<DropdownMenuSeparator />
-				{organizations && organizations.length > 1 && (
-					<>
-						<DropdownMenuSub>
-							<DropdownMenuSubTrigger className="cursor-pointer">
-								<Trans>Switch organization</Trans>
-							</DropdownMenuSubTrigger>
-							<DropdownMenuSubContent>
-								{organizations.map((org) => (
-									<DropdownMenuItem
-										key={org.id}
-										className="cursor-pointer gap-2"
-										disabled={actionInFlight}
-										onSelect={(event) => {
-											event.preventDefault();
-											handleSwitchOrganization(org.id);
-										}}
-									>
-										<Avatar aria-hidden className="size-4 rounded">
-											<AvatarImage src={org.logo ?? undefined} alt="" />
-											<AvatarFallback className="rounded text-[8px]">
-												{org.name?.charAt(0) ?? "O"}
-											</AvatarFallback>
-										</Avatar>
-										<span className="flex-1 truncate">{org.name}</span>
-										{org.id === activeOrganizationId && (
-											<Check className="size-4 text-primary" />
-										)}
-									</DropdownMenuItem>
-								))}
-							</DropdownMenuSubContent>
-						</DropdownMenuSub>
-						<DropdownMenuSeparator />
-					</>
-				)}
-				<DropdownMenuItem asChild className="cursor-pointer gap-2">
-					<a
-						href={`${env.NEXT_PUBLIC_MARKETING_URL}/terms`}
-						target="_blank"
-						rel="noopener noreferrer"
+							<ExternalLink className="size-4" />
+							<Trans>Terms of Service</Trans>
+						</a>
+					</DropdownMenuItem>
+					<DropdownMenuItem asChild className="cursor-pointer gap-2">
+						<a
+							href={`${env.NEXT_PUBLIC_MARKETING_URL}/privacy`}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<ExternalLink className="size-4" />
+							<Trans>Privacy Policy</Trans>
+						</a>
+					</DropdownMenuItem>
+					<DropdownMenuSeparator />
+					<DropdownMenuItem
+						className="cursor-pointer gap-2"
+						disabled={actionInFlight}
+						onSelect={(event) => {
+							event.preventDefault();
+							void handleSignOut();
+						}}
 					>
-						<ExternalLink className="size-4" />
-						<Trans>Terms of Service</Trans>
-					</a>
-				</DropdownMenuItem>
-				<DropdownMenuItem asChild className="cursor-pointer gap-2">
-					<a
-						href={`${env.NEXT_PUBLIC_MARKETING_URL}/privacy`}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<ExternalLink className="size-4" />
-						<Trans>Privacy Policy</Trans>
-					</a>
-				</DropdownMenuItem>
-				<DropdownMenuSeparator />
-				<DropdownMenuItem
-					className="cursor-pointer gap-2"
-					disabled={actionInFlight}
-					onSelect={(event) => {
-						event.preventDefault();
-						void handleSignOut();
-					}}
-				>
-					<LogOut className="size-4" />
-					<Trans>Log out</Trans>
-				</DropdownMenuItem>
-			</DropdownMenuContent>
-		</DropdownMenu>
+						<LogOut className="size-4" />
+						<Trans>Log out</Trans>
+					</DropdownMenuItem>
+				</DropdownMenuContent>
+			</DropdownMenu>
+			<CreateOrganizationDialog
+				open={createDialogOpen}
+				onOpenChange={setCreateDialogOpen}
+			/>
+		</>
 	);
 }

@@ -1873,6 +1873,9 @@ msgstr "3 file berubah, 2 tes lulus"
 msgid "3 running"
 msgstr "3 berjalan"
 
+msgid "3–50 characters: lowercase letters, numbers, and hyphens."
+msgstr "3–50 karakter: huruf kecil, angka, dan tanda hubung."
+
 msgid "3+ concurrent workstreams per engineer"
 msgstr "3+ alur kerja bersamaan per engineer"
 
@@ -2625,6 +2628,9 @@ msgstr "Agen"
 
 msgid "Agents and workspaces"
 msgstr "Agen dan workspace"
+
+msgid "Agents are not configured on this server"
+msgstr "Agen tidak dikonfigurasi di server ini"
 
 #. placeholder {0}: displayName(name)
 msgid "Agents cannot reach {0}'s tools"
@@ -3440,6 +3446,9 @@ msgstr "Domain artifact"
 msgid "Artifact domain saved"
 msgstr "Domain artifact disimpan"
 
+msgid "Artifact hosting and OpenProject task tracker for this organization."
+msgstr "Hosting artefak dan pelacak tugas OpenProject untuk organisasi ini."
+
 msgid "As last reported. The host must be online to update."
 msgstr "Sesuai laporan terakhir. Host harus online untuk memperbarui."
 
@@ -3884,6 +3893,9 @@ msgstr "Direktori dasar untuk workspace worktree baru di host ini."
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Direktori dasar untuk worktree baru di {selectedHostName}."
+
+msgid "Base URL"
+msgstr "URL dasar"
 
 msgid "Base URL (optional)"
 msgstr "URL dasar (opsional)"
@@ -5256,6 +5268,9 @@ msgstr "Cloud"
 
 msgid "Cloud · us-east"
 msgstr "Cloud · us-east"
+
+msgid "Cloud agents are disabled in this deployment. Set AGENTS_URL on the web server to enable them."
+msgstr "Agen cloud dinonaktifkan dalam penerapan ini. Tetapkan AGENTS_URL di server web untuk mengaktifkannya."
 
 msgid "Cloud agents get no MCP servers in this environment."
 msgstr "Agen cloud tidak mendapat server MCP di lingkungan ini."
@@ -7102,6 +7117,9 @@ msgstr "Buat proyek baru dengan meng-clone repositori atau path lokal."
 msgid "Create a new task from the desktop tasks view."
 msgstr "Buat tugas baru dari tampilan tugas desktop."
 
+msgid "Create a new workspace for your team. You can invite members after creating it."
+msgstr "Buat ruang kerja baru untuk tim Anda. Anda dapat mengundang anggota setelah membuatnya."
+
 msgid "Create a project to group tasks and cloud workspaces."
 msgstr "Buat proyek untuk mengelompokkan tugas dan workspace cloud."
 
@@ -8863,6 +8881,9 @@ msgstr "Masukkan bilangan bulat"
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "Masukkan jumlah dari {minimum} hingga {maximum}."
 
+msgid "Enter API token"
+msgstr "Masukkan token API"
+
 msgid "Enter new value"
 msgstr "Masukkan nilai baru"
 
@@ -9594,11 +9615,17 @@ msgstr "Gagal menjalankan perintah workspace"
 msgid "Failed to save"
 msgstr "Gagal menyimpan"
 
+msgid "Failed to save artifact domain"
+msgstr "Gagal menyimpan domain artefak"
+
 msgid "Failed to save environment variables"
 msgstr "Gagal menyimpan variabel environment"
 
 msgid "Failed to save installation. Please try again."
 msgstr "Gagal menyimpan instalasi. Silakan coba lagi."
+
+msgid "Failed to save OpenProject settings"
+msgstr "Gagal menyimpan pengaturan OpenProject"
 
 msgid "Failed to save prompt"
 msgstr "Gagal menyimpan prompt"
@@ -9680,6 +9707,9 @@ msgstr "Gagal memperbarui logo"
 
 msgid "Failed to update name"
 msgstr "Gagal memperbarui nama"
+
+msgid "Failed to update organization"
+msgstr "Gagal memperbarui organisasi"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to update project: {0}"
@@ -11663,6 +11693,9 @@ msgstr "Tautan undangan tidak ada"
 msgid "Invitation not found"
 msgstr "Undangan tidak ditemukan"
 
+msgid "Invitation sent"
+msgstr "Undangan terkirim"
+
 msgid "Invitation sent to {email}"
 msgstr "Undangan dikirim ke {email}"
 
@@ -11671,6 +11704,9 @@ msgstr "Undang"
 
 msgid "Invite ({pickCount})"
 msgstr "Undang ({pickCount})"
+
+msgid "Invite by email"
+msgstr "Undang lewat email"
 
 msgid "Invite member"
 msgstr "Undang anggota"
@@ -11695,6 +11731,9 @@ msgstr "Diundang"
 
 msgid "Invited By"
 msgstr "Diundang Oleh"
+
+msgid "Inviting…"
+msgstr "Mengundang…"
 
 msgid "iOS and Android"
 msgstr "iOS dan Android"
@@ -12201,6 +12240,9 @@ msgstr "Tinggalkan ringkasan…"
 
 msgid "Leave and delete"
 msgstr "Keluar dan hapus"
+
+msgid "Leave blank to keep the current token"
+msgstr "Biarkan kosong untuk mempertahankan token saat ini"
 
 msgid "Leave comment mode"
 msgstr "Keluar dari mode komentar"
@@ -12851,6 +12893,9 @@ msgstr "login dilewati (akses Keychain ditolak)"
 msgid "Logo"
 msgstr "Logo"
 
+msgid "Logo must be 2 MB or smaller"
+msgstr "Logo harus berukuran maksimal 2 MB"
+
 msgid "Logo updated"
 msgstr "Logo diperbarui"
 
@@ -12999,6 +13044,9 @@ msgstr "Kelola tugas dari percakapan Slack."
 msgid "Manage Terminal Scripts"
 msgstr "Kelola Skrip Terminal"
 
+msgid "Manage who belongs to this organization and their roles."
+msgstr "Kelola siapa saja yang tergabung dalam organisasi ini dan perannya."
+
 msgid "Manage your account settings"
 msgstr "Kelola pengaturan akun Anda"
 
@@ -13007,6 +13055,9 @@ msgstr "Mengelola aplikasi, ekstensi, dan tema"
 
 msgid "Manage your downloads"
 msgstr "Mengelola download Anda"
+
+msgid "Manage your organization, members, and integrations."
+msgstr "Kelola organisasi, anggota, dan integrasi Anda."
 
 msgid "Manage your organization's branding and members."
 msgstr "Kelola identitas dan anggota organisasi Anda."
@@ -15277,6 +15328,9 @@ msgstr "Hanya pemilik host yang bisa mengizinkan workspace cloud menjangkaunya"
 msgid "Only the host owner can set its wake command"
 msgstr "Hanya pemilik host yang bisa menyetel perintah wake-nya"
 
+msgid "Only the organization owner can edit these settings."
+msgstr "Hanya pemilik organisasi yang dapat mengedit pengaturan ini."
+
 msgid "Only the owner can change this"
 msgstr "Hanya pemilik yang dapat mengubah ini"
 
@@ -15977,6 +16031,9 @@ msgstr "Organisasi {id}"
 msgid "Organization already exists"
 msgstr "Organisasi sudah ada"
 
+msgid "Organization created"
+msgstr "Organisasi dibuat"
+
 msgid "Organization created successfully!"
 msgstr "Organisasi berhasil dibuat!"
 
@@ -16007,11 +16064,17 @@ msgstr "Paket organisasi"
 msgid "Organization plugins"
 msgstr "Plugin organisasi"
 
+msgid "Organization settings"
+msgstr "Pengaturan organisasi"
+
 msgid "Organization slug"
 msgstr "Slug organisasi"
 
 msgid "Organization templates"
 msgstr "Templat organisasi"
+
+msgid "Organization updated"
+msgstr "Organisasi diperbarui"
 
 msgid "Organization URL updated!"
 msgstr "URL organisasi diperbarui!"
@@ -16595,6 +16658,9 @@ msgstr "PDF"
 msgid "Peak pace"
 msgstr "Laju puncak"
 
+msgid "Pending invitations"
+msgstr "Undangan tertunda"
+
 msgid "Pending Invitations"
 msgstr "Undangan Tertunda"
 
@@ -16893,6 +16959,9 @@ msgstr "Plugin yang dapat ia gunakan atas nama Anda"
 
 msgid "Plugins, themes, and agents"
 msgstr "Plugin, tema, dan agen"
+
+msgid "PNG, JPG, or SVG up to 2 MB."
+msgstr "PNG, JPG, atau SVG hingga 2 MB."
 
 msgid "Point at the page. Your agent makes the change."
 msgstr "Tunjuk halamannya. Agen Anda yang membuat perubahan."
@@ -17419,6 +17488,9 @@ msgstr "Terbitkan Halaman"
 msgctxt "github release action"
 msgid "Published"
 msgstr "Dipublikasikan"
+
+msgid "Published organization pages are served from this domain."
+msgstr "Halaman organisasi yang dipublikasikan disajikan dari domain ini."
 
 msgctxt "Paradev tool"
 msgid "Published page"
@@ -18201,6 +18273,10 @@ msgstr "Hapus"
 msgid "Remove {0}"
 msgstr "Hapus {0}"
 
+#. placeholder {0}: member.user.email ?? "this member"
+msgid "Remove {0} from the organization?"
+msgstr "Hapus {0} dari organisasi?"
+
 msgid "Remove {label}"
 msgstr "Hapus {label}"
 
@@ -18573,6 +18649,9 @@ msgstr "Wajibkan komentar OpenProject saat membuat pull request"
 
 msgid "Require an OpenProject task link in every pull request"
 msgstr "Wajibkan tautan tugas OpenProject di setiap pull request"
+
+msgid "Require an OpenProject task link in PR titles"
+msgstr "Wajibkan tautan tugas OpenProject di judul PR"
 
 msgid "required"
 msgstr "wajib"
@@ -19957,6 +20036,9 @@ msgstr "Pilih editor dari dropdown"
 
 msgid "Select an organization"
 msgstr "Pilih sebuah organisasi"
+
+msgid "Select an organization to manage its settings."
+msgstr "Pilih organisasi untuk mengelola pengaturannya."
 
 msgid "Select base branch…"
 msgstr "Pilih branch dasar…"
@@ -24378,6 +24460,9 @@ msgstr "Perbarui host ini untuk mengirim pesan ke subagen. Teks Anda kembali ke 
 msgid "Update this host to move subagents to the background"
 msgstr "Perbarui host ini untuk memindahkan subagen ke latar belakang"
 
+msgid "Update your organization's name and logo."
+msgstr "Perbarui nama dan logo organisasi Anda."
+
 msgid "Updated"
 msgstr "Diperbarui"
 
@@ -24480,6 +24565,9 @@ msgstr "Unggah gambar"
 
 msgid "Upload image…"
 msgstr "Unggah gambar…"
+
+msgid "Upload logo"
+msgstr "Unggah logo"
 
 msgid "Uploading…"
 msgstr "Mengunggah…"

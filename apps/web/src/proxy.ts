@@ -13,6 +13,7 @@ import {
 	isAuthPageRoute,
 	isInternalRoute,
 	isPublicRoute,
+	readAgentsUrl,
 	safeRedirectUrl,
 } from "./proxy-routes";
 
@@ -124,9 +125,14 @@ async function legacyProxy(
 	}
 
 	// next.config's rewrite proxies /agents without the headers() CSP; a rewrite from here keeps it.
-	const agentsUrl = process.env.AGENTS_URL;
-	if (agentsUrl && isAgentsRoute(pathname)) {
-		return NextResponse.rewrite(agentsRewriteUrl(req.nextUrl, agentsUrl));
+	// When AGENTS_URL is unset at runtime, serve the local empty state instead of
+	// falling through to a build-time rewrite pointing at a dead host.
+	if (isAgentsRoute(pathname)) {
+		const agentsUrl = readAgentsUrl(process.env.AGENTS_URL);
+		if (agentsUrl) {
+			return NextResponse.rewrite(agentsRewriteUrl(req.nextUrl, agentsUrl));
+		}
+		return NextResponse.rewrite(new URL("/agents", req.url));
 	}
 
 	return NextResponse.next();

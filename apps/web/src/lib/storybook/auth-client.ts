@@ -26,6 +26,7 @@ const standIn = {
 	organization: {
 		setActive: answer(),
 		inviteMember: answer(),
+		cancelInvitation: answer(),
 		acceptInvitation: answer(),
 	},
 	subscription: { cancel: answer(), restore: answer(), upgrade: answer() },

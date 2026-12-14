@@ -205,4 +205,22 @@ describe("proxy: /agents", () => {
 			else process.env.AGENTS_URL = previous;
 		}
 	});
+
+	it("serves the local unconfigured page instead of a build-time dead rewrite when AGENTS_URL is unset", async () => {
+		const previous = process.env.AGENTS_URL;
+		process.env.AGENTS_URL = "";
+		try {
+			const res = await callProxy(
+				"https://app.superset.sh/agents/workspace/abc",
+				{ auth: "Bearer valid-token" },
+			);
+			expect(res.status).toBe(200);
+			expect(res.headers.get("x-middleware-rewrite")).toBe(
+				"https://app.superset.sh/agents",
+			);
+		} finally {
+			if (previous === undefined) delete process.env.AGENTS_URL;
+			else process.env.AGENTS_URL = previous;
+		}
+	});
 });

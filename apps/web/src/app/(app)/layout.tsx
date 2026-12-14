@@ -14,7 +14,9 @@ export default async function AppLayout({
 		<FeatureFlagsProvider
 			flags={cloudUsageEnabled().then((cloudUsage) => ({ cloudUsage }))}
 		>
-			<DashboardShell>{children}</DashboardShell>
+			<DashboardShell agentsEnabled={Boolean(process.env.AGENTS_URL?.trim())}>
+				{children}
+			</DashboardShell>
 		</FeatureFlagsProvider>
 	);
 }

@@ -13,13 +13,22 @@ function isNavItemActive(pathname: string, href: string) {
 	return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
+export function SidebarNav({
+	onNavigate,
+	agentsEnabled = Boolean(process.env.AGENTS_ENABLED),
+}: {
+	onNavigate?: () => void;
+	agentsEnabled?: boolean;
+}) {
 	const pathname = usePathname();
 	const { i18n } = useLingui();
+	const items = NAV_ITEMS.filter(
+		(item) => item.href !== "/agents" || agentsEnabled,
+	);
 
 	return (
 		<nav className="flex flex-col gap-px px-2">
-			{NAV_ITEMS.map((item) => {
+			{items.map((item) => {
 				const isActive = isNavItemActive(pathname, item.href);
 				const Icon = item.icon;
 				const NavLink = item.reloadDocument ? "a" : Link;

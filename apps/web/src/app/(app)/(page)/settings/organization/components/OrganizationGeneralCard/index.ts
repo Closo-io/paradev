@@ -1,0 +1,1 @@
+export { OrganizationGeneralCard } from "./OrganizationGeneralCard";

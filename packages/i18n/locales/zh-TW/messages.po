@@ -1873,6 +1873,9 @@ msgstr "3個檔案已更改，2個測試通過"
 msgid "3 running"
 msgstr "3 個執行中"
 
+msgid "3–50 characters: lowercase letters, numbers, and hyphens."
+msgstr "3–50 個字元：小寫字母、數字和連字號。"
+
 msgid "3+ concurrent workstreams per engineer"
 msgstr "每位工程師3條以上並行工作流"
 
@@ -2625,6 +2628,9 @@ msgstr "代理程式"
 
 msgid "Agents and workspaces"
 msgstr "代理程式與工作區"
+
+msgid "Agents are not configured on this server"
+msgstr "此伺服器未設定代理程式"
 
 #. placeholder {0}: displayName(name)
 msgid "Agents cannot reach {0}'s tools"
@@ -3440,6 +3446,9 @@ msgstr "工件網域"
 msgid "Artifact domain saved"
 msgstr "工件網域已儲存"
 
+msgid "Artifact hosting and OpenProject task tracker for this organization."
+msgstr "此組織的成品託管與 OpenProject 任務追蹤。"
+
 msgid "As last reported. The host must be online to update."
 msgstr "上次回報的版本。主機必須在線上才能更新。"
 
@@ -3884,6 +3893,9 @@ msgstr "此主機上新建worktree工作區的基準目錄。"
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "{selectedHostName}上新建worktree的基準目錄。"
+
+msgid "Base URL"
+msgstr "基礎 URL"
 
 msgid "Base URL (optional)"
 msgstr "基礎 URL（可選）"
@@ -5256,6 +5268,9 @@ msgstr "雲端"
 
 msgid "Cloud · us-east"
 msgstr "雲端 · us-east"
+
+msgid "Cloud agents are disabled in this deployment. Set AGENTS_URL on the web server to enable them."
+msgstr "此部署已停用雲端代理程式。在 Web 伺服器上設定 AGENTS_URL 以啟用它们。"
 
 msgid "Cloud agents get no MCP servers in this environment."
 msgstr "在此環境中，雲端代理程式沒有MCP伺服器可用。"
@@ -7102,6 +7117,9 @@ msgstr "通過克隆儲存庫或本地路徑來建立新專案。"
 msgid "Create a new task from the desktop tasks view."
 msgstr "在桌面端任務檢視中建立新任務。"
 
+msgid "Create a new workspace for your team. You can invite members after creating it."
+msgstr "為您的團隊建立新的工作區。建立後即可邀請成員。"
+
 msgid "Create a project to group tasks and cloud workspaces."
 msgstr "建立專案，將任務與雲端工作區歸在一起。"
 
@@ -8863,6 +8881,9 @@ msgstr "輸入整數"
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "請輸入 {minimum} 至 {maximum} 之間的金額。"
 
+msgid "Enter API token"
+msgstr "輸入 API 權杖"
+
 msgid "Enter new value"
 msgstr "輸入新值"
 
@@ -9594,11 +9615,17 @@ msgstr "執行工作區命令失敗"
 msgid "Failed to save"
 msgstr "儲存失敗"
 
+msgid "Failed to save artifact domain"
+msgstr "無法儲存成品網域"
+
 msgid "Failed to save environment variables"
 msgstr "無法儲存環境變數"
 
 msgid "Failed to save installation. Please try again."
 msgstr "儲存安裝資訊失敗。請重試。"
+
+msgid "Failed to save OpenProject settings"
+msgstr "無法儲存 OpenProject 設定"
 
 msgid "Failed to save prompt"
 msgstr "儲存提示詞失敗"
@@ -9680,6 +9707,9 @@ msgstr "更新logo失敗"
 
 msgid "Failed to update name"
 msgstr "更新姓名失敗"
+
+msgid "Failed to update organization"
+msgstr "無法更新組織"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to update project: {0}"
@@ -11663,6 +11693,9 @@ msgstr "邀請連結不存在"
 msgid "Invitation not found"
 msgstr "未找到邀請"
 
+msgid "Invitation sent"
+msgstr "邀請已傳送"
+
 msgid "Invitation sent to {email}"
 msgstr "邀請已傳送至{email}"
 
@@ -11671,6 +11704,9 @@ msgstr "邀請"
 
 msgid "Invite ({pickCount})"
 msgstr "邀請 ({pickCount})"
+
+msgid "Invite by email"
+msgstr "透過電子郵件邀請"
 
 msgid "Invite member"
 msgstr "邀請成員"
@@ -11695,6 +11731,9 @@ msgstr "已邀請"
 
 msgid "Invited By"
 msgstr "邀請人"
+
+msgid "Inviting…"
+msgstr "正在邀請…"
 
 msgid "iOS and Android"
 msgstr "iOS 和 Android"
@@ -12201,6 +12240,9 @@ msgstr "寫個總結…"
 
 msgid "Leave and delete"
 msgstr "退出並刪除"
+
+msgid "Leave blank to keep the current token"
+msgstr "留空以保留目前權杖"
 
 msgid "Leave comment mode"
 msgstr "退出評論模式"
@@ -12851,6 +12893,9 @@ msgstr "已跳過登入資訊（鑰匙圈存取被拒絕）"
 msgid "Logo"
 msgstr "Logo"
 
+msgid "Logo must be 2 MB or smaller"
+msgstr "標誌大小不得超過 2 MB"
+
 msgid "Logo updated"
 msgstr "Logo已更新"
 
@@ -12999,6 +13044,9 @@ msgstr "在Slack對話中管理任務。"
 msgid "Manage Terminal Scripts"
 msgstr "管理終端指令碼"
 
+msgid "Manage who belongs to this organization and their roles."
+msgstr "管理此組織的成員及其角色。"
+
 msgid "Manage your account settings"
 msgstr "管理你的帳戶設定"
 
@@ -13007,6 +13055,9 @@ msgstr "管理你的應用程式、擴充功能和主題"
 
 msgid "Manage your downloads"
 msgstr "管理你的下載內容"
+
+msgid "Manage your organization, members, and integrations."
+msgstr "管理您的組織、成員與整合。"
 
 msgid "Manage your organization's branding and members."
 msgstr "管理組織的品牌形象和成員。"
@@ -15277,6 +15328,9 @@ msgstr "只有主機擁有者可以允許雲端工作區存取它"
 msgid "Only the host owner can set its wake command"
 msgstr "只有主機擁有者才能設定其喚醒命令"
 
+msgid "Only the organization owner can edit these settings."
+msgstr "只有組織擁有者可以編輯這些設定。"
+
 msgid "Only the owner can change this"
 msgstr "只有擁有者可以變更此設定"
 
@@ -15977,6 +16031,9 @@ msgstr "組織{id}"
 msgid "Organization already exists"
 msgstr "組織已存在"
 
+msgid "Organization created"
+msgstr "組織已建立"
+
 msgid "Organization created successfully!"
 msgstr "組織建立成功！"
 
@@ -16007,11 +16064,17 @@ msgstr "組織套件"
 msgid "Organization plugins"
 msgstr "組織外掛"
 
+msgid "Organization settings"
+msgstr "組織設定"
+
 msgid "Organization slug"
 msgstr "組織slug"
 
 msgid "Organization templates"
 msgstr "組織範本"
+
+msgid "Organization updated"
+msgstr "組織已更新"
 
 msgid "Organization URL updated!"
 msgstr "組織URL已更新！"
@@ -16595,6 +16658,9 @@ msgstr "PDF"
 msgid "Peak pace"
 msgstr "峰值速度"
 
+msgid "Pending invitations"
+msgstr "待處理的邀請"
+
 msgid "Pending Invitations"
 msgstr "待處理邀請"
 
@@ -16893,6 +16959,9 @@ msgstr "它可以以你的身分使用的外掛"
 
 msgid "Plugins, themes, and agents"
 msgstr "外掛、主題和代理程式"
+
+msgid "PNG, JPG, or SVG up to 2 MB."
+msgstr "PNG、JPG 或 SVG，最大 2 MB。"
 
 msgid "Point at the page. Your agent makes the change."
 msgstr "指向頁面，代理程式來完成修改。"
@@ -17419,6 +17488,9 @@ msgstr "發布頁面"
 msgctxt "github release action"
 msgid "Published"
 msgstr "已發佈"
+
+msgid "Published organization pages are served from this domain."
+msgstr "已發布的組織頁面將透過此網域提供。"
 
 msgctxt "Paradev tool"
 msgid "Published page"
@@ -18201,6 +18273,10 @@ msgstr "移除"
 msgid "Remove {0}"
 msgstr "移除{0}"
 
+#. placeholder {0}: member.user.email ?? "this member"
+msgid "Remove {0} from the organization?"
+msgstr "將 {0} 從組織中移除？"
+
 msgid "Remove {label}"
 msgstr "移除 {label}"
 
@@ -18573,6 +18649,9 @@ msgstr "建立 Pull Request 時需要 OpenProject 評論"
 
 msgid "Require an OpenProject task link in every pull request"
 msgstr "每個 Pull Request 都需要連結 OpenProject 任務"
+
+msgid "Require an OpenProject task link in PR titles"
+msgstr "要求 PR 標題包含 OpenProject 任務連結"
 
 msgid "required"
 msgstr "必填"
@@ -19957,6 +20036,9 @@ msgstr "從下拉選單中選擇編輯器"
 
 msgid "Select an organization"
 msgstr "選擇一個組織"
+
+msgid "Select an organization to manage its settings."
+msgstr "選擇一個組織以管理其設定。"
 
 msgid "Select base branch…"
 msgstr "選擇基礎分支…"
@@ -24378,6 +24460,9 @@ msgstr "更新此主機以傳送訊息給子代理程式。你的文字已放回
 msgid "Update this host to move subagents to the background"
 msgstr "請更新此主機以將子代理程式移到背景"
 
+msgid "Update your organization's name and logo."
+msgstr "更新您組織的名稱與標誌。"
+
 msgid "Updated"
 msgstr "已更新"
 
@@ -24480,6 +24565,9 @@ msgstr "上傳圖片"
 
 msgid "Upload image…"
 msgstr "上傳圖片…"
+
+msgid "Upload logo"
+msgstr "上傳標誌"
 
 msgid "Uploading…"
 msgstr "正在上傳…"
