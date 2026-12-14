@@ -103,6 +103,18 @@ const GROK_RATES: Record<string, ModelRate> = {
 	"grok-3": { inputPerM: 3, outputPerM: 15 },
 };
 
+// Moonshot AI open-platform list prices (USD per 1M tokens). Kimi Code's
+// subscription meters quota windows, not per-token spend; this prices the
+// API-equivalent estimate shown in history.
+const KIMI_RATES: Record<string, ModelRate> = {
+	"kimi-k2": { inputPerM: 0.6, outputPerM: 2.5, cacheReadPerM: 0.15 },
+	"kimi-for-coding": { inputPerM: 0.6, outputPerM: 2.5, cacheReadPerM: 0.15 },
+	"kimi-code": { inputPerM: 0.6, outputPerM: 2.5, cacheReadPerM: 0.15 },
+	"moonshot-v1-128k": { inputPerM: 2, outputPerM: 5 },
+	"moonshot-v1-32k": { inputPerM: 1, outputPerM: 3 },
+	"moonshot-v1-8k": { inputPerM: 0.2, outputPerM: 2 },
+};
+
 const AGY_RATES: Record<string, ModelRate> = {
 	...CLAUDE_RATES,
 	...CODEX_RATES,
@@ -150,12 +162,14 @@ const MULTI_AGENT_RATES: Record<string, ModelRate> = {
 	...CLAUDE_RATES,
 	...CODEX_RATES,
 	...GROK_RATES,
+	...KIMI_RATES,
 };
 
 const RATES_BY_AGENT: Record<UsageAgent, Record<string, ModelRate>> = {
 	claude: CLAUDE_RATES,
 	codex: CODEX_RATES,
 	grok: GROK_RATES,
+	kimi: KIMI_RATES,
 	agy: AGY_RATES,
 	cursor: CURSOR_RATES,
 	opencode: MULTI_AGENT_RATES,

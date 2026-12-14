@@ -10,6 +10,7 @@ import { collectFxEntries } from "./fx";
 import { collectGrokEntries, grokHomes } from "./grok";
 import { collectHermesEntries } from "./hermes";
 import { hermesHomes } from "./hermes-homes";
+import { collectKimiEntries } from "./kimi";
 import { collectLogFiles, dedupeLogFiles } from "./logs";
 import { collectMuseEntries } from "./muse";
 import { collectOpencodeEntries } from "./opencode";
@@ -123,6 +124,10 @@ export async function collectUsageEntries(
 			run: (out: UsageLogEntry[]) =>
 				collectGrokEntries(grokHome, cutoffMs, out, sessionLabels),
 		})),
+		{
+			run: (out: UsageLogEntry[]) =>
+				collectKimiEntries(days, cutoffMs, out, sessionLabels),
+		},
 		{
 			run: (out: UsageLogEntry[]) =>
 				collectOpencodeEntries(cutoffMs, out, sessionLabels),

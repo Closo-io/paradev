@@ -7,6 +7,7 @@ export const QUOTA_AGENT_LABELS: Record<
 	claude: "Claude Code",
 	codex: "Codex",
 	grok: "Grok",
+	kimi: "Kimi Code",
 	agy: "Antigravity",
 	opencode: "OpenCode",
 	pdev: "pdev",

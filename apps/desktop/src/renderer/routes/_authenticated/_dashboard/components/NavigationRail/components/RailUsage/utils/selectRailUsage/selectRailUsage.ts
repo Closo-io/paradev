@@ -9,6 +9,7 @@ const RAIL_AGENT_ORDER: UsageAccount["agent"][] = [
 	"claude",
 	"codex",
 	"grok",
+	"kimi",
 	"agy",
 	"opencode",
 ];

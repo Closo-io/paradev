@@ -74,6 +74,21 @@ describe("selectRailUsage", () => {
 		]);
 	});
 
+	it("includes Kimi Code quota windows in the rail rings", () => {
+		const entries = selectRailUsage([
+			account({
+				agent: "kimi",
+				accountKey: "~/.kimi-code/credentials/kimi-code-env-1.json",
+				windows: [quotaWindow("five_hour", 39), quotaWindow("monthly", 10)],
+			}),
+		]);
+		expect(entries.map((entry) => entry.account.agent)).toEqual(["kimi"]);
+		expect(entries[0]?.rings.map((ring) => ring.id)).toEqual([
+			"five_hour",
+			"monthly",
+		]);
+	});
+
 	it("caps the rail at two providers in a fixed order", () => {
 		const entries = selectRailUsage([
 			account({ agent: "grok", windows: [quotaWindow("weekly", 5)] }),

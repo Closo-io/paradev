@@ -2,13 +2,14 @@
  * Agents that can appear in usage history/analytics. Quota accounts exist
  * only for agents listed by QuotaCapableAgent; the rest surface transcript-derived token
  * history. Agents whose CLIs record no usable local usage data (gemini, amp,
- * kimi, vibe, kiro, droid, mastracode) are intentionally absent.
+ * vibe, kiro, droid, mastracode) are intentionally absent.
  */
 export type UsageAgent =
 	| "claude"
 	| "codex"
 	| "grok"
 	| "agy"
+	| "kimi"
 	| "cursor"
 	| "opencode"
 	| "copilot"
@@ -27,6 +28,7 @@ export type QuotaCapableAgent =
 	| "codex"
 	| "grok"
 	| "agy"
+	| "kimi"
 	| "opencode";
 
 /** How the provider bills work launched from this login: a subscription
@@ -41,6 +43,7 @@ export type ModelProvider =
 	| "openai"
 	| "google"
 	| "xai"
+	| "moonshot"
 	| "meta"
 	| "cognition"
 	| "cursor"

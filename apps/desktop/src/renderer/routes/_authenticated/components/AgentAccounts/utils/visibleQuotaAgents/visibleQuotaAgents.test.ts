@@ -46,10 +46,11 @@ describe("visibleQuotaAgents", () => {
 		expect(
 			visibleQuotaAgents([
 				{ agent: "opencode" },
+				{ agent: "kimi" },
 				{ agent: "agy" },
 				{ agent: "grok" },
 				{ agent: "codex" },
 			]),
-		).toEqual(["claude", "codex", "grok", "agy", "opencode"]);
+		).toEqual(["claude", "codex", "grok", "kimi", "agy", "opencode"]);
 	});
 });
