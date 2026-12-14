@@ -139,6 +139,7 @@ export function AcpChatPane({
 	onSessionCreated,
 	onSwitchAgent,
 	onProviderSwitchHandled,
+	onCancelProviderSwitch,
 	onProviderSwitched,
 	onOpenForkedChat,
 	onRewound,
@@ -193,6 +194,7 @@ export function AcpChatPane({
 	) => void;
 	onOpenAgentChat?: (target: AgentSwitchTarget) => void;
 	onProviderSwitchHandled?: () => void;
+	onCancelProviderSwitch?: () => void;
 	onProviderSwitched?: (target: {
 		presetId: string;
 		label: string;
@@ -232,7 +234,7 @@ export function AcpChatPane({
 		sessionId && agent ? { id: sessionId, presetId: agent.id } : undefined,
 	);
 	const agentLabel = agentConfigs?.find(
-		(config) => config.id === agent?.id,
+		(config) => config.presetId === agent?.id,
 	)?.label;
 	const harness = acpHarnessForPreset(agent?.id);
 	const isLocalHost = Boolean(localHostUrl) && hostUrl === localHostUrl;
@@ -1115,7 +1117,7 @@ export function AcpChatPane({
 
 	const transitionBanner =
 		pendingProviderSwitch || resumeArmed ? (
-			<div className="mx-auto mb-2 flex max-w-3xl items-center justify-between gap-2 rounded-md border border-border/60 bg-muted/30 px-3 py-1.5 text-xs text-muted-foreground">
+			<div className="mx-auto mb-2 flex max-w-3xl flex-wrap items-center justify-between gap-2 rounded-md border border-border/60 bg-muted/30 px-3 py-1.5 text-xs text-muted-foreground">
 				<span className="min-w-0">
 					{transitionError ? (
 						<span className="text-destructive">{transitionError}</span>
@@ -1130,9 +1132,34 @@ export function AcpChatPane({
 						</Trans>
 					)}
 				</span>
+				{agentSwitch && agentSwitch.agents.length > 1 && (
+					<label className="ml-auto flex shrink-0 items-center gap-2">
+						<span className="sr-only">
+							<Trans>Switch provider</Trans>
+						</span>
+						<select
+							className="max-w-40 cursor-pointer rounded-md border bg-background px-2 py-1 text-sm disabled:cursor-default"
+							disabled={transitioning}
+							value={agentSwitch.currentPresetId}
+							onChange={(event) => {
+								const preset = event.currentTarget.value;
+								if (preset === agentSwitch.currentPresetId) return;
+								setTransitionError(null);
+								void agentSwitch.onSwitch(preset, null, "", modeId);
+							}}
+						>
+							{agentSwitch.agents.map((item) => (
+								<option key={item.presetId} value={item.presetId}>
+									{item.label}
+								</option>
+							))}
+						</select>
+					</label>
+				)}
 				<Button
+					disabled={transitioning}
 					onClick={() => {
-						if (pendingProviderSwitch) onProviderSwitchHandled?.();
+						if (pendingProviderSwitch) onCancelProviderSwitch?.();
 						setResumeArmed(false);
 						setTransitionError(null);
 					}}
