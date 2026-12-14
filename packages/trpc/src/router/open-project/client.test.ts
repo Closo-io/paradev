@@ -73,7 +73,7 @@ describe("OpenProject client", () => {
 		]);
 		expect(result.hasMore).toBe(false);
 		expect(new URL(String(calls[0]?.url)).searchParams.get("filters")).toBe(
-			'{"project_id":{"operator":"=","values":["3"]},"subject_or_id":{"operator":"**","values":["login"]}}',
+			'[{"project_id":{"operator":"=","values":["3"]}},{"subject_or_id":{"operator":"**","values":["login"]}}]',
 		);
 		expect(calls[0]?.init?.headers).toMatchObject({
 			Authorization: buildOpenProjectAuthorization("api_key", "tok"),
@@ -118,14 +118,17 @@ describe("OpenProject client", () => {
 		await client.listWorkPackages();
 
 		expect(sentFilters).toEqual([
-			'{"status_id":{"operator":"o","values":[]}}',
-			'{"status_id":{"operator":"c","values":[]}}',
-			'{"status_id":{"operator":"=","values":["7"]}}',
-			'{"assigned_to_id":{"operator":"=","values":["me"]}}',
-			'{"assigned_to_id":{"operator":"=","values":["42"]}}',
-			'{"project_id":{"operator":"=","values":["3"]},"subject_or_id":{"operator":"**","values":["login"]},"status_id":{"operator":"o","values":[]},"assigned_to_id":{"operator":"=","values":["me"]}}',
+			'[{"status_id":{"operator":"o","values":[]}}]',
+			'[{"status_id":{"operator":"c","values":[]}}]',
+			'[{"status_id":{"operator":"=","values":["7"]}}]',
+			'[{"assigned_to_id":{"operator":"=","values":["me"]}}]',
+			'[{"assigned_to_id":{"operator":"=","values":["42"]}}]',
+			'[{"project_id":{"operator":"=","values":["3"]}},{"subject_or_id":{"operator":"**","values":["login"]}},{"status_id":{"operator":"o","values":[]}},{"assigned_to_id":{"operator":"=","values":["me"]}}]',
 			"[]",
 		]);
+		for (const raw of sentFilters) {
+			expect(Array.isArray(JSON.parse(raw))).toBe(true);
+		}
 	});
 
 	test("routes API calls through internalBaseUrl while keeping public task URLs", async () => {

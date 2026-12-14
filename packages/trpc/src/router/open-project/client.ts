@@ -138,7 +138,9 @@ function buildWorkPackageFilters(input: ListWorkPackagesInput): string {
 	} else if (input.assignee && /^\d+$/.test(input.assignee)) {
 		filters.assigned_to_id = { operator: "=", values: [input.assignee] };
 	}
-	return JSON.stringify(Object.values(filters).length ? filters : []);
+	return JSON.stringify(
+		Object.entries(filters).map(([key, value]) => ({ [key]: value })),
+	);
 }
 
 export function createOpenProjectClient({
