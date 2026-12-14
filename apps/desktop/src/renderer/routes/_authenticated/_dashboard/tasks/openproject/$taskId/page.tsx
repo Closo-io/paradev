@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { isClosoTracker } from "@superset/shared/open-project";
 import { Button } from "@superset/ui/button";
 import { ScrollArea } from "@superset/ui/scroll-area";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
@@ -9,6 +10,7 @@ import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { resolveProjectFilterParams } from "renderer/routes/_authenticated/_dashboard/components/ProjectFilter/project-filter-utils";
 import { WorkItemDetailHeader } from "renderer/routes/_authenticated/_dashboard/components/WorkItemDetailHeader";
 import { WorkItemDetailState } from "renderer/routes/_authenticated/_dashboard/components/WorkItemDetailState";
+import { AtlasRequirement } from "../../components/AtlasRequirement";
 import { OpenProjectStatusMenu } from "../../components/OpenProjectStatusMenu";
 import { OpenProjectTaskPageButton } from "../../components/OpenProjectTaskPageButton";
 import { RunInWorkspacePopover } from "../../components/RunInWorkspacePopover";
@@ -227,6 +229,9 @@ function OpenProjectTaskDetailPage() {
 								</div>
 							</div>
 
+							{!isEditingDescription && isClosoTracker(task.url) && (
+								<AtlasRequirement key={task.id} task={task} />
+							)}
 							<section className="space-y-2">
 								<div className="flex items-center justify-between">
 									<h2 className="text-sm font-medium text-muted-foreground">

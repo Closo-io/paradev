@@ -848,6 +848,13 @@ export const serverErrorMessages: Record<
 				message: "This artifact domain is already used by another organization",
 			}),
 		),
+	"serverError.openProject.atlasRequired": () =>
+		i18n._(
+			msg({
+				message:
+					"Complete the Atlas checklist and link the article before closing this feature.",
+			}),
+		),
 	"serverError.openProject.notConfigured": () =>
 		i18n._(
 			msg({

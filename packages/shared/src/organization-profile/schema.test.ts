@@ -10,7 +10,11 @@ describe("organizationProfileDataSchema", () => {
 		expect(CLOSO_DEFAULT_PROFILE.themes.light?.id).toBe("closo-light");
 		expect(CLOSO_DEFAULT_PROFILE.themes.dark?.id).toBe("closo-dark");
 		expect(CLOSO_DEFAULT_PROFILE.tabs).toEqual([
-			expect.objectContaining({ id: "atlas", kind: "placeholder" }),
+			expect.objectContaining({
+				id: "atlas",
+				kind: "url",
+				url: "https://atlas.closo.io/",
+			}),
 		]);
 		expect(CLOSO_DEFAULT_PROFILE.featuredPlugins).toEqual([
 			{ name: "closo-core", recommendedScope: "global" },

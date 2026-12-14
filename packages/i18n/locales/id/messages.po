@@ -2310,6 +2310,9 @@ msgstr "Hubungkan akun lain, atau putuskan yang tidak lagi kamu pakai."
 msgid "Add at least one agent to continue."
 msgstr "Tambahkan setidaknya satu agen untuk melanjutkan."
 
+msgid "Add Atlas checklist"
+msgstr "Tambahkan daftar periksa Atlas"
+
 msgid "Add attachment"
 msgstr "Tambah lampiran"
 
@@ -3628,6 +3631,9 @@ msgstr "Paling banyak {MAX_PREVIEW_PORTS} port dapat memiliki pratinjau."
 msgid "at once"
 msgstr "sekaligus"
 
+msgid "Atlas article URL"
+msgstr "URL artikel Atlas"
+
 msgid "Attach files"
 msgstr "Lampirkan file"
 
@@ -3970,6 +3976,9 @@ msgstr "Berdasarkan {0} token dalam 30 hari terakhir, menghitung {1}."
 
 msgid "Before"
 msgstr "Sebelum"
+
+msgid "Before closing, update Atlas with an example and link the article."
+msgstr "Sebelum menutup, tambahkan contoh di Atlas dan tautkan artikelnya."
 
 msgid "Before the first cloud run, install the Paradev GitHub App and add an account for {agentLabel}."
 msgstr "Sebelum menjalankan di cloud pertama kali, pasang Paradev GitHub App dan tambahkan akun {agentLabel}."
@@ -5698,6 +5707,9 @@ msgstr "selesai"
 msgid "Complete {title}"
 msgstr "Selesaikan {title}"
 
+msgid "Complete the Atlas checklist and link the article before closing this feature."
+msgstr "Selesaikan daftar periksa Atlas dan tautkan artikel sebelum menutup fitur ini."
+
 msgid "Complete the following OpenProject tasks in this workspace:"
 msgstr "Selesaikan tugas OpenProject berikut di ruang kerja ini:"
 
@@ -5787,6 +5799,9 @@ msgstr "Konfirmasi sebelum keluar"
 
 msgid "Confirm switch"
 msgstr "Konfirmasi perpindahan"
+
+msgid "Confirm update"
+msgstr "Konfirmasi pembaruan"
 
 msgctxt "pull request status"
 msgid "Conflicts"
@@ -6510,6 +6525,9 @@ msgstr "Tidak bisa menampilkan isi direktori"
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
 msgstr "Tidak bisa memuat agen dari {0}"
+
+msgid "Could not load Atlas."
+msgstr "Gagal memuat Atlas."
 
 msgid "Could not load billing."
 msgstr "Tidak dapat memuat penagihan."
@@ -9448,6 +9466,9 @@ msgstr "Gagal melanjutkan di Kimi: {0}"
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
 msgstr "Gagal menyalin nama branch: {0}"
+
+msgid "Failed to copy link"
+msgstr "Gagal menyalin tautan"
 
 #. placeholder {0}: errorMessage( err, t({ message: "Unknown error", }), )
 msgid "Failed to copy markdown: {0}"
@@ -14050,6 +14071,9 @@ msgstr "Dev baru"
 
 msgid "New environment"
 msgstr "Environment baru"
+
+msgid "New feature"
+msgstr "Fitur baru"
 
 msgid "New File"
 msgstr "File Baru"
@@ -21162,6 +21186,9 @@ msgstr "Masuk dengan ChatGPT"
 
 msgid "Sign in with Claude"
 msgstr "Masuk dengan Claude"
+
+msgid "Sign in with Closo SSO and check your Atlas access."
+msgstr "Masuk dengan Closo SSO dan periksa akses Atlas Anda."
 
 msgid "Sign in with Company SSO"
 msgstr "Masuk dengan Company SSO"

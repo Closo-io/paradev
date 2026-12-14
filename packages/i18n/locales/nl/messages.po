@@ -2310,6 +2310,9 @@ msgstr "Verbind nog een account, of verbreek er een die je niet meer gebruikt."
 msgid "Add at least one agent to continue."
 msgstr "Voeg ten minste één agent toe om door te gaan."
 
+msgid "Add Atlas checklist"
+msgstr "Atlas-checklist toevoegen"
+
 msgid "Add attachment"
 msgstr "Bijlage toevoegen"
 
@@ -3628,6 +3631,9 @@ msgstr "Hoogstens {MAX_PREVIEW_PORTS} poorten kunnen een preview hebben."
 msgid "at once"
 msgstr "tegelijk"
 
+msgid "Atlas article URL"
+msgstr "URL van Atlas-artikel"
+
 msgid "Attach files"
 msgstr "Bestanden bijvoegen"
 
@@ -3970,6 +3976,9 @@ msgstr "Op basis van {0} tokens in de laatste 30 dagen, gerekend over {1}."
 
 msgid "Before"
 msgstr "Voor"
+
+msgid "Before closing, update Atlas with an example and link the article."
+msgstr "Voeg voor het sluiten een voorbeeld toe aan Atlas en link het artikel."
 
 msgid "Before the first cloud run, install the Paradev GitHub App and add an account for {agentLabel}."
 msgstr "Installeer vóór de eerste cloudrun de Paradev GitHub App en voeg een {agentLabel}-account toe."
@@ -5698,6 +5707,9 @@ msgstr "afgerond"
 msgid "Complete {title}"
 msgstr "{title} voltooien"
 
+msgid "Complete the Atlas checklist and link the article before closing this feature."
+msgstr "Voltooi de Atlas-checklist en link het artikel om af te sluiten."
+
 msgid "Complete the following OpenProject tasks in this workspace:"
 msgstr "Voltooi de volgende OpenProject-taken in deze werkruimte:"
 
@@ -5787,6 +5799,9 @@ msgstr "Bevestigen voor afsluiten"
 
 msgid "Confirm switch"
 msgstr "Wissel bevestigen"
+
+msgid "Confirm update"
+msgstr "Update bevestigen"
 
 msgctxt "pull request status"
 msgid "Conflicts"
@@ -6510,6 +6525,9 @@ msgstr "Kan map niet uitlezen"
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
 msgstr "Kan agents van {0} niet laden"
+
+msgid "Could not load Atlas."
+msgstr "Atlas laden mislukt."
 
 msgid "Could not load billing."
 msgstr "Facturering kon niet worden geladen."
@@ -9448,6 +9466,9 @@ msgstr "Doorgaan in Kimi mislukt: {0}"
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
 msgstr "Kopiëren van branchnaam mislukt: {0}"
+
+msgid "Failed to copy link"
+msgstr "Link kopiëren mislukt"
 
 #. placeholder {0}: errorMessage( err, t({ message: "Unknown error", }), )
 msgid "Failed to copy markdown: {0}"
@@ -14050,6 +14071,9 @@ msgstr "Nieuwe Dev"
 
 msgid "New environment"
 msgstr "Nieuwe omgeving"
+
+msgid "New feature"
+msgstr "Nieuwe functie"
 
 msgid "New File"
 msgstr "Nieuw bestand"
@@ -21162,6 +21186,9 @@ msgstr "Inloggen met ChatGPT"
 
 msgid "Sign in with Claude"
 msgstr "Inloggen met Claude"
+
+msgid "Sign in with Closo SSO and check your Atlas access."
+msgstr "Meld je aan via Closo SSO en controleer je toegang tot Atlas."
 
 msgid "Sign in with Company SSO"
 msgstr "Aanmelden met Company SSO"

@@ -71,7 +71,25 @@ export const organizationProfileRouter = createTRPCRouter({
 				? organizationProfileDataSchema.parse({
 						artifactDomain: row.artifactDomain,
 						themes: row.themes,
-						tabs: row.tabs,
+						// Upgrade only the built-in placeholder in stored Closo profiles.
+						tabs:
+							org?.slug === "closo"
+								? row.tabs.map((tab) =>
+										tab.id === "atlas" &&
+										tab.kind === "placeholder" &&
+										tab.title === "Atlas" &&
+										(!tab.placeholderDescription ||
+											tab.placeholderDescription === "Coming Soon")
+											? {
+													...tab,
+													kind: "url" as const,
+													url: "https://atlas.closo.io/",
+													placeholderDescription: undefined,
+													placeholderTitle: undefined,
+												}
+											: tab,
+									)
+								: row.tabs,
 						featuredPlugins: row.featuredPlugins,
 						automationTemplates: row.automationTemplates,
 					})

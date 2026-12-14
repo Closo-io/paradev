@@ -2310,6 +2310,9 @@ msgstr "Kết nối tài khoản khác, hoặc ngắt tài khoản bạn không 
 msgid "Add at least one agent to continue."
 msgstr "Thêm ít nhất một agent để tiếp tục."
 
+msgid "Add Atlas checklist"
+msgstr "Thêm danh sách kiểm tra Atlas"
+
 msgid "Add attachment"
 msgstr "Thêm tệp đính kèm"
 
@@ -3628,6 +3631,9 @@ msgstr "Tối đa {MAX_PREVIEW_PORTS} cổng có thể có bản xem trước."
 msgid "at once"
 msgstr "cùng lúc"
 
+msgid "Atlas article URL"
+msgstr "URL bài viết Atlas"
+
 msgid "Attach files"
 msgstr "Đính kèm tệp"
 
@@ -3970,6 +3976,9 @@ msgstr "Dựa trên {0} token trong 30 ngày qua, tính cả {1}."
 
 msgid "Before"
 msgstr "Trước"
+
+msgid "Before closing, update Atlas with an example and link the article."
+msgstr "Trước khi đóng, thêm ví dụ vào Atlas và liên kết bài viết."
 
 msgid "Before the first cloud run, install the Paradev GitHub App and add an account for {agentLabel}."
 msgstr "Trước lần chạy cloud đầu tiên, hãy cài Paradev GitHub App và thêm tài khoản {agentLabel}."
@@ -5698,6 +5707,9 @@ msgstr "đã kết thúc"
 msgid "Complete {title}"
 msgstr "Hoàn thành {title}"
 
+msgid "Complete the Atlas checklist and link the article before closing this feature."
+msgstr "Hoàn tất danh sách kiểm tra Atlas và liên kết bài viết trước khi đóng tính năng này."
+
 msgid "Complete the following OpenProject tasks in this workspace:"
 msgstr "Hoàn thành các việc OpenProject sau trong không gian làm việc này:"
 
@@ -5787,6 +5799,9 @@ msgstr "Xác nhận trước khi thoát"
 
 msgid "Confirm switch"
 msgstr "Xác nhận chuyển"
+
+msgid "Confirm update"
+msgstr "Xác nhận cập nhật"
 
 msgctxt "pull request status"
 msgid "Conflicts"
@@ -6510,6 +6525,9 @@ msgstr "Không thể liệt kê thư mục"
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
 msgstr "Không thể tải agent từ {0}"
+
+msgid "Could not load Atlas."
+msgstr "Không thể tải Atlas."
 
 msgid "Could not load billing."
 msgstr "Không thể tải thông tin thanh toán."
@@ -9448,6 +9466,9 @@ msgstr "Không thể tiếp tục trong Kimi: {0}"
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
 msgstr "Không thể sao chép tên nhánh: {0}"
+
+msgid "Failed to copy link"
+msgstr "Không thể sao chép liên kết"
 
 #. placeholder {0}: errorMessage( err, t({ message: "Unknown error", }), )
 msgid "Failed to copy markdown: {0}"
@@ -14050,6 +14071,9 @@ msgstr "Dev mới"
 
 msgid "New environment"
 msgstr "Environment mới"
+
+msgid "New feature"
+msgstr "Tính năng mới"
 
 msgid "New File"
 msgstr "Tệp mới"
@@ -21162,6 +21186,9 @@ msgstr "Đăng nhập bằng ChatGPT"
 
 msgid "Sign in with Claude"
 msgstr "Đăng nhập bằng Claude"
+
+msgid "Sign in with Closo SSO and check your Atlas access."
+msgstr "Đăng nhập bằng Closo SSO và kiểm tra quyền truy cập Atlas."
 
 msgid "Sign in with Company SSO"
 msgstr "Đăng nhập bằng Company SSO"
