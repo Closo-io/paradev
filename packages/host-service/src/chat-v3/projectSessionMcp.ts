@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import {
 	type AcpHttpMcpServer,
 	type ChatRuntime,
+	canonicalizeSessionFamilies,
 	chatJournal,
 	chatSessionsLocal,
 	computeHasUserMessagesForStubCandidates,
@@ -21,6 +22,7 @@ import {
 	getSessionRules,
 	upsertSessionRules,
 } from "../trpc/router/session-hygiene/rules-service";
+import { sessionActivity } from "../trpc/router/sessions/session-activity";
 import {
 	createChatSessionInWorkspace,
 	requireChatRuntime,
@@ -111,16 +113,8 @@ function visibleProjectRows(
 	leadSessionId: string | null,
 ): SessionRow[] {
 	const rows = projectRows(chat, projectId);
-	const superseded = new Set(
-		rows.flatMap((row) =>
-			row.relationType === "continuation" && row.parentSessionId
-				? [row.parentSessionId]
-				: [],
-		),
-	);
-	return rows.filter(
-		(row) => !superseded.has(row.sessionId) || row.sessionId === leadSessionId,
-	);
+	return canonicalizeSessionFamilies(rows, { leadSessionId, allRows: rows })
+		.rows;
 }
 
 function isDescendant(
@@ -231,7 +225,7 @@ export function listProjectSessions(
 				sessionId: row.sessionId,
 				workspaceId: row.scopeId,
 				title: resolveSessionTitle(chat.db, row),
-				status: live?.state.status ?? row.status,
+				status: sessionActivity(chat, row).status,
 				live: live !== null && live.state.status !== "dead",
 				sessionKind: row.sessionKind,
 				relationType: row.relationType,
@@ -420,7 +414,7 @@ export function readProjectSession(
 		sessionId: row.sessionId,
 		workspaceId: row.scopeId,
 		title: resolveSessionTitle(chat.db, row),
-		status: live?.state.status ?? row.status,
+		status: sessionActivity(chat, row).status,
 		live: live !== null && live.state.status !== "dead",
 		harness: row.harness,
 		harnessSessionId: row.harnessSessionId,
@@ -928,7 +922,10 @@ export class ProjectSessionMcpService {
 					if (!output) throw new Error(`Unknown tool: ${name}`);
 					result = {
 						content: [{ type: "text", text: JSON.stringify(output, null, 2) }],
-						structuredContent: output,
+						// MCP structuredContent must be an object, even for an empty audit.
+						structuredContent: Array.isArray(output)
+							? { proposals: output }
+							: output,
 					};
 					break;
 				}

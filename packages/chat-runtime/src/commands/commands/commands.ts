@@ -85,7 +85,7 @@ import type {
 } from "../../checkpoints";
 import type { ChatDb, ChatSessionRow } from "../../db";
 import { sessionProjects } from "../../db/schema";
-import { withProjectLeadInstructions } from "../../harness/acp/projectSessionsMcp";
+import { withLeadSessionInstructions } from "../../harness/acp/projectSessionsMcp";
 import type { ChatJournal } from "../../journal";
 import type { ChatSessionStore } from "../../projection";
 import { computeHasUserMessagesForStubCandidates } from "../../projection";
@@ -120,7 +120,9 @@ export const createSessionCommandSchema = createSessionInputSchema
 				replacesSessionId: z.string().min(1).optional(),
 			})
 			.optional(),
-		sessionKind: z.enum(["dialog", "agent_run", "project_lead"]).optional(),
+		sessionKind: z
+			.enum(["dialog", "agent_run", "project_lead", "company_lead"])
+			.optional(),
 	});
 export type CreateSessionCommandInput = z.input<
 	typeof createSessionCommandSchema
@@ -738,7 +740,7 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 				},
 			},
 		});
-		const handoff = withProjectLeadInstructions(row.sessionKind, input.context);
+		const handoff = withLeadSessionInstructions(row.sessionKind, input.context);
 		if (handoff?.trim()) {
 			pendingHandoffs.set(sessionId, handoff);
 		} else {
@@ -868,8 +870,9 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 					repositoryPaths: parsed.repositoryPaths ?? sourceRow?.repositoryPaths,
 					sessionKind:
 						parsed.sessionKind ??
-						(sourceRow?.sessionKind === "project_lead"
-							? "project_lead"
+						(sourceRow?.sessionKind === "project_lead" ||
+						sourceRow?.sessionKind === "company_lead"
+							? sourceRow.sessionKind
 							: undefined),
 					title: parsed.title ?? sourceRow?.title ?? undefined,
 				});
@@ -895,7 +898,7 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 					options.journal.discard(sessionId);
 					throw error;
 				}
-				const leadInstructions = withProjectLeadInstructions(
+				const leadInstructions = withLeadSessionInstructions(
 					parsed.sessionKind ?? sourceRow?.sessionKind,
 					undefined,
 				);

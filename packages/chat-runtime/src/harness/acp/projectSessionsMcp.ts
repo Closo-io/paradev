@@ -1,4 +1,5 @@
 export const PARADEV_SESSIONS_SERVER_NAME = "paradev-sessions";
+export const PARADEV_DIRECTOR_SERVER_NAME = "paradev-director";
 
 export const PARADEV_SESSIONS_TOOL_NAMES = [
 	"list_project_sessions",
@@ -11,6 +12,18 @@ export const PARADEV_SESSIONS_TOOL_NAMES = [
 	"audit_session_structure",
 	"apply_session_fixes",
 	"undo_session_change",
+] as const;
+
+export const PARADEV_COMPANY_DIRECTOR_TOOL_NAMES = [
+	"list_company_overview",
+	"create_project",
+	"assign_project_lead",
+	"move_sessions",
+	"message_project_lead",
+	"read_session",
+	"propose_reorganization",
+	"apply_reorganization",
+	"undo_reorganization",
 ] as const;
 
 export type AcpHttpMcpServer = {
@@ -44,7 +57,7 @@ export function resolveSessionMcpServers(
 }
 
 const TOOL_NAME_PATTERN = new RegExp(
-	`(?:mcp__${PARADEV_SESSIONS_SERVER_NAME}__|${PARADEV_SESSIONS_SERVER_NAME}[:./\\s])?(?:${PARADEV_SESSIONS_TOOL_NAMES.join("|")})\\b`,
+	`(?:mcp__${PARADEV_SESSIONS_SERVER_NAME}__|${PARADEV_SESSIONS_SERVER_NAME}[:./\\s])?(?:${PARADEV_SESSIONS_TOOL_NAMES.join("|")})\\b|(?:mcp__${PARADEV_DIRECTOR_SERVER_NAME}__|${PARADEV_DIRECTOR_SERVER_NAME}[:./\\s])?(?:${PARADEV_COMPANY_DIRECTOR_TOOL_NAMES.join("|")})\\b`,
 	"i",
 );
 
@@ -60,14 +73,20 @@ export function isParadevSessionsPermission(params: {
 		toolCall?: { title?: string | null; name?: string | null } | null;
 	} | null;
 }): boolean {
-	if (params.serverName === PARADEV_SESSIONS_SERVER_NAME) return true;
+	if (
+		params.serverName === PARADEV_SESSIONS_SERVER_NAME ||
+		params.serverName === PARADEV_DIRECTOR_SERVER_NAME
+	)
+		return true;
 	const meta = params.toolCall?._meta as
 		| { serverName?: unknown; mcpServer?: unknown }
 		| null
 		| undefined;
 	if (
 		meta?.serverName === PARADEV_SESSIONS_SERVER_NAME ||
-		meta?.mcpServer === PARADEV_SESSIONS_SERVER_NAME
+		meta?.mcpServer === PARADEV_SESSIONS_SERVER_NAME ||
+		meta?.serverName === PARADEV_DIRECTOR_SERVER_NAME ||
+		meta?.mcpServer === PARADEV_DIRECTOR_SERVER_NAME
 	) {
 		return true;
 	}
@@ -104,4 +123,35 @@ export function withProjectLeadInstructions(
 	return existing
 		? `${existing}\n\n${PARADEV_PROJECT_LEAD_INSTRUCTIONS}`
 		: PARADEV_PROJECT_LEAD_INSTRUCTIONS;
+}
+
+export const PARADEV_COMPANY_DIRECTOR_INSTRUCTIONS = [
+	"You are the company director in Paradev. Oversee all projects and their leads with the native `paradev-director` MCP tools instead of Bash or the CLI:",
+	"- `list_company_overview`: stats, every project with its lead and counts, sessions needing attention, and your own status.",
+	"- `create_project` / `assign_project_lead`: create a project or assign a dedicated project lead.",
+	"- `move_sessions`: move sessions between projects or under a parent session (or root).",
+	"- `message_project_lead` / `read_session`: delegate to a project's lead and read back its latest replies.",
+	"- `propose_reorganization`: present a multi-step reorganization plan as an Apply/Dismiss card for the user. Never apply a plan yourself until the user confirms it; use `apply_reorganization` or `undo_reorganization` only when asked.",
+	"These tools are already authorized for this session.",
+].join("\n");
+
+export function withCompanyDirectorInstructions(
+	sessionKind: string | null | undefined,
+	existing: string | undefined,
+): string | undefined {
+	if (sessionKind !== "company_lead") return existing;
+	if (existing?.includes("propose_reorganization")) return existing;
+	return existing
+		? `${existing}\n\n${PARADEV_COMPANY_DIRECTOR_INSTRUCTIONS}`
+		: PARADEV_COMPANY_DIRECTOR_INSTRUCTIONS;
+}
+
+export function withLeadSessionInstructions(
+	sessionKind: string | null | undefined,
+	existing: string | undefined,
+): string | undefined {
+	return withCompanyDirectorInstructions(
+		sessionKind,
+		withProjectLeadInstructions(sessionKind, existing),
+	);
 }

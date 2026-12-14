@@ -13,10 +13,15 @@ export type {
 } from "./projectSessionsMcp";
 export {
 	isParadevSessionsPermission,
+	PARADEV_COMPANY_DIRECTOR_INSTRUCTIONS,
+	PARADEV_COMPANY_DIRECTOR_TOOL_NAMES,
+	PARADEV_DIRECTOR_SERVER_NAME,
 	PARADEV_PROJECT_LEAD_INSTRUCTIONS,
 	PARADEV_SESSIONS_SERVER_NAME,
 	PARADEV_SESSIONS_TOOL_NAMES,
 	resolveSessionMcpServers,
+	withCompanyDirectorInstructions,
+	withLeadSessionInstructions,
 	withProjectLeadInstructions,
 } from "./projectSessionsMcp";
 export type {
