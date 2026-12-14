@@ -72,6 +72,12 @@ export const Open: Story = {
 		await expect(menu.getByText("maya@northwind.dev")).toBeVisible();
 		await expect(menu.getByRole("menuitem", { name: "Log out" })).toBeVisible();
 		await expect(
+			menu.getByRole("menuitem", { name: "Create organization" }),
+		).toBeVisible();
+		await expect(
+			menu.getByRole("menuitem", { name: "Organization settings" }),
+		).toBeVisible();
+		await expect(
 			menu.queryByText("Switch organization"),
 		).not.toBeInTheDocument();
 	},

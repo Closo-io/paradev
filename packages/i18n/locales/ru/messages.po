@@ -1873,6 +1873,9 @@ msgstr "Изменено 3 файла, 2 теста проходят"
 msgid "3 running"
 msgstr "3 запущено"
 
+msgid "3–50 characters: lowercase letters, numbers, and hyphens."
+msgstr "От 3 до 50 символов: строчные буквы, цифры и дефисы."
+
 msgid "3+ concurrent workstreams per engineer"
 msgstr "3+ параллельных потока работы на инженера"
 
@@ -2625,6 +2628,9 @@ msgstr "Агенты"
 
 msgid "Agents and workspaces"
 msgstr "Агенты и рабочие области"
+
+msgid "Agents are not configured on this server"
+msgstr "Агенты не настроены на этом сервере"
 
 #. placeholder {0}: displayName(name)
 msgid "Agents cannot reach {0}'s tools"
@@ -3440,6 +3446,9 @@ msgstr "Домен артефактов"
 msgid "Artifact domain saved"
 msgstr "Домен артефактов сохранён"
 
+msgid "Artifact hosting and OpenProject task tracker for this organization."
+msgstr "Хостинг артефактов и трекер задач OpenProject для этой организации."
+
 msgid "As last reported. The host must be online to update."
 msgstr "По последним данным. Для обновления хост должен быть в сети."
 
@@ -3884,6 +3893,9 @@ msgstr "Базовая папка для новых рабочих област�
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Базовая папка для новых worktree на {selectedHostName}."
+
+msgid "Base URL"
+msgstr "Базовый URL"
 
 msgid "Base URL (optional)"
 msgstr "Base URL (необязательно)"
@@ -5256,6 +5268,9 @@ msgstr "Облако"
 
 msgid "Cloud · us-east"
 msgstr "Облако · us-east"
+
+msgid "Cloud agents are disabled in this deployment. Set AGENTS_URL on the web server to enable them."
+msgstr "Облачные агенты отключены в этом развёртывании. Задайте AGENTS_URL на веб-сервере, чтобы включить их."
 
 msgid "Cloud agents get no MCP servers in this environment."
 msgstr "Облачные агенты не получают серверов MCP в этом окружении."
@@ -7102,6 +7117,9 @@ msgstr "Создайте проект, клонировав репозитори
 msgid "Create a new task from the desktop tasks view."
 msgstr "Создайте задачу из раздела задач в приложении."
 
+msgid "Create a new workspace for your team. You can invite members after creating it."
+msgstr "Создайте новое рабочее пространство для вашей команды. Пригласить участников можно после создания."
+
 msgid "Create a project to group tasks and cloud workspaces."
 msgstr "Создайте проект, чтобы объединить задачи и облачные рабочие области."
 
@@ -8863,6 +8881,9 @@ msgstr "Введите целое число"
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "Введите сумму от {minimum} до {maximum}."
 
+msgid "Enter API token"
+msgstr "Введите API-токен"
+
 msgid "Enter new value"
 msgstr "Введите новое значение"
 
@@ -9594,11 +9615,17 @@ msgstr "Не удалось выполнить команду рабочей о�
 msgid "Failed to save"
 msgstr "Не удалось сохранить"
 
+msgid "Failed to save artifact domain"
+msgstr "Не удалось сохранить домен артефактов"
+
 msgid "Failed to save environment variables"
 msgstr "Не удалось сохранить переменные окружения"
 
 msgid "Failed to save installation. Please try again."
 msgstr "Не удалось сохранить установку. Попробуйте ещё раз."
+
+msgid "Failed to save OpenProject settings"
+msgstr "Не удалось сохранить настройки OpenProject"
 
 msgid "Failed to save prompt"
 msgstr "Не удалось сохранить промпт"
@@ -9680,6 +9707,9 @@ msgstr "Не удалось обновить логотип"
 
 msgid "Failed to update name"
 msgstr "Не удалось обновить имя"
+
+msgid "Failed to update organization"
+msgstr "Не удалось обновить организацию"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to update project: {0}"
@@ -11663,6 +11693,9 @@ msgstr "Ссылка-приглашение не существует"
 msgid "Invitation not found"
 msgstr "Приглашение не найдено"
 
+msgid "Invitation sent"
+msgstr "Приглашение отправлено"
+
 msgid "Invitation sent to {email}"
 msgstr "Приглашение отправлено на {email}"
 
@@ -11671,6 +11704,9 @@ msgstr "Пригласить"
 
 msgid "Invite ({pickCount})"
 msgstr "Пригласить ({pickCount})"
+
+msgid "Invite by email"
+msgstr "Пригласить по email"
 
 msgid "Invite member"
 msgstr "Пригласить участника"
@@ -11695,6 +11731,9 @@ msgstr "Приглашён"
 
 msgid "Invited By"
 msgstr "Пригласил"
+
+msgid "Inviting…"
+msgstr "Приглашение…"
 
 msgid "iOS and Android"
 msgstr "iOS и Android"
@@ -12201,6 +12240,9 @@ msgstr "Оставьте краткое резюме…"
 
 msgid "Leave and delete"
 msgstr "Выйти и удалить"
+
+msgid "Leave blank to keep the current token"
+msgstr "Оставьте пустым, чтобы сохранить текущий токен"
 
 msgid "Leave comment mode"
 msgstr "Выйти из режима комментариев"
@@ -12851,6 +12893,9 @@ msgstr "логины пропущены (доступ к Keychain запрещё
 msgid "Logo"
 msgstr "Логотип"
 
+msgid "Logo must be 2 MB or smaller"
+msgstr "Размер логотипа не должен превышать 2 МБ"
+
 msgid "Logo updated"
 msgstr "Логотип обновлён"
 
@@ -12999,6 +13044,9 @@ msgstr "Управляйте задачами из обсуждений в Slack
 msgid "Manage Terminal Scripts"
 msgstr "Управление скриптами терминала"
 
+msgid "Manage who belongs to this organization and their roles."
+msgstr "Управляйте участниками организации и их ролями."
+
 msgid "Manage your account settings"
 msgstr "Управление настройками аккаунта"
 
@@ -13007,6 +13055,9 @@ msgstr "Управлять приложениями, расширениями и
 
 msgid "Manage your downloads"
 msgstr "Управлять скачанными файлами"
+
+msgid "Manage your organization, members, and integrations."
+msgstr "Управляйте организацией, участниками и интеграциями."
 
 msgid "Manage your organization's branding and members."
 msgstr "Управление брендингом и участниками вашей организации."
@@ -15277,6 +15328,9 @@ msgstr "Разрешить облачным рабочим областям до
 msgid "Only the host owner can set its wake command"
 msgstr "Задать команду пробуждения может только владелец хоста"
 
+msgid "Only the organization owner can edit these settings."
+msgstr "Только владелец организации может изменять эти настройки."
+
 msgid "Only the owner can change this"
 msgstr "Изменить это может только владелец"
 
@@ -15977,6 +16031,9 @@ msgstr "Организация {id}"
 msgid "Organization already exists"
 msgstr "Организация уже существует"
 
+msgid "Organization created"
+msgstr "Организация создана"
+
 msgid "Organization created successfully!"
 msgstr "Организация успешно создана!"
 
@@ -16007,11 +16064,17 @@ msgstr "Пакет организации"
 msgid "Organization plugins"
 msgstr "Плагины организации"
 
+msgid "Organization settings"
+msgstr "Настройки организации"
+
 msgid "Organization slug"
 msgstr "Slug организации"
 
 msgid "Organization templates"
 msgstr "Шаблоны организации"
+
+msgid "Organization updated"
+msgstr "Организация обновлена"
 
 msgid "Organization URL updated!"
 msgstr "URL организации обновлён!"
@@ -16595,6 +16658,9 @@ msgstr "PDF"
 msgid "Peak pace"
 msgstr "Пиковый темп"
 
+msgid "Pending invitations"
+msgstr "Ожидающие приглашения"
+
 msgid "Pending Invitations"
 msgstr "Ожидающие приглашения"
 
@@ -16893,6 +16959,9 @@ msgstr "Плагины, которыми он может пользоватьс�
 
 msgid "Plugins, themes, and agents"
 msgstr "Плагины, темы и агенты"
+
+msgid "PNG, JPG, or SVG up to 2 MB."
+msgstr "PNG, JPG или SVG до 2 МБ."
 
 msgid "Point at the page. Your agent makes the change."
 msgstr "Укажите на страницу. Ваш агент внесёт изменение."
@@ -17419,6 +17488,9 @@ msgstr "Публикуйте страницы"
 msgctxt "github release action"
 msgid "Published"
 msgstr "Опубликован"
+
+msgid "Published organization pages are served from this domain."
+msgstr "Опубликованные страницы организации доступны на этом домене."
 
 msgctxt "Paradev tool"
 msgid "Published page"
@@ -18201,6 +18273,10 @@ msgstr "Удалить"
 msgid "Remove {0}"
 msgstr "Удалить {0}"
 
+#. placeholder {0}: member.user.email ?? "this member"
+msgid "Remove {0} from the organization?"
+msgstr "Удалить {0} из организации?"
+
 msgid "Remove {label}"
 msgstr "Удалить {label}"
 
@@ -18573,6 +18649,9 @@ msgstr "Требовать комментарий в OpenProject при созд
 
 msgid "Require an OpenProject task link in every pull request"
 msgstr "Требовать ссылку на задачу OpenProject в каждом PR"
+
+msgid "Require an OpenProject task link in PR titles"
+msgstr "Требовать ссылку на задачу OpenProject в заголовках PR"
 
 msgid "required"
 msgstr "обязательный"
@@ -19957,6 +20036,9 @@ msgstr "Выберите редактор из списка"
 
 msgid "Select an organization"
 msgstr "Выберите организацию"
+
+msgid "Select an organization to manage its settings."
+msgstr "Выберите организацию для управления её настройками."
 
 msgid "Select base branch…"
 msgstr "Выберите базовую ветку…"
@@ -24378,6 +24460,9 @@ msgstr "Обновите этот хост, чтобы отправлять со
 msgid "Update this host to move subagents to the background"
 msgstr "Обновите этот хост, чтобы переводить субагентов в фон"
 
+msgid "Update your organization's name and logo."
+msgstr "Измените название и логотип вашей организации."
+
 msgid "Updated"
 msgstr "Обновлено"
 
@@ -24480,6 +24565,9 @@ msgstr "Загрузить картинку"
 
 msgid "Upload image…"
 msgstr "Загрузить изображение…"
+
+msgid "Upload logo"
+msgstr "Загрузить логотип"
 
 msgid "Uploading…"
 msgstr "Загрузка…"

@@ -1873,6 +1873,9 @@ msgstr "3ファイル変更、2件のテストが成功"
 msgid "3 running"
 msgstr "3 件実行中"
 
+msgid "3–50 characters: lowercase letters, numbers, and hyphens."
+msgstr "3～50文字: 小文字英字、数字、ハイフン。"
+
 msgid "3+ concurrent workstreams per engineer"
 msgstr "エンジニア1人あたり3つ以上の並行ワークストリーム"
 
@@ -2625,6 +2628,9 @@ msgstr "エージェント"
 
 msgid "Agents and workspaces"
 msgstr "エージェントとワークスペース"
+
+msgid "Agents are not configured on this server"
+msgstr "このサーバーではエージェントが設定されていません"
 
 #. placeholder {0}: displayName(name)
 msgid "Agents cannot reach {0}'s tools"
@@ -3440,6 +3446,9 @@ msgstr "アーティファクトドメイン"
 msgid "Artifact domain saved"
 msgstr "アーティファクトドメインを保存しました"
 
+msgid "Artifact hosting and OpenProject task tracker for this organization."
+msgstr "この組織のアーティファクトホスティングと OpenProject タスク管理。"
+
 msgid "As last reported. The host must be online to update."
 msgstr "最後に報告された値です。更新するにはホストがオンラインである必要があります。"
 
@@ -3884,6 +3893,9 @@ msgstr "このホストの新規ワークツリーワークスペースのベー
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "{selectedHostName}の新規ワークツリーのベースディレクトリ。"
+
+msgid "Base URL"
+msgstr "ベース URL"
 
 msgid "Base URL (optional)"
 msgstr "ベース URL（任意）"
@@ -5256,6 +5268,9 @@ msgstr "クラウド"
 
 msgid "Cloud · us-east"
 msgstr "クラウド · us-east"
+
+msgid "Cloud agents are disabled in this deployment. Set AGENTS_URL on the web server to enable them."
+msgstr "このデプロイではクラウドエージェントが無効です。有効にするには Web サーバーで AGENTS_URL を設定してください。"
 
 msgid "Cloud agents get no MCP servers in this environment."
 msgstr "この環境ではクラウドエージェントはMCPサーバーを使えません。"
@@ -7102,6 +7117,9 @@ msgstr "リポジトリまたはローカルパスをクローンして新しい
 msgid "Create a new task from the desktop tasks view."
 msgstr "デスクトップのタスクビューから新しいタスクを作成します。"
 
+msgid "Create a new workspace for your team. You can invite members after creating it."
+msgstr "チームの新しいワークスペースを作成します。作成後にメンバーを招待できます。"
+
 msgid "Create a project to group tasks and cloud workspaces."
 msgstr "タスクとクラウドワークスペースをまとめるプロジェクトを作成します。"
 
@@ -8863,6 +8881,9 @@ msgstr "整数を入力"
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "{minimum}〜{maximum} の金額を入力してください。"
 
+msgid "Enter API token"
+msgstr "API トークンを入力"
+
 msgid "Enter new value"
 msgstr "新しい値を入力"
 
@@ -9594,11 +9615,17 @@ msgstr "ワークスペースコマンドの実行に失敗しました"
 msgid "Failed to save"
 msgstr "保存に失敗しました"
 
+msgid "Failed to save artifact domain"
+msgstr "アーティファクトドメインを保存できませんでした"
+
 msgid "Failed to save environment variables"
 msgstr "環境変数を保存できませんでした"
 
 msgid "Failed to save installation. Please try again."
 msgstr "インストール情報を保存できませんでした。もう一度お試しください。"
+
+msgid "Failed to save OpenProject settings"
+msgstr "OpenProject の設定を保存できませんでした"
 
 msgid "Failed to save prompt"
 msgstr "プロンプトの保存に失敗しました"
@@ -9680,6 +9707,9 @@ msgstr "ロゴの更新に失敗しました"
 
 msgid "Failed to update name"
 msgstr "名前の更新に失敗しました"
+
+msgid "Failed to update organization"
+msgstr "組織を更新できませんでした"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to update project: {0}"
@@ -11663,6 +11693,9 @@ msgstr "招待リンクが存在しません"
 msgid "Invitation not found"
 msgstr "招待が見つかりません"
 
+msgid "Invitation sent"
+msgstr "招待を送信しました"
+
 msgid "Invitation sent to {email}"
 msgstr "{email}に招待を送信しました"
 
@@ -11671,6 +11704,9 @@ msgstr "招待"
 
 msgid "Invite ({pickCount})"
 msgstr "招待 ({pickCount})"
+
+msgid "Invite by email"
+msgstr "メールで招待"
 
 msgid "Invite member"
 msgstr "メンバーを招待"
@@ -11695,6 +11731,9 @@ msgstr "招待済み"
 
 msgid "Invited By"
 msgstr "招待者"
+
+msgid "Inviting…"
+msgstr "招待中…"
 
 msgid "iOS and Android"
 msgstr "iOS と Android"
@@ -12201,6 +12240,9 @@ msgstr "要約を入力…"
 
 msgid "Leave and delete"
 msgstr "退出して削除"
+
+msgid "Leave blank to keep the current token"
+msgstr "現在のトークンを維持するには空欄のままにします"
 
 msgid "Leave comment mode"
 msgstr "コメントモードを終了"
@@ -12851,6 +12893,9 @@ msgstr "ログイン情報をスキップしました(キーチェーンへの�
 msgid "Logo"
 msgstr "ロゴ"
 
+msgid "Logo must be 2 MB or smaller"
+msgstr "ロゴは 2 MB 以下にしてください"
+
 msgid "Logo updated"
 msgstr "ロゴを更新しました"
 
@@ -12999,6 +13044,9 @@ msgstr "Slackの会話からタスクを管理します。"
 msgid "Manage Terminal Scripts"
 msgstr "ターミナルスクリプトを管理"
 
+msgid "Manage who belongs to this organization and their roles."
+msgstr "この組織のメンバーとその役割を管理します。"
+
 msgid "Manage your account settings"
 msgstr "アカウント設定を管理"
 
@@ -13007,6 +13055,9 @@ msgstr "アプリ、拡張機能、テーマの管理"
 
 msgid "Manage your downloads"
 msgstr "ダウンロードを管理する"
+
+msgid "Manage your organization, members, and integrations."
+msgstr "組織、メンバー、連携を管理します。"
 
 msgid "Manage your organization's branding and members."
 msgstr "組織のブランディングとメンバーを管理します。"
@@ -15277,6 +15328,9 @@ msgstr "クラウドワークスペースからのアクセスを許可できる
 msgid "Only the host owner can set its wake command"
 msgstr "ウェイクコマンドを設定できるのはホストのオーナーのみです"
 
+msgid "Only the organization owner can edit these settings."
+msgstr "これらの設定を編集できるのは組織の所有者のみです。"
+
 msgid "Only the owner can change this"
 msgstr "変更できるのは所有者のみです"
 
@@ -15977,6 +16031,9 @@ msgstr "組織 {id}"
 msgid "Organization already exists"
 msgstr "組織はすでに存在します"
 
+msgid "Organization created"
+msgstr "組織を作成しました"
+
 msgid "Organization created successfully!"
 msgstr "組織を作成しました!"
 
@@ -16007,11 +16064,17 @@ msgstr "組織パック"
 msgid "Organization plugins"
 msgstr "組織のプラグイン"
 
+msgid "Organization settings"
+msgstr "組織設定"
+
 msgid "Organization slug"
 msgstr "組織スラッグ"
 
 msgid "Organization templates"
 msgstr "組織テンプレート"
+
+msgid "Organization updated"
+msgstr "組織を更新しました"
 
 msgid "Organization URL updated!"
 msgstr "組織のURLを更新しました!"
@@ -16595,6 +16658,9 @@ msgstr "PDF"
 msgid "Peak pace"
 msgstr "最速ペース"
 
+msgid "Pending invitations"
+msgstr "保留中の招待"
+
 msgid "Pending Invitations"
 msgstr "保留中の招待"
 
@@ -16893,6 +16959,9 @@ msgstr "あなたとして使えるプラグイン"
 
 msgid "Plugins, themes, and agents"
 msgstr "プラグイン、テーマ、エージェント"
+
+msgid "PNG, JPG, or SVG up to 2 MB."
+msgstr "PNG、JPG、または SVG（最大 2 MB）。"
 
 msgid "Point at the page. Your agent makes the change."
 msgstr "ページを指すだけで、エージェントが変更します。"
@@ -17419,6 +17488,9 @@ msgstr "ページを公開"
 msgctxt "github release action"
 msgid "Published"
 msgstr "公開"
+
+msgid "Published organization pages are served from this domain."
+msgstr "公開された組織ページはこのドメインから配信されます。"
 
 msgctxt "Paradev tool"
 msgid "Published page"
@@ -18201,6 +18273,10 @@ msgstr "削除"
 msgid "Remove {0}"
 msgstr "{0}を削除"
 
+#. placeholder {0}: member.user.email ?? "this member"
+msgid "Remove {0} from the organization?"
+msgstr "{0} を組織から削除しますか？"
+
 msgid "Remove {label}"
 msgstr "{label}を削除"
 
@@ -18573,6 +18649,9 @@ msgstr "プルリクエスト作成時に OpenProject コメントを必須に�
 
 msgid "Require an OpenProject task link in every pull request"
 msgstr "すべてのプルリクエストに OpenProject タスクリンクを必須にする"
+
+msgid "Require an OpenProject task link in PR titles"
+msgstr "PR タイトルに OpenProject タスクリンクを必須にする"
 
 msgid "required"
 msgstr "必須"
@@ -19957,6 +20036,9 @@ msgstr "ドロップダウンからエディタを選択してください"
 
 msgid "Select an organization"
 msgstr "組織を選択"
+
+msgid "Select an organization to manage its settings."
+msgstr "設定を管理する組織を選択してください。"
 
 msgid "Select base branch…"
 msgstr "ベースブランチを選択…"
@@ -24378,6 +24460,9 @@ msgstr "サブエージェントにメッセージを送るには、このホス
 msgid "Update this host to move subagents to the background"
 msgstr "サブエージェントをバックグラウンドに移動するには、このホストを更新してください"
 
+msgid "Update your organization's name and logo."
+msgstr "組織の名前とロゴを更新します。"
+
 msgid "Updated"
 msgstr "更新済み"
 
@@ -24480,6 +24565,9 @@ msgstr "画像をアップロード"
 
 msgid "Upload image…"
 msgstr "画像をアップロード…"
+
+msgid "Upload logo"
+msgstr "ロゴをアップロード"
 
 msgid "Uploading…"
 msgstr "アップロード中…"

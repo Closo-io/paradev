@@ -14,6 +14,7 @@ if (process.env.NODE_ENV !== "production") {
 }
 
 const isProduction = process.env.NODE_ENV === "production";
+const agentsUrl = process.env.AGENTS_URL?.trim() || undefined;
 const apiOrigin = process.env.NEXT_PUBLIC_API_URL
 	? new URL(process.env.NEXT_PUBLIC_API_URL).origin
 	: null;
@@ -155,7 +156,7 @@ const securityHeaders: Array<{ key: string; value: string }> = [
 
 const config: NextConfig = {
 	reactCompiler: true,
-	env: { AGENTS_ENABLED: process.env.AGENTS_URL ? "true" : "" },
+	env: { AGENTS_ENABLED: agentsUrl ? "true" : "" },
 	typescript: { ignoreBuildErrors: true },
 
 	// Compiles @lingui/react/macro at build time. Version must stay in
@@ -178,10 +179,10 @@ const config: NextConfig = {
 				source: "/ingest/decide",
 				destination: "https://us.i.posthog.com/decide",
 			},
-			...(process.env.AGENTS_URL
+			...(agentsUrl
 				? ["/agents", "/agents/:path*"].map((source) => ({
 						source,
-						destination: `${process.env.AGENTS_URL}${source}`,
+						destination: `${agentsUrl}${source}`,
 					}))
 				: []),
 		];

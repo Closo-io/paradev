@@ -1873,6 +1873,9 @@ msgstr "3 arquivos alterados, 2 testes passando"
 msgid "3 running"
 msgstr "3 em execução"
 
+msgid "3–50 characters: lowercase letters, numbers, and hyphens."
+msgstr "3–50 caracteres: letras minúsculas, números e hífens."
+
 msgid "3+ concurrent workstreams per engineer"
 msgstr "3 ou mais frentes simultâneas por pessoa"
 
@@ -2625,6 +2628,9 @@ msgstr "Agentes"
 
 msgid "Agents and workspaces"
 msgstr "Agentes e áreas de trabalho"
+
+msgid "Agents are not configured on this server"
+msgstr "Os agentes não estão configurados neste servidor"
 
 #. placeholder {0}: displayName(name)
 msgid "Agents cannot reach {0}'s tools"
@@ -3440,6 +3446,9 @@ msgstr "Domínio de artefatos"
 msgid "Artifact domain saved"
 msgstr "Domínio de artefatos salvo"
 
+msgid "Artifact hosting and OpenProject task tracker for this organization."
+msgstr "Hospedagem de artefatos e rastreamento de tarefas do OpenProject para esta organização."
+
 msgid "As last reported. The host must be online to update."
 msgstr "Conforme o último relato. O host precisa estar online para atualizar."
 
@@ -3884,6 +3893,9 @@ msgstr "Diretório base para novas áreas de trabalho com worktree neste host."
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Diretório base para as novas worktrees em {selectedHostName}."
+
+msgid "Base URL"
+msgstr "URL base"
 
 msgid "Base URL (optional)"
 msgstr "URL base (opcional)"
@@ -5256,6 +5268,9 @@ msgstr "Nuvem"
 
 msgid "Cloud · us-east"
 msgstr "Nuvem · us-east"
+
+msgid "Cloud agents are disabled in this deployment. Set AGENTS_URL on the web server to enable them."
+msgstr "Os agentes na nuvem estão desativados nesta implantação. Defina AGENTS_URL no servidor web para ativá-los."
 
 msgid "Cloud agents get no MCP servers in this environment."
 msgstr "Os agentes na nuvem não têm servidores MCP neste ambiente."
@@ -7102,6 +7117,9 @@ msgstr "Crie um novo projeto clonando um repositório ou um caminho local."
 msgid "Create a new task from the desktop tasks view."
 msgstr "Crie uma nova tarefa pela visualização de tarefas do desktop."
 
+msgid "Create a new workspace for your team. You can invite members after creating it."
+msgstr "Crie um novo espaço de trabalho para sua equipe. Você pode convidar membros depois de criá-lo."
+
 msgid "Create a project to group tasks and cloud workspaces."
 msgstr "Crie um projeto para agrupar tarefas e áreas de trabalho na nuvem."
 
@@ -8863,6 +8881,9 @@ msgstr "Digite um número inteiro"
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "Insira um valor de {minimum} a {maximum}."
 
+msgid "Enter API token"
+msgstr "Inserir token de API"
+
 msgid "Enter new value"
 msgstr "Digite um novo valor"
 
@@ -9594,11 +9615,17 @@ msgstr "Falha ao executar o comando da área de trabalho"
 msgid "Failed to save"
 msgstr "Falha ao salvar"
 
+msgid "Failed to save artifact domain"
+msgstr "Falha ao salvar o domínio de artefatos"
+
 msgid "Failed to save environment variables"
 msgstr "Não foi possível salvar as variáveis de ambiente"
 
 msgid "Failed to save installation. Please try again."
 msgstr "Falha ao salvar a instalação. Tente novamente."
+
+msgid "Failed to save OpenProject settings"
+msgstr "Falha ao salvar as configurações do OpenProject"
 
 msgid "Failed to save prompt"
 msgstr "Falha ao salvar o prompt"
@@ -9680,6 +9707,9 @@ msgstr "Falha ao atualizar o logo"
 
 msgid "Failed to update name"
 msgstr "Falha ao atualizar o nome"
+
+msgid "Failed to update organization"
+msgstr "Falha ao atualizar a organização"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to update project: {0}"
@@ -11663,6 +11693,9 @@ msgstr "O link de convite não existe"
 msgid "Invitation not found"
 msgstr "Convite não encontrado"
 
+msgid "Invitation sent"
+msgstr "Convite enviado"
+
 msgid "Invitation sent to {email}"
 msgstr "Convite enviado para {email}"
 
@@ -11671,6 +11704,9 @@ msgstr "Convidar"
 
 msgid "Invite ({pickCount})"
 msgstr "Convidar ({pickCount})"
+
+msgid "Invite by email"
+msgstr "Convidar por e-mail"
 
 msgid "Invite member"
 msgstr "Convidar membro"
@@ -11695,6 +11731,9 @@ msgstr "Convidado"
 
 msgid "Invited By"
 msgstr "Convidado por"
+
+msgid "Inviting…"
+msgstr "Convidando…"
 
 msgid "iOS and Android"
 msgstr "iOS e Android"
@@ -12201,6 +12240,9 @@ msgstr "Deixe um resumo…"
 
 msgid "Leave and delete"
 msgstr "Sair e apagar"
+
+msgid "Leave blank to keep the current token"
+msgstr "Deixe em branco para manter o token atual"
 
 msgid "Leave comment mode"
 msgstr "Sair do modo de comentários"
@@ -12851,6 +12893,9 @@ msgstr "logins ignorados (acesso ao Keychain negado)"
 msgid "Logo"
 msgstr "Logo"
 
+msgid "Logo must be 2 MB or smaller"
+msgstr "O logo deve ter no máximo 2 MB"
+
 msgid "Logo updated"
 msgstr "Logo atualizado"
 
@@ -12999,6 +13044,9 @@ msgstr "Gerencie tarefas a partir de conversas do Slack."
 msgid "Manage Terminal Scripts"
 msgstr "Gerenciar scripts de terminal"
 
+msgid "Manage who belongs to this organization and their roles."
+msgstr "Gerencie quem pertence a esta organização e seus papéis."
+
 msgid "Manage your account settings"
 msgstr "Gerencie as configurações da sua conta"
 
@@ -13007,6 +13055,9 @@ msgstr "Gerenciar seus apps, extensões e temas"
 
 msgid "Manage your downloads"
 msgstr "Gerenciar seus downloads"
+
+msgid "Manage your organization, members, and integrations."
+msgstr "Gerencie sua organização, membros e integrações."
 
 msgid "Manage your organization's branding and members."
 msgstr "Gerencie a identidade visual e os membros da sua organização."
@@ -15277,6 +15328,9 @@ msgstr "Só o dono do host pode permitir que áreas de trabalho na nuvem o acess
 msgid "Only the host owner can set its wake command"
 msgstr "Só o proprietário do host pode definir o comando de wake dele"
 
+msgid "Only the organization owner can edit these settings."
+msgstr "Somente o proprietário da organização pode editar estas configurações."
+
 msgid "Only the owner can change this"
 msgstr "Somente o proprietário pode alterar isso"
 
@@ -15977,6 +16031,9 @@ msgstr "Organização {id}"
 msgid "Organization already exists"
 msgstr "A organização já existe"
 
+msgid "Organization created"
+msgstr "Organização criada"
+
 msgid "Organization created successfully!"
 msgstr "Organização criada com sucesso!"
 
@@ -16007,11 +16064,17 @@ msgstr "Pacote da organização"
 msgid "Organization plugins"
 msgstr "Plugins da organização"
 
+msgid "Organization settings"
+msgstr "Configurações da organização"
+
 msgid "Organization slug"
 msgstr "Slug da organização"
 
 msgid "Organization templates"
 msgstr "Modelos da organização"
+
+msgid "Organization updated"
+msgstr "Organização atualizada"
 
 msgid "Organization URL updated!"
 msgstr "URL da organização atualizada!"
@@ -16595,6 +16658,9 @@ msgstr "PDF"
 msgid "Peak pace"
 msgstr "Ritmo máximo"
 
+msgid "Pending invitations"
+msgstr "Convites pendentes"
+
 msgid "Pending Invitations"
 msgstr "Convites pendentes"
 
@@ -16893,6 +16959,9 @@ msgstr "Plugins que ele pode usar como você"
 
 msgid "Plugins, themes, and agents"
 msgstr "Plugins, temas e agentes"
+
+msgid "PNG, JPG, or SVG up to 2 MB."
+msgstr "PNG, JPG ou SVG de até 2 MB."
 
 msgid "Point at the page. Your agent makes the change."
 msgstr "Aponte para a página. Seu agente faz a mudança."
@@ -17419,6 +17488,9 @@ msgstr "Publicar Páginas"
 msgctxt "github release action"
 msgid "Published"
 msgstr "Publicado"
+
+msgid "Published organization pages are served from this domain."
+msgstr "As páginas publicadas da organização são servidas a partir deste domínio."
 
 msgctxt "Paradev tool"
 msgid "Published page"
@@ -18201,6 +18273,10 @@ msgstr "Remover"
 msgid "Remove {0}"
 msgstr "Remover {0}"
 
+#. placeholder {0}: member.user.email ?? "this member"
+msgid "Remove {0} from the organization?"
+msgstr "Remover {0} da organização?"
+
 msgid "Remove {label}"
 msgstr "Remover {label}"
 
@@ -18573,6 +18649,9 @@ msgstr "Exigir um comentário no OpenProject ao criar um pull request"
 
 msgid "Require an OpenProject task link in every pull request"
 msgstr "Exigir um link para uma tarefa do OpenProject em todo pull request"
+
+msgid "Require an OpenProject task link in PR titles"
+msgstr "Exigir um link de tarefa do OpenProject nos títulos de PR"
 
 msgid "required"
 msgstr "obrigatório"
@@ -19957,6 +20036,9 @@ msgstr "Selecione um editor no menu"
 
 msgid "Select an organization"
 msgstr "Selecione uma organização"
+
+msgid "Select an organization to manage its settings."
+msgstr "Selecione uma organização para gerenciar suas configurações."
 
 msgid "Select base branch…"
 msgstr "Selecionar branch base…"
@@ -24378,6 +24460,9 @@ msgstr "Atualize este host para enviar mensagens aos subagentes. Seu texto volto
 msgid "Update this host to move subagents to the background"
 msgstr "Atualize este host para mover subagentes para segundo plano"
 
+msgid "Update your organization's name and logo."
+msgstr "Atualize o nome e o logo da sua organização."
+
 msgid "Updated"
 msgstr "Atualizado"
 
@@ -24480,6 +24565,9 @@ msgstr "Enviar imagem"
 
 msgid "Upload image…"
 msgstr "Enviar imagem…"
+
+msgid "Upload logo"
+msgstr "Enviar logo"
 
 msgid "Uploading…"
 msgstr "Enviando…"

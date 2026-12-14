@@ -1873,6 +1873,9 @@ msgstr "3 tệp thay đổi, 2 test đã qua"
 msgid "3 running"
 msgstr "3 đang chạy"
 
+msgid "3–50 characters: lowercase letters, numbers, and hyphens."
+msgstr "3–50 ký tự: chữ thường, số và dấu gạch ngang."
+
 msgid "3+ concurrent workstreams per engineer"
 msgstr "3+ luồng công việc đồng thời trên mỗi kỹ sư"
 
@@ -2625,6 +2628,9 @@ msgstr "Agent"
 
 msgid "Agents and workspaces"
 msgstr "Agent và workspace"
+
+msgid "Agents are not configured on this server"
+msgstr "Các tác tử chưa được cấu hình trên máy chủ này"
 
 #. placeholder {0}: displayName(name)
 msgid "Agents cannot reach {0}'s tools"
@@ -3440,6 +3446,9 @@ msgstr "Tên miền artifact"
 msgid "Artifact domain saved"
 msgstr "Đã lưu tên miền artifact"
 
+msgid "Artifact hosting and OpenProject task tracker for this organization."
+msgstr "Lưu trữ tác phẩm và theo dõi công việc OpenProject cho tổ chức này."
+
 msgid "As last reported. The host must be online to update."
 msgstr "Theo báo cáo gần nhất. Máy chủ phải trực tuyến để cập nhật."
 
@@ -3884,6 +3893,9 @@ msgstr "Thư mục gốc cho workspace worktree mới trên host này."
 
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Thư mục gốc cho worktree mới trên {selectedHostName}."
+
+msgid "Base URL"
+msgstr "URL cơ sở"
 
 msgid "Base URL (optional)"
 msgstr "URL cơ sở (tùy chọn)"
@@ -5256,6 +5268,9 @@ msgstr "Cloud"
 
 msgid "Cloud · us-east"
 msgstr "Cloud · us-east"
+
+msgid "Cloud agents are disabled in this deployment. Set AGENTS_URL on the web server to enable them."
+msgstr "Tác tử đám mây đã bị tắt trong triển khai này. Đặt AGENTS_URL trên máy chủ web để bật chúng."
 
 msgid "Cloud agents get no MCP servers in this environment."
 msgstr "Agent cloud không có server MCP trong môi trường này."
@@ -7102,6 +7117,9 @@ msgstr "Tạo dự án mới bằng cách clone một repository hoặc đườn
 msgid "Create a new task from the desktop tasks view."
 msgstr "Tạo tác vụ mới từ màn hình tác vụ trên máy tính."
 
+msgid "Create a new workspace for your team. You can invite members after creating it."
+msgstr "Tạo không gian làm việc mới cho đội ngũ của bạn. Bạn có thể mởi thành viên sau khi tạo."
+
 msgid "Create a project to group tasks and cloud workspaces."
 msgstr "Tạo dự án để nhóm các nhiệm vụ và không gian làm việc đám mây."
 
@@ -8863,6 +8881,9 @@ msgstr "Nhập một số nguyên"
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "Nhập số tiền từ {minimum} đến {maximum}."
 
+msgid "Enter API token"
+msgstr "Nhập mã API"
+
 msgid "Enter new value"
 msgstr "Nhập giá trị mới"
 
@@ -9594,11 +9615,17 @@ msgstr "Không thể chạy lệnh của workspace"
 msgid "Failed to save"
 msgstr "Không thể lưu"
 
+msgid "Failed to save artifact domain"
+msgstr "Không thể lưu tên miền tác phẩm"
+
 msgid "Failed to save environment variables"
 msgstr "Không thể lưu biến môi trường"
 
 msgid "Failed to save installation. Please try again."
 msgstr "Không thể lưu bản cài đặt. Vui lòng thử lại."
+
+msgid "Failed to save OpenProject settings"
+msgstr "Không thể lưu cài đặt OpenProject"
 
 msgid "Failed to save prompt"
 msgstr "Không thể lưu prompt"
@@ -9680,6 +9707,9 @@ msgstr "Không thể cập nhật logo"
 
 msgid "Failed to update name"
 msgstr "Không thể cập nhật tên"
+
+msgid "Failed to update organization"
+msgstr "Không thể cập nhật tổ chức"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to update project: {0}"
@@ -11663,6 +11693,9 @@ msgstr "Liên kết mời không tồn tại"
 msgid "Invitation not found"
 msgstr "Không tìm thấy lời mời"
 
+msgid "Invitation sent"
+msgstr "Đã gửi lởi mởi"
+
 msgid "Invitation sent to {email}"
 msgstr "Đã gửi lời mời tới {email}"
 
@@ -11671,6 +11704,9 @@ msgstr "Mời"
 
 msgid "Invite ({pickCount})"
 msgstr "Mời ({pickCount})"
+
+msgid "Invite by email"
+msgstr "Mởi qua email"
 
 msgid "Invite member"
 msgstr "Mời thành viên"
@@ -11695,6 +11731,9 @@ msgstr "Đã mời"
 
 msgid "Invited By"
 msgstr "Người mời"
+
+msgid "Inviting…"
+msgstr "Đang mởi…"
 
 msgid "iOS and Android"
 msgstr "iOS và Android"
@@ -12201,6 +12240,9 @@ msgstr "Để lại tóm tắt…"
 
 msgid "Leave and delete"
 msgstr "Rời và xóa"
+
+msgid "Leave blank to keep the current token"
+msgstr "Để trống để giữ mã hiện tại"
 
 msgid "Leave comment mode"
 msgstr "Thoát chế độ bình luận"
@@ -12851,6 +12893,9 @@ msgstr "đã bỏ qua đăng nhập (bị từ chối truy cập Keychain)"
 msgid "Logo"
 msgstr "Logo"
 
+msgid "Logo must be 2 MB or smaller"
+msgstr "Logo phải có dung lượng tối đa 2 MB"
+
 msgid "Logo updated"
 msgstr "Đã cập nhật logo"
 
@@ -12999,6 +13044,9 @@ msgstr "Quản lý tác vụ từ hội thoại Slack."
 msgid "Manage Terminal Scripts"
 msgstr "Quản lý script terminal"
 
+msgid "Manage who belongs to this organization and their roles."
+msgstr "Quản lý thành viên thuộc tổ chức này và vai trò của họ."
+
 msgid "Manage your account settings"
 msgstr "Quản lý cài đặt tài khoản của bạn"
 
@@ -13007,6 +13055,9 @@ msgstr "Quản lý ứng dụng, tiện ích và giao diện"
 
 msgid "Manage your downloads"
 msgstr "Quản lý tệp tải xuống"
+
+msgid "Manage your organization, members, and integrations."
+msgstr "Quản lý tổ chức, thành viên và tích hợp của bạn."
 
 msgid "Manage your organization's branding and members."
 msgstr "Quản lý nhận diện thương hiệu và thành viên của tổ chức."
@@ -15277,6 +15328,9 @@ msgstr "Chỉ chủ sở hữu host mới có thể cho phép workspace cloud tr
 msgid "Only the host owner can set its wake command"
 msgstr "Chỉ chủ sở hữu host mới đặt được lệnh đánh thức"
 
+msgid "Only the organization owner can edit these settings."
+msgstr "Chỉ chủ sở hữu tổ chức mới có thể chỉnh sửa các cài đặt này."
+
 msgid "Only the owner can change this"
 msgstr "Chỉ chủ sở hữu mới có thể thay đổi"
 
@@ -15977,6 +16031,9 @@ msgstr "Tổ chức {id}"
 msgid "Organization already exists"
 msgstr "Tổ chức đã tồn tại"
 
+msgid "Organization created"
+msgstr "Đã tạo tổ chức"
+
 msgid "Organization created successfully!"
 msgstr "Đã tạo tổ chức thành công!"
 
@@ -16007,11 +16064,17 @@ msgstr "Gói tổ chức"
 msgid "Organization plugins"
 msgstr "Plugin của tổ chức"
 
+msgid "Organization settings"
+msgstr "Cài đặt tổ chức"
+
 msgid "Organization slug"
 msgstr "Slug tổ chức"
 
 msgid "Organization templates"
 msgstr "Mẫu tổ chức"
+
+msgid "Organization updated"
+msgstr "Đã cập nhật tổ chức"
 
 msgid "Organization URL updated!"
 msgstr "Đã cập nhật URL tổ chức!"
@@ -16595,6 +16658,9 @@ msgstr "PDF"
 msgid "Peak pace"
 msgstr "Tốc độ đỉnh"
 
+msgid "Pending invitations"
+msgstr "Lờii mởi đang chờ"
+
 msgid "Pending Invitations"
 msgstr "Lời mời đang chờ"
 
@@ -16893,6 +16959,9 @@ msgstr "Các plugin nó có thể dùng thay bạn"
 
 msgid "Plugins, themes, and agents"
 msgstr "Plugin, chủ đề và agent"
+
+msgid "PNG, JPG, or SVG up to 2 MB."
+msgstr "PNG, JPG hoặc SVG tối đa 2 MB."
 
 msgid "Point at the page. Your agent makes the change."
 msgstr "Chỉ vào trang. Agent của bạn sẽ thực hiện thay đổi."
@@ -17419,6 +17488,9 @@ msgstr "Xuất bản trang"
 msgctxt "github release action"
 msgid "Published"
 msgstr "Đã xuất bản"
+
+msgid "Published organization pages are served from this domain."
+msgstr "Các trang đã xuất bản của tổ chức được phục vụ từ tên miền này."
 
 msgctxt "Paradev tool"
 msgid "Published page"
@@ -18201,6 +18273,10 @@ msgstr "Gỡ"
 msgid "Remove {0}"
 msgstr "Gỡ {0}"
 
+#. placeholder {0}: member.user.email ?? "this member"
+msgid "Remove {0} from the organization?"
+msgstr "Xóa {0} khỏi tổ chức?"
+
 msgid "Remove {label}"
 msgstr "Gỡ {label}"
 
@@ -18573,6 +18649,9 @@ msgstr "Yêu cầu bình luận OpenProject khi tạo pull request"
 
 msgid "Require an OpenProject task link in every pull request"
 msgstr "Yêu cầu liên kết tác vụ OpenProject trong mọi pull request"
+
+msgid "Require an OpenProject task link in PR titles"
+msgstr "Yêu cầu liên kết công việc OpenProject trong tiêu đề PR"
 
 msgid "required"
 msgstr "bắt buộc"
@@ -19957,6 +20036,9 @@ msgstr "Chọn một editor từ danh sách thả xuống"
 
 msgid "Select an organization"
 msgstr "Chọn một tổ chức"
+
+msgid "Select an organization to manage its settings."
+msgstr "Chọn một tổ chức để quản lý cài đặt của nó."
 
 msgid "Select base branch…"
 msgstr "Chọn nhánh gốc…"
@@ -24378,6 +24460,9 @@ msgstr "Cập nhật host này để nhắn tin cho agent con. Văn bản của 
 msgid "Update this host to move subagents to the background"
 msgstr "Cập nhật máy chủ này để chuyển agent con sang chạy nền"
 
+msgid "Update your organization's name and logo."
+msgstr "Cập nhật tên và logo của tổ chức bạn."
+
 msgid "Updated"
 msgstr "Đã cập nhật"
 
@@ -24480,6 +24565,9 @@ msgstr "Tải ảnh lên"
 
 msgid "Upload image…"
 msgstr "Tải ảnh lên…"
+
+msgid "Upload logo"
+msgstr "Tải logo lên"
 
 msgid "Uploading…"
 msgstr "Đang tải lên…"

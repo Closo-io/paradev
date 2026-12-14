@@ -1,0 +1,1 @@
+export { OrganizationIntegrationsCard } from "./OrganizationIntegrationsCard";

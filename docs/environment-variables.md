@@ -267,6 +267,16 @@ production secrets:
   connecting to a remote relay; local host-service connections over loopback
   keep working. Leaving `RELAY_URL` and `REALTIME_URL` unset disables the
   Superset relay and realtime nudge sockets by default.
+- `AGENTS_URL` points the web app (`apps/web`) at the separate Cloud Agents
+  deployment (local dev default in `.env.local.example`:
+  `http://localhost:3019`). `next.config.ts` bakes the `/agents/*` rewrite and
+  `AGENTS_ENABLED` into `.next` at build time, while `proxy.ts` reads
+  `AGENTS_URL` at runtime. On a self-hosted server without the agents service,
+  build and run with `AGENTS_URL=""`: the sidebar hides the Agents link and
+  `/agents` renders a localized "Agents are not configured on this server"
+  page. Do NOT copy `.env.local.example` (with `AGENTS_URL=http://localhost:3019`)
+  into `apps/web/.env` in a production Dockerfile — that bakes a dead
+  `127.0.0.1:3019` rewrite into the image.
 - macOS signing and notarization are opt-in: `build-desktop.yml` sets up a
   signing keychain only when `secrets.MAC_CERTIFICATE` is present, and
   `electron-builder.ts` notarizes only when `APPLE_TEAM_ID`, `APPLE_ID`, and
