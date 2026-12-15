@@ -8559,9 +8559,6 @@ msgstr "{platformName} 版をダウンロード"
 msgid "Download for Linux"
 msgstr "Linux版をダウンロード"
 
-msgid "Download for Mac"
-msgstr "Mac版をダウンロード"
-
 msgid "Download for macOS"
 msgstr "macOS版をダウンロード"
 
@@ -25744,9 +25741,6 @@ msgstr "ウィンドウ"
 msgctxt "context window size"
 msgid "Window"
 msgstr "サイズ"
-
-msgid "Windows"
-msgstr "Windows"
 
 msgid "Windows build is coming soon"
 msgstr "Windows 版は近日公開予定です"

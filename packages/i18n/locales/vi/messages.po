@@ -8559,9 +8559,6 @@ msgstr "Tải xuống cho {platformName}"
 msgid "Download for Linux"
 msgstr "Tải cho Linux"
 
-msgid "Download for Mac"
-msgstr "Tải cho Mac"
-
 msgid "Download for macOS"
 msgstr "Tải cho macOS"
 
@@ -25744,9 +25741,6 @@ msgstr "Cửa sổ"
 msgctxt "context window size"
 msgid "Window"
 msgstr "Kích thước"
-
-msgid "Windows"
-msgstr "Windows"
 
 msgid "Windows build is coming soon"
 msgstr "Bản dành cho Windows sắp ra mắt"

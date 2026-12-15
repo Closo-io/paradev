@@ -95,6 +95,10 @@ export const PERSISTED_KEY_REGISTRY: ReadonlyArray<
 		["list-display"],
 	],
 	[
+		"src/renderer/routes/_authenticated/_dashboard/components/SessionGuide/SessionGuide.tsx",
+		["paradev:guide:1:*"],
+	],
+	[
 		"src/renderer/routes/_authenticated/_dashboard/components/NavigationRail/stores/railPinsStore/railPinsStore.ts",
 		["rail-pins"],
 	],

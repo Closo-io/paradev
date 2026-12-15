@@ -8559,9 +8559,6 @@ msgstr "Scarica per {platformName}"
 msgid "Download for Linux"
 msgstr "Scarica per Linux"
 
-msgid "Download for Mac"
-msgstr "Scarica per Mac"
-
 msgid "Download for macOS"
 msgstr "Scarica per macOS"
 
@@ -25744,9 +25741,6 @@ msgstr "Finestra"
 msgctxt "context window size"
 msgid "Window"
 msgstr "Dimensione"
-
-msgid "Windows"
-msgstr "Windows"
 
 msgid "Windows build is coming soon"
 msgstr "La versione per Windows arriverà presto"

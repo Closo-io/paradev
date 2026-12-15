@@ -59,7 +59,7 @@ function GuideButton({ role, active }: { role: Role; active: boolean }) {
 	const ru = i18n.locale.startsWith("ru");
 	const [open, setOpen] = useState(false);
 	const button = useRef<HTMLButtonElement>(null);
-	const key = "paradev:guide:1:" + role;
+	const key = `paradev:guide:1:${role}`;
 	const title = ru
 		? "Как работать с " +
 			{ session: "сессией", coordinator: "координатором", lead: "лид-агентом" }[

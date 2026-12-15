@@ -8559,9 +8559,6 @@ msgstr "{platformName}용 다운로드"
 msgid "Download for Linux"
 msgstr "Linux용 다운로드"
 
-msgid "Download for Mac"
-msgstr "Mac용 다운로드"
-
 msgid "Download for macOS"
 msgstr "macOS용 다운로드"
 
@@ -25744,9 +25741,6 @@ msgstr "창"
 msgctxt "context window size"
 msgid "Window"
 msgstr "크기"
-
-msgid "Windows"
-msgstr "Windows"
 
 msgid "Windows build is coming soon"
 msgstr "Windows 버전이 곧 출시됩니다"

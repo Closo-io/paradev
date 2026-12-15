@@ -8553,9 +8553,6 @@ msgstr "Завантажити для {platformName}"
 msgid "Download for Linux"
 msgstr "Завантажити для Linux"
 
-msgid "Download for Mac"
-msgstr "Завантажити для Mac"
-
 msgid "Download for macOS"
 msgstr "Завантажити для macOS"
 
@@ -25738,9 +25735,6 @@ msgstr "Вікно"
 msgctxt "context window size"
 msgid "Window"
 msgstr "Вікно контексту"
-
-msgid "Windows"
-msgstr "Windows"
 
 msgid "Windows build is coming soon"
 msgstr "Збірка для Windows скоро з’явиться"

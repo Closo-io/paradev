@@ -8559,9 +8559,6 @@ msgstr "Baixar para {platformName}"
 msgid "Download for Linux"
 msgstr "Baixar para Linux"
 
-msgid "Download for Mac"
-msgstr "Baixar para Mac"
-
 msgid "Download for macOS"
 msgstr "Baixar para macOS"
 
@@ -25744,9 +25741,6 @@ msgstr "Janela"
 msgctxt "context window size"
 msgid "Window"
 msgstr "Tamanho"
-
-msgid "Windows"
-msgstr "Windows"
 
 msgid "Windows build is coming soon"
 msgstr "A versão para Windows chegará em breve"

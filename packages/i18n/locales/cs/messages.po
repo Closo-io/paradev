@@ -8559,9 +8559,6 @@ msgstr "Stáhnout pro {platformName}"
 msgid "Download for Linux"
 msgstr "Stáhnout pro Linux"
 
-msgid "Download for Mac"
-msgstr "Stáhnout pro Mac"
-
 msgid "Download for macOS"
 msgstr "Stáhnout pro macOS"
 
@@ -25744,9 +25741,6 @@ msgstr "Okno"
 msgctxt "context window size"
 msgid "Window"
 msgstr "Velikost"
-
-msgid "Windows"
-msgstr "Windows"
 
 msgid "Windows build is coming soon"
 msgstr "Verze pro Windows brzy vyjde"

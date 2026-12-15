@@ -8559,9 +8559,6 @@ msgstr "Unduh untuk {platformName}"
 msgid "Download for Linux"
 msgstr "Unduh untuk Linux"
 
-msgid "Download for Mac"
-msgstr "Unduh untuk Mac"
-
 msgid "Download for macOS"
 msgstr "Unduh untuk macOS"
 
@@ -25744,9 +25741,6 @@ msgstr "Jendela"
 msgctxt "context window size"
 msgid "Window"
 msgstr "Ukuran"
-
-msgid "Windows"
-msgstr "Windows"
 
 msgid "Windows build is coming soon"
 msgstr "Versi Windows akan segera hadir"

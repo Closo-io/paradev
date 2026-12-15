@@ -8559,9 +8559,6 @@ msgstr "下載 {platformName} 版"
 msgid "Download for Linux"
 msgstr "下載Linux版"
 
-msgid "Download for Mac"
-msgstr "下載Mac版"
-
 msgid "Download for macOS"
 msgstr "下載macOS版"
 
@@ -25744,9 +25741,6 @@ msgstr "視窗"
 msgctxt "context window size"
 msgid "Window"
 msgstr "大小"
-
-msgid "Windows"
-msgstr "Windows"
 
 msgid "Windows build is coming soon"
 msgstr "Windows 版本即將推出"

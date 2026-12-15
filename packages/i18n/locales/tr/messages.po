@@ -8559,9 +8559,6 @@ msgstr "{platformName} için indir"
 msgid "Download for Linux"
 msgstr "Linux için indir"
 
-msgid "Download for Mac"
-msgstr "Mac için indir"
-
 msgid "Download for macOS"
 msgstr "macOS için indir"
 
@@ -25744,9 +25741,6 @@ msgstr "Pencere"
 msgctxt "context window size"
 msgid "Window"
 msgstr "Boyut"
-
-msgid "Windows"
-msgstr "Windows"
 
 msgid "Windows build is coming soon"
 msgstr "Windows sürümü yakında çıkacak"

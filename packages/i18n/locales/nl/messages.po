@@ -8559,9 +8559,6 @@ msgstr "Downloaden voor {platformName}"
 msgid "Download for Linux"
 msgstr "Download voor Linux"
 
-msgid "Download for Mac"
-msgstr "Download voor Mac"
-
 msgid "Download for macOS"
 msgstr "Download voor macOS"
 
@@ -25744,9 +25741,6 @@ msgstr "Venster"
 msgctxt "context window size"
 msgid "Window"
 msgstr "Grootte"
-
-msgid "Windows"
-msgstr "Windows"
 
 msgid "Windows build is coming soon"
 msgstr "De Windows-versie komt binnenkort uit"

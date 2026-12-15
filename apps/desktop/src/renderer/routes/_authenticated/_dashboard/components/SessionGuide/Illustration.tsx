@@ -118,25 +118,22 @@ export function Illustration({ page: { scene, labels } }: { page: Chapter }) {
 					</div>
 				</div>
 			) : (
-				<>
-					{symbols[scene].map((Icon, i) => (
-						<div
-							className="pd-point"
-							key={labels[i]}
-							style={{
-								left: (fork ? [25, 74, 74][i] : [17, 50, 83][i]) + "%",
-								top:
-									(fork ? [50, 26, 74][i] : time ? [64, 29, 64][i] : 50) + "%",
-							}}
-						>
-							<i>
-								<Icon size={20} strokeWidth={1.7} />
-							</i>
-							<b>{labels[i]}</b>
-							{badge && <em>{badge[i]}</em>}
-						</div>
-					))}
-				</>
+				symbols[scene].map((Icon, i) => (
+					<div
+						className="pd-point"
+						key={labels[i]}
+						style={{
+							left: `${fork ? [25, 74, 74][i] : [17, 50, 83][i]}%`,
+							top: `${fork ? [50, 26, 74][i] : time ? [64, 29, 64][i] : 50}%`,
+						}}
+					>
+						<i>
+							<Icon size={20} strokeWidth={1.7} />
+						</i>
+						<b>{labels[i]}</b>
+						{badge && <em>{badge[i]}</em>}
+					</div>
+				))
 			)}
 		</div>
 	);
