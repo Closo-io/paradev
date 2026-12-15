@@ -289,6 +289,7 @@ export const noticeSchema = z.looseObject({
 	text: z.string().optional(),
 	transition: sessionTransitionSchema.optional(),
 	changeSetId: z.string().optional(),
+	companyDirectorPlanId: z.string().optional(),
 });
 export type Notice = z.infer<typeof noticeSchema>;
 

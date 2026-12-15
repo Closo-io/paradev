@@ -1,6 +1,13 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 
+import type {
+	OpenProjectAssigneeFilter,
+	OpenProjectStatusFilter,
+} from "./components/TasksView/components/OpenProjectTasksContent/utils/openProjectFilters";
 export type TasksSearch = {
+	opProject?: number;
+	opStatus?: OpenProjectStatusFilter;
+	opAssignee?: OpenProjectAssigneeFilter;
 	tab?:
 		| "all"
 		| "active"
@@ -21,6 +28,22 @@ export type TasksSearch = {
 export const Route = createFileRoute("/_authenticated/_dashboard/tasks")({
 	component: TasksLayout,
 	validateSearch: (search: Record<string, unknown>): TasksSearch => ({
+		opProject:
+			typeof search.opProject === "number" &&
+			Number.isSafeInteger(search.opProject) &&
+			search.opProject > 0
+				? search.opProject
+				: undefined,
+		opStatus:
+			typeof search.opStatus === "string" &&
+			/^(all|open|closed|status:[1-9][0-9]*)$/.test(search.opStatus)
+				? (search.opStatus as OpenProjectStatusFilter)
+				: undefined,
+		opAssignee:
+			typeof search.opAssignee === "string" &&
+			/^(all|me|unassigned|user:[1-9][0-9]*)$/.test(search.opAssignee)
+				? (search.opAssignee as OpenProjectAssigneeFilter)
+				: undefined,
 		tab: [
 			"all",
 			"active",

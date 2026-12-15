@@ -298,6 +298,7 @@ msgid "{0, plural, one {# working} other {# working}}"
 msgstr "{0, plural, one {# працює} few {# працюють} many {# працюють} other {# працюють}}"
 
 #. placeholder {0}: group.workspaceCount
+#. placeholder {0}: project.workspaces.length
 #. placeholder {0}: selectedWorkspaces.length
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# робочий простір} few {# робочі простори} many {# робочих просторів} other {# робочого простору}}"
@@ -375,10 +376,6 @@ msgstr "{0, plural, one {Перемістити # вибраний робочи�
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Переміщення чату…} few {Переміщення чатів…} many {Переміщення чатів…} other {Переміщення чатів…}}"
-
-#. placeholder {0}: tasks.length
-msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
-msgstr "{0, plural, one {задача OpenProject} few {задачі OpenProject} many {задач OpenProject} other {задачі OpenProject}}"
 
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
@@ -567,6 +564,7 @@ msgid "{0} more. Refine your search"
 msgstr "Ще {0}. Уточніть пошук"
 
 #. placeholder {0}: badge.needsInput
+#. placeholder {0}: overview.stats.waiting
 msgid "{0} needs input"
 msgstr "{0} очікує введення"
 
@@ -610,6 +608,7 @@ msgid "{0} projects"
 msgstr "Проєктів: {0}"
 
 #. placeholder {0}: badge.running
+#. placeholder {0}: overview.stats.running
 msgid "{0} running"
 msgstr "{0} виконується"
 
@@ -674,10 +673,6 @@ msgstr "{0} перемагає (ходів: {1})"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} перемагає за шкодою (ходів: {1})"
-
-#. placeholder {0}: project.workspaces.length
-msgid "{0} workspaces"
-msgstr "{0} робочих областей"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2309,6 +2304,9 @@ msgstr "Додайте ще один обліковий запис або від
 msgid "Add at least one agent to continue."
 msgstr "Додайте принаймні одного агента, щоб продовжити."
 
+msgid "Add Atlas checklist"
+msgstr "Додати список перевірки Atlas"
+
 msgid "Add attachment"
 msgstr "Додати вкладення"
 
@@ -2338,6 +2336,9 @@ msgstr "Додайте опис..."
 
 msgid "Add environment variables"
 msgstr "Додати змінні середовища"
+
+msgid "Add existing session"
+msgstr "Додати наявну сесію"
 
 msgid "Add extension"
 msgstr "Додати розширення"
@@ -3300,6 +3301,9 @@ msgstr "Меню застосунку"
 msgid "Applications"
 msgstr "Програми"
 
+msgid "Applied"
+msgstr "Застосовано"
+
 msgid "Applies safe dependency updates every night and lists the rest."
 msgstr "Щоночі застосовує безпечні оновлення залежностей і перелічує решту."
 
@@ -3333,6 +3337,9 @@ msgstr "Застосувати вибране"
 
 msgid "Apply to all unavailable sessions"
 msgstr "Застосувати до всіх недоступних сесій"
+
+msgid "Applying…"
+msgstr "Застосовую…"
 
 msgid "Approve edits"
 msgstr "Схвалювати редагування"
@@ -3617,6 +3624,9 @@ msgstr "Попередній перегляд може мати не більш�
 
 msgid "at once"
 msgstr "одночасно"
+
+msgid "Atlas article URL"
+msgstr "Посилання на статтю в Atlas"
 
 msgid "Attach files"
 msgstr "Прикріпити файли"
@@ -3960,6 +3970,9 @@ msgstr "На основі {0} токенів за останні 30 днів з 
 
 msgid "Before"
 msgstr "До"
+
+msgid "Before closing, update Atlas with an example and link the article."
+msgstr "Перед закриттям оновіть статтю в Atlas, додайте приклад і посилання."
 
 msgid "Before the first cloud run, install the Paradev GitHub App and add an account for {agentLabel}."
 msgstr "Перед першим запуском у хмарі встановіть GitHub App Paradev і додайте обліковий запис {agentLabel}."
@@ -5688,6 +5701,9 @@ msgstr "завершено"
 msgid "Complete {title}"
 msgstr "Завершити {title}"
 
+msgid "Complete the Atlas checklist and link the article before closing this feature."
+msgstr "Щоб закрити завдання, виконайте пункти списку Atlas і додайте посилання на статтю."
+
 msgid "Complete the following OpenProject tasks in this workspace:"
 msgstr "Виконай наступні задачі OpenProject у цій робочій області:"
 
@@ -5777,6 +5793,9 @@ msgstr "Підтверджувати перед виходом"
 
 msgid "Confirm switch"
 msgstr "Підтвердити перемикання"
+
+msgid "Confirm update"
+msgstr "Підтвердити оновлення"
 
 msgctxt "pull request status"
 msgid "Conflicts"
@@ -6186,6 +6205,9 @@ msgstr "файли cookie та дані сайтів"
 msgid "Cookies and site data (signs you out of most sites)"
 msgstr "Файли cookie та дані сайтів (ви вийдете з більшості сайтів)"
 
+msgid "Coordinator"
+msgstr "Координатор"
+
 msgid "Copied"
 msgstr "Скопійовано"
 
@@ -6497,6 +6519,9 @@ msgstr "Не вдалося отримати вміст папки"
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
 msgstr "Не вдалося завантажити агентів з {0}"
+
+msgid "Could not load Atlas."
+msgstr "Не вдалося завантажити Atlas."
 
 msgid "Could not load billing."
 msgstr "Не вдалося завантажити дані про оплату."
@@ -7757,6 +7782,9 @@ msgstr "Тема термінала за замовчуванням"
 msgid "Default terminal: {terminalName}"
 msgstr "Термінал за замовчуванням: {terminalName}"
 
+msgid "Delegate to coordinator"
+msgstr "Передати координатору"
+
 msgid "Delegated"
 msgstr "Із делегуванням"
 
@@ -8687,6 +8715,9 @@ msgstr "Дублювання сторінки"
 msgid "Duration"
 msgstr "Тривалість"
 
+msgid "e.g. artifacts.example.com"
+msgstr "наприклад, artifacts.example.com"
+
 msgid "e.g. bun run dev"
 msgstr "наприклад, bun run dev"
 
@@ -9256,6 +9287,9 @@ msgstr "Розгорнути голосову панель"
 msgid "Expand workspace"
 msgstr "Розгорнути робочий простір"
 
+msgid "Expected outcome"
+msgstr "Очікуваний результат"
+
 msgid "Experimental"
 msgstr "Експериментальні"
 
@@ -9379,6 +9413,9 @@ msgstr "Не вдалося додати учасника"
 msgid "Failed to add OpenProject comment"
 msgstr "Не вдалося додати коментар в OpenProject"
 
+msgid "Failed to apply plan"
+msgstr "Не вдалося застосувати план"
+
 msgid "Failed to archive automation"
 msgstr "Не вдалося архівувати автоматизацію"
 
@@ -9405,6 +9442,10 @@ msgstr "Не вдалося скинути статус агента: {0}"
 msgid "Failed to close port {0}"
 msgstr "Не вдалося закрити порт {0}"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to complete session: {0}"
+msgstr "Не вдалося завершити сеанс: {0}"
+
 msgid "Failed to connect to Google. Please try again."
 msgstr "Не вдалося підключитися до Google. Спробуйте ще раз."
 
@@ -9425,6 +9466,9 @@ msgstr "Не вдалося продовжити в Kimi: {0}"
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
 msgstr "Не вдалося скопіювати назву гілки: {0}"
+
+msgid "Failed to copy link"
+msgstr "Не вдалося скопіювати посилання"
 
 #. placeholder {0}: errorMessage( err, t({ message: "Unknown error", }), )
 msgid "Failed to copy markdown: {0}"
@@ -9488,6 +9532,10 @@ msgstr "Не вдалося створити тред"
 msgid "Failed to create workspace"
 msgstr "Не вдалося створити робочий простір"
 
+#. placeholder {0}: errorMessage(send.error)
+msgid "Failed to delegate to coordinator: {0}"
+msgstr "Не вдалося передати координатору: {0}"
+
 msgid "Failed to delete"
 msgstr "Не вдалося видалити"
 
@@ -9521,6 +9569,9 @@ msgstr "Не вдалося видалити команду"
 
 msgid "Failed to discard the new item"
 msgstr "Не вдалося відкинути новий елемент"
+
+msgid "Failed to dismiss plan"
+msgstr "Не вдалося відхилити план"
 
 msgid "Failed to download attachment"
 msgstr "Не вдалося завантажити вкладення"
@@ -9582,8 +9633,16 @@ msgid "Failed to move session to project: {0}"
 msgstr "Не вдалося перемістити сесію в проєкт: {0}"
 
 #. placeholder {0}: errorMessage(error)
+msgid "Failed to open beside: {0}"
+msgstr "Не вдалося відкрити поруч: {0}"
+
+#. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
 msgstr "Не вдалося відкрити чат: {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open coordinator: {0}"
+msgstr "Не вдалося відкрити координатора: {0}"
 
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
@@ -9792,6 +9851,9 @@ msgstr "Не вдалося змінити організацію. Спробу�
 
 msgid "Failed to trigger run"
 msgstr "Не вдалося запустити виконання"
+
+msgid "Failed to undo plan"
+msgstr "Не вдалося скасувати план"
 
 msgid "Failed to update automation"
 msgstr "Не вдалося оновити автоматизацію"
@@ -10769,6 +10831,9 @@ msgstr "Перейти до налаштувань інтеграції Slack"
 
 msgid "Go to workspace"
 msgstr "Перейти до робочого простору"
+
+msgid "Goals"
+msgstr "Цілі"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google не надав постійного доступу. Видаліть Paradev зі списку сторонніх застосунків із доступом у своєму обліковому записі Google і спробуйте ще раз."
@@ -12256,6 +12321,9 @@ msgstr "Остання активність агента: {0}"
 
 msgid "Last agent message"
 msgstr "Останнє повідомлення агента"
+
+msgid "Last check"
+msgstr "Остання перевірка"
 
 msgid "Last day of each month"
 msgstr "Останній день кожного місяця"
@@ -13980,6 +14048,9 @@ msgstr "Нові сесії агентів запускаються в чаті 
 msgid "New artifact"
 msgstr "Новий артефакт"
 
+msgid "New assignment"
+msgstr "Нове доручення"
+
 msgid "New automation"
 msgstr "Нова автоматизація"
 
@@ -14007,6 +14078,9 @@ msgstr "Новий Dev"
 msgid "New environment"
 msgstr "Нове середовище"
 
+msgid "New feature"
+msgstr "Нова функція"
+
 msgid "New File"
 msgstr "Новий файл"
 
@@ -14018,6 +14092,9 @@ msgstr "Нова папка"
 
 msgid "New Folder..."
 msgstr "Нова папка..."
+
+msgid "New goal"
+msgstr "Нова ціль"
 
 msgid "New group"
 msgstr "Нова група"
@@ -14133,6 +14210,9 @@ msgstr "Наступна гілка"
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Наступне списання {nextDate}: {nextTotal}, а також використання понад пул."
 
+msgid "Next check"
+msgstr "Наступна перевірка"
+
 msgid "Next comment"
 msgstr "Наступний коментар"
 
@@ -14203,6 +14283,9 @@ msgstr "Немає облікового запису. Виклики йдуть 
 
 msgid "No active host"
 msgstr "Немає активного хоста"
+
+msgid "No active host is connected."
+msgstr "Немає підключення до активного хоста."
 
 msgid "No active organization"
 msgstr "Немає активної організації"
@@ -14766,9 +14849,6 @@ msgstr "Репозиторіїв не знайдено."
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "Репозиторіїв не знайдено. Переконайтеся, що ваш GitHub App має доступ до репозиторіїв."
 
-msgid "No repositories in project"
-msgstr "У проєкті немає репозиторіїв"
-
 msgid "No repositories yet."
 msgstr "Репозиторіїв ще немає."
 
@@ -14909,6 +14989,9 @@ msgstr "Токен не знайдено. Спробуйте ще раз."
 
 msgid "No triggers"
 msgstr "Немає тригерів"
+
+msgid "No update for an hour"
+msgstr "Без оновлень понад годину"
 
 msgid "No Updates"
 msgstr "Оновлень немає"
@@ -16351,6 +16434,9 @@ msgstr "Вивід обрізано"
 msgid "Overage"
 msgstr "Перевитрата"
 
+msgid "Overdue"
+msgstr "Прострочено"
+
 msgid "Overflow Fade"
 msgstr "Згасання при переповненні"
 
@@ -16712,6 +16798,9 @@ msgstr "Батько в архіві або відсутній; перенест
 msgid "Parent is archived or missing; promote to root"
 msgstr "Батько в архіві або відсутній; зробити кореневою"
 
+msgid "Parent session"
+msgstr "Батьківська сесія"
+
 msgid "Parent task"
 msgstr "Батьківська задача"
 
@@ -17030,8 +17119,15 @@ msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "План"
 
+#. placeholder {0}: result.applied
+msgid "Plan applied · {0} changes"
+msgstr "План застосовано · змін — {0}"
+
 msgid "Plan restored"
 msgstr "Тариф відновлено"
+
+msgid "Plan undone"
+msgstr "План скасовано"
 
 msgid "Plan updated"
 msgstr "Тариф оновлено"
@@ -18818,6 +18914,9 @@ msgstr "запросив(-ла) зміни"
 msgid "Requested Changes"
 msgstr "Запитано зміни"
 
+msgid "Requests"
+msgstr "Запити"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "Вимагати коментар у OpenProject під час створення PR"
 
@@ -19223,6 +19322,9 @@ msgstr "Повторна спроба о {until}"
 
 msgid "Retrying…"
 msgstr "Повторна спроба…"
+
+msgid "Return for clarification"
+msgstr "Повернути для уточнення"
 
 msgid "Return to dashboard"
 msgstr "Повернутися на дашборд"
@@ -20459,6 +20561,9 @@ msgctxt "Paradev tool"
 msgid "Sent to chat session"
 msgstr "Надіслано до сеансу чату"
 
+msgid "Sent to coordinator"
+msgstr "Передано координатору"
+
 msgctxt "Paradev tool"
 msgid "Sent to terminal"
 msgstr "Надіслано в термінал"
@@ -20490,6 +20595,9 @@ msgstr "Сеанс {0}"
 
 msgid "Session audit failed"
 msgstr "Помилка аудиту сесій"
+
+msgid "Session completed"
+msgstr "Сеанс завершено"
 
 msgid "Session cost"
 msgstr "Вартість сеансу"
@@ -20559,6 +20667,9 @@ msgstr "Сесії, що очікують відповіді"
 
 msgid "Sessions without a project"
 msgstr "Сесії без проєкту"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "Визначте ціль і виберіть частоту перевірки прогресу."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -21096,6 +21207,9 @@ msgstr "Увійти через ChatGPT"
 
 msgid "Sign in with Claude"
 msgstr "Увійти через Claude"
+
+msgid "Sign in with Closo SSO and check your Atlas access."
+msgstr "Увійдіть через Closo SSO та перевірте доступ до Atlas."
 
 msgid "Sign in with Company SSO"
 msgstr "Увійти через Company SSO"
@@ -21913,6 +22027,9 @@ msgstr "Хост досі недоступний."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Ще пробуємо. Якщо не вдасться, архівуйте його й створіть новий."
+
+msgid "Still waiting"
+msgstr "Досі чекають"
 
 msgid "Still waking up…"
 msgstr "Ще прокидається…"
@@ -24367,11 +24484,18 @@ msgstr "Скасувати все ({pendingCount})"
 msgid "Undo changes"
 msgstr "Скасувати зміни"
 
+#. placeholder {0}: result.conflicts.length
+msgid "Undo finished with {0} conflicts"
+msgstr "Скасування завершено · конфліктів — {0}"
+
 msgid "Undo the file changes in this card?"
 msgstr "Скасувати зміни файлів у цій картці?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Скасувати останнє архівування робочого простору або закриття чатів"
+
+msgid "Undoing…"
+msgstr "Скасовую…"
 
 msgid "Undone"
 msgstr "Скасовано"
@@ -24505,6 +24629,9 @@ msgstr "Без рейтингу"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "Без рейтингу, доки кількість днів із використанням не досягне {0}."
+
+msgid "Unread"
+msgstr "Непрочитані"
 
 msgid "Unresolve"
 msgstr "Позначити як невирішене"

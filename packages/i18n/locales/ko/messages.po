@@ -304,6 +304,7 @@ msgid "{0, plural, one {# working} other {# working}}"
 msgstr "{0, plural, one {작업 중 #개} other {작업 중 #개}}"
 
 #. placeholder {0}: group.workspaceCount
+#. placeholder {0}: project.workspaces.length
 #. placeholder {0}: selectedWorkspaces.length
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {워크스페이스 #개} other {워크스페이스 #개}}"
@@ -381,10 +382,6 @@ msgstr "{0, plural, one {선택한 워크스페이스 #개를 그룹으로 이�
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {채팅을 이동하는 중…} other {채팅을 이동하는 중…}}"
-
-#. placeholder {0}: tasks.length
-msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
-msgstr "{0, plural, one {OpenProject 작업} other {OpenProject 작업}}"
 
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
@@ -573,6 +570,7 @@ msgid "{0} more. Refine your search"
 msgstr "{0}개 더 있습니다. 검색어를 좁혀 보세요"
 
 #. placeholder {0}: badge.needsInput
+#. placeholder {0}: overview.stats.waiting
 msgid "{0} needs input"
 msgstr "{0}개 입력 필요"
 
@@ -616,6 +614,7 @@ msgid "{0} projects"
 msgstr "프로젝트 {0}개"
 
 #. placeholder {0}: badge.running
+#. placeholder {0}: overview.stats.running
 msgid "{0} running"
 msgstr "{0}개 실행 중"
 
@@ -680,10 +679,6 @@ msgstr "{0} 승리, {1}턴 만에"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{1}턴 종료, {0}이(가) 누적 데미지로 승리"
-
-#. placeholder {0}: project.workspaces.length
-msgid "{0} workspaces"
-msgstr "작업 공간 {0}개"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2315,6 +2310,9 @@ msgstr "다른 계정을 연결하거나 더 이상 쓰지 않는 계정을 해�
 msgid "Add at least one agent to continue."
 msgstr "계속하려면 에이전트를 하나 이상 추가하세요."
 
+msgid "Add Atlas checklist"
+msgstr "Atlas 체크리스트 추가"
+
 msgid "Add attachment"
 msgstr "첨부 추가"
 
@@ -2344,6 +2342,9 @@ msgstr "설명 추가..."
 
 msgid "Add environment variables"
 msgstr "환경 변수 추가"
+
+msgid "Add existing session"
+msgstr "기존 세션 추가"
 
 msgid "Add extension"
 msgstr "확장 프로그램 추가"
@@ -3306,6 +3307,9 @@ msgstr "애플리케이션 메뉴"
 msgid "Applications"
 msgstr "응용 프로그램"
 
+msgid "Applied"
+msgstr "적용됨"
+
 msgid "Applies safe dependency updates every night and lists the rest."
 msgstr "매일 밤 안전한 의존성 업데이트를 적용하고 나머지는 정리합니다."
 
@@ -3339,6 +3343,9 @@ msgstr "선택한 항목 적용"
 
 msgid "Apply to all unavailable sessions"
 msgstr "사용할 수 없는 모든 세션에 적용"
+
+msgid "Applying…"
+msgstr "적용 중…"
 
 msgid "Approve edits"
 msgstr "편집 승인"
@@ -3623,6 +3630,9 @@ msgstr "미리 보기를 사용할 수 있는 포트는 최대 {MAX_PREVIEW_PORT
 
 msgid "at once"
 msgstr "동시"
+
+msgid "Atlas article URL"
+msgstr "Atlas 문서 URL"
 
 msgid "Attach files"
 msgstr "파일 첨부"
@@ -3966,6 +3976,9 @@ msgstr "최근 30일간 토큰 {0}개 기준이며, {1}을(를) 집계했습니�
 
 msgid "Before"
 msgstr "변경 전"
+
+msgid "Before closing, update Atlas with an example and link the article."
+msgstr "완료하기 전에 Atlas에 예시를 추가하고 문서 링크를 첨부하세요."
 
 msgid "Before the first cloud run, install the Paradev GitHub App and add an account for {agentLabel}."
 msgstr "첫 클라우드 실행 전에 Paradev GitHub App을 설치하고 {agentLabel} 계정을 추가하세요."
@@ -5694,6 +5707,9 @@ msgstr "종료"
 msgid "Complete {title}"
 msgstr "{title} 완료"
 
+msgid "Complete the Atlas checklist and link the article before closing this feature."
+msgstr "Atlas 체크리스트를 완료하고 문서 링크를 첨부해야 종료할 수 있습니다."
+
 msgid "Complete the following OpenProject tasks in this workspace:"
 msgstr "이 워크스페이스에서 다음 OpenProject 작업을 완료하세요:"
 
@@ -5783,6 +5799,9 @@ msgstr "종료 전 확인"
 
 msgid "Confirm switch"
 msgstr "변경 확인"
+
+msgid "Confirm update"
+msgstr "업데이트 확인"
 
 msgctxt "pull request status"
 msgid "Conflicts"
@@ -6192,6 +6211,9 @@ msgstr "쿠키 및 사이트 데이터"
 msgid "Cookies and site data (signs you out of most sites)"
 msgstr "쿠키 및 사이트 데이터 (대부분의 사이트에서 로그아웃됩니다)"
 
+msgid "Coordinator"
+msgstr "코디네이터"
+
 msgid "Copied"
 msgstr "복사됨"
 
@@ -6503,6 +6525,9 @@ msgstr "디렉터리를 나열할 수 없습니다"
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
 msgstr "{0}에서 에이전트를 불러오지 못했습니다"
+
+msgid "Could not load Atlas."
+msgstr "Atlas를 불러오지 못했습니다."
 
 msgid "Could not load billing."
 msgstr "결제 정보를 불러올 수 없습니다."
@@ -7763,6 +7788,9 @@ msgstr "기본 터미널 테마"
 msgid "Default terminal: {terminalName}"
 msgstr "기본 터미널: {terminalName}"
 
+msgid "Delegate to coordinator"
+msgstr "코디네이터에게 위임"
+
 msgid "Delegated"
 msgstr "위임"
 
@@ -8693,6 +8721,9 @@ msgstr "페이지 복제 중"
 msgid "Duration"
 msgstr "소요 시간"
 
+msgid "e.g. artifacts.example.com"
+msgstr "예: artifacts.example.com"
+
 msgid "e.g. bun run dev"
 msgstr "예: bun run dev"
 
@@ -9262,6 +9293,9 @@ msgstr "음성 펼치기"
 msgid "Expand workspace"
 msgstr "워크스페이스 펼치기"
 
+msgid "Expected outcome"
+msgstr "예상 결과"
+
 msgid "Experimental"
 msgstr "실험실"
 
@@ -9385,6 +9419,9 @@ msgstr "멤버를 추가하지 못했습니다"
 msgid "Failed to add OpenProject comment"
 msgstr "OpenProject 댓글을 추가하지 못했습니다"
 
+msgid "Failed to apply plan"
+msgstr "계획을 적용하지 못했습니다"
+
 msgid "Failed to archive automation"
 msgstr "자동화를 보관하지 못했습니다"
 
@@ -9411,6 +9448,10 @@ msgstr "에이전트 상태를 지우지 못했습니다: {0}"
 msgid "Failed to close port {0}"
 msgstr "포트 {0}을(를) 닫지 못했습니다"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to complete session: {0}"
+msgstr "세션을 완료하지 못했습니다: {0}"
+
 msgid "Failed to connect to Google. Please try again."
 msgstr "Google에 연결하지 못했습니다. 다시 시도해 주세요."
 
@@ -9431,6 +9472,9 @@ msgstr "Kimi에서 이어가지 못했습니다: {0}"
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
 msgstr "브랜치 이름을 복사하지 못했습니다: {0}"
+
+msgid "Failed to copy link"
+msgstr "링크 복사 실패"
 
 #. placeholder {0}: errorMessage( err, t({ message: "Unknown error", }), )
 msgid "Failed to copy markdown: {0}"
@@ -9494,6 +9538,10 @@ msgstr "스레드를 만들지 못했습니다"
 msgid "Failed to create workspace"
 msgstr "워크스페이스를 만들지 못했습니다"
 
+#. placeholder {0}: errorMessage(send.error)
+msgid "Failed to delegate to coordinator: {0}"
+msgstr "코디네이터에게 위임하지 못했습니다: {0}"
+
 msgid "Failed to delete"
 msgstr "삭제하지 못했습니다"
 
@@ -9527,6 +9575,9 @@ msgstr "팀을 삭제하지 못했습니다"
 
 msgid "Failed to discard the new item"
 msgstr "새 항목을 버리지 못했습니다"
+
+msgid "Failed to dismiss plan"
+msgstr "계획을 거절하지 못했습니다"
 
 msgid "Failed to download attachment"
 msgstr "첨부 파일을 다운로드하지 못했습니다"
@@ -9588,8 +9639,16 @@ msgid "Failed to move session to project: {0}"
 msgstr "세션을 프로젝트로 이동하지 못했습니다: {0}"
 
 #. placeholder {0}: errorMessage(error)
+msgid "Failed to open beside: {0}"
+msgstr "옆에 열지 못했습니다: {0}"
+
+#. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
 msgstr "채팅을 열지 못했습니다: {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open coordinator: {0}"
+msgstr "코디네이터를 열지 못했습니다: {0}"
 
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
@@ -9798,6 +9857,9 @@ msgstr "조직을 전환하지 못했습니다. 다시 시도해 주세요."
 
 msgid "Failed to trigger run"
 msgstr "실행을 시작하지 못했습니다"
+
+msgid "Failed to undo plan"
+msgstr "계획을 실행 취소하지 못했습니다"
 
 msgid "Failed to update automation"
 msgstr "자동화를 업데이트하지 못했습니다"
@@ -10775,6 +10837,9 @@ msgstr "Slack 연동 설정으로 이동"
 
 msgid "Go to workspace"
 msgstr "워크스페이스로 이동"
+
+msgid "Goals"
+msgstr "목표"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google이 지속적인 접근 권한을 부여하지 않았습니다. Google 계정의 서드파티 접근에서 Paradev를 제거한 뒤 다시 시도해 주세요."
@@ -12262,6 +12327,9 @@ msgstr "마지막 에이전트 활동 {0}"
 
 msgid "Last agent message"
 msgstr "마지막 에이전트 메시지"
+
+msgid "Last check"
+msgstr "마지막 확인"
 
 msgid "Last day of each month"
 msgstr "매월 마지막 날"
@@ -13986,6 +14054,9 @@ msgstr "새 에이전트 세션이 터미널 대신 채팅에서 시작됩니다
 msgid "New artifact"
 msgstr "새 아티팩트"
 
+msgid "New assignment"
+msgstr "새 작업 지시"
+
 msgid "New automation"
 msgstr "새 자동화"
 
@@ -14013,6 +14084,9 @@ msgstr "새 Dev"
 msgid "New environment"
 msgstr "새 환경"
 
+msgid "New feature"
+msgstr "새 기능"
+
 msgid "New File"
 msgstr "새 파일"
 
@@ -14024,6 +14098,9 @@ msgstr "새 폴더"
 
 msgid "New Folder..."
 msgstr "새 폴더..."
+
+msgid "New goal"
+msgstr "새 목표"
 
 msgid "New group"
 msgstr "새 그룹"
@@ -14139,6 +14216,9 @@ msgstr "다음 브랜치"
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "다음 결제: {nextDate}에 {nextTotal}, 풀을 넘는 사용량 추가."
 
+msgid "Next check"
+msgstr "다음 확인"
+
 msgid "Next comment"
 msgstr "다음 코멘트"
 
@@ -14209,6 +14289,9 @@ msgstr "계정 없음. 호출은 회사 키 또는 Paradev로 처리됩니다."
 
 msgid "No active host"
 msgstr "활성 호스트 없음"
+
+msgid "No active host is connected."
+msgstr "연결된 활성 호스트가 없습니다."
 
 msgid "No active organization"
 msgstr "활성 조직 없음"
@@ -14772,9 +14855,6 @@ msgstr "리포지토리를 찾을 수 없습니다."
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "리포지토리를 찾을 수 없습니다. GitHub App이 리포지토리에 접근할 수 있는지 확인하세요."
 
-msgid "No repositories in project"
-msgstr "프로젝트에 저장소가 없습니다"
-
 msgid "No repositories yet."
 msgstr "아직 리포지토리가 없습니다."
 
@@ -14915,6 +14995,9 @@ msgstr "토큰을 찾을 수 없습니다. 다시 시도하세요."
 
 msgid "No triggers"
 msgstr "트리거 없음"
+
+msgid "No update for an hour"
+msgstr "한 시간 동안 업데이트 없음"
 
 msgid "No Updates"
 msgstr "업데이트 없음"
@@ -16357,6 +16440,9 @@ msgstr "출력이 잘렸습니다"
 msgid "Overage"
 msgstr "초과"
 
+msgid "Overdue"
+msgstr "기한 초과"
+
 msgid "Overflow Fade"
 msgstr "오버플로 페이드"
 
@@ -16718,6 +16804,9 @@ msgstr "상위 세션이 보관되었거나 없음. {targetTitle} 아래로 이�
 msgid "Parent is archived or missing; promote to root"
 msgstr "상위 세션이 보관되었거나 없음. 루트로 승격"
 
+msgid "Parent session"
+msgstr "상위 세션"
+
 msgid "Parent task"
 msgstr "상위 작업"
 
@@ -17036,8 +17125,15 @@ msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "계획"
 
+#. placeholder {0}: result.applied
+msgid "Plan applied · {0} changes"
+msgstr "계획 적용됨 · 변경 {0}건"
+
 msgid "Plan restored"
 msgstr "플랜이 복원되었습니다"
+
+msgid "Plan undone"
+msgstr "계획 실행 취소됨"
 
 msgid "Plan updated"
 msgstr "플랜이 업데이트되었습니다"
@@ -18824,6 +18920,9 @@ msgstr "변경 요청함"
 msgid "Requested Changes"
 msgstr "변경 요청함"
 
+msgid "Requests"
+msgstr "요청"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "풀 리퀘스트 생성 시 OpenProject 댓글 필수"
 
@@ -19229,6 +19328,9 @@ msgstr "{until}에 다시 시도"
 
 msgid "Retrying…"
 msgstr "다시 시도하는 중…"
+
+msgid "Return for clarification"
+msgstr "설명 요청하기"
 
 msgid "Return to dashboard"
 msgstr "대시보드로 돌아가기"
@@ -20465,6 +20567,9 @@ msgctxt "Paradev tool"
 msgid "Sent to chat session"
 msgstr "채팅 세션에 보내기 완료"
 
+msgid "Sent to coordinator"
+msgstr "코디네이터에게 보냈습니다"
+
 msgctxt "Paradev tool"
 msgid "Sent to terminal"
 msgstr "터미널로 전송 완료"
@@ -20496,6 +20601,9 @@ msgstr "세션 {0}"
 
 msgid "Session audit failed"
 msgstr "세션 감사 실패"
+
+msgid "Session completed"
+msgstr "세션 완료"
 
 msgid "Session cost"
 msgstr "세션 비용"
@@ -20565,6 +20673,9 @@ msgstr "답변 대기 중인 세션"
 
 msgid "Sessions without a project"
 msgstr "프로젝트 없는 세션"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "목표를 설정하고 진행 상황을 확인할 주기를 선택하세요."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -21102,6 +21213,9 @@ msgstr "ChatGPT로 로그인"
 
 msgid "Sign in with Claude"
 msgstr "Claude로 로그인"
+
+msgid "Sign in with Closo SSO and check your Atlas access."
+msgstr "Closo SSO로 로그인하여 Atlas 접근 권한을 확인하세요."
 
 msgid "Sign in with Company SSO"
 msgstr "Company SSO로 로그인"
@@ -21919,6 +22033,9 @@ msgstr "아직 호스트에 연결할 수 없습니다."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "계속 시도하는 중입니다. 계속 실패하면 보관하고 새로 만드세요."
+
+msgid "Still waiting"
+msgstr "계속 대기 중"
 
 msgid "Still waking up…"
 msgstr "아직 깨우는 중…"
@@ -24373,11 +24490,18 @@ msgstr "모두 되돌리기 ({pendingCount})"
 msgid "Undo changes"
 msgstr "변경 실행 취소"
 
+#. placeholder {0}: result.conflicts.length
+msgid "Undo finished with {0} conflicts"
+msgstr "실행 취소 완료 · 충돌 {0}건"
+
 msgid "Undo the file changes in this card?"
 msgstr "이 카드의 파일 변경을 실행 취소할까요?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "마지막 워크스페이스 보관 또는 채팅 닫기를 실행 취소"
+
+msgid "Undoing…"
+msgstr "실행 취소 중…"
 
 msgid "Undone"
 msgstr "되돌림"
@@ -24511,6 +24635,9 @@ msgstr "순위 없음"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "{0}일치 사용 기록이 쌓이기 전까지는 순위가 없습니다."
+
+msgid "Unread"
+msgstr "읽지 않음"
 
 msgid "Unresolve"
 msgstr "해결 취소"

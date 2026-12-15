@@ -1,10 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { cn } from "@superset/ui/utils";
+import { LoaderCircle } from "lucide-react";
 import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { HiChevronRight, HiMiniPlus } from "react-icons/hi2";
-import { TaskProjectIcon } from "renderer/routes/_authenticated/_dashboard/components/TaskProjectIcon";
-import { ProjectThumbnail } from "renderer/routes/_authenticated/components/ProjectThumbnail";
 import { RenameInput } from "renderer/screens/main/components/WorkspaceSidebar/RenameInput";
 
 interface DashboardSidebarProjectRowProps
@@ -15,6 +15,7 @@ interface DashboardSidebarProjectRowProps
 	projectColor: string | null;
 	isCollapsed: boolean;
 	isActive?: boolean;
+	runningCount?: number;
 	isRenaming: boolean;
 	renameValue: string;
 	onRenameValueChange: (value: string) => void;
@@ -34,11 +35,12 @@ export const DashboardSidebarProjectRow = forwardRef<
 	(
 		{
 			projectName,
-			iconUrl,
-			projectIcon,
-			projectColor,
+			iconUrl: _iconUrl,
+			projectIcon: _projectIcon,
+			projectColor: _projectColor,
 			isCollapsed,
 			isActive = false,
+			runningCount = 0,
 			isRenaming,
 			renameValue,
 			onRenameValueChange,
@@ -74,67 +76,57 @@ export const DashboardSidebarProjectRow = forwardRef<
 							}
 				}
 				className={cn(
-					"group mx-2 flex h-7 items-center rounded-md pl-2 pr-1 text-[13px] font-medium",
-					"transition-colors",
+					"group flex min-w-0 flex-1 h-[30px] items-center gap-2 rounded-md px-1 text-sm font-[550] text-foreground",
+					"transition-colors duration-150",
 					isActive
-						? "bg-fill-selected hover:bg-fill-selected"
+						? "bg-primary/10 hover:bg-primary/10"
 						: "hover:bg-fill-hover",
 					className,
 				)}
 				{...props}
 			>
-				<div className="flex min-w-0 flex-1 items-center gap-2">
-					<button
-						type="button"
-						aria-label={
-							isCollapsed
-								? t({ message: "Expand" })
-								: t({ message: "Collapse" })
-						}
-						onClick={(event) => {
-							event.stopPropagation();
-							onToggleCollapse();
-						}}
-						onKeyDown={(event) => event.stopPropagation()}
-						className="flex size-4 shrink-0 items-center justify-center rounded-sm hover:bg-fill-selected"
-					>
-						{projectIcon ? (
-							<TaskProjectIcon
-								icon={projectIcon}
-								color={projectColor}
-								className="size-4 group-hover:hidden"
-							/>
-						) : (
-							<ProjectThumbnail
-								projectName={projectName}
-								iconUrl={iconUrl}
-								color={projectColor}
-								className="size-4 group-hover:hidden"
-							/>
-						)}
-						<HiChevronRight
-							className={cn(
-								"hidden size-4 text-muted-foreground transition-transform group-hover:block",
-								!isCollapsed && "rotate-90",
-							)}
-						/>
-					</button>
-					{isRenaming ? (
-						<RenameInput
-							value={renameValue}
-							onChange={onRenameValueChange}
-							onSubmit={onSubmitRename}
-							onCancel={onCancelRename}
-							aria-label={t({ message: "Project name" })}
-							className="-ml-1 h-6 min-w-0 flex-1 bg-transparent border-none px-1 py-0 text-sm font-medium outline-none"
-						/>
-					) : (
-						<span className="truncate">{projectName}</span>
-					)}
-				</div>
+				<button
+					type="button"
+					aria-expanded={!isCollapsed}
+					aria-label={
+						isCollapsed ? t({ message: "Expand" }) : t({ message: "Collapse" })
+					}
+					onClick={(event) => {
+						event.stopPropagation();
+						onToggleCollapse();
+					}}
+					onKeyDown={(event) => event.stopPropagation()}
+					className="flex size-3 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-transform duration-200 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:text-foreground motion-reduce:transition-none"
+					style={{ transform: isCollapsed ? "rotate(0deg)" : "rotate(90deg)" }}
+				>
+					<HiChevronRight className="size-3" />
+				</button>
+				{isRenaming ? (
+					<RenameInput
+						value={renameValue}
+						onChange={onRenameValueChange}
+						onSubmit={onSubmitRename}
+						onCancel={onCancelRename}
+						aria-label={t({ message: "Project name" })}
+						className="-ml-1 h-5 min-w-0 flex-1 bg-transparent border-none px-1 py-0 text-xs font-medium outline-none"
+					/>
+				) : (
+					<span className="min-w-0 flex-1 truncate tracking-[-0.005em]">
+						{projectName}
+					</span>
+				)}
 
 				{!isRenaming && (
-					<div className="ml-1 flex size-6 shrink-0 items-center justify-center">
+					<div className="relative ml-auto flex h-5 min-w-5 shrink-0 items-center justify-end">
+						{runningCount > 0 && (
+							<span className="inline-flex items-center gap-1 text-xs text-blue-600 tabular-nums group-hover:opacity-0 group-focus-within:opacity-0 dark:text-blue-300">
+								<SpinningIcon
+									icon={LoaderCircle}
+									className="size-2.5 animate-spin motion-reduce:animate-none"
+								/>
+								{runningCount}
+							</span>
+						)}
 						<Tooltip delayDuration={500}>
 							<TooltipTrigger asChild>
 								<button
@@ -148,9 +140,9 @@ export const DashboardSidebarProjectRow = forwardRef<
 									aria-label={t({
 										message: "New workspace",
 									})}
-									className="hidden size-full items-center justify-center rounded transition-colors hover:bg-fill-hover group-hover:flex group-has-[:focus]:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+									className="absolute right-0 flex size-5 items-center justify-center rounded opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-fill-hover focus-visible:ring-1 focus-visible:ring-ring motion-reduce:transition-none"
 								>
-									<HiMiniPlus className="size-4 text-muted-foreground" />
+									<HiMiniPlus className="size-3.5 text-muted-foreground" />
 								</button>
 							</TooltipTrigger>
 							<TooltipContent side="bottom">

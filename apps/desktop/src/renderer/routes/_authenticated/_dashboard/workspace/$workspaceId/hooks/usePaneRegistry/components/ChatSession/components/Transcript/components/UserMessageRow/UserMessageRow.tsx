@@ -193,23 +193,15 @@ export function UserMessageRow({
 			{text && (
 				<MessageContent
 					className={cn(
-						"max-w-[min(100%,36rem)] font-sans group-[.is-user]:bg-foreground/10 group-[.is-user]:px-3 group-[.is-user]:py-2",
+						"max-w-[min(100%,36rem)] font-sans group-[.is-user]:bg-primary/10 group-[.is-user]:px-3.5 group-[.is-user]:py-2.5",
 						oneLine
 							? "group-[.is-user]:rounded-full"
 							: "group-[.is-user]:rounded-xl",
-						pending && "relative overflow-hidden",
+						pending && "opacity-75",
 					)}
 				>
-					{pending && (
-						<span
-							aria-hidden="true"
-							className="pointer-events-none absolute inset-0 animate-block-fade [animation-delay:800ms] motion-reduce:hidden"
-						>
-							<span className="absolute inset-0 animate-shimmer-window bg-[linear-gradient(90deg,transparent_25%,color-mix(in_oklab,var(--color-foreground)_12%,transparent),transparent_75%)]" />
-						</span>
-					)}
 					<div
-						className="break-words text-sm"
+						className="break-words text-sm leading-[1.6]"
 						data-find-item={item.id}
 						ref={textRef}
 					>

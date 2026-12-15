@@ -1,0 +1,77 @@
+.coordinator-board {
+	flex: none;
+	padding: 5px clamp(8px, 3%, 28px);
+	font-size: 13px;
+	line-height: 1.5;
+	border-bottom: 1px solid color-mix(in srgb, var(--border) 62%, transparent);
+}
+.coordinator-board button {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	padding: 4px 8px;
+	min-height: 28px;
+	border-radius: 7px;
+	transition:
+		background-color 150ms ease,
+		color 150ms ease;
+}
+.coordinator-board button:disabled {
+	opacity: 0.55;
+}
+.coordinator-board button:not(:disabled):hover {
+	background: var(--fill-hover);
+}
+.coordinator-board button:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: -2px;
+}
+.coordinator-board .watch-tab {
+	color: var(--muted-foreground);
+	white-space: nowrap;
+	flex: none;
+}
+.coordinator-board .watch-tab[aria-expanded="true"],
+.coordinator-board button.watch-action {
+	background: color-mix(in srgb, var(--primary) 9%, transparent);
+	color: var(--foreground);
+	font-weight: 500;
+}
+.coordinator-board svg {
+	flex: none;
+}
+.coordinator-board :is(input, select) {
+	border-radius: 7px;
+	padding: 5px 8px;
+	background: var(--background);
+	border: 1px solid var(--border);
+}
+.coordinator-board .watch-body {
+	max-height: min(36vh, 335px);
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: 7px 1px 3px;
+	overflow-wrap: anywhere;
+}
+.coordinator-board article {
+	padding: 7px 2px;
+	border-top: 1px solid color-mix(in srgb, var(--border) 63%, transparent);
+}
+.coordinator-board article strong {
+	font-weight: 550;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.coordinator-board .watch-body {
+		animation: coordinator-reveal 155ms ease-out;
+	}
+}
+@keyframes coordinator-reveal {
+	from {
+		opacity: 0;
+		transform: translateY(-3px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}

@@ -6,6 +6,7 @@ import { trpcServer } from "@hono/trpc-server";
 import type { DeltaChannel, DurableEnvelope } from "@superset/chat/protocol";
 import { isDurableEnvelope, parseCursor } from "@superset/chat/protocol";
 import type {
+	AcpMcpServer,
 	ChatRuntime,
 	ChatSessionChange,
 	HarnessFactory,
@@ -30,6 +31,7 @@ import type { HostDb } from "../db";
 import { reportAttachmentResolveFailure } from "../sentry";
 import { storedChatConfig } from "../trpc/router/agents/agents";
 import { importCloudAttachments } from "../trpc/router/attachments/attachments";
+import { startGoalWatch } from "../trpc/router/company-director/watch";
 import type { ApiClient } from "../types";
 import { cliFloor } from "./acpCatalogue";
 import { acpHarnessEntries } from "./acpHarnesses";
@@ -37,6 +39,10 @@ import { resolveAgentCli } from "./agentCli";
 import { buildChatAgentEnv } from "./agentEnv";
 import type { ChatAgentBridge } from "./chatAgentBridge";
 import { type ClosedMidTurnChat, createClosedMidTurn } from "./closedMidTurn";
+import {
+	COMPANY_DIRECTOR_MCP_PATH,
+	CompanyDirectorMcpService,
+} from "./companyDirectorMcp";
 import { createGitCheckpoints } from "./gitCheckpoints";
 import {
 	PROJECT_SESSIONS_MCP_PATH,
@@ -81,7 +87,7 @@ function harnessRegistry(
 	agents: ChatAgentBridge | undefined,
 	resolveAttachment: ResolveAttachment,
 	api?: ApiClient,
-	mcp?: ProjectSessionMcpService,
+	mcp?: { serverForSession(sessionId: string): AcpMcpServer[] },
 ): HarnessRegistry {
 	const entries: [string, HarnessFactory][] = [
 		[
@@ -144,6 +150,7 @@ function harnessRegistry(
 export type ChatV3Mount = {
 	runtime(): ChatRuntime;
 	mcp: ProjectSessionMcpService;
+	directorMcp: CompanyDirectorMcpService;
 	/** The runtime, without creating chat.db on a host that has never had a chat. */
 	existingRuntime(): ChatRuntime | null;
 	closeScope(scopeId: string): Promise<void>;
@@ -172,10 +179,21 @@ export function createChatV3Mount(options: {
 	onAppend?: (envelope: DurableEnvelope) => void;
 }): ChatV3Mount {
 	let built: ChatRuntime | null = null;
-	const mcp = new ProjectSessionMcpService({
+	let stopWatch: (() => void) | null = null;
+	const projectSessionMcp = new ProjectSessionMcpService({
 		ctx: options.sessionContext,
 		...(options.mcpBaseUrl ? { baseUrl: options.mcpBaseUrl } : {}),
 	});
+	const directorMcp = new CompanyDirectorMcpService({
+		ctx: options.sessionContext,
+		...(options.mcpBaseUrl ? { baseUrl: options.mcpBaseUrl } : {}),
+	});
+	const mcp = {
+		serverForSession: (sessionId: string) => [
+			...projectSessionMcp.serverForSession(sessionId),
+			...directorMcp.serverForSession(sessionId),
+		],
+	};
 	const hygiene = new SessionHygieneScheduler({ ctx: options.sessionContext });
 	const markerPath = join(
 		dirname(options.dbPath),
@@ -254,6 +272,7 @@ export function createChatV3Mount(options: {
 			onSessionChanged: options.onSessionChanged,
 			onAppend: options.onAppend,
 		});
+		stopWatch = startGoalWatch(options.sessionContext);
 		return built;
 	};
 
@@ -265,7 +284,8 @@ export function createChatV3Mount(options: {
 
 	return {
 		runtime,
-		mcp,
+		mcp: projectSessionMcp,
+		directorMcp,
 		existingRuntime: () =>
 			built ??
 			(existsSync(join(dirname(options.dbPath), CHAT_DB_FILENAME))
@@ -325,6 +345,8 @@ export function createChatV3Mount(options: {
 		dispose: async () => {
 			if (recordTimer) clearTimeout(recordTimer);
 			recordTimer = null;
+			stopWatch?.();
+			stopWatch = null;
 			hygiene.dispose();
 			const current = built;
 			built = null;
@@ -345,6 +367,9 @@ export function registerChatV3Routes(options: {
 
 	options.app.post(PROJECT_SESSIONS_MCP_PATH, (c) =>
 		options.mount.mcp.handleHttp(c.req.raw),
+	);
+	options.app.post(COMPANY_DIRECTOR_MCP_PATH, (c) =>
+		options.mount.directorMcp.handleHttp(c.req.raw),
 	);
 
 	const endpoint = options.trpcPath ?? CHAT_V3_TRPC_PATH;

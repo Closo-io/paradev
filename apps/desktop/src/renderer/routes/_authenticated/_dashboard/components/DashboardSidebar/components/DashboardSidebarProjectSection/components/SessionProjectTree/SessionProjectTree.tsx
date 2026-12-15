@@ -6,14 +6,12 @@ import {
 	ContextMenuContent,
 	ContextMenuItem,
 	ContextMenuSeparator,
-	ContextMenuSub,
-	ContextMenuSubContent,
-	ContextMenuSubTrigger,
 	ContextMenuTrigger,
 } from "@superset/ui/context-menu";
 import { toast } from "@superset/ui/sonner";
 import { cn } from "@superset/ui/utils";
 import { useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import {
 	Archive,
 	ArchiveRestore,
@@ -25,15 +23,23 @@ import {
 	ListTree,
 	Pencil,
 	Play,
-	Settings2,
+	Plus,
 	Sparkles,
 	Square,
 } from "lucide-react";
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import {
+	type ReactNode,
+	useEffect,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
 import { useWorkspaceEvent } from "renderer/hooks/host-service/useWorkspaceEvent";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { AgentRunsSheet } from "renderer/routes/_authenticated/_dashboard/components/AgentRunsSheet";
-import { SessionProjectLead } from "renderer/routes/_authenticated/_dashboard/components/SessionProjectLead";
+import { CoordinatorRequestDialog } from "renderer/routes/_authenticated/_dashboard/components/CoordinatorBoard";
+import { useCompanyDirectorOverview } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/hooks/useCompanyDirector";
 import {
 	matchesActiveChat,
 	useActiveWorkspaceChatSessionId,
@@ -45,6 +51,7 @@ import {
 	useSessionProjects,
 } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionProjects";
 import { partitionTechnicalStubSessions } from "renderer/routes/_authenticated/_dashboard/utils/isTechnicalStubSession";
+import { navigateToWorkspace } from "renderer/routes/_authenticated/_dashboard/utils/workspace-navigation";
 import {
 	buildSessionTree,
 	paginateSessionChildren,
@@ -57,13 +64,14 @@ import {
 	isSessionCollapsed,
 	useSessionTreeCollapseStore,
 } from "renderer/stores/session-tree-collapse";
+import { SessionElapsed } from "../SessionElapsed";
+import {
+	type Destination,
+	SessionDestinationDialog,
+} from "./components/SessionDestinationDialog";
 import { SessionRenameInput } from "./components/SessionRenameInput";
-import { SessionStatusDot } from "./components/SessionStatusDot";
-
-function repositoryLabel(repositoryPath: string): string {
-	const parts = repositoryPath.split("/").filter(Boolean);
-	return parts[parts.length - 1] ?? repositoryPath;
-}
+import { SessionRowActions } from "./components/SessionRowActions";
+import { sessionLeadKind } from "./components/SessionStatusDot";
 
 function ProjectSessionEvents({
 	workspaceId,
@@ -77,6 +85,9 @@ function ProjectSessionEvents({
 	useWorkspaceEvent("chat:sessions-changed", workspaceId, () => {
 		void queryClient.invalidateQueries({
 			queryKey: ["project-sessions", activeHostUrl, projectId],
+		});
+		void queryClient.invalidateQueries({
+			queryKey: ["company-director-overview", activeHostUrl],
 		});
 	});
 	return null;
@@ -116,7 +127,7 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 	const { activeHostUrl } = useLocalHostService();
 	const queryClient = useQueryClient();
 	const projectsQuery = useSessionProjects();
-	const sessionsQuery = useProjectSessions(projectId);
+	const sessionsQuery = useProjectSessions(projectId, true);
 	const openChatSession = useOpenChatSession();
 	const activeChatIds = useActiveWorkspaceChatSessionId();
 	const collapseOverrides = useSessionTreeCollapseStore(
@@ -130,6 +141,11 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 	);
 	const [renamingId, setRenamingId] = useState<string | null>(null);
 	const [renameValue, setRenameValue] = useState("");
+	const pendingDestination = useRef<
+		Destination | { node: ProjectSession; mode: "delegate" } | null
+	>(null);
+	const [delegate, setDelegate] = useState<ProjectSession | null>(null);
+	const [destination, setDestination] = useState<Destination | null>(null);
 	const [runsFor, setRunsFor] = useState<ProjectSession | null>(null);
 
 	const sessions = useMemo(
@@ -138,15 +154,23 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 	);
 	const project = projectsQuery.data?.find((item) => item.id === projectId);
 	const leadSessionId = project?.leadSessionId ?? null;
-	const roots = useMemo(
-		() =>
-			buildSessionTree(
-				leadSessionId
-					? sessions.filter((row) => row.sessionId !== leadSessionId)
-					: sessions,
+	const { roots, aliases } = useMemo(() => {
+		const aliases = new Map<string, string>();
+		const roots = buildSessionTree(
+			sessions.filter(
+				(row) =>
+					row.sessionId !== leadSessionId && row.sessionKind !== "company_lead",
 			),
-		[sessions, leadSessionId],
-	);
+			aliases,
+		);
+		for (const row of sessions) {
+			const canonical = aliases.get(row.sessionId);
+			if (canonical)
+				for (const member of row.familySessionIds ?? [])
+					aliases.set(member, canonical);
+		}
+		return { roots, aliases };
+	}, [sessions, leadSessionId]);
 	const { visible: activeRoots, technical: technicalRoots } = useMemo(
 		() =>
 			partitionTechnicalStubSessions(
@@ -160,6 +184,10 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 	);
 	const [showArchive, setShowArchive] = useState(false);
 	const [showTechnical, setShowTechnical] = useState(false);
+	const [settlingIds, setSettlingIds] = useState<ReadonlySet<string>>(
+		() => new Set(),
+	);
+	const navigate = useNavigate();
 	const sessionsById = useMemo(
 		() => new Map(sessions.map((row) => [row.sessionId, row])),
 		[sessions],
@@ -168,29 +196,23 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 		() => [...new Set(sessions.map((row) => row.scopeId))],
 		[sessions],
 	);
+	const { isSupported } = useCompanyDirectorOverview();
+	const treeRef = useRef<HTMLDivElement>(null);
+	const guideRef = useRef<HTMLDivElement>(null);
 	const activeRowRef = useRef<HTMLDivElement | null>(null);
-	const activeKey =
-		activeChatIds.sessionId ??
-		activeChatIds.terminalId ??
-		activeChatIds.harnessSessionId;
-	const openRow = activeChatIds.sessionId
-		? sessionsById.get(activeChatIds.sessionId)
-		: undefined;
-	const canonicalActiveId =
-		openRow?.relationType === "continuation" && openRow.parentSessionId
-			? openRow.parentSessionId
-			: null;
+	// A terminal or a resumed harness can belong to several historical rows.
+	const canonicalActiveId = useMemo(() => {
+		const id =
+			activeChatIds.sessionId ??
+			sessions.find((row) => row.sessionId === activeChatIds.terminalId)
+				?.sessionId ??
+			sessions.find((row) => matchesActiveChat(activeChatIds, row))?.sessionId;
+		return id ? (aliases.get(id) ?? null) : null;
+	}, [aliases, activeChatIds, sessions]);
 	const activeAncestorIds = useMemo(() => {
 		const ancestors = new Set<string>();
-		const activeIds = new Set(
-			[
-				canonicalActiveId,
-				...sessions.flatMap((row) =>
-					matchesActiveChat(activeChatIds, row) ? [row.sessionId] : [],
-				),
-			].filter((id): id is string => Boolean(id)),
-		);
-		for (const activeId of activeIds) {
+		if (canonicalActiveId) {
+			const activeId = canonicalActiveId;
 			let current = sessionsById.get(activeId);
 			const visited = new Set<string>();
 			while (
@@ -203,22 +225,45 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 			}
 		}
 		return ancestors;
-	}, [canonicalActiveId, sessions, sessionsById, activeChatIds]);
+	}, [canonicalActiveId, sessionsById]);
 
 	useEffect(() => {
-		if (!activeKey) return;
-		if (
-			archivedRoots.some(
-				(root) =>
-					matchesActiveChat(activeChatIds, root) ||
-					root.sessionId === activeChatIds.sessionId,
-			)
-		) {
+		if (!canonicalActiveId) return;
+		if (archivedRoots.some((root) => root.sessionId === canonicalActiveId))
 			setShowArchive(true);
-		}
 		activeRowRef.current?.scrollIntoView({ block: "nearest" });
-	}, [activeKey, archivedRoots, activeChatIds]);
+	}, [canonicalActiveId, archivedRoots]);
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: Selection, expansion and filtering can move the DOM anchor without resizing the tree.
+	useLayoutEffect(() => {
+		const tree = treeRef.current;
+		const guide = guideRef.current;
+		if (!tree || !guide) return;
+		const row = activeRowRef.current;
+		if (!row?.hasAttribute("data-child")) {
+			guide.removeAttribute("data-visible");
+			return;
+		}
+		const update = () => {
+			const bounds = tree.getBoundingClientRect();
+			const selected = row.getBoundingClientRect();
+			const x = selected.left - bounds.left - 12.5;
+			const y = selected.top - bounds.top + (selected.height - 18) / 2;
+			guide.style.transform = `translate3d(${x}px,${y}px,0)`;
+			guide.setAttribute("data-visible", "");
+		};
+		update();
+		const observer = new ResizeObserver(update);
+		observer.observe(tree);
+		return () => observer.disconnect();
+	}, [
+		canonicalActiveId,
+		collapseOverrides,
+		visibleCounts,
+		roots,
+		showTechnical,
+		showArchive,
+	]);
 	if (!project) return null;
 
 	const refresh = async () => {
@@ -240,18 +285,34 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 			repositoryPaths?: string[];
 		},
 	) => {
-		if (!activeHostUrl) return;
+		if (!activeHostUrl) return false;
 		try {
 			await getHostServiceClientByUrl(activeHostUrl).sessions.organize.mutate({
 				workspaceId: session.scopeId,
 				sessionId: session.sessionId,
+				// Manually nesting an imported conversation must not reclassify it as a tool run.
+				...(input.parentSessionId && session.sessionKind === "dialog"
+					? { sessionKind: "dialog" as const }
+					: {}),
 				...input,
 			});
-			await refresh();
+			await Promise.all([
+				refresh(),
+				queryClient.invalidateQueries({
+					queryKey: ["company-director-overview", activeHostUrl],
+				}),
+				input.projectId
+					? queryClient.invalidateQueries({
+							queryKey: ["project-sessions", activeHostUrl, input.projectId],
+						})
+					: Promise.resolve(),
+			]);
+			return true;
 		} catch (error) {
 			toast.error(
 				t({ message: `Failed to organize session: ${errorMessage(error)}` }),
 			);
+			return false;
 		}
 	};
 
@@ -391,6 +452,75 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 		}
 	};
 
+	const handleOpenAside = async (session: ProjectSession) => {
+		if (!activeHostUrl) return;
+		try {
+			await navigateToWorkspace(session.scopeId, navigate);
+			await getHostServiceClientByUrl(activeHostUrl).panes.newTab.mutate({
+				workspaceId: session.scopeId,
+				sessionId: session.sessionId,
+				focus: true,
+			});
+		} catch (error) {
+			toast.error(
+				t({ message: `Failed to open beside: ${errorMessage(error)}` }),
+			);
+		}
+	};
+
+	const handleSettleSession = (session: ProjectSession) => {
+		if (!activeHostUrl || settlingIds.has(session.sessionId)) return;
+		const client = getHostServiceClientByUrl(activeHostUrl);
+		setSettlingIds((current) => new Set(current).add(session.sessionId));
+		void (async () => {
+			try {
+				if (!isStopped(session)) {
+					await client.sessions.close.mutate({
+						workspaceId: session.scopeId,
+						sessionId: session.sessionId,
+					});
+				}
+				await client.sessions.organize.mutate({
+					workspaceId: session.scopeId,
+					sessionId: session.sessionId,
+					archived: true,
+				});
+				await refresh();
+				toast.success(t({ message: "Session completed" }), {
+					action: {
+						label: t({ message: "Undo" }),
+						onClick: () => {
+							void (async () => {
+								reopenChatSession(session.sessionId);
+								await client.sessions.organize.mutate({
+									workspaceId: session.scopeId,
+									sessionId: session.sessionId,
+									archived: false,
+									...(session.parentSessionId
+										? { parentSessionId: session.parentSessionId }
+										: {}),
+								});
+								await refresh();
+							})();
+						},
+					},
+				});
+			} catch (error) {
+				toast.error(
+					t({
+						message: `Failed to complete session: ${errorMessage(error)}`,
+					}),
+				);
+			} finally {
+				setSettlingIds((current) => {
+					const next = new Set(current);
+					next.delete(session.sessionId);
+					return next;
+				});
+			}
+		})();
+	};
+
 	const toggleCollapsed = (sessionId: string, currentlyCollapsed: boolean) => {
 		toggleCollapsedOverride(sessionId, currentlyCollapsed);
 		setVisibleCounts((current) => {
@@ -413,8 +543,8 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 			);
 		const activeChildIndex = node.children.findIndex(
 			(child) =>
-				matchesActiveChat(activeChatIds, child) ||
-				child.sessionId === canonicalActiveId,
+				child.sessionId === canonicalActiveId ||
+				activeAncestorIds.has(child.sessionId),
 		);
 		const { items: visibleChildren, remaining } = paginateSessionChildren(
 			node.children,
@@ -423,9 +553,8 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 				activeChildIndex >= 0 ? activeChildIndex + 1 : 0,
 			),
 		);
-		const isActiveSession =
-			matchesActiveChat(activeChatIds, node) ||
-			canonicalActiveId === node.sessionId;
+		const kind = sessionLeadKind(node);
+		const isActiveSession = canonicalActiveId === node.sessionId;
 		return (
 			<div key={node.sessionId}>
 				<ContextMenu>
@@ -433,6 +562,8 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 						{/* biome-ignore lint/a11y/useSemanticElements: Row contains a nested collapse toggle button. */}
 						<div
 							ref={isActiveSession ? activeRowRef : undefined}
+							data-child={depth > 0 || undefined}
+							data-session-id={node.sessionId}
 							role="button"
 							tabIndex={0}
 							aria-current={isActiveSession ? "true" : undefined}
@@ -447,6 +578,7 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 								startRename(node);
 							}}
 							onKeyDown={(event) => {
+								if (event.target !== event.currentTarget) return;
 								if (event.key === "Enter" || event.key === " ") {
 									event.preventDefault();
 									reopenChatSession(node.sessionId);
@@ -454,18 +586,15 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 								}
 							}}
 							className={cn(
-								"group/node mx-2 flex min-h-6.5 cursor-pointer items-center gap-1 rounded-sm py-0.5 pr-1 text-left text-xs outline-none transition-colors hover:bg-fill-hover focus-visible:bg-fill-hover",
-								isActiveSession &&
-									"bg-fill-selected font-medium text-foreground",
+								"session-tree-row",
 								node.closedByUser && !isActiveSession && "opacity-50",
+								settlingIds.has(node.sessionId) && "session-row-settling",
 							)}
-							style={{
-								paddingLeft: `${depth === 0 ? 4 : 4 + Math.min(depth, 4) * 12}px`,
-							}}
 						>
 							{hasChildren ? (
 								<button
 									type="button"
+									aria-expanded={!isCollapsed}
 									aria-label={
 										isCollapsed
 											? t({ message: "Expand" })
@@ -479,15 +608,13 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 								>
 									<ChevronRight
 										className={cn(
-											"size-3 transition-transform",
+											"size-3 transition-transform motion-reduce:transition-none",
 											!isCollapsed && "rotate-90",
 										)}
 									/>
 								</button>
 							) : (
-								<span className="flex size-4 shrink-0 items-center justify-center">
-									<SessionStatusDot session={node} />
-								</span>
+								<span className="size-4 shrink-0" aria-hidden />
 							)}
 							{renamingId === node.sessionId ? (
 								<SessionRenameInput
@@ -498,27 +625,85 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 									onCancel={() => setRenamingId(null)}
 								/>
 							) : (
-								<span className="min-w-0 flex-1 truncate text-foreground/90">
+								<span
+									className="min-w-0 flex-1 truncate"
+									title={node.title ?? undefined}
+								>
 									{node.title ?? node.sessionId}
 								</span>
 							)}
-							{(node.runCount ?? 0) > 0 && renamingId !== node.sessionId && (
-								<button
-									type="button"
-									title={t({ message: "Subagent runs" })}
-									onClick={(event) => {
-										event.stopPropagation();
-										setRunsFor(node);
-									}}
-									className="flex shrink-0 items-center gap-0.5 rounded px-1 py-0.5 text-[10px] text-muted-foreground transition-colors hover:bg-fill-selected hover:text-foreground"
-								>
-									<Bot className="size-3" />
-									{node.runCount}
-								</button>
+							{renamingId !== node.sessionId && (
+								<>
+									{kind !== "idle" && (
+										<span
+											className={cn(
+												"shrink-0 text-xs",
+												kind === "permission"
+													? "text-amber-700 dark:text-amber-300"
+													: kind === "working"
+														? "text-primary"
+														: "text-destructive",
+											)}
+										>
+											{kind === "permission" ? (
+												<Trans>Needs input</Trans>
+											) : kind === "working" ? (
+												node.runningSince ? (
+													<SessionElapsed start={node.runningSince} />
+												) : node.status === "starting" ? (
+													<Trans>Starting…</Trans>
+												) : (
+													<Trans>Working</Trans>
+												)
+											) : (
+												<Trans>Failed</Trans>
+											)}
+										</span>
+									)}
+									<SessionRowActions
+										disabled={settlingIds.has(node.sessionId)}
+									/>
+								</>
 							)}
 						</div>
 					</ContextMenuTrigger>
-					<ContextMenuContent>
+					<ContextMenuContent
+						onCloseAutoFocus={(event) => {
+							// Open the next focus scope only after Radix releases the menu.
+							const next = pendingDestination.current;
+							if (!next || next.node.sessionId !== node.sessionId) return;
+							event.preventDefault();
+							pendingDestination.current = null;
+							if (next.mode === "delegate") setDelegate(next.node);
+							else setDestination(next);
+						}}
+					>
+						{node.relationType !== "archive" && (
+							<>
+								<ContextMenuItem onSelect={() => void handleOpenAside(node)}>
+									<Trans>Open in new tab</Trans>
+								</ContextMenuItem>
+								{isSupported && (
+									<ContextMenuItem
+										onSelect={() => {
+											pendingDestination.current = { node, mode: "delegate" };
+										}}
+									>
+										<Trans>Delegate to coordinator</Trans>
+									</ContextMenuItem>
+								)}
+								<ContextMenuItem onSelect={() => handleSettleSession(node)}>
+									<Trans>Done</Trans>
+								</ContextMenuItem>
+								<ContextMenuSeparator />
+							</>
+						)}
+						{(node.runCount ?? 0) > 0 && (
+							<ContextMenuItem onSelect={() => setRunsFor(node)}>
+								<Bot className="mr-2 size-4" />
+								<Trans>Subagent runs</Trans> · {node.runCount}
+							</ContextMenuItem>
+						)}
 						<ContextMenuItem onSelect={() => startRename(node)}>
 							<Pencil className="mr-2 size-4" />
 							<Trans>Rename</Trans>
@@ -554,55 +739,30 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 							)}
 						</ContextMenuItem>
 						<ContextMenuSeparator />
-						<ContextMenuSub>
-							<ContextMenuSubTrigger>
-								<FolderInput className="mr-2 size-4" />
-								<Trans>Move to project</Trans>
-							</ContextMenuSubTrigger>
-							<ContextMenuSubContent>
-								{(projectsQuery.data ?? []).map((target) => (
-									<ContextMenuItem
-										key={target.id}
-										disabled={target.id === node.projectId}
-										onSelect={() =>
-											void organize(node, {
-												projectId: target.id,
-												parentSessionId: null,
-											})
-										}
-									>
-										{target.name}
-									</ContextMenuItem>
-								))}
-							</ContextMenuSubContent>
-						</ContextMenuSub>
-						<ContextMenuSub>
-							<ContextMenuSubTrigger>
-								<ListTree className="mr-2 size-4" />
-								<Trans>Nest under session</Trans>
-							</ContextMenuSubTrigger>
-							<ContextMenuSubContent className="max-h-72 overflow-y-auto">
-								{sessions
-									.filter(
-										(candidate) =>
-											candidate.sessionId !== node.sessionId &&
-											candidate.sessionKind !== "project_lead",
-									)
-									.map((candidate) => (
-										<ContextMenuItem
-											key={candidate.sessionId}
-											disabled={candidate.sessionId === node.parentSessionId}
-											onSelect={() =>
-												void organize(node, {
-													parentSessionId: candidate.sessionId,
-												})
-											}
-										>
-											{candidate.title ?? candidate.sessionId}
-										</ContextMenuItem>
-									))}
-							</ContextMenuSubContent>
-						</ContextMenuSub>
+						<ContextMenuItem
+							onSelect={() => {
+								pendingDestination.current = { node, mode: "project" };
+							}}
+						>
+							<FolderInput className="mr-2 size-4" />
+							<Trans>Move to project</Trans>
+						</ContextMenuItem>
+						<ContextMenuItem
+							onSelect={() => {
+								pendingDestination.current = { node, mode: "parent" };
+							}}
+						>
+							<ListTree className="mr-2 size-4" />
+							<Trans>Nest under session</Trans>
+						</ContextMenuItem>
+						<ContextMenuItem
+							onSelect={() => {
+								pendingDestination.current = { node, mode: "child" };
+							}}
+						>
+							<Plus className="mr-2 size-4" />
+							<Trans>Add existing session</Trans>
+						</ContextMenuItem>
 						{node.parentSessionId && (
 							<ContextMenuItem
 								onSelect={() => void organize(node, { parentSessionId: null })}
@@ -612,49 +772,20 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 							</ContextMenuItem>
 						)}
 						<ContextMenuSeparator />
-						<ContextMenuSub>
-							<ContextMenuSubTrigger>
-								<GitBranch className="mr-2 size-4" />
-								<Trans>Connected repositories</Trans>
-							</ContextMenuSubTrigger>
-							<ContextMenuSubContent>
-								{project.repositoryPaths.length === 0 ? (
-									<ContextMenuItem disabled>
-										<Trans>No repositories in project</Trans>
-									</ContextMenuItem>
-								) : (
-									project.repositoryPaths.map((repositoryPath) => {
-										const connected =
-											node.repositoryPaths.includes(repositoryPath);
-										return (
-											<ContextMenuItem
-												key={repositoryPath}
-												onSelect={() =>
-													void organize(node, {
-														repositoryPaths: connected
-															? node.repositoryPaths.filter(
-																	(path) => path !== repositoryPath,
-																)
-															: [...node.repositoryPaths, repositoryPath],
-													})
-												}
-											>
-												<span className="mr-2 inline-block w-3">
-													{connected ? "✓" : ""}
-												</span>
-												{repositoryLabel(repositoryPath)}
-											</ContextMenuItem>
-										);
-									})
-								)}
-							</ContextMenuSubContent>
-						</ContextMenuSub>
+						<ContextMenuItem
+							onSelect={() => {
+								pendingDestination.current = { node, mode: "repositories" };
+							}}
+						>
+							<GitBranch className="mr-2 size-4" />
+							<Trans>Connected repositories</Trans>
+						</ContextMenuItem>
 					</ContextMenuContent>
 				</ContextMenu>
 				{hasChildren && !isCollapsed && (
-					<div>
+					<div className="session-children">
 						{visibleChildren.map((child) => renderNode(child, depth + 1))}
-						{remaining > 0 && (
+						{remaining > 0 && !isCollapsed && (
 							<button
 								type="button"
 								onClick={(event) => {
@@ -666,12 +797,9 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 											SESSION_CHILDREN_PAGE_SIZE,
 									}));
 								}}
-								className="mx-2 flex h-6 w-[calc(100%-1rem)] items-center gap-1 rounded-sm px-1 text-[11px] text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
-								style={{
-									paddingLeft: `${4 + Math.min(depth + 1, 4) * 12}px`,
-								}}
+								className="sidebar-command mx-2 w-[calc(100%-16px)] text-xs text-muted-foreground"
 							>
-								<Trans>Show 10 more · {remaining} left</Trans>
+								<Trans>Show more</Trans> · {remaining}
 							</button>
 						)}
 					</div>
@@ -679,29 +807,55 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 			</div>
 		);
 	};
-
 	return (
-		<div className="mt-0.5 mb-1">
-			<SessionProjectLead
-				project={project}
-				sessions={sessions}
-				variant="sidebar"
-			/>
+		<div className="relative mb-1" ref={treeRef}>
+			{delegate && activeHostUrl && (
+				<CoordinatorRequestDialog
+					source={delegate}
+					hostUrl={activeHostUrl}
+					onClose={() => setDelegate(null)}
+				/>
+			)}
+			{destination && (
+				<SessionDestinationDialog
+					destination={destination}
+					roots={activeRoots}
+					project={project}
+					projects={projectsQuery.data ?? []}
+					onClose={() => setDestination(null)}
+					onCreateProject={async (path) => {
+						if (!activeHostUrl)
+							throw new Error(t({ message: "No active host is connected." }));
+						const created = await getHostServiceClientByUrl(
+							activeHostUrl,
+						).sessionProjects.create.mutate({
+							path,
+							name: path.split(/[\\/]/).pop() || path,
+							repositoryPaths: [],
+						});
+						await queryClient.invalidateQueries({
+							queryKey: ["session-projects", activeHostUrl],
+						});
+						return created.id;
+					}}
+					onSave={organize}
+				/>
+			)}
+			<div aria-hidden className="session-guide" ref={guideRef} />
 			{activeRoots.map((root) => renderNode(root))}
 			{technicalRoots.length > 0 && (
 				<div className="mt-1 border-t border-border/50 pt-1">
 					<button
 						type="button"
 						onClick={() => setShowTechnical((value) => !value)}
-						className="mx-2 flex h-6 w-[calc(100%-1rem)] items-center gap-1.5 rounded-sm px-1 text-[11px] text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
+						className="mx-2 flex h-[30px] w-[calc(100%-1rem)] items-center gap-2 rounded-md px-1 text-xs text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
 					>
 						<ChevronRight
 							className={cn(
-								"size-3 transition-transform",
+								"size-3 transition-transform motion-reduce:transition-none",
 								showTechnical && "rotate-90",
 							)}
 						/>
-						<Settings2 className="size-3" />
 						<Trans>Technical sessions</Trans> ({technicalRoots.length})
 					</button>
 					{showTechnical && technicalRoots.map((root) => renderNode(root))}
@@ -712,15 +866,14 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 					<button
 						type="button"
 						onClick={() => setShowArchive((value) => !value)}
-						className="mx-2 flex h-6 w-[calc(100%-1rem)] items-center gap-1.5 rounded-sm px-1 text-[11px] text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
+						className="mx-2 flex h-[30px] w-[calc(100%-1rem)] items-center gap-2 rounded-md px-1 text-xs text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
 					>
 						<ChevronRight
 							className={cn(
-								"size-3 transition-transform",
+								"size-3 transition-transform motion-reduce:transition-none",
 								showArchive && "rotate-90",
 							)}
 						/>
-						<Archive className="size-3" />
 						<Trans>Archive</Trans> ({archivedRoots.length})
 					</button>
 					{showArchive && archivedRoots.map((root) => renderNode(root))}

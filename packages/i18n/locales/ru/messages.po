@@ -304,6 +304,7 @@ msgid "{0, plural, one {# working} other {# working}}"
 msgstr "{0, plural, one {# работает} few {# работают} many {# работают} other {# работают}}"
 
 #. placeholder {0}: group.workspaceCount
+#. placeholder {0}: project.workspaces.length
 #. placeholder {0}: selectedWorkspaces.length
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# рабочая область} few {# рабочие области} many {# рабочих областей} other {# рабочей области}}"
@@ -381,10 +382,6 @@ msgstr "{0, plural, one {Переместить # выбранную рабоч�
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Перенос чата…} few {Перенос чатов…} many {Перенос чатов…} other {Перенос чатов…}}"
-
-#. placeholder {0}: tasks.length
-msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
-msgstr "{0, plural, one {задача OpenProject} few {задачи OpenProject} many {задач OpenProject} other {задачи OpenProject}}"
 
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
@@ -573,6 +570,7 @@ msgid "{0} more. Refine your search"
 msgstr "ещё {0}. Уточните запрос"
 
 #. placeholder {0}: badge.needsInput
+#. placeholder {0}: overview.stats.waiting
 msgid "{0} needs input"
 msgstr "{0} ожидает ввода"
 
@@ -616,6 +614,7 @@ msgid "{0} projects"
 msgstr "{0} проектов"
 
 #. placeholder {0}: badge.running
+#. placeholder {0}: overview.stats.running
 msgid "{0} running"
 msgstr "{0} выполняется"
 
@@ -680,10 +679,6 @@ msgstr "{0} побеждает за {1} ходов"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} побеждает по урону после {1} ходов"
-
-#. placeholder {0}: project.workspaces.length
-msgid "{0} workspaces"
-msgstr "{0} рабочих областей"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -1995,7 +1990,7 @@ msgid "A host must have at least one owner."
 msgstr "У хоста должен быть хотя бы один владелец."
 
 msgid "A lead coordinates one project: it sees its sessions and repositories, plans long-running work and reviews progress."
-msgstr "Техлид ведёт один проект: видит его сессии и репозитории, планирует долгие задачи и проверяет прогресс."
+msgstr "Лид-агент ведёт один проект: видит его сессии и репозитории, планирует долгие задачи и проверяет прогресс."
 
 msgid "A living reference of every component exported from"
 msgstr "Живой справочник всех компонентов, экспортируемых из"
@@ -2315,6 +2310,9 @@ msgstr "Подключите ещё аккаунт или отключите т�
 msgid "Add at least one agent to continue."
 msgstr "Добавьте хотя бы одного агента, чтобы продолжить."
 
+msgid "Add Atlas checklist"
+msgstr "Добавить чек-лист Atlas"
+
 msgid "Add attachment"
 msgstr "Добавить вложение"
 
@@ -2344,6 +2342,9 @@ msgstr "Добавьте описание..."
 
 msgid "Add environment variables"
 msgstr "Добавить переменные окружения"
+
+msgid "Add existing session"
+msgstr "Добавить существующую сессию"
 
 msgid "Add extension"
 msgstr "Добавить расширение"
@@ -3306,6 +3307,9 @@ msgstr "Меню приложения"
 msgid "Applications"
 msgstr "Программы"
 
+msgid "Applied"
+msgstr "Применено"
+
 msgid "Applies safe dependency updates every night and lists the rest."
 msgstr "Каждую ночь применяет безопасные обновления зависимостей и перечисляет остальное."
 
@@ -3339,6 +3343,9 @@ msgstr "Применить выбранные"
 
 msgid "Apply to all unavailable sessions"
 msgstr "Применять ко всем недоступным сессиям"
+
+msgid "Applying…"
+msgstr "Применяю…"
 
 msgid "Approve edits"
 msgstr "Одобрять правки"
@@ -3586,10 +3593,10 @@ msgid "Assign"
 msgstr "Назначить"
 
 msgid "Assign a lead to coordinate this project's sessions, plan work and report progress here."
-msgstr "Назначьте техлида, чтобы он координировал сессии проекта, планировал работу и показывал отчёты здесь."
+msgstr "Назначьте лид-агента, чтобы он координировал сессии проекта, планировал работу и показывал отчёты здесь."
 
 msgid "Assign project lead"
-msgstr "Назначить руководителя проекта"
+msgstr "Назначить лид-агента проекта"
 
 msgid "Assign to…"
 msgstr "Назначить…"
@@ -3623,6 +3630,9 @@ msgstr "Предпросмотр может быть не более чем у {
 
 msgid "at once"
 msgstr "одновременно"
+
+msgid "Atlas article URL"
+msgstr "Ссылка на статью в Atlas"
 
 msgid "Attach files"
 msgstr "Прикрепить файлы"
@@ -3966,6 +3976,9 @@ msgstr "На основе {0} токенов за последние 30 дней
 
 msgid "Before"
 msgstr "До"
+
+msgid "Before closing, update Atlas with an example and link the article."
+msgstr "Перед закрытием обновите статью в Atlas, добавьте пример и вставьте ссылку в задачу."
 
 msgid "Before the first cloud run, install the Paradev GitHub App and add an account for {agentLabel}."
 msgstr "Перед первым запуском в облаке установите GitHub App Paradev и добавьте аккаунт {agentLabel}."
@@ -5694,6 +5707,9 @@ msgstr "завершён"
 msgid "Complete {title}"
 msgstr "Завершить {title}"
 
+msgid "Complete the Atlas checklist and link the article before closing this feature."
+msgstr "Чтобы закрыть задачу, выполните пункты чек-листа Atlas и приложите ссылку на статью."
+
 msgid "Complete the following OpenProject tasks in this workspace:"
 msgstr "Выполни следующие задачи OpenProject в этой рабочей области:"
 
@@ -5783,6 +5799,9 @@ msgstr "Подтверждать выход"
 
 msgid "Confirm switch"
 msgstr "Подтвердить переход"
+
+msgid "Confirm update"
+msgstr "Подтвердить обновление"
 
 msgctxt "pull request status"
 msgid "Conflicts"
@@ -6192,6 +6211,9 @@ msgstr "cookies и данные сайтов"
 msgid "Cookies and site data (signs you out of most sites)"
 msgstr "Cookies и данные сайтов (вы выйдете с большинства сайтов)"
 
+msgid "Coordinator"
+msgstr "Координатор"
+
 msgid "Copied"
 msgstr "Скопировано"
 
@@ -6503,6 +6525,9 @@ msgstr "Не удалось прочитать содержимое папки"
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
 msgstr "Не удалось загрузить агентов с {0}"
+
+msgid "Could not load Atlas."
+msgstr "Не удалось загрузить Atlas."
 
 msgid "Could not load billing."
 msgstr "Не удалось загрузить данные об оплате."
@@ -7246,7 +7271,7 @@ msgid "Create issue"
 msgstr "Создать задачу"
 
 msgid "Create lead"
-msgstr "Создать руководителя"
+msgstr "Создать лид-агента"
 
 msgid "Create Linear issue"
 msgstr "Создать задачу Linear"
@@ -7455,7 +7480,7 @@ msgid "Creating environment"
 msgstr "Создание окружения"
 
 msgid "Creating lead…"
-msgstr "Создаём руководителя…"
+msgstr "Создаём лид-агента…"
 
 msgid "Creating PR..."
 msgstr "Создание PR…"
@@ -7762,6 +7787,9 @@ msgstr "Тема терминала по умолчанию"
 
 msgid "Default terminal: {terminalName}"
 msgstr "Терминал по умолчанию: {terminalName}"
+
+msgid "Delegate to coordinator"
+msgstr "Передать координатору"
 
 msgid "Delegated"
 msgstr "С делегированием"
@@ -8693,6 +8721,9 @@ msgstr "Дублирование страницы"
 msgid "Duration"
 msgstr "Длительность"
 
+msgid "e.g. artifacts.example.com"
+msgstr "например, artifacts.example.com"
+
 msgid "e.g. bun run dev"
 msgstr "например: bun run dev"
 
@@ -9262,6 +9293,9 @@ msgstr "Развернуть голос"
 msgid "Expand workspace"
 msgstr "Развернуть рабочую область"
 
+msgid "Expected outcome"
+msgstr "Какой результат нужен"
+
 msgid "Experimental"
 msgstr "Экспериментальные"
 
@@ -9385,6 +9419,9 @@ msgstr "Не удалось добавить участника"
 msgid "Failed to add OpenProject comment"
 msgstr "Не удалось добавить комментарий в OpenProject"
 
+msgid "Failed to apply plan"
+msgstr "Не удалось применить план"
+
 msgid "Failed to archive automation"
 msgstr "Не удалось архивировать автоматизацию"
 
@@ -9411,6 +9448,10 @@ msgstr "Не удалось сбросить статус агента: {0}"
 msgid "Failed to close port {0}"
 msgstr "Не удалось закрыть порт {0}"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to complete session: {0}"
+msgstr "Не удалось завершить сессию: {0}"
+
 msgid "Failed to connect to Google. Please try again."
 msgstr "Не удалось подключиться к Google. Попробуйте ещё раз."
 
@@ -9431,6 +9472,9 @@ msgstr "Не удалось продолжить в Kimi: {0}"
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
 msgstr "Не удалось скопировать имя ветки: {0}"
+
+msgid "Failed to copy link"
+msgstr "Не удалось скопировать ссылку"
 
 #. placeholder {0}: errorMessage( err, t({ message: "Unknown error", }), )
 msgid "Failed to copy markdown: {0}"
@@ -9465,7 +9509,7 @@ msgstr "Не удалось создать элемент"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to create lead: {0}"
-msgstr "Не удалось создать техлида: {0}"
+msgstr "Не удалось создать лид-агента: {0}"
 
 msgid "Failed to create Linear issue"
 msgstr "Не удалось создать задачу Linear"
@@ -9493,6 +9537,10 @@ msgstr "Не удалось создать ветку обсуждения"
 
 msgid "Failed to create workspace"
 msgstr "Не удалось создать рабочую область"
+
+#. placeholder {0}: errorMessage(send.error)
+msgid "Failed to delegate to coordinator: {0}"
+msgstr "Не удалось передать сессию координатору: {0}"
 
 msgid "Failed to delete"
 msgstr "Не удалось удалить"
@@ -9527,6 +9575,9 @@ msgstr "Не удалось удалить команду"
 
 msgid "Failed to discard the new item"
 msgstr "Не удалось отменить новый элемент"
+
+msgid "Failed to dismiss plan"
+msgstr "Не удалось отклонить план"
 
 msgid "Failed to download attachment"
 msgstr "Не удалось скачать вложение"
@@ -9588,8 +9639,16 @@ msgid "Failed to move session to project: {0}"
 msgstr "Не удалось переместить сессию в проект: {0}"
 
 #. placeholder {0}: errorMessage(error)
+msgid "Failed to open beside: {0}"
+msgstr "Не удалось открыть рядом: {0}"
+
+#. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
 msgstr "Не удалось открыть чат: {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open coordinator: {0}"
+msgstr "Не удалось открыть координатора: {0}"
 
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
@@ -9607,7 +9666,7 @@ msgstr "Не удалось открыть в Finder: {0}"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to open lead: {0}"
-msgstr "Не удалось открыть техлида: {0}"
+msgstr "Не удалось открыть лид-агента: {0}"
 
 #. placeholder {0}: error.message
 msgid "Failed to open new window: {0}"
@@ -9799,6 +9858,9 @@ msgstr "Не удалось сменить организацию. Попроб�
 msgid "Failed to trigger run"
 msgstr "Не удалось запустить"
 
+msgid "Failed to undo plan"
+msgstr "Не удалось отменить план"
+
 msgid "Failed to update automation"
 msgstr "Не удалось обновить автоматизацию"
 
@@ -9823,7 +9885,7 @@ msgstr "Не удалось обновить язык"
 
 #. placeholder {0}: errorMessage(error)
 msgid "Failed to update lead: {0}"
-msgstr "Не удалось обновить техлида: {0}"
+msgstr "Не удалось обновить лид-агента: {0}"
 
 msgid "Failed to update logo"
 msgstr "Не удалось обновить логотип"
@@ -10775,6 +10837,9 @@ msgstr "Перейти к настройкам интеграции Slack"
 
 msgid "Go to workspace"
 msgstr "Перейти в рабочую область"
+
+msgid "Goals"
+msgstr "Цели"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google не выдал длительный доступ. Удалите Paradev из стороннего доступа в аккаунте Google и повторите."
@@ -12263,6 +12328,9 @@ msgstr "Последняя активность агента {0}"
 msgid "Last agent message"
 msgstr "Последнее сообщение агента"
 
+msgid "Last check"
+msgstr "Последняя проверка"
+
 msgid "Last day of each month"
 msgstr "В последний день каждого месяца"
 
@@ -12344,7 +12412,7 @@ msgid "Layout"
 msgstr "Раскладка"
 
 msgid "Lead"
-msgstr "Руководитель"
+msgstr "Лид-агент"
 
 msgid "Leaderboard"
 msgstr "Рейтинг"
@@ -13986,6 +14054,9 @@ msgstr "Новые сеансы агентов запускаются в чат�
 msgid "New artifact"
 msgstr "Новый артефакт"
 
+msgid "New assignment"
+msgstr "Новое поручение"
+
 msgid "New automation"
 msgstr "Новая автоматизация"
 
@@ -14013,6 +14084,9 @@ msgstr "Новый Dev"
 msgid "New environment"
 msgstr "Новое окружение"
 
+msgid "New feature"
+msgstr "Новая функция"
+
 msgid "New File"
 msgstr "Новый файл"
 
@@ -14024,6 +14098,9 @@ msgstr "Новая папка"
 
 msgid "New Folder..."
 msgstr "Новая папка..."
+
+msgid "New goal"
+msgstr "Новая цель"
 
 msgid "New group"
 msgstr "Новая группа"
@@ -14139,6 +14216,9 @@ msgstr "Следующая ветка"
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Следующее списание: {nextTotal} {nextDate}, плюс использование сверх пула."
 
+msgid "Next check"
+msgstr "Следующая проверка"
+
 msgid "Next comment"
 msgstr "Следующий комментарий"
 
@@ -14209,6 +14289,9 @@ msgstr "Нет аккаунта. Вызовы идут на ключи комп�
 
 msgid "No active host"
 msgstr "Нет активного хоста"
+
+msgid "No active host is connected."
+msgstr "Нет подключения к активному хосту."
 
 msgid "No active organization"
 msgstr "Нет активной организации"
@@ -14523,7 +14606,7 @@ msgid "No labels found."
 msgstr "Метки не найдены."
 
 msgid "No lead"
-msgstr "Без руководителя"
+msgstr "Без лид-агента"
 
 msgid "No listening agents"
 msgstr "Нет агентов, получающих комментарии"
@@ -14601,7 +14684,7 @@ msgid "No messages yet"
 msgstr "Сообщений пока нет"
 
 msgid "No messages yet. Open the lead and give it a goal."
-msgstr "Сообщений пока нет. Откройте техлида и поставьте ему цель."
+msgstr "Сообщений пока нет. Откройте лид-агента и поставьте ему цель."
 
 msgid "No mobile simulator available here. This needs either an EAS simulator on a cloud sandbox or a local iOS/Android toolchain."
 msgstr "Здесь нет доступного мобильного симулятора. Нужен симулятор EAS в облачной песочнице или локальный набор инструментов iOS/Android."
@@ -14701,7 +14784,7 @@ msgid "No project available"
 msgstr "Нет доступного проекта"
 
 msgid "No project lead yet"
-msgstr "У проекта пока нет руководителя"
+msgstr "У проекта пока нет лид-агента"
 
 msgid "No project selected"
 msgstr "Проект не выбран"
@@ -14771,9 +14854,6 @@ msgstr "Репозитории не найдены."
 
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "Репозитории не найдены. Убедитесь, что у вашего GitHub App есть доступ к репозиториям."
-
-msgid "No repositories in project"
-msgstr "В проекте нет репозиториев"
 
 msgid "No repositories yet."
 msgstr "Репозиториев пока нет."
@@ -14916,6 +14996,9 @@ msgstr "Токен не найден. Попробуйте ещё раз."
 msgid "No triggers"
 msgstr "Нет триггеров"
 
+msgid "No update for an hour"
+msgstr "Без обновлений больше часа"
+
 msgid "No Updates"
 msgstr "Обновлений нет"
 
@@ -14950,7 +15033,7 @@ msgid "No versions yet."
 msgstr "Версий пока нет."
 
 msgid "No workspace projects yet. Create a folder project to assign a lead."
-msgstr "Проектов пока нет. Создайте папку проекта, чтобы назначить техлида."
+msgstr "Проектов пока нет. Создайте папку проекта, чтобы назначить лид-агента."
 
 msgid "No workspace run command configured"
 msgstr "Команда запуска рабочей области не настроена"
@@ -15854,7 +15937,7 @@ msgid "Open issue in Linear"
 msgstr "Открыть задачу в Linear"
 
 msgid "Open lead"
-msgstr "Открыть руководителя"
+msgstr "Открыть лид-агента"
 
 msgid "Open leaderboard"
 msgstr "Открыть рейтинг"
@@ -16357,6 +16440,9 @@ msgstr "Вывод обрезан"
 msgid "Overage"
 msgstr "Перерасход"
 
+msgid "Overdue"
+msgstr "Срок прошёл"
+
 msgid "Overflow Fade"
 msgstr "Затухание переполнения"
 
@@ -16718,6 +16804,9 @@ msgstr "Родитель в архиве или отсутствует; пере
 msgid "Parent is archived or missing; promote to root"
 msgstr "Родитель в архиве или отсутствует; сделать корневой"
 
+msgid "Parent session"
+msgstr "Родительская сессия"
+
 msgid "Parent task"
 msgstr "Родительская задача"
 
@@ -17036,8 +17125,15 @@ msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "План"
 
+#. placeholder {0}: result.applied
+msgid "Plan applied · {0} changes"
+msgstr "План применён · изменений — {0}"
+
 msgid "Plan restored"
 msgstr "Тариф восстановлен"
+
+msgid "Plan undone"
+msgstr "План отменён"
 
 msgid "Plan updated"
 msgstr "Тариф обновлён"
@@ -17505,7 +17601,7 @@ msgid "Project is already at that location"
 msgstr "Проект уже находится в этом расположении"
 
 msgid "Project lead"
-msgstr "Руководитель"
+msgstr "Лид-агент"
 
 msgid "Project lifecycle scripts"
 msgstr "Скрипты жизненного цикла проекта"
@@ -18824,6 +18920,9 @@ msgstr "запросил(а) изменения"
 msgid "Requested Changes"
 msgstr "Запросил изменения"
 
+msgid "Requests"
+msgstr "Заявки"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "Требовать комментарий в OpenProject при создании PR"
 
@@ -19229,6 +19328,9 @@ msgstr "Повтор в {until}"
 
 msgid "Retrying…"
 msgstr "Повтор…"
+
+msgid "Return for clarification"
+msgstr "Вернуть на уточнение"
 
 msgid "Return to dashboard"
 msgstr "Вернуться на панель"
@@ -20465,6 +20567,9 @@ msgctxt "Paradev tool"
 msgid "Sent to chat session"
 msgstr "Отправлено в сеанс чата"
 
+msgid "Sent to coordinator"
+msgstr "Передано координатору"
+
 msgctxt "Paradev tool"
 msgid "Sent to terminal"
 msgstr "Отправлено в терминал"
@@ -20496,6 +20601,9 @@ msgstr "Сессия {0}"
 
 msgid "Session audit failed"
 msgstr "Ошибка аудита сессий"
+
+msgid "Session completed"
+msgstr "Сессия завершена"
 
 msgid "Session cost"
 msgstr "Стоимость сеанса"
@@ -20565,6 +20673,9 @@ msgstr "Сессии, ожидающие ответа"
 
 msgid "Sessions without a project"
 msgstr "Сессии без проекта"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "Поставьте цель и выберите, как часто проверять прогресс."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -21102,6 +21213,9 @@ msgstr "Войти через ChatGPT"
 
 msgid "Sign in with Claude"
 msgstr "Войти через Claude"
+
+msgid "Sign in with Closo SSO and check your Atlas access."
+msgstr "Войдите через Closo SSO и проверьте доступ к Atlas в Пульте."
 
 msgid "Sign in with Company SSO"
 msgstr "Войти через Company SSO"
@@ -21920,6 +22034,9 @@ msgstr "Хост по-прежнему недоступен."
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Продолжаем попытки. Если не получится, архивируйте её и создайте новую."
 
+msgid "Still waiting"
+msgstr "Снова ждут решения"
+
 msgid "Still waking up…"
 msgstr "Всё ещё пробуждается…"
 
@@ -22513,10 +22630,10 @@ msgid "Teardown timed out after {seconds}s"
 msgstr "Очистка не уложилась в {seconds} с"
 
 msgid "Tech Lead report"
-msgstr "Отчёт техлида"
+msgstr "Отчёт лид-агента"
 
 msgid "Tech Leads"
-msgstr "Техлиды"
+msgstr "Лид-агенты"
 
 msgid "Technical agent and workflow runs inside this chat. Read-only; open one in a tab to inspect or continue it."
 msgstr "Технические запуски агентов и workflow внутри этого чата. Только чтение; откройте во вкладке, чтобы изучить или продолжить."
@@ -24373,11 +24490,18 @@ msgstr "Отменить все ({pendingCount})"
 msgid "Undo changes"
 msgstr "Отменить изменения"
 
+#. placeholder {0}: result.conflicts.length
+msgid "Undo finished with {0} conflicts"
+msgstr "Отмена завершена · конфликтов — {0}"
+
 msgid "Undo the file changes in this card?"
 msgstr "Отменить изменения файлов в этой карточке?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Отменить последнюю архивацию рабочей области или закрытие чатов"
+
+msgid "Undoing…"
+msgstr "Отменяю…"
 
 msgid "Undone"
 msgstr "Отменено"
@@ -24472,7 +24596,7 @@ msgid "Unlink"
 msgstr "Отвязать"
 
 msgid "Unlink lead"
-msgstr "Отвязать руководителя"
+msgstr "Отвязать лид-агента"
 
 msgid "Unlink project"
 msgstr "Отвязать проект"
@@ -24511,6 +24635,9 @@ msgstr "Без места"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "Без рейтинга, пока не наберётся дней с активностью: {0}."
+
+msgid "Unread"
+msgstr "Непрочитанные"
 
 msgid "Unresolve"
 msgstr "Снова открыть"

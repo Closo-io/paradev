@@ -133,7 +133,11 @@ export function TasksView({
 		(query: string) => {
 			navigate({
 				to: "/tasks",
-				search: buildSearch({ search: query }),
+				from: "/tasks",
+				search: (previous) => ({
+					...previous,
+					...buildSearch({ search: query }),
+				}),
 				replace: true,
 			});
 		},

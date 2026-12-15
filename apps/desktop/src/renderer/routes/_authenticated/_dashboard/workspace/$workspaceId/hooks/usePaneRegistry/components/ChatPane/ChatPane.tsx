@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useMemo, useRef } from "react";
 import { LinkHoverHint } from "renderer/lib/clickPolicy";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+import { CoordinatorBoard } from "renderer/routes/_authenticated/_dashboard/components/CoordinatorBoard";
 import { SessionRunsBar } from "renderer/routes/_authenticated/_dashboard/components/SessionRunsBar";
 import type { OpenReviewDiff } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/useReviewCommentNavigation";
 import { useRightPaneLinkTarget } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/providers/RightPaneLinkTargetProvider";
@@ -153,6 +154,15 @@ export function ChatPane({
 
 	return (
 		<div className="flex h-full min-h-0 w-full min-w-0 flex-col">
+			{data.sessionId && activeHostUrl && (
+				<CoordinatorBoard
+					key={activeHostUrl + data.sessionId}
+					sessionId={data.sessionId}
+					workspaceId={workspaceId}
+					active={ctx.isActive}
+					hostUrl={activeHostUrl}
+				/>
+			)}
 			<div className="relative min-h-0 flex-1">
 				<AcpChatPane
 					key={`${data.draftId ?? data.terminalId}:${data.agent?.id}`}
@@ -223,32 +233,40 @@ export function ChatPane({
 						handoff,
 					}) => {
 						if (handoff?.fromSessionId) {
-							const currentSwitch = latest.current.pendingProviderSwitch;
-							const backToOrigin = currentSwitch?.fromPresetId === presetId;
-							const switchingProvider =
-								Boolean(currentSwitch) || data.agent?.id !== presetId;
-							ctx.actions.updateData({
-								...latest.current,
+							const previous = latest.current;
+							const pending = previous.pendingProviderSwitch;
+							const origin =
+								pending?.fromPresetId ?? previous.agent?.id ?? presetId;
+							const previousSelections = pending?.previousSelections ?? {
+								chatModeId: previous.chatModeId,
+								chatModelId: previous.chatModelId,
+								chatEffortId: previous.chatEffortId,
+							};
+							const returning = presetId === origin;
+							latest.current = {
+								...previous,
 								agent: { id: presetId },
-								chatTitle: latest.current.chatTitle ?? label,
-								...(model
-									? { chatModelId: model.id }
-									: switchingProvider
-										? { chatModelId: undefined }
-										: {}),
-								...(modeId ? { chatModeId: modeId } : {}),
-								pendingProviderSwitch: backToOrigin
+								...(returning
+									? {
+											...previousSelections,
+											...(model ? { chatModelId: model.id } : {}),
+										}
+									: {
+											chatModelId: model?.id,
+											chatModeId: modeId,
+											chatEffortId: undefined,
+										}),
+								pendingProviderSwitch: returning
 									? undefined
 									: {
 											fromSessionId: handoff.fromSessionId,
-											fromPresetId:
-												currentSwitch?.fromPresetId ??
-												data.agent?.id ??
-												presetId,
-											fromLabel: handoff.fromLabel,
+											fromPresetId: origin,
+											fromLabel: pending?.fromLabel ?? handoff.fromLabel,
 											toLabel: handoff.toLabel,
+											previousSelections,
 										},
-							});
+							};
+							ctx.actions.updateData(latest.current);
 							return;
 						}
 						const switchingProvider = data.agent?.id !== presetId;
@@ -270,6 +288,19 @@ export function ChatPane({
 								...(handoffPrompt ? { pendingPrompt: handoffPrompt } : {}),
 							}),
 						);
+					}}
+					onCancelProviderSwitch={() => {
+						const { pendingProviderSwitch: pending, ...rest } = latest.current;
+						if (!pending) return;
+						latest.current = {
+							...rest,
+							agent: { id: pending.fromPresetId },
+							chatModelId: undefined,
+							chatEffortId: undefined,
+							chatModeId: undefined,
+							...pending.previousSelections,
+						};
+						ctx.actions.updateData(latest.current);
 					}}
 					onProviderSwitchHandled={() => {
 						if (!latest.current.pendingProviderSwitch) return;

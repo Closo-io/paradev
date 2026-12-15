@@ -365,7 +365,7 @@ export function PagesList({
 
 	return (
 		<div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
-			<div className="mx-auto flex min-h-full w-full max-w-5xl flex-col px-8 pt-4 pb-12">
+			<div className="mx-auto flex min-h-full w-full max-w-5xl flex-col px-6 pt-4 pb-12">
 				<FeatureHeader
 					title={<Trans>Artifacts</Trans>}
 					docsUrl={`${COMPANY.DOCS_URL}/pages`}

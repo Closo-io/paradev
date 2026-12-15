@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import type { OrgActivityBadge } from "@superset/shared/company-workspaces";
 import { cn } from "@superset/ui/utils";
-import { LuCheck } from "react-icons/lu";
 
 interface CompanyIconProps {
 	name: string;
@@ -44,48 +43,42 @@ export function CompanyIcon({
 			aria-current={isActive ? "true" : undefined}
 			onClick={onClick}
 			className={cn(
-				"relative flex size-7 shrink-0 items-center justify-center rounded-md border text-[11px] font-semibold ring-1 transition-colors",
-				isActive
-					? "border-primary/60 bg-primary/10 text-foreground ring-primary/30"
-					: "border-transparent bg-muted/60 text-muted-foreground ring-transparent hover:border-border hover:bg-muted",
+				"relative flex h-11 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-medium transition-colors duration-150 hover:bg-fill-hover focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none",
+				isActive && "bg-card/75 text-foreground",
 			)}
 		>
+			<span
+				aria-hidden
+				className={cn(
+					"absolute -left-2 h-5 w-0.5 rounded-r-full bg-primary transition-opacity duration-200 motion-reduce:transition-none",
+					!isActive && "opacity-0",
+				)}
+			/>
 			{showLogo ? (
 				<img
 					src={logo ?? undefined}
 					alt=""
-					className="size-5 rounded-sm object-cover"
+					className="size-7 rounded-lg object-cover"
 				/>
 			) : (
-				<span
-					className={cn(
-						"flex size-5 items-center justify-center rounded-sm",
-						isPersonal
-							? "bg-zinc-500/15 text-zinc-600 dark:text-zinc-300"
-							: "bg-primary/15 text-primary",
-					)}
-				>
+				<span className="grid size-7 place-items-center rounded-lg bg-foreground/10 text-foreground/80">
 					{name.charAt(0).toUpperCase()}
 				</span>
 			)}
-			{badge && badge.running > 0 && (
-				<span className="absolute -top-1 -left-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-sky-500 px-0.5 text-[9px] font-bold text-white tabular-nums ring-2 ring-background">
-					{badge.running > 99 ? "99+" : badge.running}
-				</span>
-			)}
-			{badge && badge.needsInput > 0 && (
-				<span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-0.5 text-[9px] font-bold text-white tabular-nums ring-2 ring-background">
-					{badge.needsInput > 99 ? "99+" : badge.needsInput}
-				</span>
-			)}
-			{completed > 0 && (
-				<span className="absolute -right-1 -bottom-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-500 px-0.5 text-[9px] font-bold text-white tabular-nums ring-2 ring-background">
-					{completed === 1 ? (
-						<LuCheck className="size-2.5" strokeWidth={3.5} />
-					) : completed > 99 ? (
-						"99+"
-					) : (
-						completed
+			{badge && (
+				<span
+					aria-hidden
+					className="pointer-events-none absolute inset-x-0 -bottom-0.5 flex justify-center gap-0.5 text-xs font-medium leading-4 tabular-nums"
+				>
+					{badge.running > 0 && (
+						<span className="min-w-4 rounded-md bg-card px-1 text-center text-primary shadow-xs">
+							{badge.running}
+						</span>
+					)}
+					{badge.needsInput > 0 && (
+						<span className="min-w-4 rounded-md bg-amber-100 px-1 text-center text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+							{badge.needsInput}
+						</span>
 					)}
 				</span>
 			)}

@@ -219,7 +219,7 @@ function AutomationRunsPage() {
 			<div className="drag h-10 shrink-0" />
 
 			<div className="min-h-0 flex-1 overflow-y-auto">
-				<div className="mx-auto flex min-h-full w-full max-w-5xl flex-col px-8 pb-12">
+				<div className="mx-auto flex min-h-full w-full max-w-5xl flex-col px-6 pb-12">
 					<div className="flex flex-wrap items-center justify-between gap-3">
 						<div className="flex items-center gap-1.5">
 							<Button

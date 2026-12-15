@@ -1,5 +1,5 @@
 import { plural } from "@lingui/core/macro";
-import { Plural, Trans, useLingui } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
 import { Button } from "@superset/ui/button";
@@ -11,7 +11,7 @@ import {
 	SelectValue,
 } from "@superset/ui/select";
 import { toast } from "@superset/ui/sonner";
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LuArrowUpRight, LuRefreshCw } from "react-icons/lu";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
@@ -46,26 +46,44 @@ export function OpenProjectTasksContent({
 	const { t } = useLingui();
 	const navigate = useNavigate();
 	const utils = cloudTrpc.useUtils();
-	const [projectId, setProjectId] = useState<number | undefined>(undefined);
-	const [statusFilter, setStatusFilter] =
-		useState<OpenProjectStatusFilter>("open");
-	const [assigneeFilter, setAssigneeFilter] =
-		useState<OpenProjectAssigneeFilter>("all");
+	const {
+		opProject: projectId,
+		opStatus: statusFilter = "open",
+		opAssignee: assigneeFilter = "all",
+	} = useSearch({ strict: false });
+	const changeFilters = (patch: {
+		opProject?: number;
+		opStatus?: OpenProjectStatusFilter;
+		opAssignee?: OpenProjectAssigneeFilter;
+	}) => {
+		void navigate({
+			from: "/tasks",
+			to: "/tasks",
+			replace: true,
+			search: (prev) => ({ ...prev, ...patch }),
+		});
+	};
 	const [selectedIds, setSelectedIds] = useState<ReadonlySet<number>>(
 		() => new Set(),
 	);
 	const sentinelRef = useRef<HTMLDivElement | null>(null);
 
 	const config = cloudTrpc.openProject.getConfig.useQuery(undefined, {
-		placeholderData: (previous) => previous,
+		staleTime: 60000,
+		retry: false,
 	});
 	const hasToken = Boolean(config.data?.config?.hasToken);
 	const projects = cloudTrpc.openProject.listProjects.useQuery(undefined, {
 		enabled: hasToken,
-		placeholderData: (previous) => previous,
+		staleTime: 60000,
+		retry: false,
 	});
 	const { statuses, priorities, users } = useOpenProjectMeta(hasToken);
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: Reset bulk selection on external URL changes as well as filter actions.
+	useEffect(() => {
+		setSelectedIds((current) => (current.size ? new Set() : current));
+	}, [search, projectId, statusFilter, assigneeFilter]);
 	const tasksQuery = useOpenProjectTasks({
 		projectId,
 		search,
@@ -74,6 +92,7 @@ export function OpenProjectTasksContent({
 		enabled: hasToken,
 	});
 	const {
+		input,
 		tasks,
 		total,
 		error,
@@ -147,12 +166,22 @@ export function OpenProjectTasksContent({
 
 	const handleOpen = useCallback(
 		(task: OpenProjectTask) => {
+			utils.openProject.getTask.setData(
+				{ id: task.id },
+				(current) =>
+					current && (current.lockVersion ?? 0) > (task.lockVersion ?? 0)
+						? current
+						: task,
+				{ updatedAt: 0 },
+			);
 			navigate({
+				from: "/tasks",
+				search: (previous) => ({ ...previous, search: search || undefined }),
 				to: "/tasks/openproject/$taskId",
 				params: { taskId: String(task.id) },
 			});
 		},
-		[navigate],
+		[navigate, utils, search],
 	);
 
 	const handleStatusChange = useCallback(
@@ -166,8 +195,8 @@ export function OpenProjectTasksContent({
 		async (task: OpenProjectTask, statusId: number) => {
 			const status = statuses.find((candidate) => candidate.id === statusId);
 			if (!status) return;
-			await utils.openProject.listTasks.cancel();
-			const previous = utils.openProject.listTasks.getInfiniteData();
+			await utils.openProject.listTasks.cancel(input);
+			const previous = utils.openProject.listTasks.getInfiniteData(input);
 			const patchStatus = (item: OpenProjectTask) =>
 				item.id === task.id
 					? {
@@ -179,7 +208,7 @@ export function OpenProjectTasksContent({
 							},
 						}
 					: item;
-			utils.openProject.listTasks.setInfiniteData(undefined, (old) =>
+			utils.openProject.listTasks.setInfiniteData(input, (old) =>
 				old
 					? {
 							...old,
@@ -193,11 +222,11 @@ export function OpenProjectTasksContent({
 			try {
 				await updateTask(task, { statusId });
 			} catch {
-				utils.openProject.listTasks.setInfiniteData(undefined, previous);
+				utils.openProject.listTasks.setInfiniteData(input, previous);
 				void utils.openProject.listTasks.invalidate();
 			}
 		},
-		[statuses, updateTask, utils],
+		[statuses, updateTask, utils, input],
 	);
 
 	const handleBulkComment = useCallback(
@@ -218,22 +247,51 @@ export function OpenProjectTasksContent({
 		[addComment, selectedTasks, t],
 	);
 
+	// A page spans every status. Fill small boards even if no individual
+	// column can scroll yet. Larger backlogs keep an explicit paging action.
+	const pageCount = tasksQuery.data?.pages.length ?? 0;
+	useEffect(() => {
+		if (
+			viewMode !== "board" ||
+			!hasNextPage ||
+			!pageCount ||
+			pageCount >= 4 ||
+			isFetching ||
+			error
+		)
+			return;
+		void fetchNextPage({ cancelRefetch: false });
+	}, [viewMode, hasNextPage, pageCount, isFetching, error, fetchNextPage]);
+
 	useEffect(() => {
 		const sentinel = sentinelRef.current;
-		if (!sentinel || !hasNextPage) return;
-		const observer = new IntersectionObserver((entries) => {
-			if (
-				entries.some((entry) => entry.isIntersecting) &&
-				!isFetchingNextPage
-			) {
-				void fetchNextPage();
-			}
-		});
+		if (!sentinel || !hasNextPage || error || viewMode === "board") return;
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((entry) => entry.isIntersecting) && !isFetching) {
+					void fetchNextPage();
+				}
+			},
+			{ root: sentinel.parentElement, rootMargin: "0px 0px 280px 0px" },
+		);
 		observer.observe(sentinel);
 		return () => observer.disconnect();
-	}, [hasNextPage, isFetchingNextPage, fetchNextPage]);
+	}, [hasNextPage, isFetching, fetchNextPage, viewMode, error]);
 
-	if (config.isLoading || (hasToken && isLoading && tasks.length === 0)) {
+	if (config.error && !config.data)
+		return (
+			<div className="flex items-center gap-2 p-4 text-sm" role="alert">
+				{config.error.message}
+				<Button
+					variant="outline"
+					size="sm"
+					onClick={() => void config.refetch()}
+				>
+					<Trans>Try again</Trans>
+				</Button>
+			</div>
+		);
+	if (config.isLoading) {
 		return (
 			<div className="flex h-full min-h-0 flex-col overflow-hidden">
 				<div className="flex h-10 shrink-0 items-center border-b bg-muted/30 px-4 text-xs text-muted-foreground">
@@ -267,33 +325,44 @@ export function OpenProjectTasksContent({
 			aria-busy={isFetching}
 		>
 			<div className="flex shrink-0 flex-wrap items-center gap-2 border-b bg-muted/30 px-4 py-2">
-				<span className="text-xs text-muted-foreground" aria-live="polite">
-					{tasks.length === 0 && isFetching ? (
-						<Trans>Loading…</Trans>
+				<span
+					className="min-w-16 text-xs text-muted-foreground tabular-nums"
+					aria-live="polite"
+				>
+					{isLoading ? (
+						<Trans>Loading OpenProject…</Trans>
 					) : (
 						<>
-							<span className="tabular-nums">
-								{tasks.length}
-								{hasNextPage ? "+" : ""}
-							</span>{" "}
-							<Plural
-								value={tasks.length}
-								one="OpenProject task"
-								other="OpenProject tasks"
-							/>
-							{total > tasks.length && (
-								<span className="tabular-nums"> / {total}</span>
-							)}
+							<Trans>Tasks</Trans> · {tasks.length}
+							{total > tasks.length && ` / ${total}`}
 						</>
 					)}
 				</span>
+				{viewMode === "board" && hasNextPage && (
+					<Button
+						size="sm"
+						variant="ghost"
+						disabled={isFetching}
+						onClick={() => void fetchNextPage({ cancelRefetch: false })}
+					>
+						{isFetchingNextPage && (
+							<SpinningIcon
+								icon={LuRefreshCw}
+								className="size-3 motion-safe:animate-spin"
+							/>
+						)}
+						<Trans>Load more</Trans>
+					</Button>
+				)}
 				<Select
 					value={projectId ? String(projectId) : "all"}
 					onValueChange={(value) =>
-						setProjectId(value === "all" ? undefined : Number(value))
+						changeFilters({
+							opProject: value === "all" ? undefined : Number(value),
+						})
 					}
 				>
-					<SelectTrigger size="sm" className="h-7 w-44 text-xs">
+					<SelectTrigger size="sm" className="h-7 w-40 text-sm">
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
@@ -310,10 +379,10 @@ export function OpenProjectTasksContent({
 				<Select
 					value={statusFilter}
 					onValueChange={(value) =>
-						setStatusFilter(value as OpenProjectStatusFilter)
+						changeFilters({ opStatus: value as OpenProjectStatusFilter })
 					}
 				>
-					<SelectTrigger size="sm" className="h-7 w-40 text-xs">
+					<SelectTrigger size="sm" className="h-7 w-36 text-sm">
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
@@ -336,10 +405,10 @@ export function OpenProjectTasksContent({
 				<Select
 					value={assigneeFilter}
 					onValueChange={(value) =>
-						setAssigneeFilter(value as OpenProjectAssigneeFilter)
+						changeFilters({ opAssignee: value as OpenProjectAssigneeFilter })
 					}
 				>
-					<SelectTrigger size="sm" className="h-7 w-40 text-xs">
+					<SelectTrigger size="sm" className="h-7 w-36 text-sm">
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
@@ -359,6 +428,24 @@ export function OpenProjectTasksContent({
 						))}
 					</SelectContent>
 				</Select>
+				{(projectId !== undefined ||
+					statusFilter !== "open" ||
+					assigneeFilter !== "all") && (
+					<Button
+						variant="ghost"
+						size="sm"
+						className="h-7 px-2 text-xs"
+						onClick={() =>
+							changeFilters({
+								opProject: undefined,
+								opStatus: undefined,
+								opAssignee: undefined,
+							})
+						}
+					>
+						<Trans>Clear filters</Trans>
+					</Button>
+				)}
 				<div className="ml-auto flex items-center gap-1">
 					<Button
 						variant="ghost"
@@ -391,6 +478,24 @@ export function OpenProjectTasksContent({
 				</div>
 			</div>
 
+			{(projects.error || (error && tasks.length > 0)) && (
+				<div
+					role="alert"
+					className="flex items-center gap-3 border-b px-4 py-2 text-sm"
+				>
+					{(projects.error ?? error)?.message}
+					<Button
+						variant="outline"
+						size="sm"
+						onClick={() => {
+							if (projects.error) void projects.refetch();
+							if (error) void refetch();
+						}}
+					>
+						<Trans>Try again</Trans>
+					</Button>
+				</div>
+			)}
 			{selectedTasks.length > 0 && (
 				<OpenProjectBulkBar
 					tasks={selectedTasks}
@@ -442,11 +547,35 @@ export function OpenProjectTasksContent({
 					onOpen={handleOpen}
 					onMoveTask={(task, statusId) => void handleMoveTask(task, statusId)}
 					hasNextPage={Boolean(hasNextPage)}
-					isFetchingNextPage={isFetchingNextPage}
-					onLoadMore={() => void fetchNextPage()}
+					isFetchingNextPage={isFetching}
+					onLoadMore={() => void fetchNextPage({ cancelRefetch: false })}
 				/>
 			) : (
 				<div className="min-h-0 flex-1 overflow-y-auto">
+					<div className="sticky top-0 z-10 flex h-8 items-center gap-2.5 border-b bg-background px-4 text-xs font-medium text-muted-foreground">
+						<span className="w-[46px] shrink-0" />
+						<span className="w-16 shrink-0">
+							<Trans>ID</Trans>
+						</span>
+						<span className="w-24 shrink-0 pl-1">
+							<Trans>Status</Trans>
+						</span>
+						<span className="min-w-0 flex-1">
+							<Trans>Task</Trans>
+						</span>
+						{showProject && (
+							<span className="hidden w-28 @2xl:block">
+								<Trans>Project</Trans>
+							</span>
+						)}
+						<span className="hidden w-20 @4xl:block">
+							<Trans>Progress</Trans>
+						</span>
+						<span className="hidden w-16 text-right @lg:block">
+							<Trans>Due</Trans>
+						</span>
+						<span className="w-[52px] @4xl:w-[84px]" />
+					</div>
 					{tasks.map((task) => (
 						<OpenProjectTaskRow
 							key={task.id}

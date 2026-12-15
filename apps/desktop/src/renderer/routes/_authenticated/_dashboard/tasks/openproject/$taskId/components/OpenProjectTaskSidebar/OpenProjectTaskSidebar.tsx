@@ -71,9 +71,9 @@ export function OpenProjectTaskSidebar({ task }: OpenProjectTaskSidebarProps) {
 	};
 
 	return (
-		<aside className="hidden w-80 shrink-0 flex-col overflow-y-auto border-l border-border/60 px-4 py-4 @3xl:flex">
+		<aside className="flex w-full shrink-0 flex-col border-t border-border/60 px-4 py-4 @3xl:w-80 @3xl:overflow-y-auto @3xl:border-t-0 @3xl:border-l">
 			<div className="mb-2 flex items-center justify-between">
-				<span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+				<span className="text-xs font-medium text-muted-foreground">
 					<Trans>Properties</Trans>
 				</span>
 				{isUpdating && (

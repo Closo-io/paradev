@@ -4,13 +4,14 @@ import { ParadevAnywhereButton } from "renderer/routes/_authenticated/_dashboard
 import { RailButton } from "renderer/routes/_authenticated/_dashboard/components/RailButton";
 import { OrganizationDropdown } from "renderer/routes/_authenticated/_dashboard/components/TopBar/components/OrganizationDropdown";
 import { useDashboardNavigation } from "renderer/routes/_authenticated/_dashboard/hooks/useDashboardNavigation";
+import { CompanySwitcher } from "../CompanySwitcher";
 import { PinnableRailButton } from "./components/PinnableRailButton";
 import { RailMoreMenu } from "./components/RailMoreMenu";
 import { RailThemeModeButton } from "./components/RailThemeModeButton";
 import { RailUsage } from "./components/RailUsage";
 import { useRailDestinations } from "./hooks/useRailDestinations";
 
-export const NAVIGATION_RAIL_WIDTH = 52;
+export const NAVIGATION_RAIL_WIDTH = 56;
 
 /** The window's left column: one icon per section, with updates and the account at the foot. */
 export function NavigationRail() {
@@ -21,9 +22,11 @@ export function NavigationRail() {
 	return (
 		<nav
 			aria-label={t({ message: "Sections" })}
-			className="hide-scrollbar flex min-h-0 shrink-0 flex-col items-center gap-1.5 overflow-y-auto pt-1 pb-2 [&>*]:shrink-0"
+			className="hide-scrollbar flex min-h-0 shrink-0 flex-col items-center gap-0.5 overflow-y-auto pt-1 pb-2 [&>*]:shrink-0"
 			style={{ width: NAVIGATION_RAIL_WIDTH }}
 		>
+			<CompanySwitcher />
+			<div className="my-1.5 h-px w-7 bg-foreground/10" />
 			<RailButton
 				label={t({ message: "Home" })}
 				icon={TbSmartHome}
@@ -42,7 +45,7 @@ export function NavigationRail() {
 					!destinations.some((destination) => destination.id === "chat")
 				}
 			/>
-			<div className="mt-auto flex flex-col items-center gap-1.5">
+			<div className="mt-auto flex flex-col items-center gap-0.5">
 				<RailUsage />
 				<ParadevAnywhereButton variant="rail" />
 				<RailThemeModeButton />

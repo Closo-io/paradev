@@ -1,5 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
+import {
+	isClosoTracker,
+	isFeatureTask,
+	withAtlasChecklist,
+} from "@superset/shared/open-project";
 import { Avatar } from "@superset/ui/atoms/Avatar";
 import { Button } from "@superset/ui/button";
 import {
@@ -52,6 +57,12 @@ export function CreateOpenProjectTaskDialog({
 
 	const [projectId, setProjectId] = useState<number | null>(defaultProjectId);
 	const [subject, setSubject] = useState("");
+	const config = cloudTrpc.openProject.getConfig.useQuery(undefined, {
+		enabled: open,
+		staleTime: 60000,
+	});
+	const closo = isClosoTracker(config.data?.config?.baseUrl);
+	const [feature, setFeature] = useState(false);
 	const [description, setDescription] = useState("");
 	const [typeId, setTypeId] = useState<number | null>(null);
 	const [statusId, setStatusId] = useState<number | null>(null);
@@ -85,6 +96,7 @@ export function CreateOpenProjectTaskDialog({
 		setProjectId(defaultProjectId);
 		setSubject("");
 		setDescription("");
+		setFeature(false);
 		setTypeId(null);
 		setStatusId(null);
 		setPriorityId(null);
@@ -119,6 +131,11 @@ export function CreateOpenProjectTaskDialog({
 	});
 
 	const assignee = users.find((user) => user.id === assigneeId) ?? null;
+	const required = isFeatureTask(
+		availableTypes.find((item) => item.id === typeId)?.name,
+		subject,
+	);
+	const atlas = closo && (feature || required);
 	const canSubmit =
 		subject.trim().length > 0 &&
 		projectId !== null &&
@@ -129,7 +146,9 @@ export function CreateOpenProjectTaskDialog({
 		createMutation.mutate({
 			projectId,
 			subject: subject.trim(),
-			description: description.trim() || undefined,
+			description: atlas
+				? withAtlasChecklist(description.trim())
+				: description.trim() || undefined,
 			...(typeId !== null ? { typeId } : {}),
 			...(statusId !== null ? { statusId } : {}),
 			...(priorityId !== null ? { priorityId } : {}),
@@ -201,7 +220,7 @@ export function CreateOpenProjectTaskDialog({
 							}
 						}}
 						placeholder={t({ message: "Task subject" })}
-						className="w-full bg-transparent text-2xl font-semibold tracking-tight outline-none placeholder:text-muted-foreground/60"
+						className="w-full bg-transparent text-lg font-semibold tracking-tight outline-none placeholder:text-muted-foreground/60"
 					/>
 					<MarkdownEditor
 						content={description}
@@ -210,6 +229,28 @@ export function CreateOpenProjectTaskDialog({
 						editorClassName="min-h-[160px] text-sm leading-relaxed"
 						onModEnter={handleCreate}
 					/>
+					{closo && (
+						<div className="rounded-lg bg-muted/60 px-3 py-2.5">
+							<label className="flex items-center gap-2 text-sm font-medium">
+								<input
+									type="checkbox"
+									className="size-3.5 accent-primary"
+									checked={required || feature}
+									disabled={required}
+									onChange={(e) => setFeature(e.target.checked)}
+								/>
+								<Trans>New feature</Trans>
+							</label>
+							{atlas && (
+								<p className="mt-1 pl-5 text-xs leading-5 text-muted-foreground">
+									<Trans>
+										Before closing, update Atlas with an example and link the
+										article.
+									</Trans>
+								</p>
+							)}
+						</div>
+					)}
 					<div className="grid grid-cols-1 gap-2 @sm:grid-cols-2">
 						<Select
 							value={typeId ? String(typeId) : undefined}

@@ -86,7 +86,7 @@ export function DashboardSidebarSessionsSection({
 		<div className="mt-3 pb-8 first:mt-0">
 			<DashboardSidebarSectionHeader
 				label={t({
-					message: "Sessions",
+					message: "No project",
 				})}
 				section="sessions"
 			>

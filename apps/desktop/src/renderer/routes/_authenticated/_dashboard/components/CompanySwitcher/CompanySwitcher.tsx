@@ -13,7 +13,6 @@ import { toast } from "@superset/ui/sonner";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef } from "react";
 import {
-	LuBuilding2,
 	LuCheck,
 	LuCheckCheck,
 	LuChevronDown,
@@ -21,13 +20,14 @@ import {
 	LuPlay,
 	LuPlus,
 } from "react-icons/lu";
-import { useZoomFactor } from "renderer/hooks/useZoomFactor";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { electronTrpc } from "renderer/lib/electron-trpc";
+import { runThemeColorTransition } from "renderer/lib/theme-transition";
 import { useActiveWorkspaceChatSessionId } from "renderer/routes/_authenticated/_dashboard/hooks/useActiveWorkspaceChatSessionId";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
+import { useCompanyDirectorOverview } from "../DashboardSidebar/hooks/useCompanyDirector";
 import { CompanyIcon } from "./components/CompanyIcon";
 import { mergeOrgActivity } from "./utils/mergeOrgActivity";
 
@@ -39,6 +39,7 @@ export function CompanySwitcher() {
 	const { workspaces } = useHostWorkspaces();
 	const activeChatIds = useActiveWorkspaceChatSessionId();
 	const utils = cloudTrpc.useUtils();
+	const { overview } = useCompanyDirectorOverview();
 	const activeOrgId = activeOrganizationId ?? hostOrgId;
 	const organizations = cloudTrpc.organization.list.useQuery(undefined, {
 		placeholderData: (previousData) => previousData,
@@ -63,7 +64,7 @@ export function CompanySwitcher() {
 		onError: (error) => toast.error(error.message),
 	});
 	const { mutateAsync: runSeedDefaults, isPending: isSeeding } = seedDefaults;
-	const zoomFactor = useZoomFactor();
+
 	const seededRef = useRef(false);
 
 	useEffect(() => {
@@ -101,9 +102,20 @@ export function CompanySwitcher() {
 						activeOrgId === org.id ? activeChatIds.sessionId : null,
 				},
 			);
+			if (org.id === activeOrgId && overview) {
+				const current = result[org.id];
+				current.running =
+					overview.stats.running +
+					Number(["working", "thinking"].includes(overview.director.status));
+				current.needsInput =
+					overview.stats.waiting +
+					Number(["waiting", "plan_ready"].includes(overview.director.status));
+				current.attention = current.needsInput > 0;
+			}
 		}
 		return result;
 	}, [
+		overview,
 		activity.data,
 		organizations.data,
 		workspaces,
@@ -118,15 +130,14 @@ export function CompanySwitcher() {
 		return (
 			<div
 				aria-hidden="true"
-				className="flex shrink-0 animate-pulse items-center gap-1 pr-1 motion-reduce:animate-none"
-				style={{ zoom: 1 / zoomFactor }}
+				className="flex shrink-0 flex-col animate-pulse items-center gap-1 motion-reduce:animate-none"
 			>
-				<div className="hidden items-center gap-1 md:flex">
+				<div className="flex flex-col items-center gap-1">
 					{[0, 1, 2].map((slot) => (
-						<div key={slot} className="size-7 rounded-md bg-muted" />
+						<div key={slot} className="h-11 w-9 rounded-md bg-muted" />
 					))}
 				</div>
-				<div className="h-8 w-24 rounded-md bg-muted" />
+				<div className="h-6 w-8 rounded-md bg-muted" />
 			</div>
 		);
 	}
@@ -136,6 +147,7 @@ export function CompanySwitcher() {
 		targetSessionId: string | null,
 	) => {
 		if (orgId !== activeOrganizationId) {
+			runThemeColorTransition();
 			void switchOrganization(orgId);
 		}
 		if (targetSessionId) {
@@ -149,11 +161,8 @@ export function CompanySwitcher() {
 	};
 
 	return (
-		<div
-			className="flex shrink-0 items-center gap-1 pr-1"
-			style={{ zoom: 1 / zoomFactor }}
-		>
-			<div className="hidden items-center gap-1.5 px-1 md:flex">
+		<div className="flex shrink-0 flex-col items-center gap-0.5">
+			<div className="flex flex-col items-center gap-0.5">
 				{orgs.slice(0, 6).map((org) => {
 					const badge = badges[org.id];
 					return (
@@ -164,14 +173,7 @@ export function CompanySwitcher() {
 							logo={org.logo}
 							isActive={org.id === activeOrganizationId}
 							badge={badge}
-							onClick={() =>
-								void openWithSwitch(
-									org.id,
-									badge?.firstAttentionSessionId ??
-										badge?.firstCompletedSessionId ??
-										null,
-								)
-							}
+							onClick={() => void openWithSwitch(org.id, null)}
 						/>
 					);
 				})}
@@ -181,17 +183,16 @@ export function CompanySwitcher() {
 					<Button
 						variant="ghost"
 						size="sm"
-						className="h-8 w-32 shrink-0 justify-between gap-1.5 px-2 text-xs font-medium text-foreground"
+						className="h-6 w-9 shrink-0 gap-0 rounded-md p-0 text-muted-foreground hover:bg-fill-hover"
 						aria-label={t({ message: "Switch company" })}
 					>
-						<LuBuilding2 className="size-3.5 shrink-0 text-muted-foreground" />
-						<span className="min-w-0 flex-1 truncate text-left">
+						<span className="sr-only">
 							{activeOrg?.name ?? t({ message: "Company" })}
 						</span>
 						<LuChevronDown className="size-3 shrink-0 text-muted-foreground" />
 					</Button>
 				</DropdownMenuTrigger>
-				<DropdownMenuContent align="end" className="w-64">
+				<DropdownMenuContent side="right" align="start" className="w-64">
 					<DropdownMenuLabel>
 						<Trans>Companies</Trans>
 					</DropdownMenuLabel>

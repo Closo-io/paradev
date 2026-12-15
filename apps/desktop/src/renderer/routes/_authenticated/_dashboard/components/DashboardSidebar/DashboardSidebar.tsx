@@ -34,6 +34,7 @@ import { useLocalHostService } from "renderer/routes/_authenticated/providers/Lo
 import { useNotificationStore } from "renderer/stores/notifications";
 import { useReleaseNotesCardStore } from "renderer/stores/release-notes-card";
 import { useSidebarSectionsCollapseStore } from "renderer/stores/sidebar-sections-collapse";
+import { AmbientSidebarBackground } from "./components/AmbientSidebarBackground";
 import { DashboardSidebarBulkActions } from "./components/DashboardSidebarBulkActions";
 import { DashboardSidebarBulkDeleteMount } from "./components/DashboardSidebarBulkDeleteMount";
 import { DashboardSidebarCollapsible } from "./components/DashboardSidebarCollapsible";
@@ -47,12 +48,15 @@ import { DashboardSidebarSectionRenameProvider } from "./components/DashboardSid
 import { DashboardSidebarSessionsSection } from "./components/DashboardSidebarSessionsSection";
 import { DashboardSidebarShellHeader } from "./components/DashboardSidebarShellHeader";
 import { DashboardSidebarWorkspacesHeader } from "./components/DashboardSidebarWorkspacesHeader";
+import { DirectorNavRow } from "./components/DirectorNavRow";
 import { useGettingStartedCard } from "./components/GettingStartedCard";
 import { useSetupScriptCard } from "./components/SetupScriptCard";
+import { SidebarAttentionSection } from "./components/SidebarAttentionSection";
 import {
 	getBlockedDragProps,
 	useBlockedDragNotice,
 } from "./hooks/useBlockedDragNotice";
+import { useCompanyDirectorOverview } from "./hooks/useCompanyDirector";
 import { useDashboardSidebarData } from "./hooks/useDashboardSidebarData";
 import { useDashboardSidebarShortcuts } from "./hooks/useDashboardSidebarShortcuts";
 import { useMigrateLegacySidebarFolders } from "./hooks/useMigrateLegacySidebarFolders";
@@ -67,6 +71,7 @@ import {
 } from "./providers/DashboardSidebarWorkspaceStatusProvider";
 import type { DashboardSidebarProject } from "./types";
 import { collectSelectableWorkspaceIds } from "./utils/collectSelectableWorkspaceIds";
+import { resolveSidebarActivity } from "./utils/directorSidebar";
 import {
 	filterDashboardSidebarHiddenProjects,
 	filterDashboardSidebarProjects,
@@ -286,6 +291,11 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 	);
 	const trimmedFilterQuery = projectFilterQuery.trim();
 	const isFilterActive = trimmedFilterQuery !== "" || hostFilter !== "all";
+	const { overview: directorOverview } = useCompanyDirectorOverview(true);
+	const sidebarActivity = resolveSidebarActivity({
+		attentionCount: isFilterActive ? 0 : (directorOverview?.stats.waiting ?? 0),
+		runningCount: directorOverview?.stats.running ?? 0,
+	});
 	const isHiddenProjectMatchShown =
 		trimmedFilterQuery !== "" &&
 		!workspacesListCollapsed &&
@@ -433,13 +443,19 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 
 	const workspaceList = (
 		<>
+			{isCollapsed && <DirectorNavRow isCollapsed />}
 			<DashboardSidebarPinnedSection
 				pinnedWorkspaces={displayedPinnedWorkspaces}
 				isCollapsed={isCollapsed}
 				onWorkspaceHover={refreshWorkspacePullRequest}
 			/>
 			{!isCollapsed && (
-				<div className="mt-3 first:mt-0">
+				<SidebarAttentionSection
+					attention={isFilterActive ? [] : (directorOverview?.attention ?? [])}
+				/>
+			)}
+			{!isCollapsed && (
+				<div className="mt-1 first:mt-0">
 					<DashboardSidebarBulkActions
 						projects={orderedGroups}
 						sessionChildren={sessionChildren}
@@ -546,9 +562,10 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 								{isParadevShell ? (
 									!isCollapsed && (
 										<div
-											className="flex h-full flex-col"
+											className="relative isolate flex h-full flex-col"
 											data-workspace-selection-surface
 										>
+											<AmbientSidebarBackground activity={sidebarActivity} />
 											{!isChatSection && <DashboardSidebarShellHeader />}
 											<OverflowFadeContainer
 												fadeEdges={["top", "bottom"]}
@@ -570,9 +587,10 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 									)
 								) : (
 									<div
-										className="flex h-full flex-col border-r border-border bg-sidebar dark:bg-muted/35"
+										className="relative isolate flex h-full flex-col border-r border-border bg-sidebar dark:bg-muted/35"
 										data-workspace-selection-surface
 									>
+										<AmbientSidebarBackground activity={sidebarActivity} />
 										<DashboardSidebarHeader isCollapsed={isCollapsed} />
 
 										<OverflowFadeContainer

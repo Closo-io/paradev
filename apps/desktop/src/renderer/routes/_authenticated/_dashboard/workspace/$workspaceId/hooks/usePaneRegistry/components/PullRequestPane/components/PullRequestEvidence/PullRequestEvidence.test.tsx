@@ -53,7 +53,7 @@ describe("PR evidence", () => {
 		);
 		fireEvent.click(view.getByRole("button", { name: "Screenshots" }));
 		expect(onOpenPage).toHaveBeenCalledWith(pages[1]);
-		expect(view.getByRole("heading").textContent).toBe("Pages3");
+		expect(view.getByRole("heading").textContent).toBe("Artifacts3");
 	});
 
 	test("keeps a page usable when its thumbnail fails", () => {
@@ -104,7 +104,7 @@ describe("PR evidence", () => {
 			/>,
 		);
 		expect(view.getByRole("alert").textContent).toContain(
-			"Pages could not be loaded",
+			"Artifacts could not be loaded",
 		);
 		fireEvent.click(view.getByRole("button", { name: "Retry" }));
 		expect(onRetry).toHaveBeenCalledTimes(1);

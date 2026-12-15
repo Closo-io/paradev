@@ -1,4 +1,5 @@
 import { Trans } from "@lingui/react/macro";
+import { ATLAS_ORIGIN, atlasArticle } from "@superset/shared/open-project";
 import {
 	Empty,
 	EmptyDescription,
@@ -11,20 +12,36 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LuCompass, LuSearchX } from "react-icons/lu";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 import { useOrganizationProfile } from "renderer/routes/_authenticated/_dashboard/hooks/useOrganizationProfile";
+import { AtlasView } from "./components/AtlasView";
 import { safeOrgTabUrl } from "./utils/safeOrgTabUrl";
 
 export const Route = createFileRoute(
 	"/_authenticated/_dashboard/org-tabs/$tabId/",
 )({
 	component: OrgTabPage,
+	validateSearch: (search: Record<string, unknown>): { article?: string } => {
+		const article =
+			typeof search.article === "string" ? atlasArticle(search.article) : null;
+		return article ? { article } : {};
+	},
 });
 
 function OrgTabPage() {
 	const { tabId } = Route.useParams();
-	const { profile, isLoading } = useOrganizationProfile();
+	const { article } = Route.useSearch();
+	const { profile, isLoading, organizationId } = useOrganizationProfile();
 	const tab = profile?.tabs.find((item) => item.id === tabId);
 	const url = tab?.kind === "url" ? safeOrgTabUrl(tab.url) : null;
 
+	if (tabId === "atlas" && organizationId && url === `${ATLAS_ORIGIN}/`) {
+		return (
+			<AtlasView
+				key={JSON.stringify([organizationId, article])}
+				organizationId={organizationId}
+				articleUrl={article}
+			/>
+		);
+	}
 	return (
 		<div className="flex h-full w-full flex-col overflow-hidden">
 			<PageHeader

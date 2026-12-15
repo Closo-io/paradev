@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import {
 	type AcpHttpMcpServer,
 	type ChatRuntime,
+	canonicalizeSessionFamilies,
 	chatJournal,
 	chatSessionsLocal,
 	computeHasUserMessagesForStubCandidates,
@@ -12,6 +13,10 @@ import { and, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { createCallerFactory } from "../trpc/index";
 import {
+	myRequests,
+	submitRequest,
+} from "../trpc/router/company-director/watch";
+import {
 	applySessionFixes,
 	runSessionAudit,
 	undoSessionChangeItem,
@@ -21,6 +26,7 @@ import {
 	getSessionRules,
 	upsertSessionRules,
 } from "../trpc/router/session-hygiene/rules-service";
+import { sessionActivity } from "../trpc/router/sessions/session-activity";
 import {
 	createChatSessionInWorkspace,
 	requireChatRuntime,
@@ -111,16 +117,8 @@ function visibleProjectRows(
 	leadSessionId: string | null,
 ): SessionRow[] {
 	const rows = projectRows(chat, projectId);
-	const superseded = new Set(
-		rows.flatMap((row) =>
-			row.relationType === "continuation" && row.parentSessionId
-				? [row.parentSessionId]
-				: [],
-		),
-	);
-	return rows.filter(
-		(row) => !superseded.has(row.sessionId) || row.sessionId === leadSessionId,
-	);
+	return canonicalizeSessionFamilies(rows, { leadSessionId, allRows: rows })
+		.rows;
 }
 
 function isDescendant(
@@ -231,7 +229,7 @@ export function listProjectSessions(
 				sessionId: row.sessionId,
 				workspaceId: row.scopeId,
 				title: resolveSessionTitle(chat.db, row),
-				status: live?.state.status ?? row.status,
+				status: sessionActivity(chat, row).status,
 				live: live !== null && live.state.status !== "dead",
 				sessionKind: row.sessionKind,
 				relationType: row.relationType,
@@ -420,7 +418,7 @@ export function readProjectSession(
 		sessionId: row.sessionId,
 		workspaceId: row.scopeId,
 		title: resolveSessionTitle(chat.db, row),
-		status: live?.state.status ?? row.status,
+		status: sessionActivity(chat, row).status,
 		live: live !== null && live.state.status !== "dead",
 		harness: row.harness,
 		harnessSessionId: row.harnessSessionId,
@@ -526,6 +524,32 @@ export async function delegateProjectTask(
 	};
 }
 
+const REQUEST_TOOLS = [
+	{
+		name: "request_coordinator",
+		description:
+			"Ask the company Coordinator to take on a long-term, cross-project or high-level task, such as a global session reorganization. State the outcome, constraints and evidence. This queues a proposal only, never starts agents or grants approval. Do not include secrets.",
+		inputSchema: {
+			type: "object",
+			required: ["title", "outcome"],
+			properties: {
+				title: { type: "string", maxLength: 200 },
+				outcome: { type: "string", maxLength: 1200 },
+			},
+			additionalProperties: false,
+		},
+	},
+	{
+		name: "my_coordinator_requests",
+		description:
+			"Check decisions and replies for this chat's own requests. Use before resubmitting.",
+		inputSchema: {
+			type: "object",
+			properties: { id: { type: "string" } },
+			additionalProperties: false,
+		},
+	},
+] as const;
 const TOOLS = [
 	{
 		name: "list_project_sessions",
@@ -731,11 +755,17 @@ export class ProjectSessionMcpService {
 		const chat = this.options.ctx.runtime.chat?.();
 		if (!chat) return [];
 		const row = chat.db
-			.select({ projectId: chatSessionsLocal.projectId })
+			.select()
 			.from(chatSessionsLocal)
 			.where(eq(chatSessionsLocal.sessionId, sessionId))
 			.get();
-		if (!row?.projectId) return [];
+		if (
+			!row ||
+			row.sessionKind === "company_lead" ||
+			row.closedByUser ||
+			row.relationType === "archive"
+		)
+			return [];
 		const baseUrl =
 			this.options.baseUrl ??
 			`http://127.0.0.1:${process.env.HOST_SERVICE_PORT ?? process.env.PORT ?? 4879}`;
@@ -825,9 +855,13 @@ export class ProjectSessionMcpService {
 				.from(chatSessionsLocal)
 				.where(eq(chatSessionsLocal.sessionId, callerSessionId))
 				.get();
-			if (!caller?.projectId) {
-				throw new Error("This chat does not belong to a session project");
-			}
+			if (
+				!caller ||
+				caller.closedByUser ||
+				caller.relationType === "archive" ||
+				caller.sessionKind === "company_lead"
+			)
+				throw new Error("Inactive requesting session");
 			const projectId = caller.projectId;
 			let result: unknown;
 			switch (call.method) {
@@ -845,11 +879,29 @@ export class ProjectSessionMcpService {
 					result = {};
 					break;
 				case "tools/list":
-					result = { tools: TOOLS };
+					result = {
+						tools: projectId ? [...TOOLS, ...REQUEST_TOOLS] : REQUEST_TOOLS,
+					};
 					break;
 				case "tools/call": {
 					const name = call.params?.name;
 					const args = call.params?.arguments;
+					if (
+						name === "request_coordinator" ||
+						name === "my_coordinator_requests"
+					) {
+						const data =
+							name === "request_coordinator"
+								? submitRequest(this.options.ctx, callerSessionId, args)
+								: myRequests(this.options.ctx, callerSessionId, args);
+						result = {
+							content: [{ type: "text", text: JSON.stringify(data) }],
+							structuredContent: data,
+						};
+						break;
+					}
+					if (!projectId)
+						throw new Error("This chat does not belong to a session project");
 					const output =
 						name === "list_project_sessions"
 							? listProjectSessions(chat, projectId, args)
@@ -928,7 +980,10 @@ export class ProjectSessionMcpService {
 					if (!output) throw new Error(`Unknown tool: ${name}`);
 					result = {
 						content: [{ type: "text", text: JSON.stringify(output, null, 2) }],
-						structuredContent: output,
+						// MCP structuredContent must be an object, even for an empty audit.
+						structuredContent: Array.isArray(output)
+							? { proposals: output }
+							: output,
 					};
 					break;
 				}

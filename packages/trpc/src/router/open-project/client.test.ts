@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { recordAtlasArticle } from "@superset/shared/open-project";
 import {
 	buildOpenProjectAuthorization,
 	createOpenProjectClient,
@@ -13,6 +14,46 @@ function jsonResponse(body: unknown, status = 200): Response {
 }
 
 describe("OpenProject client", () => {
+	test("orders new task alerts by descending numeric id without reordering the task list", async () => {
+		const ordering: (string | null)[] = [];
+		const client = createOpenProjectClient({
+			baseUrl: "https://example.com",
+			token: "fixture",
+			authType: "api_key",
+			fetchImpl: async (url) => {
+				ordering.push(new URL(String(url)).searchParams.get("sortBy"));
+				return jsonResponse({ _embedded: { elements: [] } });
+			},
+		});
+		await client.listWorkPackages({ newestFirst: true });
+		await client.listWorkPackages();
+		expect(ordering).toEqual([JSON.stringify([["id", "desc"]]), null]);
+	});
+	test("uses one-based HAL page numbers for tasks and activities and stops on an empty page", async () => {
+		const offsets: string[] = [];
+		const client = createOpenProjectClient({
+			baseUrl: "https://example.com",
+			token: "fixture",
+			authType: "api_key",
+			fetchImpl: async (url) => {
+				offsets.push(new URL(String(url)).searchParams.get("offset") ?? "");
+				return jsonResponse({
+					total: 197,
+					count: 0,
+					_embedded: { elements: [] },
+				});
+			},
+		});
+		await client.listWorkPackages();
+		expect(
+			(await client.listWorkPackages({ page: 2, pageSize: 50 })).hasMore,
+		).toBe(false);
+		expect(
+			(await client.listWorkPackageActivities(8, { page: 3, pageSize: 20 }))
+				.hasMore,
+		).toBe(false);
+		expect(offsets).toEqual(["1", "2", "3"]);
+	});
 	test("sends Basic auth for api_key and Bearer for oidc", () => {
 		expect(buildOpenProjectAuthorization("api_key", "secret")).toBe(
 			`Basic ${Buffer.from("apikey:secret").toString("base64")}`,
@@ -336,6 +377,8 @@ describe("OpenProject client", () => {
 			token: "tok",
 			authType: "api_key",
 			fetchImpl: async (_url, init) => {
+				if (!init?.body)
+					return jsonResponse({ id: 42, subject: "Task", lockVersion: 7 });
 				sentBodies.push(JSON.parse(String(init?.body)));
 				return jsonResponse({ id: 42, lockVersion: 8 });
 			},
@@ -464,4 +507,62 @@ describe("OpenProject client", () => {
 			message: expect.stringContaining("15 MB"),
 		});
 	});
+});
+
+test("Closo features need a documented article before an individual or bulk completion", async () => {
+	let description = "";
+	const writes: string[] = [];
+	const client = createOpenProjectClient({
+		baseUrl: "https://op.closo.io",
+		token: "test",
+		authType: "api_key",
+		fetchImpl: async (url, init) => {
+			const path = new URL(String(url)).pathname;
+			if (path.endsWith("/types"))
+				return jsonResponse({
+					_embedded: { elements: [{ id: 7, name: "Feature" }] },
+				});
+			if (path.endsWith("/statuses"))
+				return jsonResponse({
+					_embedded: { elements: [{ id: 9, name: "Done", isClosed: true }] },
+				});
+			if (init?.body) {
+				const body = JSON.parse(String(init.body));
+				description = body.description?.raw ?? description;
+				writes.push(String(init.method));
+			}
+			return jsonResponse({
+				id: 77,
+				subject: "Export",
+				description: { raw: description },
+				lockVersion: 8,
+				_links: { type: { href: "/api/v3/types/7", title: "Feature" } },
+			});
+		},
+	});
+	const current = await client.createWorkPackage({
+		projectId: 4,
+		typeId: 7,
+		subject: "Export",
+		description: "Context",
+	});
+	expect(description).toContain("Context");
+	expect(description.match(/\[ \]/g)).toHaveLength(2);
+	const close = { lockVersion: 8, statusId: 9 };
+	await expect(client.updateWorkPackage(77, close)).rejects.toMatchObject({
+		code: "BAD_REQUEST",
+	});
+	await expect(
+		client.updateWorkPackage(77, close, current),
+	).rejects.toMatchObject({ code: "BAD_REQUEST" });
+	await expect(
+		client.updateWorkPackage(77, { ...close, description: "" }),
+	).rejects.toMatchObject({ code: "BAD_REQUEST" });
+	expect(writes).toEqual(["POST"]);
+	await client.updateWorkPackage(77, {
+		...close,
+		description:
+			recordAtlasArticle(description, "https://atlas.closo.io/#p-chat") ?? "",
+	});
+	expect(writes).toEqual(["POST", "PATCH"]);
 });

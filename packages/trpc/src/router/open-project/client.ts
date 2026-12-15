@@ -1,6 +1,14 @@
 import type { OpenProjectAuthType } from "@superset/shared/open-project";
-import { formatOpenProjectTaskKey } from "@superset/shared/open-project";
+import {
+	atlasComplete,
+	formatOpenProjectTaskKey,
+	isClosoTracker,
+	isFeatureTask,
+	requiresAtlas,
+	withAtlasChecklist,
+} from "@superset/shared/open-project";
 import { TRPCError } from "@trpc/server";
+import { userError } from "../../i18n-error";
 
 export type OpenProjectFetch = (
 	input: string | URL | Request,
@@ -145,6 +153,7 @@ export interface UpdateWorkPackagePatch {
 }
 
 export interface ListWorkPackagesInput {
+	newestFirst?: boolean;
 	projectId?: number;
 	query?: string;
 	status?: string;
@@ -383,10 +392,43 @@ export function createOpenProjectClient({
 	fetchImpl = fetch,
 	timeoutMs = 10_000,
 }: OpenProjectClientOptions) {
+	const isCloso = isClosoTracker(baseUrl);
 	const normalizedBase = baseUrl.replace(/\/+$/, "");
 	const requestBase =
 		internalBaseUrl?.trim().replace(/\/+$/, "") || normalizedBase;
 
+	async function featureType(typeId: number) {
+		const types = await client.listTypes();
+		return types.find((item) => item.id === typeId)?.name;
+	}
+	async function featureDescription(
+		description: string,
+		statusId: number | null | undefined,
+		complete = false,
+	) {
+		const next = withAtlasChecklist(description);
+		if (next.length > 50000)
+			throw new TRPCError({
+				code: "BAD_REQUEST",
+				message: "OpenProject description exceeds 50000 characters.",
+			});
+		if (
+			!atlasComplete(next) &&
+			(complete ||
+				(statusId != null &&
+					(await client.listStatuses()).some(
+						(item) => item.id === statusId && item.isClosed,
+					)))
+		) {
+			throw userError({
+				code: "BAD_REQUEST",
+				message:
+					"Complete the Atlas checklist and link the article before closing this feature.",
+				i18nKey: "serverError.openProject.atlasRequired",
+			});
+		}
+		return next;
+	}
 	async function fetchResponse(
 		path: string,
 		init: RequestInit = {},
@@ -640,8 +682,11 @@ export function createOpenProjectClient({
 			const offset = (page - 1) * pageSize;
 			const params = new URLSearchParams({
 				pageSize: String(pageSize),
-				offset: String(offset),
+				offset: String(page),
 				filters: buildWorkPackageFilters(input),
+				...(input.newestFirst
+					? { sortBy: JSON.stringify([["id", "desc"]]) }
+					: {}),
 			});
 			const data = await request<HalCollection<HalWorkPackage>>(
 				`/work_packages?${params.toString()}`,
@@ -652,7 +697,7 @@ export function createOpenProjectClient({
 			return {
 				items: elements.map((wp) => mapWorkPackage(wp, normalizedBase)),
 				total,
-				hasMore: offset + count < total,
+				hasMore: elements.length > 0 && offset + count < total,
 			};
 		},
 
@@ -680,7 +725,7 @@ export function createOpenProjectClient({
 			const page = Math.max(options.page ?? 1, 1);
 			const offset = (page - 1) * pageSize;
 			const data = await request<HalCollection<HalActivity>>(
-				`/work_packages/${id}/activities?pageSize=${pageSize}&offset=${offset}`,
+				`/work_packages/${id}/activities?pageSize=${pageSize}&offset=${page}`,
 			);
 			const elements = data._embedded?.elements ?? [];
 			const count = data.count ?? elements.length;
@@ -704,7 +749,7 @@ export function createOpenProjectClient({
 					};
 				}),
 				total,
-				hasMore: offset + count < total,
+				hasMore: elements.length > 0 && offset + count < total,
 			};
 		},
 
@@ -712,6 +757,7 @@ export function createOpenProjectClient({
 			input: CreateWorkPackageInput,
 		): Promise<OpenProjectTask> {
 			let typeId = input.typeId;
+			let resolvedTypeName: string | undefined;
 			if (typeId == null) {
 				let types: OpenProjectType[] = [];
 				try {
@@ -721,6 +767,7 @@ export function createOpenProjectClient({
 				}
 				if (types.length === 0) types = await client.listTypes();
 				typeId = defaultTypeFromTypes(types);
+				resolvedTypeName = types.find((t) => t.id === typeId)?.name;
 			}
 			if (typeId == null) {
 				throw new TRPCError({
@@ -730,6 +777,22 @@ export function createOpenProjectClient({
 				});
 			}
 
+			if (
+				isCloso &&
+				(requiresAtlas(input.description ?? "") ||
+					isFeatureTask(
+						resolvedTypeName ?? (await featureType(typeId)),
+						input.subject,
+					))
+			) {
+				input = {
+					...input,
+					description: await featureDescription(
+						input.description ?? "",
+						input.statusId,
+					),
+				};
+			}
 			const links: Record<string, { href: string }> = {
 				type: { href: `/api/v3/types/${typeId}` },
 			};
@@ -769,7 +832,36 @@ export function createOpenProjectClient({
 		async updateWorkPackage(
 			id: number,
 			patch: UpdateWorkPackagePatch,
+			existing?: OpenProjectTask,
 		): Promise<OpenProjectTask> {
+			if (
+				isCloso &&
+				(patch.statusId != null ||
+					patch.description !== undefined ||
+					patch.typeId != null ||
+					patch.subject !== undefined ||
+					patch.percentageDone === 100)
+			) {
+				const current = existing ?? (await client.getWorkPackage(id));
+				const text = patch.description ?? current.description;
+				const type =
+					patch.typeId != null
+						? await featureType(patch.typeId)
+						: current.type?.name;
+				if (
+					requiresAtlas(current.description) ||
+					requiresAtlas(text) ||
+					isFeatureTask(type, patch.subject ?? current.subject)
+				) {
+					const next = await featureDescription(
+						text,
+						patch.statusId,
+						patch.percentageDone === 100 ||
+							(patch.statusId === undefined && current.status.isClosed),
+					);
+					if (next !== text) patch = { ...patch, description: next };
+				}
+			}
 			const body: Record<string, unknown> = { lockVersion: patch.lockVersion };
 			const links: Record<string, { href: string } | null> = {};
 			const setLink = (

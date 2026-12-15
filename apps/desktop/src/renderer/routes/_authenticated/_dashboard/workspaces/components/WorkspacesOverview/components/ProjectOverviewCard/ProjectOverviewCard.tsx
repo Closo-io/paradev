@@ -1,10 +1,11 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import { formatRelativeTime } from "@superset/i18n/format";
 import { Button } from "@superset/ui/button";
 import { cn } from "@superset/ui/utils";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Bot, ChevronRight, Compass } from "lucide-react";
 import { useState } from "react";
+import { SessionElapsed } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/components/DashboardSidebarProjectSection/components/SessionElapsed";
 import { SessionStatusDot } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/components/DashboardSidebarProjectSection/components/SessionProjectTree/components/SessionStatusDot";
 import { TaskProjectIcon } from "renderer/routes/_authenticated/_dashboard/components/TaskProjectIcon";
 import { useOpenProjectLead } from "renderer/routes/_authenticated/_dashboard/hooks/useOpenProjectLead";
@@ -13,6 +14,7 @@ import {
 	useOpenChatSession,
 	useProjectSessions,
 } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionProjects";
+import { leadTitle } from "renderer/routes/_authenticated/_dashboard/utils/leadTitle";
 import {
 	paginateSessionChildren,
 	SESSION_CHILDREN_PAGE_SIZE,
@@ -77,17 +79,21 @@ function OverviewSessionNode({
 					onClick={() => void openChatSession(node)}
 					className="flex min-w-0 flex-1 items-center gap-2.5 rounded-sm py-0.5 text-left"
 				>
-					<SessionStatusDot session={node} />
+					{!node.runningSince && <SessionStatusDot session={node} />}
 					<span className="min-w-0 flex-1 truncate text-sm text-foreground/90">
 						{node.title ?? node.sessionId}
 					</span>
 					{hasChildren && (
-						<span className="shrink-0 rounded-full bg-muted px-1.5 text-[10px] tabular-nums text-muted-foreground">
+						<span className="shrink-0 rounded-full bg-muted px-1.5 text-xs tabular-nums text-muted-foreground">
 							{node.children.length}
 						</span>
 					)}
 					<span className="shrink-0 text-xs text-muted-foreground">
-						{formatRelativeTime(node.updatedAt)}
+						{node.runningSince ? (
+							<SessionElapsed start={node.runningSince} />
+						) : (
+							formatRelativeTime(node.updatedAt)
+						)}
 					</span>
 				</button>
 			</div>
@@ -107,7 +113,7 @@ function OverviewSessionNode({
 							onClick={() =>
 								setVisibleCount((count) => count + SESSION_CHILDREN_PAGE_SIZE)
 							}
-							className="flex h-6 w-full items-center rounded-sm px-2 text-[11px] text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
+							className="flex h-6 w-full items-center rounded-sm px-2 text-xs text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
 							style={{ paddingLeft: `${22 + Math.min(depth + 1, 3) * 14}px` }}
 						>
 							<Trans>Show 10 more · {remaining} left</Trans>
@@ -120,6 +126,7 @@ function OverviewSessionNode({
 }
 
 export function ProjectOverviewCard({ project }: { project: OverviewProject }) {
+	const { t } = useLingui();
 	const navigate = useNavigate();
 	const openChatSession = useOpenChatSession();
 	const { openProjectLead, pendingProjectId } = useOpenProjectLead();
@@ -152,7 +159,7 @@ export function ProjectOverviewCard({ project }: { project: OverviewProject }) {
 	return (
 		<section
 			aria-label={project.name}
-			className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 shadow-sm"
+			className="flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-card p-4"
 		>
 			<header className="flex items-center gap-3">
 				{project.iconUrl ? (
@@ -175,7 +182,7 @@ export function ProjectOverviewCard({ project }: { project: OverviewProject }) {
 					<button
 						type="button"
 						onClick={openProject}
-						className="block max-w-full truncate text-left text-base font-semibold text-foreground transition-colors hover:text-primary"
+						className="block max-w-full truncate text-left text-[15px] font-semibold text-foreground transition-colors hover:text-primary"
 					>
 						{project.name}
 					</button>
@@ -186,7 +193,11 @@ export function ProjectOverviewCard({ project }: { project: OverviewProject }) {
 								sessions
 							</Trans>
 						) : (
-							<Trans>{project.workspaces.length} workspaces</Trans>
+							<Plural
+								value={project.workspaces.length}
+								one="# workspace"
+								other="# workspaces"
+							/>
 						)}
 					</div>
 				</div>
@@ -201,21 +212,28 @@ export function ProjectOverviewCard({ project }: { project: OverviewProject }) {
 							if (lead) void openChatSession(lead);
 						}}
 						className={cn(
-							"flex w-full items-center gap-3 rounded-lg border border-primary/25 bg-primary/5 px-3 py-2.5 text-left transition-colors hover:border-primary/40 hover:bg-primary/10",
+							"flex w-full items-center gap-3 rounded-lg border border-border/60 bg-muted/30 px-3 py-2 text-left transition-colors hover:bg-fill-hover motion-reduce:transition-none",
 						)}
 					>
-						<span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary/15 text-primary">
+						<span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
 							<Bot className="size-4.5" />
 						</span>
 						<span className="flex min-w-0 flex-1 flex-col">
-							<span className="text-[10px] font-semibold uppercase tracking-wider text-primary/80">
+							<span className="text-xs font-medium text-muted-foreground">
 								<Trans>Project lead</Trans>
 							</span>
 							<span className="truncate text-sm font-medium text-foreground">
-								{project.lead.title ?? project.name}
+								{leadTitle(
+									project.lead.title ?? project.name,
+									t({ message: "Project lead" }),
+								)}
 							</span>
 						</span>
-						<SessionStatusDot session={project.lead} />
+						{project.lead.runningSince ? (
+							<SessionElapsed start={project.lead.runningSince} />
+						) : (
+							<SessionStatusDot session={project.lead} />
+						)}
 					</button>
 				) : (
 					<Button

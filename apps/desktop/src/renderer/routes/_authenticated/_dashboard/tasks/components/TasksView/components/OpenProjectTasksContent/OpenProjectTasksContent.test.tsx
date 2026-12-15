@@ -34,6 +34,8 @@ afterEach(cleanup);
 };
 
 async function renderTasks(handlers: {
+	board?: boolean;
+	statuses?: { id: number; name: string; isClosed: boolean }[];
 	getConfig: () => Promise<unknown>;
 	listTasks: (input: Record<string, unknown>) => Promise<unknown>;
 }) {
@@ -44,7 +46,11 @@ async function renderTasks(handlers: {
 					? handlers.getConfig()
 					: op.op.path === "openProject.listTasks"
 						? handlers.listTasks(op.op.input as Record<string, unknown>)
-						: Promise.resolve([]);
+						: Promise.resolve(
+								op.op.path === "openProject.listStatuses"
+									? (handlers.statuses ?? [])
+									: [],
+							);
 			void resolve.then((data) => {
 				observer.next({ result: { data } });
 				observer.complete();
@@ -62,7 +68,12 @@ async function renderTasks(handlers: {
 	};
 	const router = createRouter({
 		routeTree: createRootRoute({
-			component: () => <OpenProjectTasksContent search="" />,
+			component: () => (
+				<OpenProjectTasksContent
+					search=""
+					viewMode={handlers.board ? "board" : "table"}
+				/>
+			),
 		}),
 		history: createMemoryHistory({ initialEntries: ["/tasks"] }),
 	});
@@ -227,4 +238,41 @@ describe("OpenProjectTasksContent", () => {
 			screen.getByRole("button", { name: "In separate sessions" }),
 		).toBeTruthy();
 	});
+});
+
+test("shows occupied columns first and loads short boards without a scroll gesture", async () => {
+	const calls: number[] = [];
+	const statuses = ["Empty", "Review", "Doing"].map((name, i) => ({
+		id: i + 1,
+		name,
+		isClosed: false,
+	}));
+	await renderTasks({
+		board: true,
+		statuses,
+		getConfig: async () => configWithToken,
+		listTasks: async (input) => {
+			const page = Number(input.cursor ?? 1);
+			calls.push(page);
+			return {
+				total: 2,
+				hasMore: page < 2,
+				items: [
+					{
+						id: page,
+						key: `OP-${page}`,
+						project: { name: "P" },
+						subject: `Card ${page}`,
+						status: statuses[page],
+					},
+				],
+			};
+		},
+	});
+	expect(await screen.findByText("Card 2")).toBeTruthy();
+	expect(calls).toEqual([1, 2]);
+	const headings = Array.from(document.querySelectorAll("span"))
+		.map((el) => el.textContent)
+		.filter((text) => statuses.some((s) => s.name === text));
+	expect(headings).toEqual(["Review", "Doing", "Empty"]);
 });

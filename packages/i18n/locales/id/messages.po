@@ -304,6 +304,7 @@ msgid "{0, plural, one {# working} other {# working}}"
 msgstr "{0, plural, one {# bekerja} other {# bekerja}}"
 
 #. placeholder {0}: group.workspaceCount
+#. placeholder {0}: project.workspaces.length
 #. placeholder {0}: selectedWorkspaces.length
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# workspace} other {# workspace}}"
@@ -381,10 +382,6 @@ msgstr "{0, plural, one {Pindahkan # workspace terpilih ke grup} other {Pindahka
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Memindahkan chat…} other {Memindahkan chat…}}"
-
-#. placeholder {0}: tasks.length
-msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
-msgstr "{0, plural, other {tugas OpenProject}}"
 
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
@@ -573,6 +570,7 @@ msgid "{0} more. Refine your search"
 msgstr "{0} lagi. Persempit pencarian Anda"
 
 #. placeholder {0}: badge.needsInput
+#. placeholder {0}: overview.stats.waiting
 msgid "{0} needs input"
 msgstr "{0} butuh input"
 
@@ -616,6 +614,7 @@ msgid "{0} projects"
 msgstr "{0} proyek"
 
 #. placeholder {0}: badge.running
+#. placeholder {0}: overview.stats.running
 msgid "{0} running"
 msgstr "{0} berjalan"
 
@@ -680,10 +679,6 @@ msgstr "{0} menang dalam {1} giliran"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} menang berdasarkan kerusakan setelah {1} giliran"
-
-#. placeholder {0}: project.workspaces.length
-msgid "{0} workspaces"
-msgstr "{0} ruang kerja"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2315,6 +2310,9 @@ msgstr "Hubungkan akun lain, atau putuskan yang tidak lagi kamu pakai."
 msgid "Add at least one agent to continue."
 msgstr "Tambahkan setidaknya satu agen untuk melanjutkan."
 
+msgid "Add Atlas checklist"
+msgstr "Tambahkan daftar periksa Atlas"
+
 msgid "Add attachment"
 msgstr "Tambah lampiran"
 
@@ -2344,6 +2342,9 @@ msgstr "Tambah deskripsi..."
 
 msgid "Add environment variables"
 msgstr "Tambah variabel environment"
+
+msgid "Add existing session"
+msgstr "Tambahkan sesi yang ada"
 
 msgid "Add extension"
 msgstr "Tambahkan ekstensi"
@@ -3306,6 +3307,9 @@ msgstr "Menu aplikasi"
 msgid "Applications"
 msgstr "Aplikasi"
 
+msgid "Applied"
+msgstr "Diterapkan"
+
 msgid "Applies safe dependency updates every night and lists the rest."
 msgstr "Menerapkan pembaruan dependensi yang aman setiap malam dan mencatat sisanya."
 
@@ -3339,6 +3343,9 @@ msgstr "Terapkan yang dipilih"
 
 msgid "Apply to all unavailable sessions"
 msgstr "Terapkan ke semua sesi yang tidak tersedia"
+
+msgid "Applying…"
+msgstr "Menerapkan…"
 
 msgid "Approve edits"
 msgstr "Setujui suntingan"
@@ -3623,6 +3630,9 @@ msgstr "Paling banyak {MAX_PREVIEW_PORTS} port dapat memiliki pratinjau."
 
 msgid "at once"
 msgstr "sekaligus"
+
+msgid "Atlas article URL"
+msgstr "URL artikel Atlas"
 
 msgid "Attach files"
 msgstr "Lampirkan file"
@@ -3966,6 +3976,9 @@ msgstr "Berdasarkan {0} token dalam 30 hari terakhir, menghitung {1}."
 
 msgid "Before"
 msgstr "Sebelum"
+
+msgid "Before closing, update Atlas with an example and link the article."
+msgstr "Sebelum menutup, tambahkan contoh di Atlas dan tautkan artikelnya."
 
 msgid "Before the first cloud run, install the Paradev GitHub App and add an account for {agentLabel}."
 msgstr "Sebelum menjalankan di cloud pertama kali, pasang Paradev GitHub App dan tambahkan akun {agentLabel}."
@@ -5694,6 +5707,9 @@ msgstr "selesai"
 msgid "Complete {title}"
 msgstr "Selesaikan {title}"
 
+msgid "Complete the Atlas checklist and link the article before closing this feature."
+msgstr "Selesaikan daftar periksa Atlas dan tautkan artikel sebelum menutup fitur ini."
+
 msgid "Complete the following OpenProject tasks in this workspace:"
 msgstr "Selesaikan tugas OpenProject berikut di ruang kerja ini:"
 
@@ -5783,6 +5799,9 @@ msgstr "Konfirmasi sebelum keluar"
 
 msgid "Confirm switch"
 msgstr "Konfirmasi perpindahan"
+
+msgid "Confirm update"
+msgstr "Konfirmasi pembaruan"
 
 msgctxt "pull request status"
 msgid "Conflicts"
@@ -6192,6 +6211,9 @@ msgstr "cookie dan data situs"
 msgid "Cookies and site data (signs you out of most sites)"
 msgstr "Cookie dan data situs (membuat Anda keluar dari sebagian besar situs)"
 
+msgid "Coordinator"
+msgstr "Koordinator"
+
 msgid "Copied"
 msgstr "Tersalin"
 
@@ -6503,6 +6525,9 @@ msgstr "Tidak bisa menampilkan isi direktori"
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
 msgstr "Tidak bisa memuat agen dari {0}"
+
+msgid "Could not load Atlas."
+msgstr "Gagal memuat Atlas."
 
 msgid "Could not load billing."
 msgstr "Tidak dapat memuat penagihan."
@@ -7763,6 +7788,9 @@ msgstr "Tema terminal bawaan"
 msgid "Default terminal: {terminalName}"
 msgstr "Terminal bawaan: {terminalName}"
 
+msgid "Delegate to coordinator"
+msgstr "Delegasikan ke koordinator"
+
 msgid "Delegated"
 msgstr "Didelegasikan"
 
@@ -8693,6 +8721,9 @@ msgstr "Sedang menduplikasi halaman"
 msgid "Duration"
 msgstr "Durasi"
 
+msgid "e.g. artifacts.example.com"
+msgstr "mis. artifacts.example.com"
+
 msgid "e.g. bun run dev"
 msgstr "mis. bun run dev"
 
@@ -9262,6 +9293,9 @@ msgstr "Perluas suara"
 msgid "Expand workspace"
 msgstr "Bentangkan workspace"
 
+msgid "Expected outcome"
+msgstr "Hasil yang diharapkan"
+
 msgid "Experimental"
 msgstr "Eksperimental"
 
@@ -9385,6 +9419,9 @@ msgstr "Gagal menambah anggota"
 msgid "Failed to add OpenProject comment"
 msgstr "Gagal menambahkan komentar OpenProject"
 
+msgid "Failed to apply plan"
+msgstr "Gagal menerapkan rencana"
+
 msgid "Failed to archive automation"
 msgstr "Gagal mengarsipkan otomatisasi"
 
@@ -9411,6 +9448,10 @@ msgstr "Gagal membersihkan status agen: {0}"
 msgid "Failed to close port {0}"
 msgstr "Gagal menutup port {0}"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to complete session: {0}"
+msgstr "Gagal menyelesaikan sesi: {0}"
+
 msgid "Failed to connect to Google. Please try again."
 msgstr "Gagal terhubung ke Google. Silakan coba lagi."
 
@@ -9431,6 +9472,9 @@ msgstr "Gagal melanjutkan di Kimi: {0}"
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
 msgstr "Gagal menyalin nama branch: {0}"
+
+msgid "Failed to copy link"
+msgstr "Gagal menyalin tautan"
 
 #. placeholder {0}: errorMessage( err, t({ message: "Unknown error", }), )
 msgid "Failed to copy markdown: {0}"
@@ -9494,6 +9538,10 @@ msgstr "Gagal membuat thread"
 msgid "Failed to create workspace"
 msgstr "Gagal membuat workspace"
 
+#. placeholder {0}: errorMessage(send.error)
+msgid "Failed to delegate to coordinator: {0}"
+msgstr "Gagal mendelegasikan ke koordinator: {0}"
+
 msgid "Failed to delete"
 msgstr "Gagal menghapus"
 
@@ -9527,6 +9575,9 @@ msgstr "Gagal menghapus tim"
 
 msgid "Failed to discard the new item"
 msgstr "Gagal membuang item baru"
+
+msgid "Failed to dismiss plan"
+msgstr "Gagal menolak rencana"
 
 msgid "Failed to download attachment"
 msgstr "Gagal mengunduh lampiran"
@@ -9588,8 +9639,16 @@ msgid "Failed to move session to project: {0}"
 msgstr "Gagal memindahkan sesi ke proyek: {0}"
 
 #. placeholder {0}: errorMessage(error)
+msgid "Failed to open beside: {0}"
+msgstr "Gagal membuka di samping: {0}"
+
+#. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
 msgstr "Gagal membuka percakapan: {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open coordinator: {0}"
+msgstr "Gagal membuka koordinator: {0}"
 
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
@@ -9798,6 +9857,9 @@ msgstr "Gagal mengganti organisasi. Silakan coba lagi."
 
 msgid "Failed to trigger run"
 msgstr "Gagal memicu run"
+
+msgid "Failed to undo plan"
+msgstr "Gagal membatalkan rencana"
 
 msgid "Failed to update automation"
 msgstr "Gagal memperbarui otomatisasi"
@@ -10775,6 +10837,9 @@ msgstr "Ke pengaturan integrasi Slack"
 
 msgid "Go to workspace"
 msgstr "Ke workspace"
+
+msgid "Goals"
+msgstr "Tujuan"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google tidak memberikan akses jangka panjang. Hapus Paradev dari akses pihak ketiga di akun Google Anda lalu coba lagi."
@@ -12262,6 +12327,9 @@ msgstr "Aktivitas agen terakhir {0}"
 
 msgid "Last agent message"
 msgstr "Pesan agen terakhir"
+
+msgid "Last check"
+msgstr "Pemeriksaan terakhir"
 
 msgid "Last day of each month"
 msgstr "Hari terakhir tiap bulan"
@@ -13986,6 +14054,9 @@ msgstr "Sesi agen baru dimulai di chat, bukan di terminal. Anda bisa memindahkan
 msgid "New artifact"
 msgstr "Artefak baru"
 
+msgid "New assignment"
+msgstr "Penugasan baru"
+
 msgid "New automation"
 msgstr "Otomatisasi baru"
 
@@ -14013,6 +14084,9 @@ msgstr "Dev baru"
 msgid "New environment"
 msgstr "Environment baru"
 
+msgid "New feature"
+msgstr "Fitur baru"
+
 msgid "New File"
 msgstr "File Baru"
 
@@ -14024,6 +14098,9 @@ msgstr "Folder Baru"
 
 msgid "New Folder..."
 msgstr "Folder Baru..."
+
+msgid "New goal"
+msgstr "Tujuan baru"
 
 msgid "New group"
 msgstr "Grup baru"
@@ -14139,6 +14216,9 @@ msgstr "Branch berikutnya"
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Tagihan berikutnya: {nextTotal} pada {nextDate}, ditambah pemakaian di luar kumpulan."
 
+msgid "Next check"
+msgstr "Pemeriksaan berikutnya"
+
 msgid "Next comment"
 msgstr "Komentar berikutnya"
 
@@ -14209,6 +14289,9 @@ msgstr "Tidak ada akun. Panggilan masuk ke kunci perusahaan atau Paradev."
 
 msgid "No active host"
 msgstr "Tidak ada host aktif"
+
+msgid "No active host is connected."
+msgstr "Tidak ada host aktif yang terhubung."
 
 msgid "No active organization"
 msgstr "Tidak ada organisasi aktif"
@@ -14772,9 +14855,6 @@ msgstr "Repositori tidak ditemukan."
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "Tidak ada repositori ditemukan. Pastikan GitHub App Anda punya akses ke repositori."
 
-msgid "No repositories in project"
-msgstr "Tidak ada repositori di proyek"
-
 msgid "No repositories yet."
 msgstr "Belum ada repositori."
 
@@ -14915,6 +14995,9 @@ msgstr "Token tidak ditemukan. Coba lagi."
 
 msgid "No triggers"
 msgstr "Tanpa pemicu"
+
+msgid "No update for an hour"
+msgstr "Tanpa pembaruan selama satu jam"
 
 msgid "No Updates"
 msgstr "Tidak Ada Pembaruan"
@@ -16357,6 +16440,9 @@ msgstr "Output dipotong"
 msgid "Overage"
 msgstr "Kelebihan"
 
+msgid "Overdue"
+msgstr "Terlambat"
+
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
 
@@ -16718,6 +16804,9 @@ msgstr "Induk diarsipkan atau tidak ada; pindahkan ke bawah {targetTitle}"
 msgid "Parent is archived or missing; promote to root"
 msgstr "Induk diarsipkan atau tidak ada; jadikan akar"
 
+msgid "Parent session"
+msgstr "Sesi induk"
+
 msgid "Parent task"
 msgstr "Tugas induk"
 
@@ -17036,8 +17125,15 @@ msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "Rencana"
 
+#. placeholder {0}: result.applied
+msgid "Plan applied · {0} changes"
+msgstr "Rencana diterapkan · {0} perubahan"
+
 msgid "Plan restored"
 msgstr "Paket dipulihkan"
+
+msgid "Plan undone"
+msgstr "Rencana dibatalkan"
 
 msgid "Plan updated"
 msgstr "Paket diperbarui"
@@ -18824,6 +18920,9 @@ msgstr "meminta perubahan"
 msgid "Requested Changes"
 msgstr "Meminta Perubahan"
 
+msgid "Requests"
+msgstr "Permintaan"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "Wajibkan komentar OpenProject saat membuat pull request"
 
@@ -19229,6 +19328,9 @@ msgstr "Dicoba lagi pada {until}"
 
 msgid "Retrying…"
 msgstr "Mencoba lagi…"
+
+msgid "Return for clarification"
+msgstr "Minta klarifikasi"
 
 msgid "Return to dashboard"
 msgstr "Kembali ke dasbor"
@@ -20465,6 +20567,9 @@ msgctxt "Paradev tool"
 msgid "Sent to chat session"
 msgstr "Terkirim ke sesi chat"
 
+msgid "Sent to coordinator"
+msgstr "Dikirim ke koordinator"
+
 msgctxt "Paradev tool"
 msgid "Sent to terminal"
 msgstr "Dikirim ke terminal"
@@ -20496,6 +20601,9 @@ msgstr "Sesi {0}"
 
 msgid "Session audit failed"
 msgstr "Audit sesi gagal"
+
+msgid "Session completed"
+msgstr "Sesi selesai"
 
 msgid "Session cost"
 msgstr "Biaya sesi"
@@ -20565,6 +20673,9 @@ msgstr "Sesi menunggu jawaban"
 
 msgid "Sessions without a project"
 msgstr "Sesi tanpa proyek"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "Tetapkan tujuan dan pilih seberapa sering kemajuan diperiksa."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -21102,6 +21213,9 @@ msgstr "Masuk dengan ChatGPT"
 
 msgid "Sign in with Claude"
 msgstr "Masuk dengan Claude"
+
+msgid "Sign in with Closo SSO and check your Atlas access."
+msgstr "Masuk dengan Closo SSO dan periksa akses Atlas Anda."
 
 msgid "Sign in with Company SSO"
 msgstr "Masuk dengan Company SSO"
@@ -21919,6 +22033,9 @@ msgstr "Host masih tidak dapat dijangkau."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Masih mencoba. Jika terus gagal, arsipkan dan buat yang baru."
+
+msgid "Still waiting"
+msgstr "Masih menunggu"
 
 msgid "Still waking up…"
 msgstr "Masih membangunkan…"
@@ -24373,11 +24490,18 @@ msgstr "Batalkan semua ({pendingCount})"
 msgid "Undo changes"
 msgstr "Batalkan perubahan"
 
+#. placeholder {0}: result.conflicts.length
+msgid "Undo finished with {0} conflicts"
+msgstr "Pembatalan selesai dengan {0} konflik"
+
 msgid "Undo the file changes in this card?"
 msgstr "Batalkan perubahan file di kartu ini?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Batalkan workspace terakhir yang diarsipkan atau chat yang ditutup"
+
+msgid "Undoing…"
+msgstr "Membatalkan…"
 
 msgid "Undone"
 msgstr "Dibatalkan"
@@ -24511,6 +24635,9 @@ msgstr "Belum berperingkat"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "Tanpa peringkat sampai ada {0} hari dengan penggunaan."
+
+msgid "Unread"
+msgstr "Belum dibaca"
 
 msgid "Unresolve"
 msgstr "Buka lagi"

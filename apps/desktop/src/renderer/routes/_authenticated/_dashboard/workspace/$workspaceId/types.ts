@@ -118,6 +118,11 @@ export interface ChatPaneData {
 	pendingProviderSwitch?: {
 		fromSessionId: string;
 		fromPresetId: string;
+		previousSelections?: {
+			chatModeId?: string;
+			chatModelId?: string;
+			chatEffortId?: string;
+		};
 		fromLabel: string;
 		toLabel: string;
 	};

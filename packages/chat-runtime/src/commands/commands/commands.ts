@@ -85,7 +85,7 @@ import type {
 } from "../../checkpoints";
 import type { ChatDb, ChatSessionRow } from "../../db";
 import { sessionProjects } from "../../db/schema";
-import { withProjectLeadInstructions } from "../../harness/acp/projectSessionsMcp";
+import { withLeadSessionInstructions } from "../../harness/acp/projectSessionsMcp";
 import type { ChatJournal } from "../../journal";
 import type { ChatSessionStore } from "../../projection";
 import { computeHasUserMessagesForStubCandidates } from "../../projection";
@@ -120,7 +120,9 @@ export const createSessionCommandSchema = createSessionInputSchema
 				replacesSessionId: z.string().min(1).optional(),
 			})
 			.optional(),
-		sessionKind: z.enum(["dialog", "agent_run", "project_lead"]).optional(),
+		sessionKind: z
+			.enum(["dialog", "agent_run", "project_lead", "company_lead"])
+			.optional(),
 	});
 export type CreateSessionCommandInput = z.input<
 	typeof createSessionCommandSchema
@@ -650,6 +652,36 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 			: null;
 
 	const pendingHandoffs = new Map<string, string>();
+	const transitioning = new Set<string>();
+	const ensureAvailable = (id: string) => {
+		if (transitioning.has(id))
+			throw new Error("A provider change is in progress");
+	};
+
+	// Pre-fix hosts could rotate a row without ever starting its new adapter.
+	// Codex can also issue an id before writing a transcript to disk.
+	const needsFreshStart = (row: ChatSessionRow, snapshot: SessionSnapshot) => {
+		if (snapshot.session?.harness && snapshot.session.harness !== row.harness)
+			return true;
+		if (row.sessionKind !== "company_lead" || row.harness !== "codex-acp")
+			return false;
+		for (const { item } of snapshot.items.values()) {
+			if (item.kind === "agent_message" || item.kind === "tool_call")
+				return false;
+		}
+		return true;
+	};
+
+	const releaseDead = (id: string) => {
+		if (options.live.get(id)?.state.status === "dead") {
+			// The registry drops the entry synchronously before adapter teardown.
+			void options.live
+				.dispose(id)
+				.catch((error: unknown) =>
+					console.warn("[chat-runtime] dead adapter teardown failed", error),
+				);
+		}
+	};
 
 	const rotateForContinuation = (
 		sessionId: string,
@@ -674,8 +706,13 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 		const replay = replaySession(sessionId);
 		const fromHarness = row.harness;
 		const fromHarnessSessionId = row.harnessSessionId;
+		const sameProvider =
+			fromHarness === input.harness &&
+			(!replay.ok ||
+				!replay.snapshot.session?.harness ||
+				replay.snapshot.session.harness === input.harness);
 		const resumeHarness =
-			input.kind === "resume" || fromHarness === input.harness;
+			sameProvider && (!replay.ok || !needsFreshStart(row, replay.snapshot));
 		const resume =
 			resumeHarness && fromHarnessSessionId
 				? { harnessSessionId: fromHarnessSessionId, quiet: true }
@@ -683,14 +720,17 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 		const agentConfigId =
 			input.agentConfigId !== undefined
 				? input.agentConfigId
-				: (row.agentConfigId ?? null);
+				: sameProvider
+					? (row.agentConfigId ?? null)
+					: null;
 		const selections: ChatSelections = {
-			...(replay.ok && fromHarness === input.harness
+			...(replay.ok && sameProvider
 				? sessionSelections(replay.snapshot.session)
 				: {}),
 			...explicitSelections(input),
 		};
 		const terminalId = input.terminalId ?? row.launchTerminalId ?? undefined;
+		releaseDead(sessionId);
 		const rotated = options.journal.rotate(sessionId, {
 			scopeId: row.scopeId,
 			harness: input.harness,
@@ -738,7 +778,7 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 				},
 			},
 		});
-		const handoff = withProjectLeadInstructions(row.sessionKind, input.context);
+		const handoff = withLeadSessionInstructions(row.sessionKind, input.context);
 		if (handoff?.trim()) {
 			pendingHandoffs.set(sessionId, handoff);
 		} else {
@@ -753,6 +793,12 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 			const parsed = createSessionCommandSchema.parse(input);
 			return options.dedupe.run(`createSession:${parsed.commandId}`, () => {
 				if (parsed.continuation) {
+					ensureAvailable(parsed.continuation.fromSessionId);
+					if (
+						options.sessions.get(parsed.continuation.fromSessionId)?.scopeId !==
+						parsed.scopeId
+					)
+						throw new Error("Cannot continue a chat in another workspace");
 					if (running(parsed.continuation.fromSessionId)) {
 						throw new Error(
 							`chat session ${parsed.continuation.fromSessionId} is still running`,
@@ -868,8 +914,9 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 					repositoryPaths: parsed.repositoryPaths ?? sourceRow?.repositoryPaths,
 					sessionKind:
 						parsed.sessionKind ??
-						(sourceRow?.sessionKind === "project_lead"
-							? "project_lead"
+						(sourceRow?.sessionKind === "project_lead" ||
+						sourceRow?.sessionKind === "company_lead"
+							? sourceRow.sessionKind
 							: undefined),
 					title: parsed.title ?? sourceRow?.title ?? undefined,
 				});
@@ -895,7 +942,7 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 					options.journal.discard(sessionId);
 					throw error;
 				}
-				const leadInstructions = withProjectLeadInstructions(
+				const leadInstructions = withLeadSessionInstructions(
 					parsed.sessionKind ?? sourceRow?.sessionKind,
 					undefined,
 				);
@@ -939,10 +986,19 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 							`chat session ${parsed.sessionId} belongs to another workspace`,
 						);
 					}
-					if (running(parsed.sessionId)) {
-						await options.live.dispose(parsed.sessionId);
+					ensureAvailable(parsed.sessionId);
+					if (!options.live.supports(parsed.harness))
+						throw new Error(`unknown harness ${parsed.harness}`);
+					transitioning.add(parsed.sessionId);
+					try {
+						// A failed session/load leaves a dead entry. Drain it before the
+						// journal is rotated, including when two different commands race.
+						if (options.live.get(parsed.sessionId))
+							await options.live.dispose(parsed.sessionId);
+						return rotateForContinuation(parsed.sessionId, parsed);
+					} finally {
+						transitioning.delete(parsed.sessionId);
 					}
-					return rotateForContinuation(parsed.sessionId, parsed);
 				},
 			);
 		},
@@ -986,6 +1042,7 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 		},
 
 		continueSession(input) {
+			ensureAvailable(input.sessionId);
 			const session = options.sessions.get(input.sessionId);
 			if (!session)
 				throw new Error(`chat session ${input.sessionId} not found`);
@@ -998,6 +1055,15 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 			}
 			// A chat moved from another host keeps the mode and model it had there.
 			const replay = replaySession(input.sessionId);
+			if (replay.ok && needsFreshStart(session, replay.snapshot)) {
+				return rotateForContinuation(input.sessionId, {
+					cwd: input.cwd,
+					terminalId: input.terminalId,
+					harness: session.harness,
+					kind: "resume",
+					notice: "Session restored from local history",
+				});
+			}
 			const selections = replay.ok
 				? sessionSelections(replay.snapshot.session)
 				: {};
@@ -1008,17 +1074,12 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 				harnessSessionId: input.harnessSessionId,
 			});
 			if (session.closedAt) options.sessions.markOpen(input.sessionId);
-			// Removes the dead entry at once, so `create` can take its id.
-			if (live) {
-				void options.live
-					.dispose(input.sessionId)
-					.catch((error: unknown) =>
-						console.warn(
-							`[chat-runtime] could not dispose the dead agent of ${input.sessionId}`,
-							error,
-						),
-					);
-			}
+			releaseDead(input.sessionId);
+			const instructions = withLeadSessionInstructions(
+				session.sessionKind,
+				undefined,
+			);
+			if (instructions) pendingHandoffs.set(input.sessionId, instructions);
 			options.live.create({
 				sessionId: input.sessionId,
 				scopeId: session.scopeId,
@@ -1356,7 +1417,7 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 			const lastError =
 				session?.status === "dead" ? lastErrorNotice(parsed.sessionId) : null;
 			return {
-				live: options.live.get(parsed.sessionId) !== null,
+				live: running(parsed.sessionId),
 				session,
 				cursor: session && seq !== null ? { epoch: session.epoch, seq } : null,
 				...(lastError ? { lastError } : {}),

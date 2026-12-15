@@ -304,6 +304,7 @@ msgid "{0, plural, one {# working} other {# working}}"
 msgstr "{0, plural, one {# pracuje} few {# pracují} many {# pracuje} other {# pracuje}}"
 
 #. placeholder {0}: group.workspaceCount
+#. placeholder {0}: project.workspaces.length
 #. placeholder {0}: selectedWorkspaces.length
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# pracovní prostor} few {# pracovní prostory} many {# pracovního prostoru} other {# pracovních prostorů}}"
@@ -381,10 +382,6 @@ msgstr "{0, plural, one {Přesunout # vybraný pracovní prostor do skupiny} few
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Přesouvání chatu…} few {Přesouvání chatů…} many {Přesouvání chatů…} other {Přesouvání chatů…}}"
-
-#. placeholder {0}: tasks.length
-msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
-msgstr "{0, plural, one {úkol OpenProject} few {úkoly OpenProject} many {úkolů OpenProject} other {úkolů OpenProject}}"
 
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
@@ -573,6 +570,7 @@ msgid "{0} more. Refine your search"
 msgstr "Ještě {0}. Upřesněte hledání"
 
 #. placeholder {0}: badge.needsInput
+#. placeholder {0}: overview.stats.waiting
 msgid "{0} needs input"
 msgstr "{0} čeká na vstup"
 
@@ -616,6 +614,7 @@ msgid "{0} projects"
 msgstr "{0} projektů"
 
 #. placeholder {0}: badge.running
+#. placeholder {0}: overview.stats.running
 msgid "{0} running"
 msgstr "{0} běží"
 
@@ -680,10 +679,6 @@ msgstr "{0} vítězí za {1} kol"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} vítězí na poškození po {1} kolech"
-
-#. placeholder {0}: project.workspaces.length
-msgid "{0} workspaces"
-msgstr "{0} pracovních prostorů"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2315,6 +2310,9 @@ msgstr "Připoj další účet nebo odpoj ten, který už nepoužíváš."
 msgid "Add at least one agent to continue."
 msgstr "Pokračujte přidáním alespoň jednoho agenta."
 
+msgid "Add Atlas checklist"
+msgstr "Přidat kontrolní seznam Atlas"
+
 msgid "Add attachment"
 msgstr "Přidat přílohu"
 
@@ -2344,6 +2342,9 @@ msgstr "Přidat popis..."
 
 msgid "Add environment variables"
 msgstr "Přidat proměnné prostředí"
+
+msgid "Add existing session"
+msgstr "Přidat existující relaci"
 
 msgid "Add extension"
 msgstr "Přidat rozšíření"
@@ -3306,6 +3307,9 @@ msgstr "Nabídka aplikace"
 msgid "Applications"
 msgstr "Aplikace"
 
+msgid "Applied"
+msgstr "Použito"
+
 msgid "Applies safe dependency updates every night and lists the rest."
 msgstr "Každou noc použije bezpečné aktualizace závislostí a sepíše zbytek."
 
@@ -3339,6 +3343,9 @@ msgstr "Použít vybrané"
 
 msgid "Apply to all unavailable sessions"
 msgstr "Použít pro všechny nedostupné relace"
+
+msgid "Applying…"
+msgstr "Používání…"
 
 msgid "Approve edits"
 msgstr "Schvalovat úpravy"
@@ -3623,6 +3630,9 @@ msgstr "Náhled může mít nejvýše {MAX_PREVIEW_PORTS} portů."
 
 msgid "at once"
 msgstr "najednou"
+
+msgid "Atlas article URL"
+msgstr "URL článku v Atlasu"
 
 msgid "Attach files"
 msgstr "Přiložit soubory"
@@ -3966,6 +3976,9 @@ msgstr "Na základě {0} tokenů za posledních 30 dní, počítáno z {1}."
 
 msgid "Before"
 msgstr "Před"
+
+msgid "Before closing, update Atlas with an example and link the article."
+msgstr "Před uzavřením doplňte příklad v Atlasu a odkaz na článek."
 
 msgid "Before the first cloud run, install the Paradev GitHub App and add an account for {agentLabel}."
 msgstr "Před prvním spuštěním v cloudu nainstalujte Paradev GitHub App a přidejte účet {agentLabel}."
@@ -5694,6 +5707,9 @@ msgstr "dokončeno"
 msgid "Complete {title}"
 msgstr "Dokončit {title}"
 
+msgid "Complete the Atlas checklist and link the article before closing this feature."
+msgstr "Před uzavřením dokončete kontrolní seznam Atlas a přidejte odkaz na článek."
+
 msgid "Complete the following OpenProject tasks in this workspace:"
 msgstr "Dokončete následující úkoly OpenProject v tomto pracovním prostoru:"
 
@@ -5783,6 +5799,9 @@ msgstr "Potvrdit před ukončením"
 
 msgid "Confirm switch"
 msgstr "Potvrdit změnu"
+
+msgid "Confirm update"
+msgstr "Potvrdit aktualizaci"
 
 msgctxt "pull request status"
 msgid "Conflicts"
@@ -6192,6 +6211,9 @@ msgstr "cookies a data webů"
 msgid "Cookies and site data (signs you out of most sites)"
 msgstr "Cookies a data webů (odhlásí vás z většiny webů)"
 
+msgid "Coordinator"
+msgstr "Koordinátor"
+
 msgid "Copied"
 msgstr "Zkopírováno"
 
@@ -6503,6 +6525,9 @@ msgstr "Nepodařilo se vypsat adresář"
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
 msgstr "Nepodařilo se načíst agenty z {0}"
+
+msgid "Could not load Atlas."
+msgstr "Atlas se nepodařilo načíst."
 
 msgid "Could not load billing."
 msgstr "Fakturaci se nepodařilo načíst."
@@ -7763,6 +7788,9 @@ msgstr "Výchozí motiv terminálu"
 msgid "Default terminal: {terminalName}"
 msgstr "Výchozí terminál: {terminalName}"
 
+msgid "Delegate to coordinator"
+msgstr "Předat koordinátorovi"
+
 msgid "Delegated"
 msgstr "Delegovaný"
 
@@ -8693,6 +8721,9 @@ msgstr "Duplikuji stránku"
 msgid "Duration"
 msgstr "Trvání"
 
+msgid "e.g. artifacts.example.com"
+msgstr "např. artifacts.example.com"
+
 msgid "e.g. bun run dev"
 msgstr "např. bun run dev"
 
@@ -9262,6 +9293,9 @@ msgstr "Rozbalit hlas"
 msgid "Expand workspace"
 msgstr "Rozbalit pracovní prostor"
 
+msgid "Expected outcome"
+msgstr "Očekávaný výsledek"
+
 msgid "Experimental"
 msgstr "Experimentální"
 
@@ -9385,6 +9419,9 @@ msgstr "Nepodařilo se přidat člena"
 msgid "Failed to add OpenProject comment"
 msgstr "Nepodařilo se přidat komentář do OpenProject"
 
+msgid "Failed to apply plan"
+msgstr "Plán se nepodařilo použít"
+
 msgid "Failed to archive automation"
 msgstr "Automatizaci se nepodařilo archivovat"
 
@@ -9411,6 +9448,10 @@ msgstr "Nepodařilo se vymazat stav agenta: {0}"
 msgid "Failed to close port {0}"
 msgstr "Nepodařilo se zavřít port {0}"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to complete session: {0}"
+msgstr "Relaci se nepodařilo dokončit: {0}"
+
 msgid "Failed to connect to Google. Please try again."
 msgstr "Nepodařilo se připojit ke Google. Zkuste to prosím znovu."
 
@@ -9431,6 +9472,9 @@ msgstr "Pokračování v Kimi se nezdařilo: {0}"
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
 msgstr "Nepodařilo se zkopírovat název větve: {0}"
+
+msgid "Failed to copy link"
+msgstr "Odkaz se nepodařilo zkopírovat"
 
 #. placeholder {0}: errorMessage( err, t({ message: "Unknown error", }), )
 msgid "Failed to copy markdown: {0}"
@@ -9494,6 +9538,10 @@ msgstr "Nepodařilo se vytvořit vlákno"
 msgid "Failed to create workspace"
 msgstr "Nepodařilo se vytvořit pracovní prostor"
 
+#. placeholder {0}: errorMessage(send.error)
+msgid "Failed to delegate to coordinator: {0}"
+msgstr "Předání koordinátorovi se nezdařilo: {0}"
+
 msgid "Failed to delete"
 msgstr "Nepodařilo se smazat"
 
@@ -9527,6 +9575,9 @@ msgstr "Nepodařilo se smazat tým"
 
 msgid "Failed to discard the new item"
 msgstr "Nepodařilo se zahodit novou položku"
+
+msgid "Failed to dismiss plan"
+msgstr "Plán se nepodařilo zamítnout"
 
 msgid "Failed to download attachment"
 msgstr "Nepodařilo se stáhnout přílohu"
@@ -9588,8 +9639,16 @@ msgid "Failed to move session to project: {0}"
 msgstr "Nepodařilo se přesunout relaci do projektu: {0}"
 
 #. placeholder {0}: errorMessage(error)
+msgid "Failed to open beside: {0}"
+msgstr "Nepodařilo se otevřít vedle: {0}"
+
+#. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
 msgstr "Chat se nepodařilo otevřít: {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open coordinator: {0}"
+msgstr "Koordinátora se nepodařilo otevřít: {0}"
 
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
@@ -9798,6 +9857,9 @@ msgstr "Nepodařilo se přepnout organizaci. Zkuste to prosím znovu."
 
 msgid "Failed to trigger run"
 msgstr "Nepodařilo se spustit běh"
+
+msgid "Failed to undo plan"
+msgstr "Plán se nepodařilo vrátit zpět"
 
 msgid "Failed to update automation"
 msgstr "Nepodařilo se aktualizovat automatizaci"
@@ -10775,6 +10837,9 @@ msgstr "Přejít do nastavení integrace Slacku"
 
 msgid "Go to workspace"
 msgstr "Přejít do pracovního prostoru"
+
+msgid "Goals"
+msgstr "Cíle"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google neudělil trvalý přístup. Odeberte Paradev z přístupu třetích stran ve svém účtu Google a zkuste to znovu."
@@ -12262,6 +12327,9 @@ msgstr "Poslední aktivita agenta {0}"
 
 msgid "Last agent message"
 msgstr "Poslední zpráva agenta"
+
+msgid "Last check"
+msgstr "Poslední kontrola"
 
 msgid "Last day of each month"
 msgstr "Poslední den v měsíci"
@@ -13986,6 +14054,9 @@ msgstr "Nové relace agentů se spustí v chatu místo v terminálu. Každou rel
 msgid "New artifact"
 msgstr "Nový artefakt"
 
+msgid "New assignment"
+msgstr "Nové zadání"
+
 msgid "New automation"
 msgstr "Nová automatizace"
 
@@ -14013,6 +14084,9 @@ msgstr "Nový Dev"
 msgid "New environment"
 msgstr "Nové prostředí"
 
+msgid "New feature"
+msgstr "Nová funkce"
+
 msgid "New File"
 msgstr "Nový soubor"
 
@@ -14024,6 +14098,9 @@ msgstr "Nová složka"
 
 msgid "New Folder..."
 msgstr "Nová složka..."
+
+msgid "New goal"
+msgstr "Nový cíl"
 
 msgid "New group"
 msgstr "Nová skupina"
@@ -14139,6 +14216,9 @@ msgstr "Další větev"
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Další platba: {nextTotal} dne {nextDate}, plus využití nad fond."
 
+msgid "Next check"
+msgstr "Další kontrola"
+
 msgid "Next comment"
 msgstr "Další komentář"
 
@@ -14209,6 +14289,9 @@ msgstr "Žádný účet. Volání jdou na firemní klíče nebo na Paradev."
 
 msgid "No active host"
 msgstr "Žádný aktivní host"
+
+msgid "No active host is connected."
+msgstr "Není připojen aktivní hostitel."
 
 msgid "No active organization"
 msgstr "Žádná aktivní organizace"
@@ -14772,9 +14855,6 @@ msgstr "Nenalezeny žádné repozitáře."
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "Nenalezeny žádné repozitáře. Ověřte, že vaše GitHub App má k repozitářům přístup."
 
-msgid "No repositories in project"
-msgstr "V projektu nejsou žádné repozitáře"
-
 msgid "No repositories yet."
 msgstr "Zatím žádné repozitáře."
 
@@ -14915,6 +14995,9 @@ msgstr "Token nebyl nalezen. Zkuste to znovu."
 
 msgid "No triggers"
 msgstr "Žádné spouštěče"
+
+msgid "No update for an hour"
+msgstr "Hodinu bez aktualizace"
 
 msgid "No Updates"
 msgstr "Žádné aktualizace"
@@ -16357,6 +16440,9 @@ msgstr "Výstup zkrácen"
 msgid "Overage"
 msgstr "Překročení"
 
+msgid "Overdue"
+msgstr "Po termínu"
+
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
 
@@ -16718,6 +16804,9 @@ msgstr "Rodič je v archivu nebo chybí; přesunout pod {targetTitle}"
 msgid "Parent is archived or missing; promote to root"
 msgstr "Rodič je v archivu nebo chybí; povýšit na kořen"
 
+msgid "Parent session"
+msgstr "Nadřazená relace"
+
 msgid "Parent task"
 msgstr "Nadřazený úkol"
 
@@ -17036,8 +17125,15 @@ msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "Plán"
 
+#. placeholder {0}: result.applied
+msgid "Plan applied · {0} changes"
+msgstr "Plán použit · počet změn {0}"
+
 msgid "Plan restored"
 msgstr "Tarif obnoven"
+
+msgid "Plan undone"
+msgstr "Plán vrácen zpět"
 
 msgid "Plan updated"
 msgstr "Tarif byl aktualizován"
@@ -18824,6 +18920,9 @@ msgstr "požádal(a) o změny"
 msgid "Requested Changes"
 msgstr "Vyžádal změny"
 
+msgid "Requests"
+msgstr "Žádosti"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "Vyžadovat komentář v OpenProject při vytváření pull requestu"
 
@@ -19229,6 +19328,9 @@ msgstr "Další pokus v {until}"
 
 msgid "Retrying…"
 msgstr "Zkouším znovu…"
+
+msgid "Return for clarification"
+msgstr "Vrátit k upřesnění"
 
 msgid "Return to dashboard"
 msgstr "Zpět na dashboard"
@@ -20465,6 +20567,9 @@ msgctxt "Paradev tool"
 msgid "Sent to chat session"
 msgstr "Odesláno do chatové relace"
 
+msgid "Sent to coordinator"
+msgstr "Předáno koordinátorovi"
+
 msgctxt "Paradev tool"
 msgid "Sent to terminal"
 msgstr "Odesláno do terminálu"
@@ -20496,6 +20601,9 @@ msgstr "Relace {0}"
 
 msgid "Session audit failed"
 msgstr "Audit relací selhal"
+
+msgid "Session completed"
+msgstr "Relace dokončena"
 
 msgid "Session cost"
 msgstr "Cena relace"
@@ -20565,6 +20673,9 @@ msgstr "Relace čekající na odpověď"
 
 msgid "Sessions without a project"
 msgstr "Relace bez projektu"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "Stanovte cíl a zvolte, jak často kontrolovat postup."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -21102,6 +21213,9 @@ msgstr "Přihlásit se přes ChatGPT"
 
 msgid "Sign in with Claude"
 msgstr "Přihlásit se přes Claude"
+
+msgid "Sign in with Closo SSO and check your Atlas access."
+msgstr "Přihlaste se přes Closo SSO a ověřte přístup k Atlasu."
 
 msgid "Sign in with Company SSO"
 msgstr "Přihlásit se přes Company SSO"
@@ -21919,6 +22033,9 @@ msgstr "Host je stále nedostupný."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Stále to zkoušíme. Pokud to dál selhává, archivujte ho a vytvořte nový."
+
+msgid "Still waiting"
+msgstr "Stále čekají"
 
 msgid "Still waking up…"
 msgstr "Stále se probouzí…"
@@ -24373,11 +24490,18 @@ msgstr "Vrátit vše ({pendingCount})"
 msgid "Undo changes"
 msgstr "Vrátit změny"
 
+#. placeholder {0}: result.conflicts.length
+msgid "Undo finished with {0} conflicts"
+msgstr "Vrácení dokončeno · počet konfliktů {0}"
+
 msgid "Undo the file changes in this card?"
 msgstr "Vrátit změny souborů v této kartě?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Vrátit poslední archivaci pracovního prostoru nebo zavření chatů"
+
+msgid "Undoing…"
+msgstr "Vracení…"
 
 msgid "Undone"
 msgstr "Vráceno"
@@ -24511,6 +24635,9 @@ msgstr "Bez pořadí"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "Bez pořadí, dokud nebude dní s aktivitou: {0}."
+
+msgid "Unread"
+msgstr "Nepřečtené"
 
 msgid "Unresolve"
 msgstr "Zrušit vyřešení"

@@ -304,6 +304,7 @@ msgid "{0, plural, one {# working} other {# working}}"
 msgstr "{0, plural, one {# đang chạy} other {# đang chạy}}"
 
 #. placeholder {0}: group.workspaceCount
+#. placeholder {0}: project.workspaces.length
 #. placeholder {0}: selectedWorkspaces.length
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# workspace} other {# workspace}}"
@@ -381,10 +382,6 @@ msgstr "{0, plural, one {Chuyển # workspace đã chọn vào một nhóm} othe
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {Đang di chuyển cuộc trò chuyện…} other {Đang di chuyển các cuộc trò chuyện…}}"
-
-#. placeholder {0}: tasks.length
-msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
-msgstr "{0, plural, other {tác vụ OpenProject}}"
 
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
@@ -573,6 +570,7 @@ msgid "{0} more. Refine your search"
 msgstr "còn {0} nữa. Hãy thu hẹp tìm kiếm"
 
 #. placeholder {0}: badge.needsInput
+#. placeholder {0}: overview.stats.waiting
 msgid "{0} needs input"
 msgstr "{0} cần nhập"
 
@@ -616,6 +614,7 @@ msgid "{0} projects"
 msgstr "{0} dự án"
 
 #. placeholder {0}: badge.running
+#. placeholder {0}: overview.stats.running
 msgid "{0} running"
 msgstr "{0} đang chạy"
 
@@ -680,10 +679,6 @@ msgstr "{0} thắng sau {1} lượt"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} thắng nhờ sát thương sau {1} lượt"
-
-#. placeholder {0}: project.workspaces.length
-msgid "{0} workspaces"
-msgstr "{0} không gian làm việc"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2315,6 +2310,9 @@ msgstr "Kết nối tài khoản khác, hoặc ngắt tài khoản bạn không 
 msgid "Add at least one agent to continue."
 msgstr "Thêm ít nhất một agent để tiếp tục."
 
+msgid "Add Atlas checklist"
+msgstr "Thêm danh sách kiểm tra Atlas"
+
 msgid "Add attachment"
 msgstr "Thêm tệp đính kèm"
 
@@ -2344,6 +2342,9 @@ msgstr "Thêm mô tả..."
 
 msgid "Add environment variables"
 msgstr "Thêm biến môi trường"
+
+msgid "Add existing session"
+msgstr "Thêm phiên hiện có"
 
 msgid "Add extension"
 msgstr "Thêm tiện ích"
@@ -3306,6 +3307,9 @@ msgstr "Menu ứng dụng"
 msgid "Applications"
 msgstr "Ứng dụng"
 
+msgid "Applied"
+msgstr "Đã áp dụng"
+
 msgid "Applies safe dependency updates every night and lists the rest."
 msgstr "Áp dụng các bản cập nhật dependency an toàn mỗi đêm và liệt kê phần còn lại."
 
@@ -3339,6 +3343,9 @@ msgstr "Áp dụng mục đã chọn"
 
 msgid "Apply to all unavailable sessions"
 msgstr "Áp dụng cho tất cả phiên không khả dụng"
+
+msgid "Applying…"
+msgstr "Đang áp dụng…"
 
 msgid "Approve edits"
 msgstr "Duyệt chỉnh sửa"
@@ -3623,6 +3630,9 @@ msgstr "Tối đa {MAX_PREVIEW_PORTS} cổng có thể có bản xem trước."
 
 msgid "at once"
 msgstr "cùng lúc"
+
+msgid "Atlas article URL"
+msgstr "URL bài viết Atlas"
 
 msgid "Attach files"
 msgstr "Đính kèm tệp"
@@ -3966,6 +3976,9 @@ msgstr "Dựa trên {0} token trong 30 ngày qua, tính cả {1}."
 
 msgid "Before"
 msgstr "Trước"
+
+msgid "Before closing, update Atlas with an example and link the article."
+msgstr "Trước khi đóng, thêm ví dụ vào Atlas và liên kết bài viết."
 
 msgid "Before the first cloud run, install the Paradev GitHub App and add an account for {agentLabel}."
 msgstr "Trước lần chạy cloud đầu tiên, hãy cài Paradev GitHub App và thêm tài khoản {agentLabel}."
@@ -5694,6 +5707,9 @@ msgstr "đã kết thúc"
 msgid "Complete {title}"
 msgstr "Hoàn thành {title}"
 
+msgid "Complete the Atlas checklist and link the article before closing this feature."
+msgstr "Hoàn tất danh sách kiểm tra Atlas và liên kết bài viết trước khi đóng tính năng này."
+
 msgid "Complete the following OpenProject tasks in this workspace:"
 msgstr "Hoàn thành các việc OpenProject sau trong không gian làm việc này:"
 
@@ -5783,6 +5799,9 @@ msgstr "Xác nhận trước khi thoát"
 
 msgid "Confirm switch"
 msgstr "Xác nhận chuyển"
+
+msgid "Confirm update"
+msgstr "Xác nhận cập nhật"
 
 msgctxt "pull request status"
 msgid "Conflicts"
@@ -6192,6 +6211,9 @@ msgstr "cookie và dữ liệu trang"
 msgid "Cookies and site data (signs you out of most sites)"
 msgstr "Cookie và dữ liệu trang (sẽ đăng xuất bạn khỏi hầu hết các trang)"
 
+msgid "Coordinator"
+msgstr "Điều phối viên"
+
 msgid "Copied"
 msgstr "Đã sao chép"
 
@@ -6503,6 +6525,9 @@ msgstr "Không thể liệt kê thư mục"
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
 msgstr "Không thể tải agent từ {0}"
+
+msgid "Could not load Atlas."
+msgstr "Không thể tải Atlas."
 
 msgid "Could not load billing."
 msgstr "Không thể tải thông tin thanh toán."
@@ -7763,6 +7788,9 @@ msgstr "Theme terminal mặc định"
 msgid "Default terminal: {terminalName}"
 msgstr "Terminal mặc định: {terminalName}"
 
+msgid "Delegate to coordinator"
+msgstr "Giao cho điều phối viên"
+
 msgid "Delegated"
 msgstr "Ủy quyền"
 
@@ -8693,6 +8721,9 @@ msgstr "Đang nhân bản trang"
 msgid "Duration"
 msgstr "Thời lượng"
 
+msgid "e.g. artifacts.example.com"
+msgstr "ví dụ artifacts.example.com"
+
 msgid "e.g. bun run dev"
 msgstr "ví dụ bun run dev"
 
@@ -9262,6 +9293,9 @@ msgstr "Mở rộng giọng nói"
 msgid "Expand workspace"
 msgstr "Mở rộng workspace"
 
+msgid "Expected outcome"
+msgstr "Kết quả mong đợi"
+
 msgid "Experimental"
 msgstr "Thử nghiệm"
 
@@ -9385,6 +9419,9 @@ msgstr "Không thể thêm thành viên"
 msgid "Failed to add OpenProject comment"
 msgstr "Không thể thêm bình luận OpenProject"
 
+msgid "Failed to apply plan"
+msgstr "Không thể áp dụng kế hoạch"
+
 msgid "Failed to archive automation"
 msgstr "Không thể lưu trữ tự động hóa"
 
@@ -9411,6 +9448,10 @@ msgstr "Không thể xóa trạng thái agent: {0}"
 msgid "Failed to close port {0}"
 msgstr "Không thể đóng cổng {0}"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to complete session: {0}"
+msgstr "Không thể hoàn tất phiên: {0}"
+
 msgid "Failed to connect to Google. Please try again."
 msgstr "Không thể kết nối tới Google. Vui lòng thử lại."
 
@@ -9431,6 +9472,9 @@ msgstr "Không thể tiếp tục trong Kimi: {0}"
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
 msgstr "Không thể sao chép tên nhánh: {0}"
+
+msgid "Failed to copy link"
+msgstr "Không thể sao chép liên kết"
 
 #. placeholder {0}: errorMessage( err, t({ message: "Unknown error", }), )
 msgid "Failed to copy markdown: {0}"
@@ -9494,6 +9538,10 @@ msgstr "Không thể tạo luồng"
 msgid "Failed to create workspace"
 msgstr "Không thể tạo workspace"
 
+#. placeholder {0}: errorMessage(send.error)
+msgid "Failed to delegate to coordinator: {0}"
+msgstr "Không thể giao cho điều phối viên: {0}"
+
 msgid "Failed to delete"
 msgstr "Không thể xóa"
 
@@ -9527,6 +9575,9 @@ msgstr "Không thể xóa nhóm"
 
 msgid "Failed to discard the new item"
 msgstr "Không thể bỏ mục mới"
+
+msgid "Failed to dismiss plan"
+msgstr "Không thể loại bỏ kế hoạch"
 
 msgid "Failed to download attachment"
 msgstr "Không thể tải tệp đính kèm"
@@ -9588,8 +9639,16 @@ msgid "Failed to move session to project: {0}"
 msgstr "Không thể chuyển phiên sang dự án: {0}"
 
 #. placeholder {0}: errorMessage(error)
+msgid "Failed to open beside: {0}"
+msgstr "Không thể mở bên cạnh: {0}"
+
+#. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
 msgstr "Không thể mở cuộc trò chuyện: {0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open coordinator: {0}"
+msgstr "Không thể mở điều phối viên: {0}"
 
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
@@ -9798,6 +9857,9 @@ msgstr "Không thể chuyển tổ chức. Vui lòng thử lại."
 
 msgid "Failed to trigger run"
 msgstr "Không thể kích hoạt lần chạy"
+
+msgid "Failed to undo plan"
+msgstr "Không thể hoàn tác kế hoạch"
 
 msgid "Failed to update automation"
 msgstr "Không thể cập nhật tự động hóa"
@@ -10775,6 +10837,9 @@ msgstr "Tới cài đặt tích hợp Slack"
 
 msgid "Go to workspace"
 msgstr "Đi tới workspace"
+
+msgid "Goals"
+msgstr "Mục tiêu"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google không cấp quyền truy cập lâu dài. Hãy gỡ Paradev khỏi phần truy cập của bên thứ ba trong tài khoản Google của bạn rồi thử lại."
@@ -12262,6 +12327,9 @@ msgstr "Agent hoạt động gần nhất {0}"
 
 msgid "Last agent message"
 msgstr "Tin nhắn agent gần nhất"
+
+msgid "Last check"
+msgstr "Lần kiểm tra cuối"
 
 msgid "Last day of each month"
 msgstr "Ngày cuối mỗi tháng"
@@ -13986,6 +14054,9 @@ msgstr "Các phiên agent mới bắt đầu trong chat thay vì terminal. Bạn
 msgid "New artifact"
 msgstr "Tác phẩm mới"
 
+msgid "New assignment"
+msgstr "Nhiệm vụ mới"
+
 msgid "New automation"
 msgstr "Tự động hóa mới"
 
@@ -14013,6 +14084,9 @@ msgstr "Dev mới"
 msgid "New environment"
 msgstr "Environment mới"
 
+msgid "New feature"
+msgstr "Tính năng mới"
+
 msgid "New File"
 msgstr "Tệp mới"
 
@@ -14024,6 +14098,9 @@ msgstr "Thư mục mới"
 
 msgid "New Folder..."
 msgstr "Thư mục mới..."
+
+msgid "New goal"
+msgstr "Mục tiêu mới"
 
 msgid "New group"
 msgstr "Nhóm mới"
@@ -14139,6 +14216,9 @@ msgstr "Nhánh kế tiếp"
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Lần thu tiếp theo: {nextTotal} vào {nextDate}, cộng phần sử dụng vượt quỹ."
 
+msgid "Next check"
+msgstr "Lần kiểm tra tiếp theo"
+
 msgid "Next comment"
 msgstr "Bình luận tiếp theo"
 
@@ -14209,6 +14289,9 @@ msgstr "Không có tài khoản. Lượt gọi dùng khóa công ty hoặc Parad
 
 msgid "No active host"
 msgstr "Không có host hoạt động"
+
+msgid "No active host is connected."
+msgstr "Chưa kết nối với máy chủ đang hoạt động."
 
 msgid "No active organization"
 msgstr "Không có tổ chức hoạt động"
@@ -14772,9 +14855,6 @@ msgstr "Không tìm thấy repository."
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "Không tìm thấy repository nào. Hãy đảm bảo GitHub App của bạn có quyền truy cập repository."
 
-msgid "No repositories in project"
-msgstr "Không có kho lưu trữ trong dự án"
-
 msgid "No repositories yet."
 msgstr "Chưa có repository nào."
 
@@ -14915,6 +14995,9 @@ msgstr "Không tìm thấy token. Hãy thử lại."
 
 msgid "No triggers"
 msgstr "Không có trigger"
+
+msgid "No update for an hour"
+msgstr "Không có cập nhật trong một giờ"
 
 msgid "No Updates"
 msgstr "Không có cập nhật"
@@ -16357,6 +16440,9 @@ msgstr "Kết quả đã bị cắt bớt"
 msgid "Overage"
 msgstr "Dùng thêm"
 
+msgid "Overdue"
+msgstr "Quá hạn"
+
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
 
@@ -16718,6 +16804,9 @@ msgstr "Cha đã lưu trữ hoặc bị thiếu; chuyển sang dưới {targetTi
 msgid "Parent is archived or missing; promote to root"
 msgstr "Cha đã lưu trữ hoặc bị thiếu; nâng lên gốc"
 
+msgid "Parent session"
+msgstr "Phiên cha"
+
 msgid "Parent task"
 msgstr "Việc cha"
 
@@ -17036,8 +17125,15 @@ msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "Kế hoạch"
 
+#. placeholder {0}: result.applied
+msgid "Plan applied · {0} changes"
+msgstr "Đã áp dụng kế hoạch · {0} thay đổi"
+
 msgid "Plan restored"
 msgstr "Đã khôi phục gói"
+
+msgid "Plan undone"
+msgstr "Đã hoàn tác kế hoạch"
 
 msgid "Plan updated"
 msgstr "Đã cập nhật gói"
@@ -18824,6 +18920,9 @@ msgstr "đã yêu cầu thay đổi"
 msgid "Requested Changes"
 msgstr "Đã yêu cầu thay đổi"
 
+msgid "Requests"
+msgstr "Yêu cầu"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "Yêu cầu bình luận OpenProject khi tạo pull request"
 
@@ -19229,6 +19328,9 @@ msgstr "Thử lại lúc {until}"
 
 msgid "Retrying…"
 msgstr "Đang thử lại…"
+
+msgid "Return for clarification"
+msgstr "Yêu cầu làm rõ"
 
 msgid "Return to dashboard"
 msgstr "Quay về dashboard"
@@ -20465,6 +20567,9 @@ msgctxt "Paradev tool"
 msgid "Sent to chat session"
 msgstr "Đã gửi đến phiên trò chuyện"
 
+msgid "Sent to coordinator"
+msgstr "Đã gửi cho điều phối viên"
+
 msgctxt "Paradev tool"
 msgid "Sent to terminal"
 msgstr "Đã gửi tới terminal"
@@ -20496,6 +20601,9 @@ msgstr "Phiên {0}"
 
 msgid "Session audit failed"
 msgstr "Kiểm tra phiên thất bại"
+
+msgid "Session completed"
+msgstr "Đã hoàn tất phiên"
 
 msgid "Session cost"
 msgstr "Chi phí phiên"
@@ -20565,6 +20673,9 @@ msgstr "Phiên đang chờ phản hồi"
 
 msgid "Sessions without a project"
 msgstr "Phiên không có dự án"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "Đặt mục tiêu và chọn tần suất kiểm tra tiến độ."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -21102,6 +21213,9 @@ msgstr "Đăng nhập bằng ChatGPT"
 
 msgid "Sign in with Claude"
 msgstr "Đăng nhập bằng Claude"
+
+msgid "Sign in with Closo SSO and check your Atlas access."
+msgstr "Đăng nhập bằng Closo SSO và kiểm tra quyền truy cập Atlas."
 
 msgid "Sign in with Company SSO"
 msgstr "Đăng nhập bằng Company SSO"
@@ -21919,6 +22033,9 @@ msgstr "Vẫn không thể kết nối tới host."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Vẫn đang thử. Nếu tiếp tục lỗi, hãy lưu trữ nó và tạo cái mới."
+
+msgid "Still waiting"
+msgstr "Vẫn đang chờ"
 
 msgid "Still waking up…"
 msgstr "Vẫn đang đánh thức…"
@@ -24373,11 +24490,18 @@ msgstr "Hoàn tác tất cả ({pendingCount})"
 msgid "Undo changes"
 msgstr "Hoàn tác thay đổi"
 
+#. placeholder {0}: result.conflicts.length
+msgid "Undo finished with {0} conflicts"
+msgstr "Đã hoàn tác với {0} xung đột"
+
 msgid "Undo the file changes in this card?"
 msgstr "Hoàn tác các thay đổi tệp trong thẻ này?"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "Hoàn tác lần lưu trữ workspace hoặc đóng cuộc trò chuyện gần nhất"
+
+msgid "Undoing…"
+msgstr "Đang hoàn tác…"
 
 msgid "Undone"
 msgstr "Đã hoàn tác"
@@ -24511,6 +24635,9 @@ msgstr "Chưa xếp hạng"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "Chưa xếp hạng cho đến khi có {0} ngày hoạt động."
+
+msgid "Unread"
+msgstr "Chưa đọc"
 
 msgid "Unresolve"
 msgstr "Bỏ giải quyết"

@@ -304,6 +304,7 @@ msgid "{0, plural, one {# working} other {# working}}"
 msgstr "{0, plural, one {#个运行中} other {#个运行中}}"
 
 #. placeholder {0}: group.workspaceCount
+#. placeholder {0}: project.workspaces.length
 #. placeholder {0}: selectedWorkspaces.length
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {#个工作区} other {#个工作区}}"
@@ -381,10 +382,6 @@ msgstr "{0, plural, one {把选中的#个工作区移动到分组} other {把选
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {Moving its chat…} other {Moving its chats…}}"
 msgstr "{0, plural, one {正在移动聊天…} other {正在移动聊天…}}"
-
-#. placeholder {0}: tasks.length
-msgid "{0, plural, one {OpenProject task} other {OpenProject tasks}}"
-msgstr "{0, plural, other {OpenProject 任务}}"
 
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
@@ -573,6 +570,7 @@ msgid "{0} more. Refine your search"
 msgstr "还有{0}个。请细化搜索"
 
 #. placeholder {0}: badge.needsInput
+#. placeholder {0}: overview.stats.waiting
 msgid "{0} needs input"
 msgstr "{0} 个待输入"
 
@@ -616,6 +614,7 @@ msgid "{0} projects"
 msgstr "{0}个项目"
 
 #. placeholder {0}: badge.running
+#. placeholder {0}: overview.stats.running
 msgid "{0} running"
 msgstr "{0} 个运行中"
 
@@ -680,10 +679,6 @@ msgstr "{0} 在第 {1} 回合获胜"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{1} 回合结束，{0} 以伤害判定获胜"
-
-#. placeholder {0}: project.workspaces.length
-msgid "{0} workspaces"
-msgstr "{0} 个工作区"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -2315,6 +2310,9 @@ msgstr "连接其他账号，或断开不再使用的账号。"
 msgid "Add at least one agent to continue."
 msgstr "至少添加一个代理才能继续。"
 
+msgid "Add Atlas checklist"
+msgstr "添加 Atlas 检查清单"
+
 msgid "Add attachment"
 msgstr "添加附件"
 
@@ -2344,6 +2342,9 @@ msgstr "添加描述..."
 
 msgid "Add environment variables"
 msgstr "添加环境变量"
+
+msgid "Add existing session"
+msgstr "添加已有会话"
 
 msgid "Add extension"
 msgstr "添加扩展程序"
@@ -3306,6 +3307,9 @@ msgstr "应用程序菜单"
 msgid "Applications"
 msgstr "应用程序"
 
+msgid "Applied"
+msgstr "已应用"
+
 msgid "Applies safe dependency updates every night and lists the rest."
 msgstr "每晚应用安全的依赖更新，并列出其余的。"
 
@@ -3339,6 +3343,9 @@ msgstr "应用所选"
 
 msgid "Apply to all unavailable sessions"
 msgstr "应用到所有不可用的会话"
+
+msgid "Applying…"
+msgstr "正在应用…"
 
 msgid "Approve edits"
 msgstr "批准编辑"
@@ -3623,6 +3630,9 @@ msgstr "最多 {MAX_PREVIEW_PORTS} 个端口可以有预览。"
 
 msgid "at once"
 msgstr "同时"
+
+msgid "Atlas article URL"
+msgstr "Atlas 文章网址"
 
 msgid "Attach files"
 msgstr "附加文件"
@@ -3966,6 +3976,9 @@ msgstr "基于最近30天的{0}个token，统计{1}。"
 
 msgid "Before"
 msgstr "变更前"
+
+msgid "Before closing, update Atlas with an example and link the article."
+msgstr "关闭前请在 Atlas 中添加示例，并附上文章链接。"
 
 msgid "Before the first cloud run, install the Paradev GitHub App and add an account for {agentLabel}."
 msgstr "首次在云端运行前，请安装 Paradev GitHub App 并添加 {agentLabel} 账号。"
@@ -5694,6 +5707,9 @@ msgstr "已结束"
 msgid "Complete {title}"
 msgstr "完成 {title}"
 
+msgid "Complete the Atlas checklist and link the article before closing this feature."
+msgstr "请完成 Atlas 检查清单并附上文章链接，再关闭此功能任务。"
+
 msgid "Complete the following OpenProject tasks in this workspace:"
 msgstr "在此工作区中完成以下 OpenProject 任务："
 
@@ -5783,6 +5799,9 @@ msgstr "退出前确认"
 
 msgid "Confirm switch"
 msgstr "确认切换"
+
+msgid "Confirm update"
+msgstr "确认更新"
 
 msgctxt "pull request status"
 msgid "Conflicts"
@@ -6192,6 +6211,9 @@ msgstr "Cookie和站点数据"
 msgid "Cookies and site data (signs you out of most sites)"
 msgstr "Cookie和站点数据（会让你退出大多数网站的登录）"
 
+msgid "Coordinator"
+msgstr "协调员"
+
 msgid "Copied"
 msgstr "已复制"
 
@@ -6503,6 +6525,9 @@ msgstr "无法列出目录"
 #. placeholder {0}: host.name
 msgid "Could not load agents from {0}"
 msgstr "无法从{0}加载智能体"
+
+msgid "Could not load Atlas."
+msgstr "无法加载 Atlas。"
 
 msgid "Could not load billing."
 msgstr "无法加载账单。"
@@ -7763,6 +7788,9 @@ msgstr "默认终端主题"
 msgid "Default terminal: {terminalName}"
 msgstr "默认终端：{terminalName}"
 
+msgid "Delegate to coordinator"
+msgstr "委派给协调员"
+
 msgid "Delegated"
 msgstr "委派"
 
@@ -8693,6 +8721,9 @@ msgstr "正在复制页面"
 msgid "Duration"
 msgstr "耗时"
 
+msgid "e.g. artifacts.example.com"
+msgstr "例如 artifacts.example.com"
+
 msgid "e.g. bun run dev"
 msgstr "例如：bun run dev"
 
@@ -9262,6 +9293,9 @@ msgstr "展开语音"
 msgid "Expand workspace"
 msgstr "展开工作区"
 
+msgid "Expected outcome"
+msgstr "预期结果"
+
 msgid "Experimental"
 msgstr "实验功能"
 
@@ -9385,6 +9419,9 @@ msgstr "添加成员失败"
 msgid "Failed to add OpenProject comment"
 msgstr "无法添加 OpenProject 评论"
 
+msgid "Failed to apply plan"
+msgstr "无法应用计划"
+
 msgid "Failed to archive automation"
 msgstr "无法归档自动化"
 
@@ -9411,6 +9448,10 @@ msgstr "清除智能体状态失败：{0}"
 msgid "Failed to close port {0}"
 msgstr "关闭端口{0}失败"
 
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to complete session: {0}"
+msgstr "无法完成会话: {0}"
+
 msgid "Failed to connect to Google. Please try again."
 msgstr "连接Google失败。请重试。"
 
@@ -9431,6 +9472,9 @@ msgstr "无法在 Kimi 中继续：{0}"
 #. placeholder {0}: errorMessage(error, "Unknown error")
 msgid "Failed to copy branch name: {0}"
 msgstr "复制分支名失败：{0}"
+
+msgid "Failed to copy link"
+msgstr "复制链接失败"
 
 #. placeholder {0}: errorMessage( err, t({ message: "Unknown error", }), )
 msgid "Failed to copy markdown: {0}"
@@ -9494,6 +9538,10 @@ msgstr "创建讨论串失败"
 msgid "Failed to create workspace"
 msgstr "创建工作区失败"
 
+#. placeholder {0}: errorMessage(send.error)
+msgid "Failed to delegate to coordinator: {0}"
+msgstr "无法委派给协调员: {0}"
+
 msgid "Failed to delete"
 msgstr "删除失败"
 
@@ -9527,6 +9575,9 @@ msgstr "删除团队失败"
 
 msgid "Failed to discard the new item"
 msgstr "放弃新建项失败"
+
+msgid "Failed to dismiss plan"
+msgstr "无法驳回计划"
 
 msgid "Failed to download attachment"
 msgstr "无法下载附件"
@@ -9588,8 +9639,16 @@ msgid "Failed to move session to project: {0}"
 msgstr "无法将会话移动到项目：{0}"
 
 #. placeholder {0}: errorMessage(error)
+msgid "Failed to open beside: {0}"
+msgstr "无法在旁边打开: {0}"
+
+#. placeholder {0}: errorMessage(error)
 msgid "Failed to open chat: {0}"
 msgstr "无法打开聊天：{0}"
+
+#. placeholder {0}: errorMessage(error)
+msgid "Failed to open coordinator: {0}"
+msgstr "无法打开协调员: {0}"
 
 #. placeholder {0}: errorMessage( error, t({ message: "Unknown error", }), )
 msgid "Failed to open file: {0}"
@@ -9798,6 +9857,9 @@ msgstr "切换组织失败。请重试。"
 
 msgid "Failed to trigger run"
 msgstr "触发运行失败"
+
+msgid "Failed to undo plan"
+msgstr "无法撤销计划"
 
 msgid "Failed to update automation"
 msgstr "更新自动化失败"
@@ -10775,6 +10837,9 @@ msgstr "前往Slack集成设置"
 
 msgid "Go to workspace"
 msgstr "前往工作区"
+
+msgid "Goals"
+msgstr "目标"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google没有授予持久访问权限。请在你的Google账户的第三方访问中移除Paradev，然后重试。"
@@ -12262,6 +12327,9 @@ msgstr "最近智能体活动{0}"
 
 msgid "Last agent message"
 msgstr "最近一条智能体消息"
+
+msgid "Last check"
+msgstr "上次检查"
 
 msgid "Last day of each month"
 msgstr "每月最后一天"
@@ -13986,6 +14054,9 @@ msgstr "新的智能体会话将在聊天中启动，而不是在终端中。你
 msgid "New artifact"
 msgstr "新建工件"
 
+msgid "New assignment"
+msgstr "新建任务"
+
 msgid "New automation"
 msgstr "新建自动化"
 
@@ -14013,6 +14084,9 @@ msgstr "新建 Dev"
 msgid "New environment"
 msgstr "新建环境"
 
+msgid "New feature"
+msgstr "新功能"
+
 msgid "New File"
 msgstr "新建文件"
 
@@ -14024,6 +14098,9 @@ msgstr "新建文件夹"
 
 msgid "New Folder..."
 msgstr "新建文件夹..."
+
+msgid "New goal"
+msgstr "新目标"
 
 msgid "New group"
 msgstr "新建分组"
@@ -14139,6 +14216,9 @@ msgstr "下一个分支"
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "下次扣款：{nextDate} 扣 {nextTotal}，另加超出额度池的用量。"
 
+msgid "Next check"
+msgstr "下次检查"
+
 msgid "Next comment"
 msgstr "下一条评论"
 
@@ -14209,6 +14289,9 @@ msgstr "无账户。调用将使用公司密钥或由 Paradev 承担。"
 
 msgid "No active host"
 msgstr "没有活动主机"
+
+msgid "No active host is connected."
+msgstr "未连接到活动主机。"
 
 msgid "No active organization"
 msgstr "没有活动组织"
@@ -14772,9 +14855,6 @@ msgstr "未找到仓库。"
 msgid "No repositories found. Make sure your GitHub App has access to repositories."
 msgstr "未找到仓库。请确认你的GitHub App有权访问仓库。"
 
-msgid "No repositories in project"
-msgstr "项目中没有仓库"
-
 msgid "No repositories yet."
 msgstr "暂无仓库。"
 
@@ -14915,6 +14995,9 @@ msgstr "未找到令牌。请重试。"
 
 msgid "No triggers"
 msgstr "没有触发器"
+
+msgid "No update for an hour"
+msgstr "一小时未更新"
 
 msgid "No Updates"
 msgstr "无可用更新"
@@ -16357,6 +16440,9 @@ msgstr "输出已截断"
 msgid "Overage"
 msgstr "超额"
 
+msgid "Overdue"
+msgstr "已逾期"
+
 msgid "Overflow Fade"
 msgstr "溢出渐隐"
 
@@ -16718,6 +16804,9 @@ msgstr "父会话已归档或缺失；移至 {targetTitle} 下"
 msgid "Parent is archived or missing; promote to root"
 msgstr "父会话已归档或缺失；提升为根会话"
 
+msgid "Parent session"
+msgstr "父会话"
+
 msgid "Parent task"
 msgstr "父任务"
 
@@ -17036,8 +17125,15 @@ msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "计划"
 
+#. placeholder {0}: result.applied
+msgid "Plan applied · {0} changes"
+msgstr "已应用计划 · {0} 项更改"
+
 msgid "Plan restored"
 msgstr "方案已恢复"
+
+msgid "Plan undone"
+msgstr "已撤销计划"
 
 msgid "Plan updated"
 msgstr "方案已更新"
@@ -18824,6 +18920,9 @@ msgstr "请求了更改"
 msgid "Requested Changes"
 msgstr "已要求修改"
 
+msgid "Requests"
+msgstr "请求"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "创建 Pull Request 时需要 OpenProject 评论"
 
@@ -19229,6 +19328,9 @@ msgstr "将于 {until} 重试"
 
 msgid "Retrying…"
 msgstr "正在重试…"
+
+msgid "Return for clarification"
+msgstr "退回以补充说明"
 
 msgid "Return to dashboard"
 msgstr "返回主页"
@@ -20465,6 +20567,9 @@ msgctxt "Paradev tool"
 msgid "Sent to chat session"
 msgstr "已发送到聊天会话"
 
+msgid "Sent to coordinator"
+msgstr "已发送给协调员"
+
 msgctxt "Paradev tool"
 msgid "Sent to terminal"
 msgstr "已发送到终端"
@@ -20496,6 +20601,9 @@ msgstr "会话{0}"
 
 msgid "Session audit failed"
 msgstr "会话审计失败"
+
+msgid "Session completed"
+msgstr "会话已完成"
 
 msgid "Session cost"
 msgstr "会话费用"
@@ -20565,6 +20673,9 @@ msgstr "等待回复的会话"
 
 msgid "Sessions without a project"
 msgstr "无项目的会话"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "设定目标并选择检查进度的频率。"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -21102,6 +21213,9 @@ msgstr "使用 ChatGPT 登录"
 
 msgid "Sign in with Claude"
 msgstr "使用 Claude 登录"
+
+msgid "Sign in with Closo SSO and check your Atlas access."
+msgstr "请使用 Closo SSO 登录并检查 Atlas 访问权限。"
 
 msgid "Sign in with Company SSO"
 msgstr "使用 Company SSO 登录"
@@ -21919,6 +22033,9 @@ msgstr "仍然无法连接到主机。"
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "仍在重试。如果一直失败，归档它，再建一个。"
+
+msgid "Still waiting"
+msgstr "仍在等待"
 
 msgid "Still waking up…"
 msgstr "仍在唤醒…"
@@ -24373,11 +24490,18 @@ msgstr "全部撤销 ({pendingCount})"
 msgid "Undo changes"
 msgstr "撤销更改"
 
+#. placeholder {0}: result.conflicts.length
+msgid "Undo finished with {0} conflicts"
+msgstr "已完成撤销，存在 {0} 个冲突"
+
 msgid "Undo the file changes in this card?"
 msgstr "撤销此卡片中的文件更改？"
 
 msgid "Undo the last archived workspace or closed chats"
 msgstr "撤销上次归档的工作区或关闭的聊天"
+
+msgid "Undoing…"
+msgstr "正在撤销…"
 
 msgid "Undone"
 msgstr "已撤销"
@@ -24511,6 +24635,9 @@ msgstr "未上榜"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "在累计 {0} 天使用记录之前不参与排名。"
+
+msgid "Unread"
+msgstr "未读"
 
 msgid "Unresolve"
 msgstr "取消解决"

@@ -117,7 +117,7 @@ export function PluginsView() {
 	);
 
 	return (
-		<div className="mx-auto w-full max-w-3xl px-6 pt-4 pb-16">
+		<div className="mx-auto w-full max-w-5xl px-6 pt-4 pb-12">
 			<Tabs defaultValue="plugins">
 				<TabsList className="mb-6">
 					<TabsTrigger value="plugins">
@@ -130,7 +130,7 @@ export function PluginsView() {
 
 				<TabsContent value="plugins" className="flex flex-col gap-6">
 					<div>
-						<h1 className="text-2xl font-semibold text-foreground">
+						<h1 className="text-lg font-semibold text-foreground">
 							<Trans>Plugins</Trans>
 						</h1>
 						<p className="mt-1 text-sm text-muted-foreground">
@@ -197,7 +197,7 @@ export function PluginsView() {
 
 				<TabsContent value="skills" className="flex flex-col gap-6">
 					<div>
-						<h1 className="text-2xl font-semibold text-foreground">
+						<h1 className="text-lg font-semibold text-foreground">
 							<Trans>Skills</Trans>
 						</h1>
 						<p className="mt-1 text-sm text-muted-foreground">

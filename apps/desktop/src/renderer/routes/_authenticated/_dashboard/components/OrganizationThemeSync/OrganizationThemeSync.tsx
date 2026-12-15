@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { runThemeColorTransition } from "renderer/lib/theme-transition";
 import { useThemeStore } from "renderer/stores/theme/store";
 import { useOrganizationProfile } from "../../hooks/useOrganizationProfile";
@@ -13,7 +13,7 @@ export function OrganizationThemeSync() {
 	const themes = profile?.themes;
 	const previousOrgRef = useRef<string | null>(null);
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		if (!organizationId) return;
 		if (
 			previousOrgRef.current !== null &&
@@ -21,7 +21,6 @@ export function OrganizationThemeSync() {
 		) {
 			runThemeColorTransition();
 		}
-		previousOrgRef.current = organizationId;
 		if (isLoading) {
 			const state = useThemeStore.getState();
 			if (state.activeThemeId.startsWith(`org:${organizationId}:`)) return;
@@ -39,6 +38,7 @@ export function OrganizationThemeSync() {
 			}
 			return;
 		}
+		previousOrgRef.current = organizationId;
 		syncOrganizationThemes(useThemeStore, organizationId, themes ?? {});
 	}, [organizationId, isLoading, themes]);
 

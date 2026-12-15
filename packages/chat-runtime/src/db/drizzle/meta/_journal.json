@@ -120,6 +120,34 @@
       "when": 1797220899918,
       "tag": "0016_session_last_read_at",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1797282521645,
+      "tag": "0017_company_director_plans",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1797306162846,
+      "tag": "0018_coordinator_goals",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1797309791074,
+      "tag": "0019_coordinator_schedule",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1797310786580,
+      "tag": "0020_coordinator_rule_drafts",
+      "breakpoints": true
     }
   ]
 }

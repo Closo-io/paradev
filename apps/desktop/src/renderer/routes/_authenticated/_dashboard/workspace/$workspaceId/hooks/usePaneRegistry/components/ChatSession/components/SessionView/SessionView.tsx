@@ -34,7 +34,14 @@ import { toast } from "@superset/ui/sonner";
 import { cn } from "@superset/ui/utils";
 import { workspaceTrpc } from "@superset/workspace-client";
 import type { ReactNode } from "react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+	useCallback,
+	useEffect,
+	useEffectEvent,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
 import { env } from "renderer/env.renderer";
 import type { TerminalAgentBinding } from "renderer/hooks/host-service/useTerminalAgentBindings";
 import { useWorkspaceHostUrl } from "renderer/hooks/host-service/useWorkspaceHostUrl";
@@ -319,9 +326,14 @@ export function SessionView({
 	});
 
 	const sessionState = session.snapshot.session;
+	// The pane passes an inline handler. A layout write must not publish the
+	// same snapshot back into the pane on each render.
+	const reportSession = useEffectEvent((state: SessionState | null) =>
+		onSessionState?.(state),
+	);
 	useEffect(() => {
-		onSessionState?.(sessionState ?? null);
-	}, [sessionState, onSessionState]);
+		reportSession(sessionState ?? null);
+	}, [sessionState]);
 
 	const failedStart = useMemo(
 		() => (onStartFailed ? startFailure(session.snapshot, outbox) : null),

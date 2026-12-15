@@ -23,6 +23,8 @@ export type SessionStateSnapshot = {
 	relationType: ChatSessionRow["relationType"];
 };
 
+export const SESSION_FIX_LIMIT = 50;
+
 const proposalSchema = z.object({
 	sessionId: z.string().min(1),
 	action: z.enum(["rename", "reparent", "archive"]),
@@ -170,7 +172,10 @@ export async function applySessionFixes(
 			message: "No changes to apply",
 		});
 	}
-	const proposals = z.array(proposalSchema).max(50).parse(input.proposals);
+	const proposals = z
+		.array(proposalSchema)
+		.max(SESSION_FIX_LIMIT)
+		.parse(input.proposals);
 	const allRows = chat.db.select().from(chatSessionsLocal).all();
 	const byId = new Map(allRows.map((row) => [row.sessionId, row]));
 	for (const proposal of proposals) {

@@ -45,7 +45,7 @@ const turn = (
 
 writeFileSync(
 	join(sessionDir, "agents", "agent-0", "wire.jsonl"),
-	[
+	`${[
 		JSON.stringify({
 			type: "context.append_message",
 			agentId: "agent-0",
@@ -75,7 +75,7 @@ writeFileSync(
 			usage: { inputOther: 99999, output: 9999, inputCacheRead: 99999 },
 			time: now - 600,
 		}),
-	].join("\n") + "\n",
+	].join("\n")}\n`,
 );
 
 describe("collectKimiEntries", () => {

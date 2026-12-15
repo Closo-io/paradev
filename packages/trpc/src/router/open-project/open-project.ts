@@ -193,6 +193,25 @@ export function createOpenProjectRouter(
 			return client.listProjects();
 		}),
 
+		recentTasks: personProcedure
+			.input(z.object({ organizationId: z.string().min(1) }))
+			.query(async ({ ctx, input }) => {
+				const organizationId = await requireActiveOrgMembership(ctx);
+				if (organizationId !== input.organizationId)
+					throw new TRPCError({ code: "FORBIDDEN" });
+				const { client } = await clientForOrganization(
+					organizationId,
+					deps.clientFactory,
+				);
+				const { items } = await client.listWorkPackages({
+					pageSize: 20,
+					newestFirst: true,
+				});
+				return {
+					organizationId,
+					items: items.map(({ id, key, subject }) => ({ id, key, subject })),
+				};
+			}),
 		listTasks: personProcedure
 			.input(
 				z
@@ -444,10 +463,14 @@ export function createOpenProjectRouter(
 						if (id === undefined) return;
 						try {
 							const current = await client.getWorkPackage(id);
-							await client.updateWorkPackage(id, {
-								lockVersion: current.lockVersion ?? 0,
-								...input.patch,
-							});
+							await client.updateWorkPackage(
+								id,
+								{
+									lockVersion: current.lockVersion ?? 0,
+									...input.patch,
+								},
+								current,
+							);
 							succeeded.push(id);
 						} catch (error) {
 							failed.push({

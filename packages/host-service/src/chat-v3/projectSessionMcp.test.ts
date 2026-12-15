@@ -16,6 +16,7 @@ import { sessionProjectsRouter } from "../trpc/router/session-projects/session-p
 import type { HostServiceContext } from "../types";
 import {
 	delegateProjectTask,
+	listProjectSessions,
 	organizeProjectSessions,
 	ProjectSessionMcpService,
 	readProjectSession,
@@ -184,8 +185,19 @@ describe("project session MCP tools", () => {
 			"audit_session_structure",
 			"apply_session_fixes",
 			"undo_session_change",
+			"request_coordinator",
+			"my_coordinator_requests",
 		]);
 
+		const audit = (await (
+			await call({
+				jsonrpc: "2.0",
+				id: 4,
+				method: "tools/call",
+				params: { name: "audit_session_structure", arguments: {} },
+			})
+		).json()) as { result: { structuredContent: { proposals: unknown[] } } };
+		expect(Array.isArray(audit.result.structuredContent.proposals)).toBe(true);
 		const listed = (await (
 			await call({
 				jsonrpc: "2.0",
@@ -220,6 +232,25 @@ describe("project session MCP tools", () => {
 		expect(result.sessions[2]?.workspaceId).toBe(WORKSPACE_B);
 	});
 
+	test("a continuation with a different native conversation keeps its parent visible", () => {
+		runtime.db
+			.update(chatSessionsLocal)
+			.set({ harnessSessionId: "native-parent" })
+			.where(eq(chatSessionsLocal.sessionId, childAId))
+			.run();
+		runtime.db
+			.update(chatSessionsLocal)
+			.set({ harnessSessionId: "native-child", relationType: "continuation" })
+			.where(eq(chatSessionsLocal.sessionId, grandchildBId))
+			.run();
+		const result = listProjectSessions(runtime, projectId, {});
+		expect(result.sessions.map((s) => s.sessionId)).toEqual([
+			leadId,
+			childAId,
+			grandchildBId,
+		]);
+		expect(result.sessions[2]?.depth).toBe(2);
+	});
 	test("reorganizes, renames and archives sessions, rejecting cycles and foreign sessions", async () => {
 		await organizeProjectSessions(runtime, projectId, {
 			operations: [
@@ -305,14 +336,63 @@ describe("project session MCP tools", () => {
 		});
 	});
 
-	test("returns no MCP server for sessions outside a project", () => {
+	test("unassigned chats can request coordination but cannot use any project tools", async () => {
 		runtime.db
 			.update(chatSessionsLocal)
 			.set({ projectId: null })
 			.where(eq(chatSessionsLocal.sessionId, childAId))
 			.run();
+		const service = new ProjectSessionMcpService({ ctx });
+		const auth = service.serverForSession(childAId)[0]?.headers[0]?.value ?? "";
+		const call = async (name?: string, args: unknown = {}) => {
+			const response = await service.handleHttp(
+				new Request("http://localhost/mcp/project-sessions", {
+					method: "POST",
+					headers: { authorization: auth },
+					body: JSON.stringify({
+						id: 1,
+						method: name ? "tools/call" : "tools/list",
+						params: { name, arguments: args },
+					}),
+				}),
+			);
+			return (
+				(await response.json()) as {
+					result: {
+						tools: { name: string }[];
+						isError?: boolean;
+						structuredContent?: unknown;
+					};
+				}
+			).result;
+		};
+		expect((await call()).tools.map((t) => t.name)).toEqual([
+			"request_coordinator",
+			"my_coordinator_requests",
+		]);
+		expect((await call("list_project_sessions")).isError).toBe(true);
 		expect(
-			new ProjectSessionMcpService({ ctx }).serverForSession(childAId),
-		).toEqual([]);
+			(
+				await call("request_coordinator", {
+					title: "Roadmap",
+					outcome: "Align all projects",
+				})
+			).structuredContent,
+		).toMatchObject({ status: "pending" });
+		expect(
+			(
+				await call("request_coordinator", {
+					title: "a",
+					outcome: "b",
+					sourceSessionId: outsiderId,
+				})
+			).isError,
+		).toBe(true);
+		runtime.db
+			.update(chatSessionsLocal)
+			.set({ closedByUser: true })
+			.where(eq(chatSessionsLocal.sessionId, childAId))
+			.run();
+		expect((await call("my_coordinator_requests")).isError).toBe(true);
 	});
 });

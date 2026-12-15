@@ -39,7 +39,17 @@ export type SessionChangeAction =
 	| "archive"
 	| "unarchive";
 
-export type SessionKind = "dialog" | "agent_run" | "project_lead";
+export type SessionKind =
+	| "dialog"
+	| "agent_run"
+	| "project_lead"
+	| "company_lead";
+
+export type CompanyDirectorPlanStatus =
+	| "proposed"
+	| "applied"
+	| "dismissed"
+	| "undone";
 
 export const sessionProjects = sqliteTable(
 	"session_projects",
@@ -165,6 +175,131 @@ export const sessionChangeItems = sqliteTable(
 	],
 );
 
+// Host-local, scoped to the company. Replacing the chat or its provider must
+// never discard goals, review dates or observations.
+export const companyGoals = sqliteTable(
+	"company_goals",
+	{
+		id: text("id").primaryKey(),
+		organizationId: text("organization_id").notNull(),
+		title: text("title").notNull(),
+		projectId: text("project_id"),
+		cadence: text("cadence", {
+			enum: ["daily", "weekly", "monthly"],
+		}).notNull(),
+		status: text("status", { enum: ["active", "paused", "done"] }).notNull(),
+		dueAt: integer("due_at"),
+		nextCheckAt: integer("next_check_at"),
+		history: text("history", { mode: "json" })
+			.$type<
+				Array<{
+					at: number;
+					reason:
+						| "created"
+						| "scheduled"
+						| "review"
+						| "pause"
+						| "resume"
+						| "complete"
+						| "edit";
+					running: number;
+					waiting: number;
+					unread: number;
+					missing: boolean;
+					waitingIds?: string[];
+					quietIds?: string[];
+					repeatedIds?: string[];
+					note?: string;
+				}>
+			>()
+			.notNull(),
+		createdAt: integer("created_at").notNull(),
+		updatedAt: integer("updated_at").notNull(),
+	},
+	(table) => [
+		index("company_goals_due_idx").on(
+			table.organizationId,
+			table.status,
+			table.nextCheckAt,
+		),
+	],
+);
+export type CompanyGoalRow = typeof companyGoals.$inferSelect;
+
+// A suggestion is deliberately isolated from the active schedule.
+export const coordinatorRuleDrafts = sqliteTable("coordinator_rule_drafts", {
+	organizationId: text("organization_id").primaryKey(),
+	sessionId: text("session_id").notNull(),
+	rules: text("rules").notNull(),
+	createdAt: integer("created_at").notNull(),
+});
+
+// A host can be restarted or offline. A claimed slot is charged before dispatch.
+export const coordinatorSchedules = sqliteTable("coordinator_schedules", {
+	organizationId: text("organization_id").primaryKey(),
+	sessionId: text("session_id").notNull(),
+	enabled: integer("enabled", { mode: "boolean" }).notNull(),
+	intervalMinutes: integer("interval_minutes").notNull(),
+	startHour: integer("start_hour").notNull(),
+	endHour: integer("end_hour").notNull(),
+	dailyLimit: integer("daily_limit").notNull(),
+	rules: text("rules").notNull(),
+	nextAt: integer("next_at"),
+	lastAt: integer("last_at"),
+	day: text("day").notNull(),
+	used: integer("used").notNull(),
+	revision: integer("revision").notNull(),
+	result: text("result").notNull(),
+});
+
+export const coordinatorRequests = sqliteTable(
+	"coordinator_requests",
+	{
+		id: text("id").primaryKey(),
+		organizationId: text("organization_id").notNull(),
+		sourceSessionId: text("source_session_id").notNull(),
+		title: text("title").notNull(),
+		outcome: text("outcome").notNull(),
+		status: text("status", {
+			enum: ["pending", "accepted", "returned", "completed"],
+		}).notNull(),
+		goalId: text("goal_id"),
+		reply: text("reply"),
+		createdAt: integer("created_at").notNull(),
+		updatedAt: integer("updated_at").notNull(),
+	},
+	(table) => [
+		index("coordinator_requests_source_idx").on(
+			table.organizationId,
+			table.sourceSessionId,
+		),
+		index("coordinator_requests_status_idx").on(
+			table.organizationId,
+			table.status,
+		),
+	],
+);
+export const companyDirectorPlans = sqliteTable(
+	"company_director_plans",
+	{
+		id: text("id").primaryKey(),
+		sessionId: text("session_id").notNull(),
+		title: text("title").notNull(),
+		summary: text("summary").notNull(),
+		operationsJson: text("operations_json").notNull(),
+		status: text("status")
+			.$type<CompanyDirectorPlanStatus>()
+			.notNull()
+			.default("proposed"),
+		changeSetId: text("change_set_id"),
+		createdAt: integer("created_at").notNull(),
+		updatedAt: integer("updated_at").notNull(),
+	},
+	(table) => [
+		index("company_director_plans_session_id_idx").on(table.sessionId),
+	],
+);
+
 /** How far a session's journal has been pushed to the cloud, per epoch. */
 export const chatSyncState = sqliteTable("chat_sync_state", {
 	sessionId: text("session_id").primaryKey(),
@@ -180,6 +315,7 @@ export type SessionProjectRow = typeof sessionProjects.$inferSelect;
 export type SessionProjectRulesRow = typeof sessionProjectRules.$inferSelect;
 export type SessionChangeSetRow = typeof sessionChangeSets.$inferSelect;
 export type SessionChangeItemRow = typeof sessionChangeItems.$inferSelect;
+export type CompanyDirectorPlanRow = typeof companyDirectorPlans.$inferSelect;
 
 /** The model, effort and mode the user last picked for each harness. */
 export const chatSelections = sqliteTable(

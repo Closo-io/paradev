@@ -5,33 +5,33 @@ import { Button } from "@superset/ui/button";
 import { Input } from "@superset/ui/input";
 import { Label } from "@superset/ui/label";
 import { toast } from "@superset/ui/sonner";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 
 export function ArtifactDomainSettings() {
-	const { t } = useLingui();
 	const organizationId = useActiveOrganizationId();
+	if (!organizationId) return null;
+	return <DomainForm key={organizationId} organizationId={organizationId} />;
+}
+function DomainForm({ organizationId }: { organizationId: string }) {
+	const { t } = useLingui();
+	const [draft, setDraft] = useState<string | null>(null);
 	const utils = cloudTrpc.useUtils();
 	const query = cloudTrpc.organizationProfile.get.useQuery(undefined, {
-		placeholderData: (previous) => previous,
+		queryKeyHashFn: (key) => JSON.stringify([...key, organizationId]),
 	});
 	const update = cloudTrpc.organizationProfile.update.useMutation({
 		onSuccess: async () => {
 			await utils.organizationProfile.get.invalidate();
+			setDraft(null);
 			toast.success(t({ message: "Artifact domain saved" }));
 		},
 		onError: (error) => toast.error(errorMessage(error)),
 	});
 
-	const [domain, setDomain] = useState("");
-	useEffect(() => {
-		if (query.data?.profile) {
-			setDomain(query.data.profile.artifactDomain ?? "");
-		}
-	}, [query.data]);
-
-	if (!organizationId) return null;
+	const saved = query.data?.profile?.artifactDomain ?? "";
+	const domain = draft ?? saved;
 	const trimmed = domain.trim();
 	const invalid = trimmed !== "" && !isValidArtifactDomain(trimmed);
 
@@ -55,10 +55,14 @@ export function ArtifactDomainSettings() {
 				</Label>
 				<Input
 					id="org-artifact-domain"
-					placeholder="artifacts.example.com"
+					placeholder={t({ message: "e.g. artifacts.example.com" })}
+					inputMode="url"
+					autoCapitalize="none"
+					spellCheck={false}
+					aria-invalid={invalid}
 					value={domain}
-					disabled={!query.data?.canEdit}
-					onChange={(event) => setDomain(event.target.value)}
+					disabled={!query.data?.canEdit || update.isPending}
+					onChange={(event) => setDraft(event.target.value)}
 				/>
 				{invalid && (
 					<p className="text-xs text-destructive">
@@ -70,7 +74,7 @@ export function ArtifactDomainSettings() {
 				<div className="flex justify-end">
 					<Button
 						size="sm"
-						disabled={invalid || update.isPending}
+						disabled={invalid || update.isPending || trimmed === saved}
 						onClick={() => update.mutate({ artifactDomain: trimmed || null })}
 					>
 						{update.isPending ? (
