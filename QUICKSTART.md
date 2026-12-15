@@ -4,24 +4,16 @@ Paradev — это среда для работы с AI-агентами пов�
 
 ## 1. Установка
 
-Скачайте свежую сборку из раздела **Releases** репозитория `Closo-io/paradev` (или из артефактов последнего успешного запуска workflow `Build Desktop App`).
+Откройте [последний выпуск Paradev для Closo](https://github.com/Closo-io/paradev/releases/latest).
 
 ### macOS
 
-1. Скачайте файл `Paradev-<версия>-arm64.dmg` (для Apple Silicon) или `Paradev-<версия>-x64.dmg` (для Intel Mac).
-2. Откройте `.dmg` и перетащите приложение в папку **Программы** (`/Applications`).
-3. Если сборка **без подписи Apple Developer ID**, при первом запуске macOS может показать предупреждение «приложение повреждено» или заблокировать открытие. Снимите карантинную метку командой в Терминале:
-   ```bash
-   xattr -cr /Applications/Paradev.app
-   ```
-   (если приложение называется `Superset (paradev).app`, укажите этот путь).
-4. Запустите приложение из папки «Программы».
+1. В меню Apple откройте «Об этом Mac». Для чипа Apple M выберите [Apple Silicon](https://github.com/Closo-io/paradev/releases/latest/download/Paradev-arm64.dmg). Для процессора Intel выберите [Intel](https://github.com/Closo-io/paradev/releases/latest/download/Paradev-x64.dmg).
+2. Откройте образ диска, перетащите Paradev в «Программы» и запустите приложение.
 
-### Windows (10/11, x64)
+### Windows и Linux
 
-1. Скачайте установщик `Paradev-<версия>-x64.exe` (или стабильный алиас `Paradev-x64.exe`).
-2. Запустите `.exe`. Если появится синее окно **Windows SmartScreen** для неподписанной сборки, нажмите **«Подробнее» → «Выполнить в любом случае»**.
-3. Пройдите шаги мастера установки (NSIS) и запустите Paradev.
+В выпуске 2.0.19 установщиков Windows и Linux нет. Проверяйте список файлов на странице выпуска.
 
 ## 2. Вход через корпоративный SSO
 

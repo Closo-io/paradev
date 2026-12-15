@@ -1,20 +1,13 @@
 import { msg } from "@lingui/core/macro";
-import {
-	COMPANY,
-	DOWNLOAD_URL_LINUX_X64,
-	DOWNLOAD_URL_MAC_ARM64,
-} from "@superset/shared/constants";
 import { Button } from "@superset/ui/button";
-import { Download, Globe } from "lucide-react";
-import { headers } from "next/headers";
+import { Globe } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
+import { DownloadClientButtons } from "@/components/DownloadClientButtons";
 import { initServerI18n } from "@/lib/i18n-server";
 import { ProductDemo } from "./components/ProductDemo";
-import { isLinuxDesktop } from "./utils/isLinuxDesktop";
 
 export async function DownloadSuperset() {
 	const i18n = await initServerI18n();
-	const isLinux = isLinuxDesktop((await headers()).get("user-agent"));
 
 	return (
 		<div className="flex flex-col gap-8">
@@ -38,14 +31,7 @@ export async function DownloadSuperset() {
 				</div>
 
 				<div className="flex flex-wrap justify-center gap-3">
-					<Button size="lg" className="gap-2" asChild>
-						<a href={isLinux ? DOWNLOAD_URL_LINUX_X64 : DOWNLOAD_URL_MAC_ARM64}>
-							{isLinux
-								? i18n._(msg({ message: "Download for Linux" }))
-								: i18n._(msg({ message: "Download for Mac" }))}
-							<Download className="size-5" />
-						</a>
-					</Button>
+					<DownloadClientButtons variant="home" />
 					{process.env.AGENTS_ENABLED ? (
 						<Button variant="outline" size="lg" className="gap-2" asChild>
 							<a href="/agents">
@@ -60,7 +46,7 @@ export async function DownloadSuperset() {
 					) : null}
 					<Button variant="outline" size="lg" className="gap-2" asChild>
 						<a
-							href={COMPANY.GITHUB_URL}
+							href="https://github.com/Closo-io/paradev"
 							target="_blank"
 							rel="noopener noreferrer"
 						>

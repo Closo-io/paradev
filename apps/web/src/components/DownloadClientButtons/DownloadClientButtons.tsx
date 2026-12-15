@@ -1,116 +1,84 @@
 "use client";
 
-import { Trans, useLingui } from "@lingui/react/macro";
-import { DESKTOP_DOWNLOAD_LINKS } from "@superset/shared/app-identity";
-import { Badge } from "@superset/ui/badge";
+import { useLingui } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@superset/ui/dropdown-menu";
 import { cn } from "@superset/ui/utils";
-import { FaApple, FaWindows } from "react-icons/fa";
+import { ChevronDown } from "lucide-react";
+import { FaApple } from "react-icons/fa";
+import { macInstallers } from "./macInstallers";
 
 export function DownloadClientButtons({
 	variant = "sidebar",
 }: {
-	variant?: "sidebar" | "icon" | "footer" | "auth";
+	variant?: "sidebar" | "icon" | "footer" | "auth" | "home";
 }) {
 	const { t } = useLingui();
-	const soonTitle = t({ message: "Windows build is coming soon" });
-
-	if (variant === "icon") {
+	const compact = variant === "icon";
+	const label = t({ message: "Download for macOS" });
+	if (variant === "home" || variant === "auth") {
 		return (
-			<div className="ml-auto flex items-center gap-1">
-				<Button
-					asChild
-					variant="ghost"
-					size="icon-sm"
-					className="size-8"
-					aria-label={t({ message: "Download for macOS" })}
-				>
-					<a
-						href={DESKTOP_DOWNLOAD_LINKS.macArm64}
-						target="_blank"
-						rel="noopener noreferrer"
+			<div
+				className={cn(
+					"flex flex-wrap justify-center gap-2",
+					variant === "auth" && "w-full",
+				)}
+			>
+				{macInstallers.map(({ chip, href }) => (
+					<Button
+						key={chip}
+						asChild
+						variant={variant === "home" ? "default" : "outline"}
+						size={variant === "home" ? "lg" : "sm"}
+						className={cn("gap-2", variant === "auth" && "flex-1 px-2 text-xs")}
 					>
-						<FaApple className="size-4" />
-					</a>
-				</Button>
-				<Button
-					variant="ghost"
-					size="icon-sm"
-					className="size-8"
-					disabled
-					aria-label={soonTitle}
-					title={soonTitle}
-				>
-					<FaWindows className="size-4" />
-				</Button>
+						<a
+							href={href}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label={label + " · " + chip}
+						>
+							<FaApple className="size-4 shrink-0" />
+							macOS · {chip}
+						</a>
+					</Button>
+				))}
 			</div>
 		);
 	}
-
 	return (
-		<div
-			className={cn(
-				"gap-2",
-				variant === "sidebar" && "flex flex-col pb-1.5",
-				variant === "footer" && "flex flex-wrap items-center justify-center",
-				variant === "auth" && "grid w-full grid-cols-2",
-			)}
-		>
-			<Button
-				asChild
-				variant="outline"
-				size="sm"
-				className={cn(
-					"gap-2 whitespace-nowrap",
-					variant === "sidebar" && "w-full min-w-0 justify-start",
-					variant === "auth" && "w-full min-w-0 justify-center px-2 text-xs",
-				)}
-			>
-				<a
-					href={DESKTOP_DOWNLOAD_LINKS.macArm64}
-					target="_blank"
-					rel="noopener noreferrer"
+		<DropdownMenu>
+			<DropdownMenuTrigger asChild>
+				<Button
+					aria-label={label}
+					title={label}
+					variant={compact ? "ghost" : "outline"}
+					size={compact ? "icon-sm" : "sm"}
+					className={compact ? "ml-auto size-8" : "w-full justify-start gap-2"}
 				>
 					<FaApple className="size-4 shrink-0" />
-					<span className="min-w-0 truncate">
-						{variant === "sidebar" || variant === "auth" ? (
-							<Trans>macOS</Trans>
-						) : (
-							<Trans>Download for macOS</Trans>
-						)}
-					</span>
-				</a>
-			</Button>
-			<Button
-				variant="outline"
-				size="sm"
-				disabled
-				title={soonTitle}
-				className={cn(
-					"gap-2 whitespace-nowrap",
-					variant === "sidebar" && "w-full min-w-0 justify-start",
-					variant === "auth" && "w-full min-w-0 justify-center px-2 text-xs",
-				)}
-			>
-				<FaWindows className="size-4 shrink-0" />
-				<span className="min-w-0 truncate">
-					{variant === "sidebar" || variant === "auth" ? (
-						<Trans>Windows</Trans>
-					) : (
-						<Trans>Download for Windows</Trans>
+					{!compact && (
+						<>
+							{label}
+							<ChevronDown className="ml-auto size-3.5" />
+						</>
 					)}
-				</span>
-				<Badge
-					variant="secondary"
-					className={cn(
-						"shrink-0 px-1.5 py-0 text-[10px]",
-						variant === "sidebar" && "ml-auto",
-						variant === "auth" && "px-1 text-[9px]",
-					)}
-				>
-					<Trans>Soon</Trans>
-				</Badge>
-			</Button>
-		</div>
+				</Button>
+			</DropdownMenuTrigger>
+			<DropdownMenuContent align="start">
+				{macInstallers.map(({ chip, href }) => (
+					<DropdownMenuItem asChild key={chip}>
+						<a href={href} target="_blank" rel="noopener noreferrer">
+							macOS · {chip}
+						</a>
+					</DropdownMenuItem>
+				))}
+			</DropdownMenuContent>
+		</DropdownMenu>
 	);
 }
