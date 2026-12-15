@@ -141,7 +141,9 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 	);
 	const [renamingId, setRenamingId] = useState<string | null>(null);
 	const [renameValue, setRenameValue] = useState("");
-	const pendingDestination = useRef<Destination | null>(null);
+	const pendingDestination = useRef<
+		Destination | { node: ProjectSession; mode: "delegate" } | null
+	>(null);
 	const [delegate, setDelegate] = useState<ProjectSession | null>(null);
 	const [destination, setDestination] = useState<Destination | null>(null);
 	const [runsFor, setRunsFor] = useState<ProjectSession | null>(null);
@@ -672,7 +674,8 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 							if (!next || next.node.sessionId !== node.sessionId) return;
 							event.preventDefault();
 							pendingDestination.current = null;
-							setDestination(next);
+							if (next.mode === "delegate") setDelegate(next.node);
+							else setDestination(next);
 						}}
 					>
 						{node.relationType !== "archive" && (
@@ -681,7 +684,11 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 									<Trans>Open in new tab</Trans>
 								</ContextMenuItem>
 								{isSupported && (
-									<ContextMenuItem onSelect={() => setDelegate(node)}>
+									<ContextMenuItem
+										onSelect={() => {
+											pendingDestination.current = { node, mode: "delegate" };
+										}}
+									>
 										<Trans>Delegate to coordinator</Trans>
 									</ContextMenuItem>
 								)}
