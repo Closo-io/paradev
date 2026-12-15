@@ -9,6 +9,7 @@ describe("withoutCoveredKinds", () => {
 			"cloud_workspaces",
 			"automation_runs",
 			"plugins",
+			"organization_profile",
 		]);
 		expect(withoutCoveredKinds(["pull_requests"])).toEqual(["pull_requests"]);
 	});
