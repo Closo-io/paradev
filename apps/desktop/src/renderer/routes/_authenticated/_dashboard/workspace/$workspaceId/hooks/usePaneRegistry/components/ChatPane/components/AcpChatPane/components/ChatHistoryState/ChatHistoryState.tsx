@@ -70,7 +70,7 @@ export function ChatHistoryState({
 	pending?: readonly UserContentPrompt[];
 	onRetry: () => void;
 	onNewChat: () => void;
-	onStart: () => void;
+	onStart?: () => void;
 }): ReactNode {
 	const { t } = useLingui();
 
@@ -136,9 +136,11 @@ export function ChatHistoryState({
 						</Trans>
 					</p>
 				</div>
-				<Button size="sm" onClick={onStart}>
-					<Trans>Write a message</Trans>
-				</Button>
+				{onStart && (
+					<Button size="sm" onClick={onStart}>
+						<Trans>Write a message</Trans>
+					</Button>
+				)}
 			</div>
 		);
 	}
