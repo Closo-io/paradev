@@ -80,3 +80,17 @@ test("renders a loading skeleton while history is pending and a retry state when
 	expect(screen.getByText("Could not load chat history")).toBeTruthy();
 	expect(screen.getByText("Retry")).toBeTruthy();
 });
+
+test("the empty chat keeps its guidance without offering to open an already visible composer", () => {
+	render(
+		<ChatHistoryState
+			{...handlers}
+			chatId="s1"
+			lost={false}
+			onStart={undefined}
+			snapshot={emptySnapshot()}
+		/>,
+	);
+	expect(screen.getByText("No messages in this chat yet")).toBeTruthy();
+	expect(screen.queryByText("Write a message")).toBeNull();
+});

@@ -8721,6 +8721,9 @@ msgstr "Duplikuji stránku"
 msgid "Duration"
 msgstr "Trvání"
 
+msgid "e.g. artifacts.example.com"
+msgstr "např. artifacts.example.com"
+
 msgid "e.g. bun run dev"
 msgstr "např. bun run dev"
 

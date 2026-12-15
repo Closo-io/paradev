@@ -1,1 +1,1 @@
-export { scopeWorkspaces } from "./scopeWorkspaces";
+export { forWorkspaceSearch, scopeWorkspaces } from "./scopeWorkspaces";

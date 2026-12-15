@@ -8715,6 +8715,9 @@ msgstr "Дублювання сторінки"
 msgid "Duration"
 msgstr "Тривалість"
 
+msgid "e.g. artifacts.example.com"
+msgstr "наприклад, artifacts.example.com"
+
 msgid "e.g. bun run dev"
 msgstr "наприклад, bun run dev"
 

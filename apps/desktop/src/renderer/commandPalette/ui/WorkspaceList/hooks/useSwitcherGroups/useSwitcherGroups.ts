@@ -1,5 +1,7 @@
+import { useLingui } from "@lingui/react/macro";
 import { useLocation } from "@tanstack/react-router";
 import { useMemo } from "react";
+import { useCompanyDirectorOverview } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/hooks/useCompanyDirector";
 import {
 	type AccessibleV2Workspace,
 	useAccessibleWorkspaces,
@@ -12,7 +14,10 @@ import {
 	parseSwitcherQuery,
 	type SwitcherQuery,
 } from "../../utils/parseSwitcherQuery";
-import { scopeWorkspaces } from "../../utils/scopeWorkspaces";
+import {
+	forWorkspaceSearch,
+	scopeWorkspaces,
+} from "../../utils/scopeWorkspaces";
 
 export interface SwitcherGroups {
 	groups: SwitcherGroup<AccessibleV2Workspace>[];
@@ -30,6 +35,10 @@ export function useSwitcherGroups(
 				? "status"
 				: "cached",
 	});
+	const { t } = useLingui();
+	const label = t({ message: "Coordinator" });
+	const { overview } = useCompanyDirectorOverview();
+	const coordinatorId = overview?.director.workspaceId;
 	const currentPath = useLocation({ select: (loc) => loc.pathname });
 	const currentId = currentPath.match(/^\/workspace\/([^/]+)/)?.[1] ?? null;
 	const query = useMemo(
@@ -43,10 +52,15 @@ export function useSwitcherGroups(
 	const groups = useMemo(
 		() =>
 			bucketWorkspaces(
-				scopeWorkspaces(workspaces, query, currentId),
+				forWorkspaceSearch(
+					scopeWorkspaces(workspaces, query, currentId),
+					query.scope,
+					coordinatorId,
+					label,
+				),
 				currentId,
 			),
-		[workspaces, query, currentId],
+		[workspaces, query, currentId, coordinatorId, label],
 	);
 	return { groups, query };
 }

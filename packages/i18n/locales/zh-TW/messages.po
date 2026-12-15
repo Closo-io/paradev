@@ -8721,6 +8721,9 @@ msgstr "正在複製頁面"
 msgid "Duration"
 msgstr "耗時"
 
+msgid "e.g. artifacts.example.com"
+msgstr "例如 artifacts.example.com"
+
 msgid "e.g. bun run dev"
 msgstr "例如：bun run dev"
 

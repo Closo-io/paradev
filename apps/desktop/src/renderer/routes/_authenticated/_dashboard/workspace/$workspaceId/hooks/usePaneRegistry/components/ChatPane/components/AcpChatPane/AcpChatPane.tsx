@@ -1573,7 +1573,11 @@ export function AcpChatPane({
 						lost={lost}
 						onNewChat={startFresh}
 						onRetry={retryHistory}
-						onStart={startConversation}
+						onStart={
+							waitingForFirstMessage || transitioning
+								? undefined
+								: startConversation
+						}
 						pending={heldFirstPrompt ? [heldFirstPrompt] : []}
 						snapshot={historySnapshot}
 					/>

@@ -49,6 +49,16 @@ export function OpenProjectBoard({
 		}),
 	);
 
+	const tasksByStatus = useMemo(() => {
+		const map = new Map<number, OpenProjectTask[]>();
+		for (const task of tasks) {
+			const group = map.get(task.status.id);
+			if (group) group.push(task);
+			else map.set(task.status.id, [task]);
+		}
+		return map;
+	}, [tasks]);
+
 	const columns = useMemo(() => {
 		const byId = new Map<number, OpenProjectStatus>();
 		for (const status of statuses) byId.set(status.id, status);
@@ -62,17 +72,11 @@ export function OpenProjectBoard({
 			}
 		}
 		return [...byId.values()].sort(
-			(a, b) => Number(a.isClosed) - Number(b.isClosed),
+			(a, b) =>
+				Number(tasksByStatus.has(b.id)) - Number(tasksByStatus.has(a.id)) ||
+				Number(a.isClosed) - Number(b.isClosed),
 		);
-	}, [statuses, tasks]);
-
-	const tasksByStatus = useMemo(() => {
-		const map = new Map<number, OpenProjectTask[]>();
-		for (const task of tasks) {
-			map.set(task.status.id, [...(map.get(task.status.id) ?? []), task]);
-		}
-		return map;
-	}, [tasks]);
+	}, [statuses, tasks, tasksByStatus]);
 
 	const handleDragStart = (event: DragStartEvent) => {
 		setActiveTask(tasks.find((task) => task.id === event.active.id) ?? null);

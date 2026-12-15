@@ -8721,6 +8721,9 @@ msgstr "Đang nhân bản trang"
 msgid "Duration"
 msgstr "Thời lượng"
 
+msgid "e.g. artifacts.example.com"
+msgstr "ví dụ artifacts.example.com"
+
 msgid "e.g. bun run dev"
 msgstr "ví dụ bun run dev"
 
