@@ -31,6 +31,7 @@ import type { HostDb } from "../db";
 import { reportAttachmentResolveFailure } from "../sentry";
 import { storedChatConfig } from "../trpc/router/agents/agents";
 import { importCloudAttachments } from "../trpc/router/attachments/attachments";
+import { startGoalWatch } from "../trpc/router/company-director/watch";
 import type { ApiClient } from "../types";
 import { cliFloor } from "./acpCatalogue";
 import { acpHarnessEntries } from "./acpHarnesses";
@@ -178,6 +179,7 @@ export function createChatV3Mount(options: {
 	onAppend?: (envelope: DurableEnvelope) => void;
 }): ChatV3Mount {
 	let built: ChatRuntime | null = null;
+	let stopWatch: (() => void) | null = null;
 	const projectSessionMcp = new ProjectSessionMcpService({
 		ctx: options.sessionContext,
 		...(options.mcpBaseUrl ? { baseUrl: options.mcpBaseUrl } : {}),
@@ -270,6 +272,7 @@ export function createChatV3Mount(options: {
 			onSessionChanged: options.onSessionChanged,
 			onAppend: options.onAppend,
 		});
+		stopWatch = startGoalWatch(options.sessionContext);
 		return built;
 	};
 
@@ -342,6 +345,8 @@ export function createChatV3Mount(options: {
 		dispose: async () => {
 			if (recordTimer) clearTimeout(recordTimer);
 			recordTimer = null;
+			stopWatch?.();
+			stopWatch = null;
 			hygiene.dispose();
 			const current = built;
 			built = null;

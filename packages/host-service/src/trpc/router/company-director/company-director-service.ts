@@ -8,13 +8,15 @@ import {
 	chatJournal,
 	chatSessionsLocal,
 	companyDirectorPlans,
+	companyGoals,
+	coordinatorRequests,
 	sessionChangeItems,
 	sessionChangeSets,
 	sessionProjects,
 } from "@superset/chat-runtime";
 import { inferProjectAppearance } from "@superset/shared/project-appearance";
 import { TRPCError } from "@trpc/server";
-import { and, asc, desc, eq, ne } from "drizzle-orm";
+import { and, asc, count, desc, eq, lte, ne } from "drizzle-orm";
 import type { HostServiceContext } from "../../../types";
 import { createCallerFactory } from "../../index";
 import {
@@ -97,6 +99,8 @@ export type CompanyOverview = {
 		updatedAt: number;
 	}>;
 	director: {
+		pendingRequests: number;
+		overdueGoals: number;
 		sessionId: string | null;
 		workspaceId: string | null;
 		status: DirectorStatus;
@@ -350,6 +354,29 @@ export function getCompanyOverview(ctx: HostServiceContext): CompanyOverview {
 		projects: projectSummaries,
 		attention,
 		director: {
+			pendingRequests:
+				chat.db
+					.select({ n: count() })
+					.from(coordinatorRequests)
+					.where(
+						and(
+							eq(coordinatorRequests.organizationId, ctx.organizationId),
+							eq(coordinatorRequests.status, "pending"),
+						),
+					)
+					.get()?.n ?? 0,
+			overdueGoals:
+				chat.db
+					.select({ n: count() })
+					.from(companyGoals)
+					.where(
+						and(
+							eq(companyGoals.organizationId, ctx.organizationId),
+							eq(companyGoals.status, "active"),
+							lte(companyGoals.dueAt, Date.now()),
+						),
+					)
+					.get()?.n ?? 0,
 			sessionId: director?.sessionId ?? null,
 			workspaceId: director?.scopeId ?? null,
 			status: directorStatus,

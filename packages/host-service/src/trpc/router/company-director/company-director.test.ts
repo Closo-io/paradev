@@ -23,6 +23,8 @@ import { sessionsRouter } from "../sessions/sessions";
 import { companyDirectorRouter } from "./company-director";
 import { proposeDirectorPlan } from "./company-director-service";
 
+import { checkDueGoals, myRequests, nextReview, submitRequest } from "./watch";
+
 const WORKSPACE = "11111111-1111-4111-8111-111111111111";
 
 // Feed real runtime events without starting an external agent.
@@ -129,6 +131,74 @@ async function newDialog(title?: string, projectId?: string) {
 }
 
 describe("companyDirector", () => {
+	test("deduplicates proposals, isolates companies and shares only the explicit reply with the sender", async () => {
+		const sender = await newDialog("Roadmap");
+		const other = await newDialog("Unrelated");
+		const submit = () =>
+			submitRequest(ctx, sender, {
+				title: "Reorganize",
+				outcome: "Propose a tree",
+			});
+		const proposal = submit();
+		expect(submit()).toEqual(proposal);
+		expect((await caller.overview()).director.pendingRequests).toBe(1);
+		const foreign = companyDirectorRouter.createCaller({
+			...ctx,
+			organizationId: "other",
+		});
+		expect((await foreign.board()).requests).toHaveLength(0);
+		await expect(
+			foreign.changeGoal({ action: "accept", id: proposal.id }),
+		).rejects.toThrow();
+		const accepted = await caller.changeGoal({
+			action: "accept",
+			id: proposal.id,
+		});
+		expect(
+			(await caller.changeGoal({ action: "accept", id: proposal.id })).id,
+		).toBe(accepted.id);
+		expect((await caller.board()).goals).toHaveLength(1);
+		expect(myRequests(ctx, other, {}).requests).toHaveLength(0);
+		await caller.changeGoal({
+			id: accepted.id,
+			action: "complete",
+			note: "private",
+			reply: "Ready for review",
+		});
+		expect(myRequests(ctx, sender, {}).requests).toMatchObject([
+			{ status: "completed", reply: "Ready for review" },
+		]);
+		expect(JSON.stringify(myRequests(ctx, sender, {}))).not.toContain(
+			"private",
+		);
+		expect((await foreign.board()).goals).toHaveLength(0);
+		await expect(foreign.goalHistory({ id: accepted.id })).rejects.toThrow();
+	});
+	test("coalesces missed reviews, respects deadlines and pauses without running any chat", async () => {
+		const dueAt = Date.now() + 60000;
+		const { id } = await caller.changeGoal({
+			action: "create",
+			title: "Launch",
+			cadence: "monthly",
+			dueAt,
+			projectId: null,
+		});
+		expect(checkDueGoals(ctx, dueAt - 1)).toBe(0);
+		expect(checkDueGoals(ctx, dueAt + 90 * 86400000)).toBe(1);
+		expect(checkDueGoals(ctx, dueAt + 90 * 86400000)).toBe(0);
+		expect((await caller.goalHistory({ id })).history).toHaveLength(2);
+		await caller.changeGoal({ id, action: "pause" });
+		expect(checkDueGoals(ctx, dueAt + 400 * 86400000)).toBe(0);
+		await caller.changeGoal({ id, action: "resume" });
+		expect((await caller.board()).goals[0]?.status).toBe("active");
+		expect(runtime.commands.listSessions({})).toHaveLength(0);
+	});
+	test("calendar months clamp on leap day and recover the anchor", () => {
+		const jan = Date.UTC(2028, 0, 31);
+		const feb = nextReview(jan, "monthly", null);
+		expect(feb).toBe(Date.UTC(2028, 1, 29));
+		expect(nextReview(feb, "monthly", null, jan)).toBe(Date.UTC(2028, 2, 31));
+	});
 	test("skips terminal-only agents and validates explicit choices before allocating a workspace", async () => {
 		ctx.db
 			.insert(schema.hostAgentConfigs)

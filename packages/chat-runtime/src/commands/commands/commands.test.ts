@@ -1182,6 +1182,120 @@ describe("chat commands", () => {
 		await runtime.dispose();
 	});
 
+	test("failed coordinator load can switch providers once without inheriting a native id or resending a prompt", async () => {
+		const first = new FakeHarness({ turns: [] });
+		first.start = async function* () {
+			yield {
+				kind: "session" as const,
+				session: {
+					status: "starting" as const,
+					harnessSessionId: "native-codex",
+				},
+			};
+			throw new Error(
+				"Could not reopen this conversation. session/load: Internal error",
+			);
+		};
+		const second = new FakeHarness({
+			start: [{ kind: "session", session: { status: "idle" } }],
+			turns: SCRIPT.turns,
+		});
+		const runtime = createTestRuntime({
+			harnesses: new Map([
+				["codex-acp", () => first],
+				["kimi-acp", () => second],
+			]),
+		});
+		const cwd = "/tmp/workspace",
+			scopeId = "workspace-1";
+		const { sessionId } = runtime.commands.createSession({
+			commandId: randomUUID(),
+			cwd,
+			scopeId,
+			harness: "codex-acp",
+			sessionKind: "company_lead",
+			agentConfigId: "codex-only",
+		});
+		await waitFor(() => runtime.sessions.get(sessionId)?.status === "dead");
+		expect(runtime.commands.getSession({ sessionId }).live).toBe(false);
+		const change = () =>
+			runtime.commands.transitionSession({
+				commandId: randomUUID(),
+				scopeId,
+				cwd,
+				sessionId,
+				kind: "provider_switch",
+				harness: "kimi-acp",
+				notice: "Kimi",
+			});
+		const firstChange = change();
+		await expect(change()).rejects.toThrow("in progress");
+		await firstChange;
+		await waitFor(() => runtime.sessions.get(sessionId)?.status === "idle");
+		expect(runtime.sessions.get(sessionId)).toMatchObject({
+			agentConfigId: null,
+			harness: "kimi-acp",
+			harnessSessionId: null,
+			sessionKind: "company_lead",
+		});
+		expect(second.prompted).toHaveLength(0);
+		runtime.commands.prompt({
+			commandId: randomUUID(),
+			sessionId,
+			clientId: "next",
+			content: [{ type: "text", text: "brief" }],
+		});
+		await waitFor(() => second.prompted.length === 1);
+		expect(JSON.stringify(second.prompted)).toContain("coordinator_board");
+		await runtime.dispose();
+	});
+	test("empty Codex coordinator starts fresh even if an idle adapter issued an id", async () => {
+		const resumes: unknown[] = [];
+		const runtime = createTestRuntime({
+			harnesses: new Map([
+				[
+					"codex-acp",
+					(options) => {
+						resumes.push(options.resume);
+						return new FakeHarness({
+							start: [
+								{
+									kind: "session",
+									session: {
+										status: "idle",
+										harnessSessionId: "not-persisted",
+									},
+								},
+							],
+							turns: [],
+						});
+					},
+				],
+			]),
+		});
+		const cwd = "/tmp/workspace",
+			scopeId = "workspace-1",
+			harness = "codex-acp";
+		const { sessionId } = runtime.commands.createSession({
+			commandId: randomUUID(),
+			scopeId,
+			cwd,
+			harness,
+			sessionKind: "company_lead",
+		});
+		await waitFor(() => runtime.sessions.get(sessionId)?.status === "idle");
+		await runtime.commands.transitionSession({
+			commandId: randomUUID(),
+			scopeId,
+			cwd,
+			sessionId,
+			harness,
+			kind: "resume",
+			notice: "resume",
+		});
+		expect(resumes).toEqual([undefined, undefined]);
+		await runtime.dispose();
+	});
 	test("transitionSession glues history under one title and hides the handoff from the next prompt", async () => {
 		const adapters: FakeHarness[] = [];
 		const harnesses = new Map(

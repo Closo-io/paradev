@@ -187,6 +187,8 @@ describe("CompanyDirectorMcpService", () => {
 			result: { tools: Array<{ name: string }> };
 		};
 		expect(body.result.tools.map((tool) => tool.name)).toEqual([
+			"coordinator_board",
+			"manage_goal",
 			"list_company_overview",
 			"create_project",
 			"assign_project_lead",
@@ -199,6 +201,22 @@ describe("CompanyDirectorMcpService", () => {
 		]);
 	});
 
+	test("coordinator tools read back a saved long-range objective", async () => {
+		const token =
+			service.serverForSession(directorId)[0]?.headers[0]?.value.slice(7) ?? "";
+		const created = await callTool(token, "manage_goal", {
+			action: "create",
+			title: "Audit",
+			cadence: "monthly",
+			projectId: null,
+			dueAt: null,
+		});
+		expect(created.result.isError).toBeUndefined();
+		const board = await callTool(token, "coordinator_board");
+		expect(board.result.structuredContent?.goals).toMatchObject([
+			{ title: "Audit", cadence: "monthly" },
+		]);
+	});
 	test("propose_reorganization stores a plan and appends a durable notice with companyDirectorPlanId", async () => {
 		const token =
 			service.serverForSession(directorId)[0]?.headers[0]?.value.slice(7) ?? "";
