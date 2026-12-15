@@ -182,10 +182,10 @@ function ScheduleForm({
 					<div>
 						{l("Сегодня", "Today")} {s?.used ?? 0} / {s?.dailyLimit ?? 3}
 						{s?.lastAt
-							? " · " + l("Последний запуск ", "Last run ") + clock(s.lastAt)
+							? ` · ${l("Последний запуск ", "Last run ")}${clock(s.lastAt)}`
 							: ""}
 						{s?.nextAt
-							? " · " + l("Следующий ", "Next ") + clock(s.nextAt)
+							? ` · ${l("Следующий ", "Next ")}${clock(s.nextAt)}`
 							: ""}
 					</div>
 				</div>

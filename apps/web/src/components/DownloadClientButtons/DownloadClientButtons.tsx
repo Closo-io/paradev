@@ -41,7 +41,7 @@ export function DownloadClientButtons({
 							href={href}
 							target="_blank"
 							rel="noopener noreferrer"
-							aria-label={label + " · " + chip}
+							aria-label={`${label} · ${chip}`}
 						>
 							<FaApple className="size-4 shrink-0" />
 							macOS · {chip}

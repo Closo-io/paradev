@@ -52,7 +52,7 @@ function Alerts({ organizationId }: { organizationId: string }) {
 					added.length +
 					(added.length === 20 ? "+" : "");
 		notice.current = toast(label, {
-			id: "openproject-new-" + organizationId,
+			id: `openproject-new-${organizationId}`,
 			description: task.subject.slice(0, 110),
 			action: {
 				label: ru ? "Открыть" : "Open",

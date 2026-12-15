@@ -46,7 +46,7 @@ export function Illustration({ page: { scene, labels } }: { page: Chapter }) {
 	const file = scene === "artifact" || scene === "alert";
 	const badge = scene === "inbox" ? ["4", "6", "2"] : null;
 	return (
-		<div aria-hidden="true" className={"pd-art pd-" + scene}>
+		<div aria-hidden="true" className={`pd-art pd-${scene}`}>
 			<svg
 				viewBox="0 0 600 164"
 				preserveAspectRatio="none"
