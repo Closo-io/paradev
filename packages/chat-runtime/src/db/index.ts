@@ -26,6 +26,7 @@ export {
 	companyDirectorPlans,
 	companyGoals,
 	coordinatorRequests,
+	coordinatorSchedules,
 	sessionChangeItems,
 	sessionChangeSets,
 	sessionProjectRules,

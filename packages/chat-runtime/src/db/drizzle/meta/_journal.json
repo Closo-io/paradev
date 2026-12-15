@@ -134,6 +134,13 @@
       "when": 1797306162846,
       "tag": "0018_coordinator_goals",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1797309791074,
+      "tag": "0019_coordinator_schedule",
+      "breakpoints": true
     }
   ]
 }
