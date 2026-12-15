@@ -187,6 +187,7 @@ describe("CompanyDirectorMcpService", () => {
 			result: { tools: Array<{ name: string }> };
 		};
 		expect(body.result.tools.map((tool) => tool.name)).toEqual([
+			"suggest_review_rules",
 			"inspect_workflow",
 			"coordinator_board",
 			"manage_goal",
@@ -202,6 +203,40 @@ describe("CompanyDirectorMcpService", () => {
 		]);
 	});
 
+	test("the coordinator can draft criteria but cannot enable its own reviews", async () => {
+		const token =
+			service.serverForSession(directorId)[0]?.headers[0]?.value.slice(7) ?? "";
+		const saved = await callTool(token, "suggest_review_rules", {
+			rules: "Review waiting sessions",
+		});
+		const caller = companyDirectorRouter.createCaller(ctx);
+		expect(await caller.schedule()).toMatchObject({
+			schedule: null,
+			draft: { rules: "Review waiting sessions" },
+		});
+		await caller.setSchedule({
+			sessionId: directorId,
+			enabled: false,
+			intervalMinutes: 60,
+			dailyLimit: 2,
+			startHour: 8,
+			endHour: 18,
+			rules: "Review waiting sessions",
+		});
+		expect(await caller.schedule()).toMatchObject({
+			schedule: { enabled: false },
+			draft: null,
+		});
+		expect(saved.result.structuredContent).toEqual({
+			draft: true,
+			scheduleChanged: false,
+		});
+		const rejected = await callTool(token, "suggest_review_rules", {
+			rules: "review",
+			enabled: true,
+		});
+		expect(rejected.result.isError).toBe(true);
+	});
 	test("coordinator tools read back a saved long-range objective", async () => {
 		const token =
 			service.serverForSession(directorId)[0]?.headers[0]?.value.slice(7) ?? "";
