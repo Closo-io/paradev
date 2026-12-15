@@ -243,6 +243,15 @@ async function main() {
 		};
 	};
 
+	const ticketUrl = (result: Awaited<ReturnType<typeof ticket>>) => {
+		if (!result.url || result.status !== 200) {
+			throw new Error(
+				`Storage ticket request failed (HTTP ${result.status}): ${result.body?.error ?? "missing ticket"}`,
+			);
+		}
+		return result.url;
+	};
+
 	const open = (url: string, origin: string) =>
 		new Promise<{ socket: WebSocket; first: unknown }>((resolve, reject) => {
 			const socket = new WebSocket(url, { headers: { origin } } as never);
@@ -325,7 +334,7 @@ async function main() {
 	);
 
 	const spoofed = await ticket(ORG_PAGE, memberJwt, "Ada");
-	const spoofedOpen = await open(String(spoofed.url), pageOrigin).catch(
+	const spoofedOpen = await open(ticketUrl(spoofed), pageOrigin).catch(
 		() => null,
 	);
 	check(
@@ -337,7 +346,7 @@ async function main() {
 	spoofedOpen?.socket.close();
 
 	console.log("\nsocket");
-	const url = String(authorTicket.url);
+	const url = ticketUrl(authorTicket);
 	console.log(`  (ticket url: ${url.replace(/ticket=[^&]+/, "ticket=...")})`);
 
 	let wrongOrigin: string | null = null;
@@ -354,7 +363,7 @@ async function main() {
 	);
 
 	const fresh = await ticket(ORG_PAGE, authorJwt);
-	const first = await open(String(fresh.url), pageOrigin).catch((error) => {
+	const first = await open(ticketUrl(fresh), pageOrigin).catch((error) => {
 		console.error("  correct-origin open failed:", (error as Error).message);
 		console.error(
 			`  worker log:\n${log.join("").split("\n").slice(-25).join("\n")}`,
@@ -378,7 +387,7 @@ async function main() {
 
 	let replay: string | null = null;
 	try {
-		await open(String(fresh.url), pageOrigin);
+		await open(ticketUrl(fresh), pageOrigin);
 		replay = "stayed open";
 	} catch (error) {
 		replay = (error as Error).message;
@@ -422,7 +431,7 @@ async function main() {
 
 	console.log("\npush between two viewers");
 	const second = await ticket(ORG_PAGE, memberJwt);
-	const other = await open(String(second.url), pageOrigin);
+	const other = await open(ticketUrl(second), pageOrigin);
 	check(
 		"a second viewer connects",
 		(other.first as { type: string }).type === "hello",
@@ -869,7 +878,7 @@ async function main() {
 		return seen;
 	};
 	const unscoped = await open(
-		String((await ticket(ORG_PAGE, authorJwt)).url),
+		ticketUrl(await ticket(ORG_PAGE, authorJwt)),
 		pageOrigin,
 	);
 	const unscopedSeen = inbox(unscoped.socket);
@@ -1144,7 +1153,7 @@ async function main() {
 		}),
 	);
 	const writer = await open(
-		String((await ticket(PUBLIC_PAGE, memberJwt, "Grace")).url),
+		ticketUrl(await ticket(PUBLIC_PAGE, memberJwt, "Grace")),
 		`http://${PUBLIC_PAGE}.frame.usercontent.localhost:9999`,
 	);
 	await rpc(writer.socket, { op: "set", key: "vote", value: "Ramen" }, "w1");
