@@ -53,6 +53,7 @@ import {
 import { consumeTerminalBackgroundIntent } from "renderer/lib/terminal/terminal-background-intents";
 import { writeTerminalClipboard } from "renderer/lib/terminal/terminal-clipboard";
 import { terminalRuntimeRegistry } from "renderer/lib/terminal/terminal-runtime-registry";
+import { SessionGuideHeader } from "renderer/routes/_authenticated/_dashboard/components/SessionGuide/SessionGuide";
 import { leadTitle } from "renderer/routes/_authenticated/_dashboard/utils/leadTitle";
 import type { OpenFile } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/types";
 import { useWorkspace } from "renderer/routes/_authenticated/_dashboard/workspace/providers/WorkspaceProvider";
@@ -123,6 +124,7 @@ import { PendingCloudLaunchPane } from "./components/PendingCloudLaunchPane";
 import { PullRequestPane } from "./components/PullRequestPane";
 import { PullRequestPaneHeaderExtras } from "./components/PullRequestPane/components/PullRequestPaneHeaderExtras";
 import { ReviewPane } from "./components/ReviewPane";
+import { StopHeaderEvents as GuideEvents } from "./components/StopHeaderEvents";
 import { SubagentPane } from "./components/SubagentPane";
 import { TerminalPaneHeaderExtras } from "./components/TerminalPane/components/TerminalPaneHeaderExtras";
 import { TerminalPaneIcon } from "./components/TerminalPane/components/TerminalPaneIcon";
@@ -995,6 +997,16 @@ export function usePaneRegistry({
 						ignoreChatTerminal(terminalId);
 					},
 					insetsAside: true,
+					renderHeaderExtras: (ctx: RendererContext<PaneViewerData>) => (
+						<GuideEvents>
+							<SessionGuideHeader
+								key={ctx.pane.id}
+								active={ctx.isActive}
+								sessionId={(ctx.pane.data as ChatPaneData).sessionId}
+								workspaceId={workspaceId}
+							/>
+						</GuideEvents>
+					),
 					renderTitle: (ctx: RendererContext<PaneViewerData>) => (
 						<ChatPaneTitle
 							context={ctx}

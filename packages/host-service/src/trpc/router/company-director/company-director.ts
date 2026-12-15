@@ -9,7 +9,7 @@ import {
 	getOrCreateCompanyDirector,
 	undoDirectorPlan,
 } from "./company-director-service";
-
+import { getSchedule, scheduleInput, setSchedule } from "./schedule";
 import {
 	changeGoal,
 	goalHistory,
@@ -45,6 +45,10 @@ export const companyDirectorRouter = router({
 	requests: queryProcedure
 		.input(z.object({ sessionId: z.string().min(1) }))
 		.query(({ ctx, input }) => myRequests(ctx, input.sessionId, {})),
+	schedule: queryProcedure.query(({ ctx }) => getSchedule(ctx)),
+	setSchedule: protectedProcedure
+		.input(scheduleInput)
+		.mutation(({ ctx, input }) => setSchedule(ctx, input)),
 	board: queryProcedure.query(({ ctx }) => watchBoard(ctx)),
 	goalHistory: queryProcedure
 		.input(z.object({ id: z.string().min(1) }))

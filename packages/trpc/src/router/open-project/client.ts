@@ -153,6 +153,7 @@ export interface UpdateWorkPackagePatch {
 }
 
 export interface ListWorkPackagesInput {
+	newestFirst?: boolean;
 	projectId?: number;
 	query?: string;
 	status?: string;
@@ -683,6 +684,9 @@ export function createOpenProjectClient({
 				pageSize: String(pageSize),
 				offset: String(page),
 				filters: buildWorkPackageFilters(input),
+				...(input.newestFirst
+					? { sortBy: JSON.stringify([["id", "desc"]]) }
+					: {}),
 			});
 			const data = await request<HalCollection<HalWorkPackage>>(
 				`/work_packages?${params.toString()}`,

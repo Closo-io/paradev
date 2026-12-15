@@ -226,6 +226,32 @@ export const companyGoals = sqliteTable(
 );
 export type CompanyGoalRow = typeof companyGoals.$inferSelect;
 
+// A suggestion is deliberately isolated from the active schedule.
+export const coordinatorRuleDrafts = sqliteTable("coordinator_rule_drafts", {
+	organizationId: text("organization_id").primaryKey(),
+	sessionId: text("session_id").notNull(),
+	rules: text("rules").notNull(),
+	createdAt: integer("created_at").notNull(),
+});
+
+// A host can be restarted or offline. A claimed slot is charged before dispatch.
+export const coordinatorSchedules = sqliteTable("coordinator_schedules", {
+	organizationId: text("organization_id").primaryKey(),
+	sessionId: text("session_id").notNull(),
+	enabled: integer("enabled", { mode: "boolean" }).notNull(),
+	intervalMinutes: integer("interval_minutes").notNull(),
+	startHour: integer("start_hour").notNull(),
+	endHour: integer("end_hour").notNull(),
+	dailyLimit: integer("daily_limit").notNull(),
+	rules: text("rules").notNull(),
+	nextAt: integer("next_at"),
+	lastAt: integer("last_at"),
+	day: text("day").notNull(),
+	used: integer("used").notNull(),
+	revision: integer("revision").notNull(),
+	result: text("result").notNull(),
+});
+
 export const coordinatorRequests = sqliteTable(
 	"coordinator_requests",
 	{

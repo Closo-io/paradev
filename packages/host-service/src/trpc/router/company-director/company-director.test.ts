@@ -22,6 +22,7 @@ import { createChatSessionInWorkspace } from "../sessions/session-service";
 import { sessionsRouter } from "../sessions/sessions";
 import { companyDirectorRouter } from "./company-director";
 import { proposeDirectorPlan } from "./company-director-service";
+import { nextWake, scheduleInput, setSchedule, wakeIfDue } from "./schedule";
 
 import {
 	checkDueGoals,
@@ -137,6 +138,73 @@ async function newDialog(title?: string, projectId?: string) {
 }
 
 describe("companyDirector", () => {
+	test("scheduled reviews are opt-in, scoped and cannot spend twice or catch up a queue", async () => {
+		const { sessionId } = await caller.getOrCreate();
+		await waitFor(() => runtime.live.get(sessionId)?.state.status === "idle");
+		const at = new Date(2026, 11, 5, 9, 0).getTime();
+		const input = {
+			sessionId,
+			enabled: true,
+			intervalMinutes: 30,
+			dailyLimit: 1,
+			startHour: 9,
+			endHour: 17,
+			rules: "Check for overdue goals",
+		};
+		expect((await caller.schedule()).schedule).toBeNull();
+		expect(
+			scheduleInput.safeParse({ ...input, intervalMinutes: 0 }).success,
+		).toBe(false);
+		expect(scheduleInput.safeParse({ ...input, rules: " " }).success).toBe(
+			false,
+		);
+		expect(() =>
+			setSchedule(ctx, { ...input, sessionId: "foreign" }, at),
+		).toThrow();
+		setSchedule(ctx, input, at);
+		await wakeIfDue(ctx, at + 60000);
+		expect((await caller.schedule()).schedule?.result).toBe("scheduled");
+		const wake = at + 1800000;
+		await Promise.all([wakeIfDue(ctx, wake), wakeIfDue(ctx, wake)]);
+		const record = (await caller.schedule()).schedule;
+		expect(record?.result).toBe("sent");
+		expect(record?.lastAt).toBe(wake);
+		expect(record?.nextAt).toBe(new Date(2026, 11, 6, 9).getTime());
+		setSchedule(ctx, { ...input, enabled: false }, wake);
+		await wakeIfDue(ctx, wake + 86400000);
+		expect((await caller.schedule()).schedule?.result).toBe("off");
+		expect(nextWake({ ...input, startHour: 22, endHour: 6 }, at, 0)).toBe(
+			new Date(2026, 11, 5, 22).getTime(),
+		);
+	});
+	test("a busy coordinator skips a scheduled review without queuing or consuming a launch", async () => {
+		const { sessionId } = await caller.getOrCreate();
+		await waitFor(() => runtime.live.get(sessionId)?.state.status === "idle");
+		const at = Date.now();
+		setSchedule(
+			ctx,
+			{
+				sessionId,
+				enabled: true,
+				intervalMinutes: 15,
+				dailyLimit: 2,
+				startHour: 0,
+				endHour: 24,
+				rules: "Review",
+			},
+			at,
+		);
+		latestHarness.begin(at);
+		await waitFor(
+			() => runtime.live.get(sessionId)?.state.status === "running",
+		);
+		await wakeIfDue(ctx, at + 900000);
+		expect((await caller.schedule()).schedule).toMatchObject({
+			result: "busy",
+			used: 0,
+			lastAt: null,
+		});
+	});
 	test("deduplicates proposals, isolates companies and shares only the explicit reply with the sender", async () => {
 		const sender = await newDialog("Roadmap");
 		const other = await newDialog("Unrelated");

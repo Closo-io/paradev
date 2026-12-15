@@ -18,6 +18,7 @@ import {
 	readCompanySession,
 	undoDirectorPlan,
 } from "../trpc/router/company-director";
+import { proposeReviewRules } from "../trpc/router/company-director/schedule";
 import { requireChatRuntime } from "../trpc/router/sessions/session-service";
 import type { HostServiceContext } from "../types";
 
@@ -70,6 +71,17 @@ const proposeInput = z.object({
 const planInput = z.object({ planId: z.string().min(1) });
 
 const TOOLS = [
+	{
+		name: "suggest_review_rules",
+		description:
+			"When the owner asks, put plain review criteria in the schedule dialog for review. Replaces the previous draft only. Cannot enable reviews, change cadence or change active rules.",
+		inputSchema: {
+			type: "object",
+			required: ["rules"],
+			additionalProperties: false,
+			properties: { rules: { type: "string", minLength: 1, maxLength: 1200 } },
+		},
+	},
 	{
 		name: "inspect_workflow",
 		description:
@@ -446,6 +458,18 @@ export class CompanyDirectorMcpService {
 				case "tools/call": {
 					const name = call.params?.name;
 					const args = call.params?.arguments;
+					if (name === "suggest_review_rules") {
+						const data = proposeReviewRules(
+							this.options.ctx,
+							callerSessionId,
+							args,
+						);
+						result = {
+							content: [{ type: "text", text: JSON.stringify(data) }],
+							structuredContent: data,
+						};
+						break;
+					}
 					if (name === "inspect_workflow") {
 						const data = inspectWorkflow(this.options.ctx, args);
 						result = {

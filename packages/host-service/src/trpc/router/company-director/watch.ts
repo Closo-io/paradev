@@ -14,6 +14,8 @@ import {
 	getCompanyOverview,
 } from "./company-director-service";
 
+import { wakeIfDue } from "./schedule";
+
 const title = z.string().trim().min(1).max(200);
 const note = z.string().trim().min(1).max(1200);
 const cadence = z.enum(["daily", "weekly", "monthly"]);
@@ -284,7 +286,11 @@ export function checkDueGoals(ctx: HostServiceContext, now = Date.now()) {
 }
 
 export function startGoalWatch(ctx: HostServiceContext) {
+	let stopped = false;
 	const tick = () => {
+		void wakeIfDue(ctx, Date.now(), () => stopped).catch((error) =>
+			console.warn("[coordinator] wake failed", error),
+		);
 		try {
 			checkDueGoals(ctx);
 		} catch (error) {
@@ -296,6 +302,7 @@ export function startGoalWatch(ctx: HostServiceContext) {
 	first.unref?.();
 	timer.unref?.();
 	return () => {
+		stopped = true;
 		clearTimeout(first);
 		clearInterval(timer);
 	};
