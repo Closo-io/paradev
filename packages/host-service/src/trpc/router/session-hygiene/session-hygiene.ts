@@ -5,6 +5,7 @@ import {
 	getSessionChangeSet,
 	listSessionChanges,
 	runSessionAudit,
+	SESSION_FIX_LIMIT,
 	undoSessionChangeItem,
 	undoSessionChangeSet,
 } from "./hygiene-service";
@@ -49,7 +50,7 @@ export const sessionHygieneRouter = router({
 		.input(
 			z.object({
 				projectId: z.string().min(1),
-				proposals: z.array(proposalSchema).min(1).max(50),
+				proposals: z.array(proposalSchema).min(1).max(SESSION_FIX_LIMIT),
 				actor: z.enum(["lead", "automation", "user"]).default("user"),
 				summary: z.string().trim().min(1).max(500).optional(),
 			}),

@@ -19,10 +19,60 @@
       - child-src 'self' blob:: Allow workers from same origin + blob workers
     -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://*.posthog.com; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob: http://127.0.0.1:* ws://127.0.0.1:* %CONNECT_SRC_ORIGINS% https://*.eas-simulator.ngrok.dev wss://*.eas-simulator.ngrok.dev https://*.r2.cloudflarestorage.com https://*.posthog.com https://*.sentry.io sentry-ipc:; img-src 'self' data: blob: https: http:; media-src 'self' data: blob:; font-src 'self'; frame-src https: http: data: blob: superset-preview:; child-src 'self' blob:;" />
+    <!-- The module graph and IPC may both be cold. Paint before either is ready. -->
+    <style>
+      .paradev-start {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 12px;
+        background: var(--background, #f8f9fc);
+        color: var(--foreground, #252733);
+        font: 500 13px/20px Geist, system-ui, sans-serif;
+        -webkit-app-region: drag;
+      }
+      .dark .paradev-start {
+        background: var(--background, #18191e);
+        color: var(--foreground, #eeeef1);
+      }
+      app:not(:empty) + .paradev-start { display: none; }
+      .paradev-start::before {
+        content: "";
+        width: 18px;
+        height: 18px;
+        border: 2px solid #7378dc38;
+        border-top-color: #7378dc;
+        border-radius: 50%;
+        animation: paradev-boot-spin 900ms linear infinite;
+      }
+      .paradev-start button {
+        -webkit-app-region: no-drag;
+        position: absolute;
+        top: calc(50% + 44px);
+        border: 1px solid #8888a04d;
+        border-radius: 7px;
+        padding: 5px 14px;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font: inherit;
+      }
+      .paradev-start button:hover { background: #8888a015; }
+      @keyframes paradev-boot-spin { to { transform: rotate(1turn); } }
+      @media (prefers-reduced-motion: reduce) {
+        .paradev-start::before { animation: none; }
+      }
+    </style>
   </head>
 
   <body>
     <app></app>
+    <div class="paradev-start">
+      <output>Paradev</output>
+      <button type="button" id="boot-reload" hidden>Reload</button>
+    </div>
     <script type="module" src="index.tsx"></script>
   </body>
 </html>
