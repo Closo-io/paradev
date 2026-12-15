@@ -33,7 +33,7 @@ function OrgTabPage() {
 	const tab = profile?.tabs.find((item) => item.id === tabId);
 	const url = tab?.kind === "url" ? safeOrgTabUrl(tab.url) : null;
 
-	if (tabId === "atlas" && organizationId && url === ATLAS_ORIGIN + "/") {
+	if (tabId === "atlas" && organizationId && url === `${ATLAS_ORIGIN}/`) {
 		return (
 			<AtlasView
 				key={JSON.stringify([organizationId, article])}

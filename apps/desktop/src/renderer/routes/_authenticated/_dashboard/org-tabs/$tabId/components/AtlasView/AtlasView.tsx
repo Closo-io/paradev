@@ -16,7 +16,7 @@ import { useEffect, useRef, useState } from "react";
 import { authClient } from "renderer/lib/auth-client";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 
-const home = ATLAS_ORIGIN + "/";
+const home = `${ATLAS_ORIGIN}/`;
 const pages = "https://github.com/Closo-io/closo-atlas/tree/main/pages";
 type State = "loading" | "ready" | "blocked" | "failed";
 
@@ -109,11 +109,10 @@ export function AtlasView({
 		? t({ message: "Sign in with Closo SSO and check your Atlas access." })
 		: t({ message: "Could not load Atlas." });
 	const article = atlasArticle(location);
-	const signIn =
-		"https://auth.closo.io/?rd=" + encodeURIComponent(article ?? home);
+	const signIn = `https://auth.closo.io/?rd=${encodeURIComponent(article ?? home)}`;
 	const id = article ? new URL(article).hash.slice(1) : "";
 	const source = id.startsWith("p-")
-		? pages.replace("/tree/", "/blob/") + "/" + id + ".html"
+		? `${pages.replace("/tree/", "/blob/")}/${id}.html`
 		: pages;
 	return (
 		<div className="flex h-full w-full min-w-0 flex-col overflow-hidden">
@@ -167,7 +166,7 @@ export function AtlasView({
 						<Button
 							size="sm"
 							variant="ghost"
-							onClick={() => go(home + "history.html")}
+							onClick={() => go(`${home}history.html`)}
 						>
 							<History />
 							<Trans>History</Trans>
