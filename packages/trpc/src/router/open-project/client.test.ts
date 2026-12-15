@@ -14,6 +14,21 @@ function jsonResponse(body: unknown, status = 200): Response {
 }
 
 describe("OpenProject client", () => {
+	test("orders new task alerts by descending numeric id without reordering the task list", async () => {
+		const ordering: (string | null)[] = [];
+		const client = createOpenProjectClient({
+			baseUrl: "https://example.com",
+			token: "fixture",
+			authType: "api_key",
+			fetchImpl: async (url) => {
+				ordering.push(new URL(String(url)).searchParams.get("sortBy"));
+				return jsonResponse({ _embedded: { elements: [] } });
+			},
+		});
+		await client.listWorkPackages({ newestFirst: true });
+		await client.listWorkPackages();
+		expect(ordering).toEqual([JSON.stringify([["id", "desc"]]), null]);
+	});
 	test("uses one-based HAL page numbers for tasks and activities and stops on an empty page", async () => {
 		const offsets: string[] = [];
 		const client = createOpenProjectClient({

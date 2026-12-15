@@ -193,6 +193,25 @@ export function createOpenProjectRouter(
 			return client.listProjects();
 		}),
 
+		recentTasks: personProcedure
+			.input(z.object({ organizationId: z.string().min(1) }))
+			.query(async ({ ctx, input }) => {
+				const organizationId = await requireActiveOrgMembership(ctx);
+				if (organizationId !== input.organizationId)
+					throw new TRPCError({ code: "FORBIDDEN" });
+				const { client } = await clientForOrganization(
+					organizationId,
+					deps.clientFactory,
+				);
+				const { items } = await client.listWorkPackages({
+					pageSize: 20,
+					newestFirst: true,
+				});
+				return {
+					organizationId,
+					items: items.map(({ id, key, subject }) => ({ id, key, subject })),
+				};
+			}),
 		listTasks: personProcedure
 			.input(
 				z

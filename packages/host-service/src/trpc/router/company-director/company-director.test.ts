@@ -22,6 +22,7 @@ import { createChatSessionInWorkspace } from "../sessions/session-service";
 import { sessionsRouter } from "../sessions/sessions";
 import { companyDirectorRouter } from "./company-director";
 import { proposeDirectorPlan } from "./company-director-service";
+import { nextWake, scheduleInput, setSchedule, wakeIfDue } from "./schedule";
 
 import {
 	checkDueGoals,
@@ -135,8 +136,6 @@ async function newDialog(title?: string, projectId?: string) {
 	);
 	return created.sessionId;
 }
-
-import { nextWake, scheduleInput, setSchedule, wakeIfDue } from "./schedule";
 
 describe("companyDirector", () => {
 	test("scheduled reviews are opt-in, scoped and cannot spend twice or catch up a queue", async () => {

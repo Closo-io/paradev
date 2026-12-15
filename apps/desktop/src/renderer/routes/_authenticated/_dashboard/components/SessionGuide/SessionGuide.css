@@ -1,0 +1,363 @@
+.pd-guide-icon {
+	position: relative;
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 24px;
+	height: 24px;
+	color: var(--muted-foreground);
+	border-radius: 6px;
+	-webkit-app-region: no-drag;
+	transition:
+		background-color 130ms,
+		color 130ms;
+}
+.pd-guide-icon:hover,
+.pd-guide .pd-secondary:hover {
+	background: var(--accent);
+	color: var(--foreground);
+}
+.pd-guide-icon span {
+	position: absolute;
+	right: 2px;
+	top: 2px;
+	border-radius: 50%;
+	width: 6px;
+	height: 6px;
+	background: #0dad7d;
+}
+.pd-guide[data-slot] {
+	width: min(636px, calc(100vw - 32px));
+	max-width: none;
+	max-height: 91dvh;
+	overflow-y: auto;
+	gap: 16px;
+	padding: 22px 26px;
+	border-radius: 19px;
+	font-size: 13px;
+	line-height: 1.55;
+	color: var(--foreground);
+	background: var(--background);
+	font-weight: 400;
+	text-align: left;
+	-webkit-app-region: no-drag;
+}
+.pd-guide [data-slot="dialog-title"] {
+	font-size: 21px;
+	line-height: 1.24;
+	font-weight: 600;
+	letter-spacing: -0.025em;
+	margin: 0;
+}
+.pd-guide [data-slot="dialog-description"] {
+	font-size: 13px;
+	line-height: 1.56;
+	color: color-mix(in srgb, var(--foreground) 80%, transparent);
+	margin: 0;
+}
+.pd-guide .pd-brow,
+.pd-guide footer,
+.pd-guide .pd-example > div,
+.pd-guide button:not([data-slot]),
+.pd-runstate,
+.pd-guide .pd-switch,
+.pd-sheet > div,
+.pd-point,
+.pd-pages {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.pd-brow span,
+.pd-example > div,
+.pd-schedule small,
+.pd-runstate div div {
+	font-size: 12px;
+	color: var(--muted-foreground);
+	font-variant-numeric: tabular-nums;
+}
+.pd-brow b {
+	font-weight: 550;
+}
+.pd-guide .pd-page {
+	display: grid;
+	gap: 10px;
+}
+.pd-guide .pd-example {
+	padding: 10px 14px 13px;
+	background: color-mix(in srgb, var(--muted) 54%, transparent);
+	border-radius: 11px;
+	margin-top: 4px;
+}
+.pd-example > div,
+.pd-guide footer {
+	justify-content: space-between;
+}
+.pd-guide .pd-example p {
+	user-select: text;
+	font-size: 13px;
+	margin: 5px 0 0;
+	line-height: 1.5;
+}
+.pd-guide .pd-example button {
+	font-size: 12px;
+	height: 24px;
+	color: var(--foreground);
+	font-weight: 500;
+}
+.pd-guide button:disabled {
+	opacity: 0.42;
+	cursor: default;
+}
+.pd-guide button:not(:disabled),
+.pd-guide-icon {
+	cursor: pointer;
+}
+.pd-guide .pd-secondary,
+.pd-guide .pd-primary {
+	border-radius: 8px;
+	justify-content: center;
+	padding: 7px 13px;
+	font-weight: 500;
+	font-size: 13px;
+}
+.pd-guide .pd-primary {
+	background: var(--primary);
+	color: var(--primary-foreground);
+}
+.pd-guide .pd-primary:hover {
+	opacity: 0.9;
+}
+.pd-guide .pd-pages {
+	gap: 0;
+}
+.pd-guide .pd-pages button {
+	width: 19px;
+	height: 30px;
+	justify-content: center;
+}
+.pd-guide .pd-pages button:after {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 4px;
+	background: var(--muted-foreground);
+	opacity: 0.38;
+	transition: width 155ms;
+}
+.pd-guide .pd-pages button[aria-current]:after {
+	width: 15px;
+	opacity: 1;
+	background: var(--primary);
+}
+.pd-guide .pd-pages button:hover:after {
+	opacity: 1;
+}
+.pd-art {
+	--ink: light-dark(#5450be, #b3b1ff);
+	position: relative;
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+	isolation: isolate;
+	height: clamp(120px, 23vh, 174px);
+	margin-bottom: 9px;
+	border-radius: 13px;
+	color: var(--ink);
+	background:
+		radial-gradient(
+			color-mix(in srgb, currentColor 12%, transparent) 0.75px,
+			transparent 1px
+		)
+		center / 13px 13px,
+		linear-gradient(
+			119deg,
+			color-mix(in srgb, currentColor 6%, var(--background)),
+			color-mix(in srgb, currentColor 15%, var(--background)) 55%,
+			color-mix(in srgb, currentColor 4%, var(--background))
+		);
+}
+.pd-tree,
+.pd-review,
+.pd-artifact,
+.pd-workspace {
+	--ink: light-dark(#11776f, #61d6bd);
+}
+.pd-clock,
+.pd-alert {
+	--ink: light-dark(#a35a24, #ffbe80);
+}
+.dark .pd-art {
+	color-scheme: dark;
+}
+.pd-art > svg {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+}
+.pd-point,
+.pd-sheet {
+	background: var(--background);
+	border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+	border-radius: 12px;
+	box-shadow:
+		0 7px 18px color-mix(in srgb, currentColor 10%, transparent),
+		0 1px 2px #00000008;
+}
+.pd-point {
+	position: absolute;
+	transform: translate(-50%, -50%);
+	min-width: 20%;
+	max-width: 32%;
+	padding: 8px 12px 8px 8px;
+}
+.pd-art i {
+	display: grid;
+	place-items: center;
+	border-radius: 8px;
+	width: 32px;
+	height: 32px;
+	background: color-mix(in srgb, currentColor 10%, transparent);
+	flex: none;
+}
+.pd-point:nth-child(3) i,
+.pd-sheet i {
+	background: var(--ink);
+	color: var(--background);
+}
+.pd-art b {
+	font-weight: 550;
+	color: var(--foreground);
+	font-size: 13px;
+	line-height: 1.2;
+	overflow-wrap: anywhere;
+}
+.pd-art em {
+	font-style: normal;
+	font-weight: 600;
+	margin-left: auto;
+}
+.pd-sheet {
+	width: clamp(210px, 52%, 294px);
+	padding: 9px 15px;
+	transform: rotate(-2deg);
+}
+.pd-sheet > div {
+	font-size: 12px;
+	padding: 3px 0;
+}
+.pd-sheet span {
+	width: 34%;
+	height: 4px;
+	background: currentColor;
+	opacity: 0.16;
+	border-radius: 2px;
+	margin-left: auto;
+}
+.pd-guide.pd-schedule {
+	width: min(540px, calc(100vw - 32px));
+	gap: 12px;
+}
+.pd-schedule form {
+	display: grid;
+	gap: 12px;
+}
+.pd-runstate {
+	background: var(--muted);
+	border-radius: 10px;
+	padding: 10px 13px;
+}
+.pd-hours {
+	display: grid;
+	grid-template-columns: 1.3fr 1.2fr 1fr 1fr;
+	gap: 10px;
+	border: none;
+}
+.pd-guide label {
+	font-size: 13px;
+	font-weight: 500;
+	display: grid;
+	gap: 5px;
+	min-width: 0;
+}
+.pd-schedule input[type="checkbox"] {
+	width: 15px;
+	height: 15px;
+	accent-color: var(--primary);
+}
+.pd-schedule :is(input[type="number"], select, textarea) {
+	display: block;
+	border: 1px solid var(--border);
+	border-radius: 7px;
+	background: var(--background);
+	padding: 7px 8px;
+	min-width: 0;
+	width: 100%;
+	font-size: 13px;
+	font-weight: 400;
+	user-select: text;
+}
+.pd-schedule textarea {
+	resize: vertical;
+}
+.pd-schedule small {
+	margin-top: -5px;
+}
+.pd-schedule [role="alert"] {
+	color: var(--destructive);
+}
+.pd-guide.pd-schedule footer {
+	justify-content: flex-end;
+}
+@media (min-width: 600px) and (min-height: 660px) {
+	.pd-page [data-slot="dialog-description"] {
+		min-height: 62px;
+	}
+	.pd-example {
+		min-height: 108px;
+	}
+}
+@media (max-width: 575px) {
+	.pd-guide[data-slot] {
+		padding: 17px 14px;
+	}
+	.pd-point {
+		flex-direction: column;
+		justify-content: center;
+		gap: 3px;
+		padding: 5px;
+		min-width: 23%;
+	}
+	.pd-point b {
+		font-size: 11px;
+	}
+	.pd-point em {
+		position: absolute;
+		right: 4px;
+		font-size: 10px;
+	}
+	.pd-art {
+		height: 160px;
+	}
+	.pd-hours {
+		grid-template-columns: 1fr 1fr;
+	}
+	.pd-guide .pd-pages button {
+		width: 14px;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.pd-page {
+		animation: pd-page-enter 0.19s ease-out;
+	}
+	@keyframes pd-page-enter {
+		from {
+			opacity: 0.35;
+			transform: translateY(4px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+}
