@@ -72,6 +72,11 @@ function GuideButton({ role, active }: { role: Role; active: boolean }) {
 			}[role];
 	useEffect(() => {
 		if (!active || open) return;
+		try {
+			if (localStorage.getItem(key)) return;
+		} catch {
+			return;
+		}
 		let timer: number;
 		const attempt = () => {
 			window.clearTimeout(timer);
@@ -151,6 +156,10 @@ function Presentation({
 	const last = index === pages.length - 1;
 	return (
 		<DialogContent
+			onOpenAutoFocus={(e) => {
+				e.preventDefault();
+				(e.currentTarget as HTMLElement)?.focus();
+			}}
 			className="pd-guide"
 			onKeyDown={(e) => {
 				if (e.metaKey || e.ctrlKey || e.altKey) return;

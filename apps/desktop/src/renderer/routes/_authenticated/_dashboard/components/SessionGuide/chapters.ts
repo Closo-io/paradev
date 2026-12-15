@@ -121,8 +121,8 @@ export function chapters(role: Role, ru: boolean): Chapter[] {
 					"Use the clock beside ? to set hours, interval, daily limit and rules. Enable and save. While the host runs, the model checks the board, replies in chat and waits until the next review. Each run uses tokens.",
 				),
 				prompt: l(
-					"По текущей очереди предложи часы, интервал и три правила для автопроверок. Когда всё спокойно, нужен ответ в одну строку. Подготовь текст для поля правил.",
-					"Using the queue, suggest hours, interval and three review rules. When all is quiet, reply in one line. Draft text for the rules field.",
+					"По текущей очереди предложи часы, интервал и три правила для автопроверок. Когда всё спокойно, нужен ответ в одну строку. Сохрани правила как черновик в настройках автопроверок.",
+					"Using the queue, suggest hours, interval and three review rules. When all is quiet, reply in one line. Save your draft to the scheduled review settings.",
 				),
 				labels: [
 					l("Пробуждение", "Wake"),

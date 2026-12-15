@@ -1,4 +1,7 @@
-import { coordinatorSchedules as schedules } from "@superset/chat-runtime";
+import {
+	coordinatorRuleDrafts as drafts,
+	coordinatorSchedules as schedules,
+} from "@superset/chat-runtime";
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import type { HostServiceContext } from "../../../types";
@@ -56,8 +59,37 @@ function current(ctx: HostServiceContext) {
 		.where(eq(schedules.organizationId, ctx.organizationId))
 		.get();
 }
+export function proposeReviewRules(
+	ctx: HostServiceContext,
+	sessionId: string,
+	args: unknown,
+) {
+	const { rules } = z
+		.object({ rules: z.string().trim().min(1).max(1200) })
+		.strict()
+		.parse(args);
+	if (getCompanyDirector(ctx).director?.sessionId !== sessionId)
+		throw new Error("Coordinator changed");
+	const row = {
+		organizationId: ctx.organizationId,
+		sessionId,
+		rules,
+		createdAt: Date.now(),
+	};
+	requireChatRuntime(ctx)
+		.db.insert(drafts)
+		.values(row)
+		.onConflictDoUpdate({ target: drafts.organizationId, set: row })
+		.run();
+	return { draft: true, scheduleChanged: false };
+}
 export function getSchedule(ctx: HostServiceContext) {
 	const schedule = current(ctx);
+	const draft = requireChatRuntime(ctx)
+		.db.select()
+		.from(drafts)
+		.where(eq(drafts.organizationId, ctx.organizationId))
+		.get();
 	return {
 		schedule: schedule
 			? {
@@ -65,6 +97,7 @@ export function getSchedule(ctx: HostServiceContext) {
 					used: day(Date.now()) === schedule.day ? schedule.used : 0,
 				}
 			: null,
+		draft: draft ?? null,
 		timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
 	};
 }
@@ -79,7 +112,12 @@ export function setSchedule(
 		throw new Error("Coordinator changed");
 	return chat.db.transaction(() => {
 		const old = current(ctx);
-		if (!input.enabled && old && old.sessionId !== input.sessionId)
+		if (
+			!input.enabled &&
+			old &&
+			old.sessionId !== input.sessionId &&
+			director?.sessionId !== input.sessionId
+		)
 			throw new Error("Coordinator changed");
 		const used = old?.day === day(now) ? old.used : 0;
 		const row: Schedule = {
@@ -92,6 +130,16 @@ export function setSchedule(
 			result: input.enabled ? "scheduled" : "off",
 			revision: (old?.revision ?? 0) + 1,
 		};
+		chat.db
+			.delete(drafts)
+			.where(
+				and(
+					eq(drafts.organizationId, ctx.organizationId),
+					eq(drafts.sessionId, input.sessionId),
+					eq(drafts.rules, input.rules),
+				),
+			)
+			.run();
 		return chat.db
 			.insert(schedules)
 			.values(row)

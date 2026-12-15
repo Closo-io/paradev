@@ -141,6 +141,13 @@
       "when": 1797309791074,
       "tag": "0019_coordinator_schedule",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1797310786580,
+      "tag": "0020_coordinator_rule_drafts",
+      "breakpoints": true
     }
   ]
 }

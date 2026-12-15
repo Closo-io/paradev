@@ -121,14 +121,14 @@ function ScheduleForm({
 	onClose: () => void;
 }) {
 	const l = useText();
-	const { schedule: s, timeZone } = snapshot;
+	const { schedule: s, timeZone, draft } = snapshot;
 	const [enabled, toggle] = useState(
 		s?.enabled === true && s.sessionId === sessionId,
 	);
 	const [rules, setRules] = useState(s?.rules ?? "");
 	const [startHour, start] = useState(s?.startHour ?? 9);
 	const [endHour, end] = useState(s?.endHour ?? 18);
-	const result = {
+	const result: Record<string, string> = {
 		off: l("Выключено", "Off"),
 		scheduled: l("Запланировано", "Scheduled"),
 		busy: l("Чат занят, проверка отложена", "Chat busy, review deferred"),
@@ -198,6 +198,21 @@ function ScheduleForm({
 				/>
 				{l("Запускать координатора по расписанию", "Run scheduled reviews")}
 			</label>
+			{draft?.sessionId === sessionId && draft.rules !== rules && (
+				<details className="pd-draft">
+					<summary>
+						{l("Координатор предложил правила", "Review suggested rules")}
+					</summary>
+					<p>{draft.rules}</p>
+					<button
+						type="button"
+						className="pd-secondary"
+						onClick={() => setRules(draft.rules)}
+					>
+						{l("Подставить в форму", "Use in form")}
+					</button>
+				</details>
+			)}
 			<fieldset className="pd-hours" disabled={saving}>
 				<label>
 					{l("Интервал, мин", "Interval, min")}
@@ -259,8 +274,8 @@ function ScheduleForm({
 			</label>
 			<small>
 				{l(
-					"Можно попросить координатора предложить правила в чате и вставить их сюда. Выключение отменяет будущие запуски.",
-					"Ask the coordinator to propose rules in chat and paste them here. Turning this off cancels future runs.",
+					"Можно попросить координатора предложить правила в чате и проверить предложение здесь перед сохранением. Выключение отменяет будущие запуски.",
+					"Ask the coordinator to propose rules in chat and review the draft here before saving. Turning this off cancels future runs.",
 				)}
 			</small>
 			{(failed || invalid) && (

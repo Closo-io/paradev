@@ -207,6 +207,7 @@
 .pd-point {
 	position: absolute;
 	transform: translate(-50%, -50%);
+	width: max-content;
 	min-width: 20%;
 	max-width: 32%;
 	padding: 8px 12px 8px 8px;
@@ -230,7 +231,7 @@
 	color: var(--foreground);
 	font-size: 13px;
 	line-height: 1.2;
-	overflow-wrap: anywhere;
+	overflow-wrap: break-word;
 }
 .pd-art em {
 	font-style: normal;
@@ -360,4 +361,22 @@
 			transform: translateY(0);
 		}
 	}
+}
+.pd-guide .pd-draft {
+	border-radius: 9px;
+	border: 1px solid var(--border);
+	padding: 9px 12px;
+}
+.pd-draft summary {
+	cursor: pointer;
+	color: var(--primary);
+	font-weight: 500;
+}
+.pd-draft p {
+	user-select: text;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	max-height: 110px;
+	overflow: auto;
+	margin: 7px 0;
 }
