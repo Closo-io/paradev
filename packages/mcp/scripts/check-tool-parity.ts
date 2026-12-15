@@ -93,7 +93,15 @@ const CLI_ONLY = new Set([
 	"scripts delete",
 	"scripts edit",
 	"scripts list",
+	// The host serves project-scoped session tools. These CLI operations can
+	// reach other projects, change repository access or read a local archive.
+	"session-projects create",
+	"session-projects list",
+	"session-projects set-repositories",
+	"sessions import-archive",
+	"sessions move",
 	"sessions open",
+	"sessions organize",
 	"settings get",
 	"settings list",
 	"settings reset",
