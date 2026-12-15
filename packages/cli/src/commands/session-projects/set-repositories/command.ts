@@ -7,13 +7,21 @@ export default command({
 	description: "Connect repository paths to a logical project",
 	options: {
 		project: string().required().desc("Folder project ID"),
-		repository: string().variadic().required().desc("Repository path; repeatable"),
+		repository: string()
+			.variadic()
+			.required()
+			.desc("Repository path; repeatable"),
 		host: string().required().desc("Host machine ID"),
 		local: boolean().desc("Use the local host"),
 	},
-	run: async ({ ctx, options }) => runOperation(sessionProjectsSetRepositories, {
-		hostId: options.host,
-		projectId: options.project,
-		repositoryPaths: options.repository,
-	}, createCliToolContext(ctx, { host: options.host, local: options.local })),
+	run: async ({ ctx, options }) =>
+		runOperation(
+			sessionProjectsSetRepositories,
+			{
+				hostId: options.host,
+				projectId: options.project,
+				repositoryPaths: options.repository,
+			},
+			createCliToolContext(ctx, { host: options.host, local: options.local }),
+		),
 });

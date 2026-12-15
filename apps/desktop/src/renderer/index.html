@@ -37,7 +37,7 @@
         background: var(--background, #18191e);
         color: var(--foreground, #eeeef1);
       }
-      app:not(:empty) + .paradev-start { display: none; }
+      #paradev-root:not(:empty) + .paradev-start { display: none; }
       .paradev-start::before {
         content: "";
         width: 18px;
@@ -68,7 +68,7 @@
   </head>
 
   <body>
-    <app></app>
+    <app id="paradev-root"></app>
     <div class="paradev-start">
       <output>Paradev</output>
       <button type="button" id="boot-reload" hidden>Reload</button>

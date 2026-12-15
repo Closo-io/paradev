@@ -1,7 +1,9 @@
 #!/bin/bash
 # Wrapper for biome check that fails on ANY diagnostic (info, warn, or error)
 
-output=$(bunx @biomejs/biome@2.4.2 check "$@" 2>&1)
+# Use the locked dependency. Versioned bunx queries the registry even after install.
+root=$(cd "$(dirname "$0")/.." && pwd) || exit 1
+output=$("$root/node_modules/.bin/biome" check "$@" 2>&1)
 exit_code=$?
 
 echo "$output"

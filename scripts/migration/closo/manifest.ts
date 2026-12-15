@@ -88,8 +88,9 @@ export async function buildManifest(
 		const id = sessionNodeId(metadata.sessionId, metadata.agentId);
 		const content = await readFile(sourcePath);
 		const contentHash = createHash("sha256").update(content).digest("hex");
-		if (ids.has(id)) {
-			const existingContent = await readFile(ids.get(id)!);
+		const existingPath = ids.get(id);
+		if (existingPath !== undefined) {
+			const existingContent = await readFile(existingPath);
 			const existingHash = createHash("sha256")
 				.update(existingContent)
 				.digest("hex");

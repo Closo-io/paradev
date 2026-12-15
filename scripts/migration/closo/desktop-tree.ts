@@ -118,12 +118,12 @@ function parseMapTables(markdown: string): MapEntry[] {
 			const match = line.match(
 				/^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*`(local_[a-f0-9-]+)`\s*\|/,
 			);
-			if (!match) continue;
+			if (!match?.[4]) continue;
 			entries.push({
 				title: match[1]?.trim(),
 				scope: match[2]?.trim(),
 				reposHint: match[3]?.trim(),
-				desktopId: match[4]!,
+				desktopId: match[4],
 				business,
 			});
 		}
@@ -210,14 +210,17 @@ export async function buildDesktopTree(
 		let current = record;
 		while (true) {
 			const pid = parentOf(current);
-			if (!pid || !records.has(pid) || seen.has(pid)) return current;
+			if (!pid || seen.has(pid)) return current;
+			const parent = records.get(pid);
+			if (!parent) return current;
 			seen.add(pid);
-			current = records.get(pid)!;
+			current = parent;
 		}
 	};
 
 	const selected: {
 		record: DesktopRecord;
+		cliSessionId: string;
 		business: Business;
 		top: MapEntry;
 	}[] = [];
@@ -226,11 +229,12 @@ export async function buildDesktopTree(
 	for (const record of records.values()) {
 		const cwd = record.cwd ?? record.originCwd ?? "";
 		if (!cwd.startsWith("/Users/dtareev/Closo/closo repos")) continue;
-		if (!record.cliSessionId) continue;
+		const { cliSessionId } = record;
+		if (!cliSessionId) continue;
 		const root = rootOf(record);
 		const top = mapByDesktopId.get(root.sessionId);
 		if (top) {
-			selected.push({ record, business: top.business, top });
+			selected.push({ record, cliSessionId, business: top.business, top });
 			continue;
 		}
 		if (record.isArchived) continue;
@@ -249,15 +253,20 @@ export async function buildDesktopTree(
 		);
 		if (!fallbackTop)
 			throw new Error(`Missing fallback top ${route.parentTitle}`);
-		selected.push({ record, business: route.business, top: fallbackTop });
+		selected.push({
+			record,
+			cliSessionId,
+			business: route.business,
+			top: fallbackTop,
+		});
 	}
 
 	const selectedIds = new Set(selected.map((item) => item.record.sessionId));
 	const nodes: TreeNode[] = [];
-	for (const { record, business, top } of selected) {
-		const sourcePath = await findTranscript(record.cliSessionId!);
+	for (const { record, cliSessionId, business, top } of selected) {
+		const sourcePath = await findTranscript(cliSessionId);
 		if (!sourcePath) {
-			skipped.push(`${record.title} (no transcript ${record.cliSessionId})`);
+			skipped.push(`${record.title} (no transcript ${cliSessionId})`);
 			continue;
 		}
 		const projectId =
@@ -283,7 +292,7 @@ export async function buildDesktopTree(
 		nodes.push({
 			key,
 			desktopId: record.sessionId,
-			cliSessionId: record.cliSessionId!,
+			cliSessionId,
 			title: record.title ?? top.title,
 			business,
 			projectId,
@@ -327,7 +336,7 @@ export async function buildDesktopTree(
 				nodes.push({
 					key: `agent:${record.sessionId}:${agentId}`,
 					desktopId: record.sessionId,
-					cliSessionId: record.cliSessionId!,
+					cliSessionId,
 					title: agentTitle,
 					business,
 					projectId,

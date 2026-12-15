@@ -16,7 +16,13 @@ export const sessionHierarchyOptions = {
 
 export function sessionHierarchyFromOptions(options: {
 	parentSession?: string;
-	relation: "root" | "fork" | "subagent" | "workflow" | "continuation" | "archive";
+	relation:
+		| "root"
+		| "fork"
+		| "subagent"
+		| "workflow"
+		| "continuation"
+		| "archive";
 	source: string;
 	sourceSession?: string;
 	sourceAgent?: string;

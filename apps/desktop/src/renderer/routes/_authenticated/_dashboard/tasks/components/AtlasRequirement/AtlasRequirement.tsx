@@ -27,7 +27,7 @@ export function AtlasRequirement({ task }: { task: OpenProjectTask }) {
 		(tab) =>
 			tab.id === "atlas" &&
 			tab.kind === "url" &&
-			(tab.url === ATLAS_ORIGIN || tab.url === ATLAS_ORIGIN + "/"),
+			(tab.url === ATLAS_ORIGIN || tab.url === `${ATLAS_ORIGIN}/`),
 	);
 	const current = linkedArticle(task.description);
 	const input = value ?? current ?? "";
@@ -108,7 +108,7 @@ export function AtlasRequirement({ task }: { task: OpenProjectTask }) {
 					value={input}
 					onChange={(e) => setValue(e.target.value)}
 					className="h-8 min-w-40 flex-1 text-sm"
-					placeholder={ATLAS_ORIGIN + "/#p-as-chat"}
+					placeholder={`${ATLAS_ORIGIN}/#p-as-chat`}
 					aria-invalid={!!input && !atlasArticle(input)}
 				/>
 				<Button

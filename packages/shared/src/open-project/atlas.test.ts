@@ -21,7 +21,7 @@ test("checklist is idempotent and needs both checkmarks and a specific page", ()
 	const d = withAtlasChecklist("Original");
 	expect(withAtlasChecklist(d)).toBe(d);
 	expect(requiresAtlas(d)).toBe(true);
-	expect(atlasComplete(d + "\nhttps://atlas.closo.io/#p-chat")).toBe(false);
+	expect(atlasComplete(`${d}\nhttps://atlas.closo.io/#p-chat`)).toBe(false);
 	expect(atlasComplete(d.replaceAll("[ ]", "[x]"))).toBe(false);
 	const complete = recordAtlasArticle(d, "https://atlas.closo.io/#p-chat");
 	expect(complete).toContain("Original");
@@ -44,12 +44,11 @@ test("rejects external, empty and ambiguous references", () => {
 });
 
 test("updating the proof preserves comments and selects the confirmed article", () => {
-	const d =
-		withAtlasChecklist("Context https://atlas.closo.io/#old") + " — comment";
+	const d = `${withAtlasChecklist("Context https://atlas.closo.io/#old")} — comment`;
 	const first = recordAtlasArticle(d, "https://atlas.closo.io/#first") ?? "";
 	const updated =
 		recordAtlasArticle(
-			first + " (verified)",
+			`${first} (verified)`,
 			"https://atlas.closo.io/#second",
 		) ?? "";
 	expect(updated).toContain(" — comment");

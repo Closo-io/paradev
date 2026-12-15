@@ -8,14 +8,21 @@ export default command({
 	options: {
 		name: string().required().desc("Project name"),
 		path: string().required().desc("Working folder path"),
-		repository: string().variadic().desc("Connected repository path; repeatable"),
+		repository: string()
+			.variadic()
+			.desc("Connected repository path; repeatable"),
 		host: string().required().desc("Host machine ID"),
 		local: boolean().desc("Use the local host"),
 	},
-	run: async ({ ctx, options }) => runOperation(sessionProjectsCreate, {
-		hostId: options.host,
-		name: options.name,
-		path: options.path,
-		repositoryPaths: options.repository ?? [],
-	}, createCliToolContext(ctx, { host: options.host, local: options.local })),
+	run: async ({ ctx, options }) =>
+		runOperation(
+			sessionProjectsCreate,
+			{
+				hostId: options.host,
+				name: options.name,
+				path: options.path,
+				repositoryPaths: options.repository ?? [],
+			},
+			createCliToolContext(ctx, { host: options.host, local: options.local }),
+		),
 });

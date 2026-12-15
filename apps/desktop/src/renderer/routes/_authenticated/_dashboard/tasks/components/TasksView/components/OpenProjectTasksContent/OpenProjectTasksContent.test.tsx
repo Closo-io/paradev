@@ -260,9 +260,9 @@ test("shows occupied columns first and loads short boards without a scroll gestu
 				items: [
 					{
 						id: page,
-						key: "OP-" + page,
+						key: `OP-${page}`,
 						project: { name: "P" },
-						subject: "Card " + page,
+						subject: `Card ${page}`,
 						status: statuses[page],
 					},
 				],

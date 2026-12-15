@@ -68,7 +68,7 @@ export function withAtlasChecklist(description: string) {
 	if (!missing.length) return description;
 	return [
 		description.trimEnd(),
-		missing.map((item) => "- [ ] " + item).join("\n"),
+		missing.map((item) => `- [ ] ${item}`).join("\n"),
 	]
 		.filter(Boolean)
 		.join("\n\n");
@@ -84,10 +84,10 @@ export function recordAtlasArticle(description: string, link: string) {
 			return line.replace(/^(\s*[-+*]\s+)\[ \]/, "$1[x]");
 		})
 		.join("\n");
-	const proof = "Atlas → " + url;
+	const proof = `Atlas → ${url}`;
 	return /^Atlas → https:\/\/atlas\.closo\.io\/\S+/m.test(updated)
 		? updated.replace(/^Atlas → https:\/\/atlas\.closo\.io\/\S+/m, proof)
-		: updated.trimEnd() + "\n\n" + proof;
+		: `${updated.trimEnd()}\n\n${proof}`;
 }
 export function atlasComplete(description: string) {
 	const lines = description.split("\n");

@@ -1,8 +1,8 @@
 export {
 	buildChatSessionOpenSearch,
 	type ProjectSession,
-	type SessionProject,
 	SessionOpenError,
+	type SessionProject,
 	startChatSessionOpen,
 	useOpenChatSession,
 	useProjectSessions,

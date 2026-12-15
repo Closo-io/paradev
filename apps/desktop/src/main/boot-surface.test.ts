@@ -13,8 +13,12 @@ const boot = readFileSync(
 );
 
 test("startup surface precedes the renderer and is hidden once app has content", () => {
-	expect(html).toMatch(/<app><\/app>\s*<div class="paradev-start">/);
-	expect(html).toContain("app:not(:empty) + .paradev-start { display: none; }");
+	expect(html).toMatch(
+		/<app id="paradev-root"><\/app>\s*<div class="paradev-start">/,
+	);
+	expect(html).toContain(
+		"#paradev-root:not(:empty) + .paradev-start { display: none; }",
+	);
 	expect(html.indexOf('id="boot-reload"')).toBeLessThan(
 		html.indexOf('src="index.tsx"'),
 	);
