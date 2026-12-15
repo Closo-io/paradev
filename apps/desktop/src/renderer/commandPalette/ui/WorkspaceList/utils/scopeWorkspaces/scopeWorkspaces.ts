@@ -20,3 +20,20 @@ export function scopeWorkspaces<T extends ScopeInputs>(
 		return workspace.isInSidebar || workspace.id === currentId;
 	});
 }
+
+/** Failed launches used to leave empty company-director workspaces behind.
+ * Keep them accessible through #, but never guess which one is the coordinator. */
+export function forWorkspaceSearch<
+	T extends Pick<AccessibleV2Workspace, "id" | "name" | "type">,
+>(
+	rows: T[],
+	scope: SwitcherQuery["scope"],
+	coordinatorId: string | null | undefined,
+	label: string,
+): T[] {
+	if (scope === "all") return rows;
+	return rows.flatMap((row) => {
+		if (row.type !== "session" || row.name !== "company-director") return [row];
+		return row.id === coordinatorId ? [{ ...row, name: label }] : [];
+	});
+}

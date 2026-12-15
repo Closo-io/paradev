@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { scopeWorkspaces } from "./scopeWorkspaces";
+import { forWorkspaceSearch, scopeWorkspaces } from "./scopeWorkspaces";
 
 const ROWS = [
 	{ id: "mine", isInSidebar: true, createdByName: "Avi Peltz" },
@@ -30,4 +30,32 @@ describe("scopeWorkspaces", () => {
 			),
 		).toEqual(["theirs"]);
 	});
+});
+
+test("default search shows the canonical coordinator, and # still reaches stale sessions", () => {
+	const stale = {
+		id: "orphan",
+		name: "company-director",
+		type: "session" as const,
+	};
+	const rows = [
+		stale,
+		{ ...stale, id: "active" },
+		{ ...stale, id: "repo", type: "worktree" as const },
+	];
+	expect(
+		forWorkspaceSearch(rows, "sidebar", "active", "Координатор").map((w) => [
+			w.id,
+			w.name,
+		]),
+	).toEqual([
+		["active", "Координатор"],
+		["repo", "company-director"],
+	]);
+	expect(forWorkspaceSearch(rows, "sidebar", null, "Координатор")).toEqual([
+		rows[2],
+	]);
+	expect(forWorkspaceSearch(rows, "all", "active", "Координатор")).toEqual(
+		rows,
+	);
 });
