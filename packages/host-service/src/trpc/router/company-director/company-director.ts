@@ -10,7 +10,15 @@ import {
 	undoDirectorPlan,
 } from "./company-director-service";
 
-import { changeGoal, goalHistory, goalInput, watchBoard } from "./watch";
+import {
+	changeGoal,
+	goalHistory,
+	goalInput,
+	myRequests,
+	requestInput,
+	submitRequest,
+	watchBoard,
+} from "./watch";
 
 const planInput = z.object({ planId: z.string().min(1) });
 
@@ -27,6 +35,14 @@ export const companyDirectorRouter = router({
 		)
 		.mutation(({ ctx, input }) => getOrCreateCompanyDirector(ctx, input ?? {})),
 	overview: queryProcedure.query(({ ctx }) => getCompanyOverview(ctx)),
+	request: protectedProcedure
+		.input(requestInput.extend({ sessionId: z.string().min(1) }))
+		.mutation(({ ctx, input: { sessionId, ...request } }) =>
+			submitRequest(ctx, sessionId, request),
+		),
+	requests: queryProcedure
+		.input(z.object({ sessionId: z.string().min(1) }))
+		.query(({ ctx, input }) => myRequests(ctx, input.sessionId, {})),
 	board: queryProcedure.query(({ ctx }) => watchBoard(ctx)),
 	goalHistory: queryProcedure
 		.input(z.object({ id: z.string().min(1) }))

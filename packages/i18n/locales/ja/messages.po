@@ -9293,6 +9293,9 @@ msgstr "音声を展開"
 msgid "Expand workspace"
 msgstr "ワークスペースを展開"
 
+msgid "Expected outcome"
+msgstr "期待する成果"
+
 msgid "Experimental"
 msgstr "実験的機能"
 
@@ -9535,7 +9538,7 @@ msgstr "スレッドの作成に失敗しました"
 msgid "Failed to create workspace"
 msgstr "ワークスペースを作成できませんでした"
 
-#. placeholder {0}: errorMessage(error)
+#. placeholder {0}: errorMessage(send.error)
 msgid "Failed to delegate to coordinator: {0}"
 msgstr "コーディネーターに委任できませんでした: {0}"
 
@@ -10834,6 +10837,9 @@ msgstr "Slack連携の設定へ"
 
 msgid "Go to workspace"
 msgstr "ワークスペースへ移動"
+
+msgid "Goals"
+msgstr "目標"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Googleが継続的なアクセスを許可しませんでした。GoogleアカウントのサードパーティアクセスからParadevを削除して、もう一度お試しください。"
@@ -12321,6 +12327,9 @@ msgstr "エージェントの最終アクティビティ {0}"
 
 msgid "Last agent message"
 msgstr "最後のエージェントメッセージ"
+
+msgid "Last check"
+msgstr "前回の確認"
 
 msgid "Last day of each month"
 msgstr "毎月末日"
@@ -14090,6 +14099,9 @@ msgstr "新規フォルダ"
 msgid "New Folder..."
 msgstr "新規フォルダ..."
 
+msgid "New goal"
+msgstr "新しい目標"
+
 msgid "New group"
 msgstr "新規グループ"
 
@@ -14203,6 +14215,9 @@ msgstr "次のブランチ"
 
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "次回の請求: {nextDate} に {nextTotal}、プールを超えた利用分を加算。"
+
+msgid "Next check"
+msgstr "次の確認"
 
 msgid "Next comment"
 msgstr "次のコメント"
@@ -16422,6 +16437,9 @@ msgstr "出力は省略されました"
 msgid "Overage"
 msgstr "超過"
 
+msgid "Overdue"
+msgstr "期限切れ"
+
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
 
@@ -17169,12 +17187,6 @@ msgstr "プロジェクト名を入力してください"
 
 msgid "Please enter a repository URL"
 msgstr "リポジトリのURLを入力してください"
-
-#. placeholder {0}: session.title ?? session.sessionId
-#. placeholder {1}: session.sessionId
-#. placeholder {2}: session.scopeId
-msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
-msgstr "このセッションを確認して調整してください: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "プロジェクトの場所を選択してください"
@@ -18905,6 +18917,9 @@ msgstr "が変更をリクエストしました"
 msgid "Requested Changes"
 msgstr "変更をリクエスト"
 
+msgid "Requests"
+msgstr "依頼"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "プルリクエスト作成時に OpenProject コメントを必須にする"
 
@@ -19310,6 +19325,9 @@ msgstr "{until} に再試行"
 
 msgid "Retrying…"
 msgstr "再試行中…"
+
+msgid "Return for clarification"
+msgstr "詳細を確認するために差し戻す"
 
 msgid "Return to dashboard"
 msgstr "ダッシュボードに戻る"
@@ -20652,6 +20670,9 @@ msgstr "回答待ちのセッション"
 
 msgid "Sessions without a project"
 msgstr "プロジェクトなしのセッション"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "目標を設定し、進捗を確認する頻度を選んでください。"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -24608,6 +24629,9 @@ msgstr "ランク外"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "{0}日分の使用実績がそろうまではランク外です。"
+
+msgid "Unread"
+msgstr "未読"
 
 msgid "Unresolve"
 msgstr "解決を取り消す"

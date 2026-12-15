@@ -9293,6 +9293,9 @@ msgstr "展開語音"
 msgid "Expand workspace"
 msgstr "展開工作區"
 
+msgid "Expected outcome"
+msgstr "預期結果"
+
 msgid "Experimental"
 msgstr "實驗功能"
 
@@ -9535,7 +9538,7 @@ msgstr "建立討論串失敗"
 msgid "Failed to create workspace"
 msgstr "建立工作區失敗"
 
-#. placeholder {0}: errorMessage(error)
+#. placeholder {0}: errorMessage(send.error)
 msgid "Failed to delegate to coordinator: {0}"
 msgstr "無法委派給協調員: {0}"
 
@@ -10834,6 +10837,9 @@ msgstr "前往Slack整合設定"
 
 msgid "Go to workspace"
 msgstr "前往工作區"
+
+msgid "Goals"
+msgstr "目標"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google沒有授予持久存取權限。請在你的Google帳戶的第三方存取中移除Paradev，然後重試。"
@@ -12321,6 +12327,9 @@ msgstr "最近代理程式活動{0}"
 
 msgid "Last agent message"
 msgstr "最近一則代理程式訊息"
+
+msgid "Last check"
+msgstr "上次檢查"
 
 msgid "Last day of each month"
 msgstr "每月最後一天"
@@ -14090,6 +14099,9 @@ msgstr "新建資料夾"
 msgid "New Folder..."
 msgstr "新建資料夾..."
 
+msgid "New goal"
+msgstr "新目標"
+
 msgid "New group"
 msgstr "新建群組"
 
@@ -14203,6 +14215,9 @@ msgstr "下一個分支"
 
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "下次扣款：{nextDate} 扣 {nextTotal}，另加超出額度池的用量。"
+
+msgid "Next check"
+msgstr "下次檢查"
 
 msgid "Next comment"
 msgstr "下一條評論"
@@ -16422,6 +16437,9 @@ msgstr "輸出已截斷"
 msgid "Overage"
 msgstr "超額"
 
+msgid "Overdue"
+msgstr "已逾期"
+
 msgid "Overflow Fade"
 msgstr "溢位漸隱"
 
@@ -17169,12 +17187,6 @@ msgstr "請輸入專案名稱"
 
 msgid "Please enter a repository URL"
 msgstr "請輸入儲存庫URL"
-
-#. placeholder {0}: session.title ?? session.sessionId
-#. placeholder {1}: session.sessionId
-#. placeholder {2}: session.scopeId
-msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
-msgstr "請檢視並協調此工作階段: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "請選擇專案位置"
@@ -18905,6 +18917,9 @@ msgstr "要求變更"
 msgid "Requested Changes"
 msgstr "已要求修改"
 
+msgid "Requests"
+msgstr "請求"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "建立 Pull Request 時需要 OpenProject 評論"
 
@@ -19310,6 +19325,9 @@ msgstr "將於 {until} 重試"
 
 msgid "Retrying…"
 msgstr "正在重試…"
+
+msgid "Return for clarification"
+msgstr "退回以補充說明"
 
 msgid "Return to dashboard"
 msgstr "返回主頁"
@@ -20652,6 +20670,9 @@ msgstr "等待回覆的工作階段"
 
 msgid "Sessions without a project"
 msgstr "無專案的工作階段"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "設定目標並選擇檢查進度的頻率。"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -24608,6 +24629,9 @@ msgstr "未上榜"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "在累計 {0} 天使用紀錄之前不參與排名。"
+
+msgid "Unread"
+msgstr "未讀"
 
 msgid "Unresolve"
 msgstr "取消解決"

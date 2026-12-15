@@ -400,6 +400,30 @@ export function watchBoard(ctx: HostServiceContext) {
 		.where(and(eq(r.organizationId, organizationId), eq(r.status, "pending")))
 		.orderBy(asc(r.createdAt))
 		.all();
+	const sources = new Map(
+		db
+			.select({
+				goalId: r.goalId,
+				sourceSessionId: r.sourceSessionId,
+				workspaceId: chatSessionsLocal.scopeId,
+				title: chatSessionsLocal.title,
+				outcome: r.outcome,
+				reply: r.reply,
+			})
+			.from(r)
+			.leftJoin(
+				chatSessionsLocal,
+				eq(r.sourceSessionId, chatSessionsLocal.sessionId),
+			)
+			.where(
+				and(
+					eq(r.organizationId, organizationId),
+					inArray(r.status, ["accepted", "completed"]),
+				),
+			)
+			.all()
+			.map((r) => [r.goalId, r]),
+	);
 	const goals = db
 		.select()
 		.from(companyGoals)
@@ -408,8 +432,13 @@ export function watchBoard(ctx: HostServiceContext) {
 		.all()
 		.map(({ history, organizationId: _, ...goal }) => ({
 			...goal,
-			latest: history.at(-1),
-			note: history.findLast((x) => x.note)?.note,
+			source: sources.get(goal.id) ?? null,
+			latest: history.at(-1) ?? null,
+			note:
+				history
+					.slice()
+					.reverse()
+					.find((x) => x.note)?.note ?? null,
 			checks: history.length,
 		}));
 	return { requests, goals };

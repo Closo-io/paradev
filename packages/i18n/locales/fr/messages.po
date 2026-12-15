@@ -9293,6 +9293,9 @@ msgstr "Agrandir la voix"
 msgid "Expand workspace"
 msgstr "Développer l'espace de travail"
 
+msgid "Expected outcome"
+msgstr "Résultat attendu"
+
 msgid "Experimental"
 msgstr "Expérimental"
 
@@ -9535,7 +9538,7 @@ msgstr "Échec de la création du fil"
 msgid "Failed to create workspace"
 msgstr "Échec de la création de l'espace de travail"
 
-#. placeholder {0}: errorMessage(error)
+#. placeholder {0}: errorMessage(send.error)
 msgid "Failed to delegate to coordinator: {0}"
 msgstr "Impossible de déléguer au coordinateur: {0}"
 
@@ -10834,6 +10837,9 @@ msgstr "Aller aux paramètres de l'intégration Slack"
 
 msgid "Go to workspace"
 msgstr "Aller à l’espace de travail"
+
+msgid "Goals"
+msgstr "Objectifs"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google n'a pas accordé d'accès durable. Retirez Paradev des accès tiers de votre compte Google et réessayez."
@@ -12321,6 +12327,9 @@ msgstr "Dernière activité de l'agent {0}"
 
 msgid "Last agent message"
 msgstr "Dernier message de l’agent"
+
+msgid "Last check"
+msgstr "Dernière vérification"
 
 msgid "Last day of each month"
 msgstr "Dernier jour de chaque mois"
@@ -14090,6 +14099,9 @@ msgstr "Nouveau dossier"
 msgid "New Folder..."
 msgstr "Nouveau dossier..."
 
+msgid "New goal"
+msgstr "Nouvel objectif"
+
 msgid "New group"
 msgstr "Nouveau groupe"
 
@@ -14203,6 +14215,9 @@ msgstr "Branche suivante"
 
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Prochain prélèvement : {nextTotal} le {nextDate}, plus l'utilisation au-delà de la réserve."
+
+msgid "Next check"
+msgstr "Prochaine vérification"
 
 msgid "Next comment"
 msgstr "Commentaire suivant"
@@ -16422,6 +16437,9 @@ msgstr "Sortie tronquée"
 msgid "Overage"
 msgstr "Dépassement"
 
+msgid "Overdue"
+msgstr "En retard"
+
 msgid "Overflow Fade"
 msgstr "Fondu de débordement"
 
@@ -17169,12 +17187,6 @@ msgstr "Veuillez saisir un nom de projet"
 
 msgid "Please enter a repository URL"
 msgstr "Veuillez saisir l'URL d'un dépôt"
-
-#. placeholder {0}: session.title ?? session.sessionId
-#. placeholder {1}: session.sessionId
-#. placeholder {2}: session.scopeId
-msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
-msgstr "Vérifiez et coordonnez cette session: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "Veuillez sélectionner un emplacement de projet"
@@ -18905,6 +18917,9 @@ msgstr "a demandé des modifications"
 msgid "Requested Changes"
 msgstr "Modifications demandées"
 
+msgid "Requests"
+msgstr "Demandes"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "Exiger un commentaire OpenProject lors de la création d'une pull request"
 
@@ -19310,6 +19325,9 @@ msgstr "Nouvelle tentative à {until}"
 
 msgid "Retrying…"
 msgstr "Nouvelle tentative…"
+
+msgid "Return for clarification"
+msgstr "Demander des précisions"
 
 msgid "Return to dashboard"
 msgstr "Retourner au tableau de bord"
@@ -20652,6 +20670,9 @@ msgstr "Sessions en attente de réponse"
 
 msgid "Sessions without a project"
 msgstr "Sessions sans projet"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "Définissez un objectif et choisissez la fréquence de suivi."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -24608,6 +24629,9 @@ msgstr "Non classé"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "Non classé tant que {0} jours n'ont pas d'activité."
+
+msgid "Unread"
+msgstr "Non lus"
 
 msgid "Unresolve"
 msgstr "Rouvrir"

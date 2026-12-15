@@ -9293,6 +9293,9 @@ msgstr "Rozbalit hlas"
 msgid "Expand workspace"
 msgstr "Rozbalit pracovní prostor"
 
+msgid "Expected outcome"
+msgstr "Očekávaný výsledek"
+
 msgid "Experimental"
 msgstr "Experimentální"
 
@@ -9535,7 +9538,7 @@ msgstr "Nepodařilo se vytvořit vlákno"
 msgid "Failed to create workspace"
 msgstr "Nepodařilo se vytvořit pracovní prostor"
 
-#. placeholder {0}: errorMessage(error)
+#. placeholder {0}: errorMessage(send.error)
 msgid "Failed to delegate to coordinator: {0}"
 msgstr "Předání koordinátorovi se nezdařilo: {0}"
 
@@ -10834,6 +10837,9 @@ msgstr "Přejít do nastavení integrace Slacku"
 
 msgid "Go to workspace"
 msgstr "Přejít do pracovního prostoru"
+
+msgid "Goals"
+msgstr "Cíle"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google neudělil trvalý přístup. Odeberte Paradev z přístupu třetích stran ve svém účtu Google a zkuste to znovu."
@@ -12321,6 +12327,9 @@ msgstr "Poslední aktivita agenta {0}"
 
 msgid "Last agent message"
 msgstr "Poslední zpráva agenta"
+
+msgid "Last check"
+msgstr "Poslední kontrola"
 
 msgid "Last day of each month"
 msgstr "Poslední den v měsíci"
@@ -14090,6 +14099,9 @@ msgstr "Nová složka"
 msgid "New Folder..."
 msgstr "Nová složka..."
 
+msgid "New goal"
+msgstr "Nový cíl"
+
 msgid "New group"
 msgstr "Nová skupina"
 
@@ -14203,6 +14215,9 @@ msgstr "Další větev"
 
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Další platba: {nextTotal} dne {nextDate}, plus využití nad fond."
+
+msgid "Next check"
+msgstr "Další kontrola"
 
 msgid "Next comment"
 msgstr "Další komentář"
@@ -16422,6 +16437,9 @@ msgstr "Výstup zkrácen"
 msgid "Overage"
 msgstr "Překročení"
 
+msgid "Overdue"
+msgstr "Po termínu"
+
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
 
@@ -17169,12 +17187,6 @@ msgstr "Zadejte prosím název projektu"
 
 msgid "Please enter a repository URL"
 msgstr "Zadejte prosím URL repozitáře"
-
-#. placeholder {0}: session.title ?? session.sessionId
-#. placeholder {1}: session.sessionId
-#. placeholder {2}: session.scopeId
-msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
-msgstr "Zkontroluj tuto relaci a koordinuj další kroky: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "Vyberte prosím umístění projektu"
@@ -18905,6 +18917,9 @@ msgstr "požádal(a) o změny"
 msgid "Requested Changes"
 msgstr "Vyžádal změny"
 
+msgid "Requests"
+msgstr "Žádosti"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "Vyžadovat komentář v OpenProject při vytváření pull requestu"
 
@@ -19310,6 +19325,9 @@ msgstr "Další pokus v {until}"
 
 msgid "Retrying…"
 msgstr "Zkouším znovu…"
+
+msgid "Return for clarification"
+msgstr "Vrátit k upřesnění"
 
 msgid "Return to dashboard"
 msgstr "Zpět na dashboard"
@@ -20652,6 +20670,9 @@ msgstr "Relace čekající na odpověď"
 
 msgid "Sessions without a project"
 msgstr "Relace bez projektu"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "Stanovte cíl a zvolte, jak často kontrolovat postup."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -24608,6 +24629,9 @@ msgstr "Bez pořadí"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "Bez pořadí, dokud nebude dní s aktivitou: {0}."
+
+msgid "Unread"
+msgstr "Nepřečtené"
 
 msgid "Unresolve"
 msgstr "Zrušit vyřešení"

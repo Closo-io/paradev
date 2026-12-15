@@ -20,6 +20,8 @@ export function DirectorNavRow({
 	const [isOpening, setIsOpening] = useState(false);
 
 	const director = overview?.director ?? null;
+	const alerts =
+		(director?.pendingRequests ?? 0) + (director?.overdueGoals ?? 0);
 	const active = useActiveWorkspaceChatSessionId();
 	const current =
 		!!director?.sessionId && active.sessionId === director.sessionId;
@@ -49,13 +51,24 @@ export function DirectorNavRow({
 			}
 		>
 			{isCollapsed ? (
-				<Compass className="size-4" />
+				<span className="relative">
+					<Compass className="size-4" />
+					{alerts > 0 && (
+						<span className="absolute -right-2 -top-2 rounded-full bg-primary px-1 text-[10px] text-primary-foreground">
+							{alerts}
+						</span>
+					)}
+				</span>
 			) : (
 				<>
 					<span className="min-w-0 flex-1 truncate">{handleLabel}</span>
 					<span className="text-xs text-muted-foreground tabular-nums">
 						{isOpening ? (
 							<Trans>Loading…</Trans>
+						) : alerts > 0 ? (
+							<span className="text-amber-700 dark:text-amber-300">
+								<Trans>Ready for review</Trans> · {alerts}
+							</span>
 						) : director?.status === "plan_ready" ? (
 							<Trans>Ready for review</Trans>
 						) : overview?.stats.waiting ? (
