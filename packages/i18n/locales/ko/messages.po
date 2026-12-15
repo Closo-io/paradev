@@ -9293,6 +9293,9 @@ msgstr "음성 펼치기"
 msgid "Expand workspace"
 msgstr "워크스페이스 펼치기"
 
+msgid "Expected outcome"
+msgstr "예상 결과"
+
 msgid "Experimental"
 msgstr "실험실"
 
@@ -9535,7 +9538,7 @@ msgstr "스레드를 만들지 못했습니다"
 msgid "Failed to create workspace"
 msgstr "워크스페이스를 만들지 못했습니다"
 
-#. placeholder {0}: errorMessage(error)
+#. placeholder {0}: errorMessage(send.error)
 msgid "Failed to delegate to coordinator: {0}"
 msgstr "코디네이터에게 위임하지 못했습니다: {0}"
 
@@ -10834,6 +10837,9 @@ msgstr "Slack 연동 설정으로 이동"
 
 msgid "Go to workspace"
 msgstr "워크스페이스로 이동"
+
+msgid "Goals"
+msgstr "목표"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google이 지속적인 접근 권한을 부여하지 않았습니다. Google 계정의 서드파티 접근에서 Paradev를 제거한 뒤 다시 시도해 주세요."
@@ -12321,6 +12327,9 @@ msgstr "마지막 에이전트 활동 {0}"
 
 msgid "Last agent message"
 msgstr "마지막 에이전트 메시지"
+
+msgid "Last check"
+msgstr "마지막 확인"
 
 msgid "Last day of each month"
 msgstr "매월 마지막 날"
@@ -14090,6 +14099,9 @@ msgstr "새 폴더"
 msgid "New Folder..."
 msgstr "새 폴더..."
 
+msgid "New goal"
+msgstr "새 목표"
+
 msgid "New group"
 msgstr "새 그룹"
 
@@ -14203,6 +14215,9 @@ msgstr "다음 브랜치"
 
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "다음 결제: {nextDate}에 {nextTotal}, 풀을 넘는 사용량 추가."
+
+msgid "Next check"
+msgstr "다음 확인"
 
 msgid "Next comment"
 msgstr "다음 코멘트"
@@ -14980,6 +14995,9 @@ msgstr "토큰을 찾을 수 없습니다. 다시 시도하세요."
 
 msgid "No triggers"
 msgstr "트리거 없음"
+
+msgid "No update for an hour"
+msgstr "한 시간 동안 업데이트 없음"
 
 msgid "No Updates"
 msgstr "업데이트 없음"
@@ -16422,6 +16440,9 @@ msgstr "출력이 잘렸습니다"
 msgid "Overage"
 msgstr "초과"
 
+msgid "Overdue"
+msgstr "기한 초과"
+
 msgid "Overflow Fade"
 msgstr "오버플로 페이드"
 
@@ -17169,12 +17190,6 @@ msgstr "프로젝트 이름을 입력하세요"
 
 msgid "Please enter a repository URL"
 msgstr "리포지토리 URL을 입력하세요"
-
-#. placeholder {0}: session.title ?? session.sessionId
-#. placeholder {1}: session.sessionId
-#. placeholder {2}: session.scopeId
-msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
-msgstr "이 세션을 검토하고 조율해 주세요: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "프로젝트 위치를 선택하세요"
@@ -18905,6 +18920,9 @@ msgstr "변경 요청함"
 msgid "Requested Changes"
 msgstr "변경 요청함"
 
+msgid "Requests"
+msgstr "요청"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "풀 리퀘스트 생성 시 OpenProject 댓글 필수"
 
@@ -19310,6 +19328,9 @@ msgstr "{until}에 다시 시도"
 
 msgid "Retrying…"
 msgstr "다시 시도하는 중…"
+
+msgid "Return for clarification"
+msgstr "설명 요청하기"
 
 msgid "Return to dashboard"
 msgstr "대시보드로 돌아가기"
@@ -20652,6 +20673,9 @@ msgstr "답변 대기 중인 세션"
 
 msgid "Sessions without a project"
 msgstr "프로젝트 없는 세션"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "목표를 설정하고 진행 상황을 확인할 주기를 선택하세요."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -22009,6 +22033,9 @@ msgstr "아직 호스트에 연결할 수 없습니다."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "계속 시도하는 중입니다. 계속 실패하면 보관하고 새로 만드세요."
+
+msgid "Still waiting"
+msgstr "계속 대기 중"
 
 msgid "Still waking up…"
 msgstr "아직 깨우는 중…"
@@ -24608,6 +24635,9 @@ msgstr "순위 없음"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "{0}일치 사용 기록이 쌓이기 전까지는 순위가 없습니다."
+
+msgid "Unread"
+msgstr "읽지 않음"
 
 msgid "Unresolve"
 msgstr "해결 취소"

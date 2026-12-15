@@ -53,6 +53,8 @@ export interface CompanyDirectorOverview {
 		updatedAt: number;
 	}>;
 	director: DirectorOverviewSlice & {
+		pendingRequests?: number;
+		goalsForReview?: number;
 		sessionId: string | null;
 		workspaceId: string | null;
 		status: DirectorStatus;

@@ -9293,6 +9293,9 @@ msgstr "Sesi genişlet"
 msgid "Expand workspace"
 msgstr "Çalışma alanını genişlet"
 
+msgid "Expected outcome"
+msgstr "Beklenen sonuç"
+
 msgid "Experimental"
 msgstr "Deneysel"
 
@@ -9535,7 +9538,7 @@ msgstr "Konu oluşturulamadı"
 msgid "Failed to create workspace"
 msgstr "Çalışma alanı oluşturulamadı"
 
-#. placeholder {0}: errorMessage(error)
+#. placeholder {0}: errorMessage(send.error)
 msgid "Failed to delegate to coordinator: {0}"
 msgstr "Koordinatöre devredilemedi: {0}"
 
@@ -10834,6 +10837,9 @@ msgstr "Slack entegrasyon ayarlarına git"
 
 msgid "Go to workspace"
 msgstr "Çalışma alanına git"
+
+msgid "Goals"
+msgstr "Hedefler"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google kalıcı erişim vermedi. Paradev'i Google hesabınızın üçüncü taraf erişiminden kaldırıp yeniden deneyin."
@@ -12321,6 +12327,9 @@ msgstr "Son ajan etkinliği {0}"
 
 msgid "Last agent message"
 msgstr "Son ajan mesajı"
+
+msgid "Last check"
+msgstr "Son kontrol"
 
 msgid "Last day of each month"
 msgstr "Her ayın son günü"
@@ -14090,6 +14099,9 @@ msgstr "Yeni klasör"
 msgid "New Folder..."
 msgstr "Yeni klasör..."
 
+msgid "New goal"
+msgstr "Yeni hedef"
+
 msgid "New group"
 msgstr "Yeni grup"
 
@@ -14203,6 +14215,9 @@ msgstr "Sonraki dal"
 
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Sonraki ödeme: {nextDate} tarihinde {nextTotal}, artı havuzu aşan kullanım."
+
+msgid "Next check"
+msgstr "Sonraki kontrol"
 
 msgid "Next comment"
 msgstr "Sonraki yorum"
@@ -14980,6 +14995,9 @@ msgstr "Belirteç bulunamadı. Tekrar deneyin."
 
 msgid "No triggers"
 msgstr "Tetikleyici yok"
+
+msgid "No update for an hour"
+msgstr "Bir saattir güncelleme yok"
 
 msgid "No Updates"
 msgstr "Güncelleme yok"
@@ -16422,6 +16440,9 @@ msgstr "Çıktı kısaltıldı"
 msgid "Overage"
 msgstr "Aşım"
 
+msgid "Overdue"
+msgstr "Gecikmiş"
+
 msgid "Overflow Fade"
 msgstr "Taşma solması"
 
@@ -17169,12 +17190,6 @@ msgstr "Lütfen bir proje adı girin"
 
 msgid "Please enter a repository URL"
 msgstr "Lütfen bir depo URL'si girin"
-
-#. placeholder {0}: session.title ?? session.sessionId
-#. placeholder {1}: session.sessionId
-#. placeholder {2}: session.scopeId
-msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
-msgstr "Bu oturumu inceleyip koordine et: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "Lütfen bir proje konumu seçin"
@@ -18905,6 +18920,9 @@ msgstr "değişiklik istedi"
 msgid "Requested Changes"
 msgstr "Değişiklik istedi"
 
+msgid "Requests"
+msgstr "Talepler"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "Pull request oluştururken OpenProject yorumu gerektir"
 
@@ -19310,6 +19328,9 @@ msgstr "{until} saatinde yeniden denenecek"
 
 msgid "Retrying…"
 msgstr "Yeniden deneniyor…"
+
+msgid "Return for clarification"
+msgstr "Açıklama iste"
 
 msgid "Return to dashboard"
 msgstr "Panoya dön"
@@ -20652,6 +20673,9 @@ msgstr "Yanıt bekleyen oturumlar"
 
 msgid "Sessions without a project"
 msgstr "Projesiz oturumlar"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "Bir hedef belirleyin ve ilerlemenin ne sıklıkla kontrol edileceğini seçin."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -22009,6 +22033,9 @@ msgstr "Host'a hâlâ ulaşılamıyor."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Hâlâ deneniyor. Başarısız olmaya devam ederse bunu arşivleyip yeni bir tane oluşturun."
+
+msgid "Still waiting"
+msgstr "Hâlâ bekliyor"
 
 msgid "Still waking up…"
 msgstr "Hâlâ uyandırılıyor…"
@@ -24608,6 +24635,9 @@ msgstr "Sırasız"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "{0} gün kullanım birikene kadar sıralama dışısın."
+
+msgid "Unread"
+msgstr "Okunmamış"
 
 msgid "Unresolve"
 msgstr "Çözümü geri al"

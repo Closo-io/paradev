@@ -9293,6 +9293,9 @@ msgstr "Spraak uitvouwen"
 msgid "Expand workspace"
 msgstr "Werkruimte uitklappen"
 
+msgid "Expected outcome"
+msgstr "Verwacht resultaat"
+
 msgid "Experimental"
 msgstr "Experimenteel"
 
@@ -9535,7 +9538,7 @@ msgstr "Aanmaken van thread mislukt"
 msgid "Failed to create workspace"
 msgstr "Aanmaken van werkruimte mislukt"
 
-#. placeholder {0}: errorMessage(error)
+#. placeholder {0}: errorMessage(send.error)
 msgid "Failed to delegate to coordinator: {0}"
 msgstr "Delegeren aan coördinator mislukt: {0}"
 
@@ -10834,6 +10837,9 @@ msgstr "Naar de instellingen van de Slack-integratie"
 
 msgid "Go to workspace"
 msgstr "Naar werkruimte"
+
+msgid "Goals"
+msgstr "Doelen"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google heeft geen blijvende toegang verleend. Verwijder Paradev uit de externe toegang van je Google-account en probeer het opnieuw."
@@ -12321,6 +12327,9 @@ msgstr "Laatste agentactiviteit {0}"
 
 msgid "Last agent message"
 msgstr "Laatste agentbericht"
+
+msgid "Last check"
+msgstr "Laatste controle"
 
 msgid "Last day of each month"
 msgstr "Laatste dag van elke maand"
@@ -14090,6 +14099,9 @@ msgstr "Nieuwe map"
 msgid "New Folder..."
 msgstr "Nieuwe map..."
 
+msgid "New goal"
+msgstr "Nieuw doel"
+
 msgid "New group"
 msgstr "Nieuwe groep"
 
@@ -14203,6 +14215,9 @@ msgstr "Volgende branch"
 
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Volgende afschrijving: {nextTotal} op {nextDate}, plus gebruik boven de pool."
+
+msgid "Next check"
+msgstr "Volgende controle"
 
 msgid "Next comment"
 msgstr "Volgende opmerking"
@@ -14980,6 +14995,9 @@ msgstr "Geen token gevonden. Probeer het opnieuw."
 
 msgid "No triggers"
 msgstr "Geen triggers"
+
+msgid "No update for an hour"
+msgstr "Al een uur geen update"
 
 msgid "No Updates"
 msgstr "Geen updates"
@@ -16422,6 +16440,9 @@ msgstr "Uitvoer afgekapt"
 msgid "Overage"
 msgstr "Extra gebruik"
 
+msgid "Overdue"
+msgstr "Te laat"
+
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
 
@@ -17169,12 +17190,6 @@ msgstr "Voer een projectnaam in"
 
 msgid "Please enter a repository URL"
 msgstr "Voer een repository-URL in"
-
-#. placeholder {0}: session.title ?? session.sessionId
-#. placeholder {1}: session.sessionId
-#. placeholder {2}: session.scopeId
-msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
-msgstr "Bekijk en coördineer deze sessie: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "Kies een projectlocatie"
@@ -18905,6 +18920,9 @@ msgstr "heeft wijzigingen aangevraagd"
 msgid "Requested Changes"
 msgstr "Wijzigingen gevraagd"
 
+msgid "Requests"
+msgstr "Verzoeken"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "OpenProject-opmerking vereisen bij het aanmaken van een pull request"
 
@@ -19310,6 +19328,9 @@ msgstr "Nieuwe poging om {until}"
 
 msgid "Retrying…"
 msgstr "Opnieuw proberen…"
+
+msgid "Return for clarification"
+msgstr "Om toelichting vragen"
 
 msgid "Return to dashboard"
 msgstr "Terug naar dashboard"
@@ -20652,6 +20673,9 @@ msgstr "Sessies wachten op antwoord"
 
 msgid "Sessions without a project"
 msgstr "Sessies zonder project"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "Stel een doel in en kies hoe vaak de voortgang wordt gecontroleerd."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -22009,6 +22033,9 @@ msgstr "De host is nog steeds onbereikbaar."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "We blijven het proberen. Als het blijft mislukken, archiveer deze en maak een nieuwe aan."
+
+msgid "Still waiting"
+msgstr "Wachten nog"
 
 msgid "Still waking up…"
 msgstr "Wordt nog gewekt…"
@@ -24608,6 +24635,9 @@ msgstr "Geen positie"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "Geen positie tot {0} dagen gebruik tonen."
+
+msgid "Unread"
+msgstr "Ongelezen"
 
 msgid "Unresolve"
 msgstr "Heropenen"

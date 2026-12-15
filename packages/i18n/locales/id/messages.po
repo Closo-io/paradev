@@ -9293,6 +9293,9 @@ msgstr "Perluas suara"
 msgid "Expand workspace"
 msgstr "Bentangkan workspace"
 
+msgid "Expected outcome"
+msgstr "Hasil yang diharapkan"
+
 msgid "Experimental"
 msgstr "Eksperimental"
 
@@ -9535,7 +9538,7 @@ msgstr "Gagal membuat thread"
 msgid "Failed to create workspace"
 msgstr "Gagal membuat workspace"
 
-#. placeholder {0}: errorMessage(error)
+#. placeholder {0}: errorMessage(send.error)
 msgid "Failed to delegate to coordinator: {0}"
 msgstr "Gagal mendelegasikan ke koordinator: {0}"
 
@@ -10834,6 +10837,9 @@ msgstr "Ke pengaturan integrasi Slack"
 
 msgid "Go to workspace"
 msgstr "Ke workspace"
+
+msgid "Goals"
+msgstr "Tujuan"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google tidak memberikan akses jangka panjang. Hapus Paradev dari akses pihak ketiga di akun Google Anda lalu coba lagi."
@@ -12321,6 +12327,9 @@ msgstr "Aktivitas agen terakhir {0}"
 
 msgid "Last agent message"
 msgstr "Pesan agen terakhir"
+
+msgid "Last check"
+msgstr "Pemeriksaan terakhir"
 
 msgid "Last day of each month"
 msgstr "Hari terakhir tiap bulan"
@@ -14090,6 +14099,9 @@ msgstr "Folder Baru"
 msgid "New Folder..."
 msgstr "Folder Baru..."
 
+msgid "New goal"
+msgstr "Tujuan baru"
+
 msgid "New group"
 msgstr "Grup baru"
 
@@ -14203,6 +14215,9 @@ msgstr "Branch berikutnya"
 
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Tagihan berikutnya: {nextTotal} pada {nextDate}, ditambah pemakaian di luar kumpulan."
+
+msgid "Next check"
+msgstr "Pemeriksaan berikutnya"
 
 msgid "Next comment"
 msgstr "Komentar berikutnya"
@@ -14980,6 +14995,9 @@ msgstr "Token tidak ditemukan. Coba lagi."
 
 msgid "No triggers"
 msgstr "Tanpa pemicu"
+
+msgid "No update for an hour"
+msgstr "Tanpa pembaruan selama satu jam"
 
 msgid "No Updates"
 msgstr "Tidak Ada Pembaruan"
@@ -16422,6 +16440,9 @@ msgstr "Output dipotong"
 msgid "Overage"
 msgstr "Kelebihan"
 
+msgid "Overdue"
+msgstr "Terlambat"
+
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
 
@@ -17169,12 +17190,6 @@ msgstr "Silakan masukkan nama proyek"
 
 msgid "Please enter a repository URL"
 msgstr "Silakan masukkan URL repositori"
-
-#. placeholder {0}: session.title ?? session.sessionId
-#. placeholder {1}: session.sessionId
-#. placeholder {2}: session.scopeId
-msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
-msgstr "Tinjau dan koordinasikan sesi ini: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "Silakan pilih lokasi proyek"
@@ -18905,6 +18920,9 @@ msgstr "meminta perubahan"
 msgid "Requested Changes"
 msgstr "Meminta Perubahan"
 
+msgid "Requests"
+msgstr "Permintaan"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "Wajibkan komentar OpenProject saat membuat pull request"
 
@@ -19310,6 +19328,9 @@ msgstr "Dicoba lagi pada {until}"
 
 msgid "Retrying…"
 msgstr "Mencoba lagi…"
+
+msgid "Return for clarification"
+msgstr "Minta klarifikasi"
 
 msgid "Return to dashboard"
 msgstr "Kembali ke dasbor"
@@ -20652,6 +20673,9 @@ msgstr "Sesi menunggu jawaban"
 
 msgid "Sessions without a project"
 msgstr "Sesi tanpa proyek"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "Tetapkan tujuan dan pilih seberapa sering kemajuan diperiksa."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -22009,6 +22033,9 @@ msgstr "Host masih tidak dapat dijangkau."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Masih mencoba. Jika terus gagal, arsipkan dan buat yang baru."
+
+msgid "Still waiting"
+msgstr "Masih menunggu"
 
 msgid "Still waking up…"
 msgstr "Masih membangunkan…"
@@ -24608,6 +24635,9 @@ msgstr "Belum berperingkat"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "Tanpa peringkat sampai ada {0} hari dengan penggunaan."
+
+msgid "Unread"
+msgstr "Belum dibaca"
 
 msgid "Unresolve"
 msgstr "Buka lagi"

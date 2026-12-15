@@ -9293,6 +9293,9 @@ msgstr "Развернуть голос"
 msgid "Expand workspace"
 msgstr "Развернуть рабочую область"
 
+msgid "Expected outcome"
+msgstr "Какой результат нужен"
+
 msgid "Experimental"
 msgstr "Экспериментальные"
 
@@ -9535,7 +9538,7 @@ msgstr "Не удалось создать ветку обсуждения"
 msgid "Failed to create workspace"
 msgstr "Не удалось создать рабочую область"
 
-#. placeholder {0}: errorMessage(error)
+#. placeholder {0}: errorMessage(send.error)
 msgid "Failed to delegate to coordinator: {0}"
 msgstr "Не удалось передать сессию координатору: {0}"
 
@@ -10834,6 +10837,9 @@ msgstr "Перейти к настройкам интеграции Slack"
 
 msgid "Go to workspace"
 msgstr "Перейти в рабочую область"
+
+msgid "Goals"
+msgstr "Цели"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google не выдал длительный доступ. Удалите Paradev из стороннего доступа в аккаунте Google и повторите."
@@ -12321,6 +12327,9 @@ msgstr "Последняя активность агента {0}"
 
 msgid "Last agent message"
 msgstr "Последнее сообщение агента"
+
+msgid "Last check"
+msgstr "Последняя проверка"
 
 msgid "Last day of each month"
 msgstr "В последний день каждого месяца"
@@ -14090,6 +14099,9 @@ msgstr "Новая папка"
 msgid "New Folder..."
 msgstr "Новая папка..."
 
+msgid "New goal"
+msgstr "Новая цель"
+
 msgid "New group"
 msgstr "Новая группа"
 
@@ -14203,6 +14215,9 @@ msgstr "Следующая ветка"
 
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Следующее списание: {nextTotal} {nextDate}, плюс использование сверх пула."
+
+msgid "Next check"
+msgstr "Следующая проверка"
 
 msgid "Next comment"
 msgstr "Следующий комментарий"
@@ -14980,6 +14995,9 @@ msgstr "Токен не найден. Попробуйте ещё раз."
 
 msgid "No triggers"
 msgstr "Нет триггеров"
+
+msgid "No update for an hour"
+msgstr "Без обновлений больше часа"
 
 msgid "No Updates"
 msgstr "Обновлений нет"
@@ -16422,6 +16440,9 @@ msgstr "Вывод обрезан"
 msgid "Overage"
 msgstr "Перерасход"
 
+msgid "Overdue"
+msgstr "Срок прошёл"
+
 msgid "Overflow Fade"
 msgstr "Затухание переполнения"
 
@@ -17169,12 +17190,6 @@ msgstr "Введите название проекта"
 
 msgid "Please enter a repository URL"
 msgstr "Введите URL репозитория"
-
-#. placeholder {0}: session.title ?? session.sessionId
-#. placeholder {1}: session.sessionId
-#. placeholder {2}: session.scopeId
-msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
-msgstr "Проверь сессию и согласуй дальнейшие действия: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "Выберите расположение проекта"
@@ -18905,6 +18920,9 @@ msgstr "запросил(а) изменения"
 msgid "Requested Changes"
 msgstr "Запросил изменения"
 
+msgid "Requests"
+msgstr "Заявки"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "Требовать комментарий в OpenProject при создании PR"
 
@@ -19310,6 +19328,9 @@ msgstr "Повтор в {until}"
 
 msgid "Retrying…"
 msgstr "Повтор…"
+
+msgid "Return for clarification"
+msgstr "Вернуть на уточнение"
 
 msgid "Return to dashboard"
 msgstr "Вернуться на панель"
@@ -20652,6 +20673,9 @@ msgstr "Сессии, ожидающие ответа"
 
 msgid "Sessions without a project"
 msgstr "Сессии без проекта"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "Поставьте цель и выберите, как часто проверять прогресс."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -22009,6 +22033,9 @@ msgstr "Хост по-прежнему недоступен."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Продолжаем попытки. Если не получится, архивируйте её и создайте новую."
+
+msgid "Still waiting"
+msgstr "Снова ждут решения"
 
 msgid "Still waking up…"
 msgstr "Всё ещё пробуждается…"
@@ -24608,6 +24635,9 @@ msgstr "Без места"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "Без рейтинга, пока не наберётся дней с активностью: {0}."
+
+msgid "Unread"
+msgstr "Непрочитанные"
 
 msgid "Unresolve"
 msgstr "Снова открыть"

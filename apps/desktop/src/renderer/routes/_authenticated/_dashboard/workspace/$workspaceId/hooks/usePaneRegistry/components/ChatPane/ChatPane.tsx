@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useMemo, useRef } from "react";
 import { LinkHoverHint } from "renderer/lib/clickPolicy";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+import { CoordinatorBoard } from "renderer/routes/_authenticated/_dashboard/components/CoordinatorBoard";
 import { SessionRunsBar } from "renderer/routes/_authenticated/_dashboard/components/SessionRunsBar";
 import type { OpenReviewDiff } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/useReviewCommentNavigation";
 import { useRightPaneLinkTarget } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/providers/RightPaneLinkTargetProvider";
@@ -153,6 +154,15 @@ export function ChatPane({
 
 	return (
 		<div className="flex h-full min-h-0 w-full min-w-0 flex-col">
+			{data.sessionId && activeHostUrl && (
+				<CoordinatorBoard
+					key={activeHostUrl + data.sessionId}
+					sessionId={data.sessionId}
+					workspaceId={workspaceId}
+					active={ctx.isActive}
+					hostUrl={activeHostUrl}
+				/>
+			)}
 			<div className="relative min-h-0 flex-1">
 				<AcpChatPane
 					key={`${data.draftId ?? data.terminalId}:${data.agent?.id}`}

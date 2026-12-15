@@ -9287,6 +9287,9 @@ msgstr "Розгорнути голосову панель"
 msgid "Expand workspace"
 msgstr "Розгорнути робочий простір"
 
+msgid "Expected outcome"
+msgstr "Очікуваний результат"
+
 msgid "Experimental"
 msgstr "Експериментальні"
 
@@ -9529,7 +9532,7 @@ msgstr "Не вдалося створити тред"
 msgid "Failed to create workspace"
 msgstr "Не вдалося створити робочий простір"
 
-#. placeholder {0}: errorMessage(error)
+#. placeholder {0}: errorMessage(send.error)
 msgid "Failed to delegate to coordinator: {0}"
 msgstr "Не вдалося передати координатору: {0}"
 
@@ -10828,6 +10831,9 @@ msgstr "Перейти до налаштувань інтеграції Slack"
 
 msgid "Go to workspace"
 msgstr "Перейти до робочого простору"
+
+msgid "Goals"
+msgstr "Цілі"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google не надав постійного доступу. Видаліть Paradev зі списку сторонніх застосунків із доступом у своєму обліковому записі Google і спробуйте ще раз."
@@ -12315,6 +12321,9 @@ msgstr "Остання активність агента: {0}"
 
 msgid "Last agent message"
 msgstr "Останнє повідомлення агента"
+
+msgid "Last check"
+msgstr "Остання перевірка"
 
 msgid "Last day of each month"
 msgstr "Останній день кожного місяця"
@@ -14084,6 +14093,9 @@ msgstr "Нова папка"
 msgid "New Folder..."
 msgstr "Нова папка..."
 
+msgid "New goal"
+msgstr "Нова ціль"
+
 msgid "New group"
 msgstr "Нова група"
 
@@ -14197,6 +14209,9 @@ msgstr "Наступна гілка"
 
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Наступне списання {nextDate}: {nextTotal}, а також використання понад пул."
+
+msgid "Next check"
+msgstr "Наступна перевірка"
 
 msgid "Next comment"
 msgstr "Наступний коментар"
@@ -14974,6 +14989,9 @@ msgstr "Токен не знайдено. Спробуйте ще раз."
 
 msgid "No triggers"
 msgstr "Немає тригерів"
+
+msgid "No update for an hour"
+msgstr "Без оновлень понад годину"
 
 msgid "No Updates"
 msgstr "Оновлень немає"
@@ -16416,6 +16434,9 @@ msgstr "Вивід обрізано"
 msgid "Overage"
 msgstr "Перевитрата"
 
+msgid "Overdue"
+msgstr "Прострочено"
+
 msgid "Overflow Fade"
 msgstr "Згасання при переповненні"
 
@@ -17163,12 +17184,6 @@ msgstr "Введіть назву проєкту"
 
 msgid "Please enter a repository URL"
 msgstr "Введіть URL репозиторію"
-
-#. placeholder {0}: session.title ?? session.sessionId
-#. placeholder {1}: session.sessionId
-#. placeholder {2}: session.scopeId
-msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
-msgstr "Переглянь сеанс і узгодь подальші дії: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "Виберіть розташування проєкту"
@@ -18899,6 +18914,9 @@ msgstr "запросив(-ла) зміни"
 msgid "Requested Changes"
 msgstr "Запитано зміни"
 
+msgid "Requests"
+msgstr "Запити"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "Вимагати коментар у OpenProject під час створення PR"
 
@@ -19304,6 +19322,9 @@ msgstr "Повторна спроба о {until}"
 
 msgid "Retrying…"
 msgstr "Повторна спроба…"
+
+msgid "Return for clarification"
+msgstr "Повернути для уточнення"
 
 msgid "Return to dashboard"
 msgstr "Повернутися на дашборд"
@@ -20646,6 +20667,9 @@ msgstr "Сесії, що очікують відповіді"
 
 msgid "Sessions without a project"
 msgstr "Сесії без проєкту"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "Визначте ціль і виберіть частоту перевірки прогресу."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -22003,6 +22027,9 @@ msgstr "Хост досі недоступний."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Ще пробуємо. Якщо не вдасться, архівуйте його й створіть новий."
+
+msgid "Still waiting"
+msgstr "Досі чекають"
 
 msgid "Still waking up…"
 msgstr "Ще прокидається…"
@@ -24602,6 +24629,9 @@ msgstr "Без рейтингу"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "Без рейтингу, доки кількість днів із використанням не досягне {0}."
+
+msgid "Unread"
+msgstr "Непрочитані"
 
 msgid "Unresolve"
 msgstr "Позначити як невирішене"

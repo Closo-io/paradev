@@ -691,6 +691,7 @@ export class LiveSession {
 
 	/** `error` says why the agent went away, when the user did not stop it. */
 	async dispose(error?: TurnError): Promise<void> {
+		const wasDead = this.sessionState.status === "dead";
 		this.settleStarted(false);
 		this.stopped = true;
 		this.clearResumeTimer();
@@ -698,7 +699,8 @@ export class LiveSession {
 		this.discardPending();
 		await this.options.adapter.dispose();
 		await this.pump;
-		this.settleStranded();
+		// A dead adapter can finish tearing down after the id was reused.
+		if (!wasDead) this.settleStranded();
 	}
 
 	private async run(stream: AsyncIterable<AdapterEvent>): Promise<void> {

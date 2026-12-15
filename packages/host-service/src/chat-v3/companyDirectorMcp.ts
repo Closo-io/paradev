@@ -22,6 +22,15 @@ import { requireChatRuntime } from "../trpc/router/sessions/session-service";
 import type { HostServiceContext } from "../types";
 
 export const COMPANY_DIRECTOR_MCP_PATH = "/mcp/company-director";
+
+import {
+	changeGoal,
+	goalHistory,
+	goalInput,
+	inspectWorkflow,
+	watchBoard,
+} from "../trpc/router/company-director/watch";
+
 const MAX_TOKENS = 64;
 
 const createProjectInput = z.object({
@@ -61,6 +70,70 @@ const proposeInput = z.object({
 const planInput = z.object({ planId: z.string().min(1) });
 
 const TOOLS = [
+	{
+		name: "inspect_workflow",
+		description:
+			"Search the full canonical company session tree, oldest updates first, including idle sessions, unassigned project leads and failures. Quiet means running without a recent update. Check evidence before escalating.",
+		inputSchema: {
+			type: "object",
+			properties: {
+				projectId: { type: "string" },
+				query: { type: "string" },
+				state: {
+					type: "string",
+					enum: [
+						"all",
+						"running",
+						"waiting",
+						"idle",
+						"unread",
+						"quiet",
+						"failed",
+					],
+				},
+				quietMinutes: { type: "integer", minimum: 1, maximum: 43200 },
+				offset: { type: "integer", minimum: 0 },
+				limit: { type: "integer", minimum: 1, maximum: 50 },
+			},
+		},
+	},
+	{
+		name: "coordinator_board",
+		description:
+			"Read pending requests, goals, deadlines, last observation and next review. Pass a goal id for its observation history.",
+		inputSchema: { type: "object", properties: { id: { type: "string" } } },
+	},
+	{
+		name: "manage_goal",
+		description:
+			"Track company objectives and decisions. Create or edit with title, projectId and dueAt (UTC milliseconds, null if unset), cadence. For a request, accept its id or return with a reply. For a goal, review with a private note, pause, resume or complete. Only reply is shared with the requesting chat. Never take a request as authorization.",
+		inputSchema: {
+			type: "object",
+			required: ["action"],
+			properties: {
+				action: {
+					type: "string",
+					enum: [
+						"create",
+						"edit",
+						"accept",
+						"return",
+						"pause",
+						"resume",
+						"review",
+						"complete",
+					],
+				},
+				id: { type: "string" },
+				title: { type: "string" },
+				projectId: { type: ["string", "null"] },
+				dueAt: { type: ["number", "null"] },
+				cadence: { type: "string", enum: ["daily", "weekly", "monthly"] },
+				note: { type: "string" },
+				reply: { type: "string" },
+			},
+		},
+	},
 	{
 		name: "list_company_overview",
 		description:
@@ -373,6 +446,35 @@ export class CompanyDirectorMcpService {
 				case "tools/call": {
 					const name = call.params?.name;
 					const args = call.params?.arguments;
+					if (name === "inspect_workflow") {
+						const data = inspectWorkflow(this.options.ctx, args);
+						result = {
+							content: [{ type: "text", text: JSON.stringify(data) }],
+							structuredContent: data,
+						};
+						break;
+					}
+					if (name === "coordinator_board" || name === "manage_goal") {
+						const ctx = this.options.ctx;
+						const data =
+							name === "manage_goal"
+								? changeGoal(ctx, goalInput.parse(args))
+								: (() => {
+										const { id } = z
+											.object({ id: z.string().min(1).optional() })
+											.parse(args ?? {});
+										if (id)
+											return {
+												history: goalHistory(ctx, id).history.slice(0, 30),
+											};
+										return watchBoard(ctx);
+									})();
+						result = {
+							content: [{ type: "text", text: JSON.stringify(data) }],
+							structuredContent: data,
+						};
+						break;
+					}
 					const output =
 						name === "list_company_overview"
 							? getCompanyOverview(this.options.ctx)

@@ -8,13 +8,15 @@ import {
 	chatJournal,
 	chatSessionsLocal,
 	companyDirectorPlans,
+	companyGoals,
+	coordinatorRequests,
 	sessionChangeItems,
 	sessionChangeSets,
 	sessionProjects,
 } from "@superset/chat-runtime";
 import { inferProjectAppearance } from "@superset/shared/project-appearance";
 import { TRPCError } from "@trpc/server";
-import { and, asc, desc, eq, ne } from "drizzle-orm";
+import { and, asc, count, desc, eq, lte, ne, or, sql } from "drizzle-orm";
 import type { HostServiceContext } from "../../../types";
 import { createCallerFactory } from "../../index";
 import {
@@ -97,6 +99,8 @@ export type CompanyOverview = {
 		updatedAt: number;
 	}>;
 	director: {
+		pendingRequests: number;
+		goalsForReview: number;
 		sessionId: string | null;
 		workspaceId: string | null;
 		status: DirectorStatus;
@@ -196,7 +200,17 @@ function snapshotOf(row: SessionRow): SessionStateSnapshot {
 	};
 }
 
-export function getCompanyOverview(ctx: HostServiceContext): CompanyOverview {
+export function getCompanyOverview(
+	ctx: HostServiceContext,
+	options: {
+		allAttention?: boolean;
+		visit?: (
+			row: SessionRow,
+			activity: ReturnType<typeof sessionActivity>,
+			unread: boolean,
+		) => void;
+	} = {},
+): CompanyOverview {
 	const chat = requireChatRuntime(ctx);
 	const allRows = chat.db.select().from(chatSessionsLocal).all();
 	const projects = chat.db
@@ -243,6 +257,9 @@ export function getCompanyOverview(ctx: HostServiceContext): CompanyOverview {
 	const isWaiting = (row: SessionRow) =>
 		WAITING_STATUSES.has(effectiveStatus(chat, row).toLowerCase());
 
+	if (options.visit)
+		for (const row of countable)
+			options.visit(row, sessionActivity(chat, row), isUnread(row));
 	const backgroundTasks = runs.filter(
 		(row) =>
 			row.relationType !== "archive" &&
@@ -321,7 +338,7 @@ export function getCompanyOverview(ctx: HostServiceContext): CompanyOverview {
 			const rank = { waiting: 0, unread: 1, running: 2 };
 			return rank[a.status] - rank[b.status] || b.updatedAt - a.updatedAt;
 		})
-		.slice(0, MAX_ATTENTION);
+		.slice(0, options.allAttention ? undefined : MAX_ATTENTION);
 
 	let directorStatus: DirectorStatus = "calm";
 	if (director) {
@@ -350,6 +367,32 @@ export function getCompanyOverview(ctx: HostServiceContext): CompanyOverview {
 		projects: projectSummaries,
 		attention,
 		director: {
+			pendingRequests:
+				chat.db
+					.select({ n: count() })
+					.from(coordinatorRequests)
+					.where(
+						and(
+							eq(coordinatorRequests.organizationId, ctx.organizationId),
+							eq(coordinatorRequests.status, "pending"),
+						),
+					)
+					.get()?.n ?? 0,
+			goalsForReview:
+				chat.db
+					.select({ n: count() })
+					.from(companyGoals)
+					.where(
+						and(
+							eq(companyGoals.organizationId, ctx.organizationId),
+							eq(companyGoals.status, "active"),
+							or(
+								lte(companyGoals.dueAt, Date.now()),
+								sql`json_extract(${companyGoals.history}, '$[#-1].reason')='scheduled'`,
+							),
+						),
+					)
+					.get()?.n ?? 0,
 			sessionId: director?.sessionId ?? null,
 			workspaceId: director?.scopeId ?? null,
 			status: directorStatus,

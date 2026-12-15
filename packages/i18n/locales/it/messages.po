@@ -9293,6 +9293,9 @@ msgstr "Espandi voce"
 msgid "Expand workspace"
 msgstr "Espandi il workspace"
 
+msgid "Expected outcome"
+msgstr "Risultato previsto"
+
 msgid "Experimental"
 msgstr "Sperimentale"
 
@@ -9535,7 +9538,7 @@ msgstr "Creazione del thread non riuscita"
 msgid "Failed to create workspace"
 msgstr "Creazione del workspace non riuscita"
 
-#. placeholder {0}: errorMessage(error)
+#. placeholder {0}: errorMessage(send.error)
 msgid "Failed to delegate to coordinator: {0}"
 msgstr "Impossibile delegare al coordinatore: {0}"
 
@@ -10834,6 +10837,9 @@ msgstr "Vai alle impostazioni dell'integrazione Slack"
 
 msgid "Go to workspace"
 msgstr "Vai al workspace"
+
+msgid "Goals"
+msgstr "Obiettivi"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google non ha concesso un accesso duraturo. Rimuovi Paradev dagli accessi di terze parti del tuo account Google e riprova."
@@ -12321,6 +12327,9 @@ msgstr "Ultima attività dell'agente {0}"
 
 msgid "Last agent message"
 msgstr "Ultimo messaggio dell’agente"
+
+msgid "Last check"
+msgstr "Ultimo controllo"
 
 msgid "Last day of each month"
 msgstr "L'ultimo giorno di ogni mese"
@@ -14090,6 +14099,9 @@ msgstr "Nuova cartella"
 msgid "New Folder..."
 msgstr "Nuova cartella..."
 
+msgid "New goal"
+msgstr "Nuovo obiettivo"
+
 msgid "New group"
 msgstr "Nuovo gruppo"
 
@@ -14203,6 +14215,9 @@ msgstr "Branch successivo"
 
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Prossimo addebito: {nextTotal} il {nextDate}, più l'utilizzo oltre il pool."
+
+msgid "Next check"
+msgstr "Prossimo controllo"
 
 msgid "Next comment"
 msgstr "Commento successivo"
@@ -14980,6 +14995,9 @@ msgstr "Nessun token trovato. Riprova."
 
 msgid "No triggers"
 msgstr "Nessun trigger"
+
+msgid "No update for an hour"
+msgstr "Nessun aggiornamento da un’ora"
 
 msgid "No Updates"
 msgstr "Nessun aggiornamento"
@@ -16422,6 +16440,9 @@ msgstr "Output troncato"
 msgid "Overage"
 msgstr "Eccedenza"
 
+msgid "Overdue"
+msgstr "Scaduto"
+
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
 
@@ -17169,12 +17190,6 @@ msgstr "Inserisci un nome per il progetto"
 
 msgid "Please enter a repository URL"
 msgstr "Inserisci l'URL di un repository"
-
-#. placeholder {0}: session.title ?? session.sessionId
-#. placeholder {1}: session.sessionId
-#. placeholder {2}: session.scopeId
-msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
-msgstr "Esamina e coordina questa sessione: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "Seleziona una posizione per il progetto"
@@ -18905,6 +18920,9 @@ msgstr "ha richiesto modifiche"
 msgid "Requested Changes"
 msgstr "Modifiche richieste"
 
+msgid "Requests"
+msgstr "Richieste"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "Richiedi un commento in OpenProject alla creazione di una pull request"
 
@@ -19310,6 +19328,9 @@ msgstr "Nuovo tentativo alle {until}"
 
 msgid "Retrying…"
 msgstr "Nuovo tentativo…"
+
+msgid "Return for clarification"
+msgstr "Chiedi chiarimenti"
 
 msgid "Return to dashboard"
 msgstr "Torna alla dashboard"
@@ -20652,6 +20673,9 @@ msgstr "Sessioni in attesa di risposta"
 
 msgid "Sessions without a project"
 msgstr "Sessioni senza progetto"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "Imposta un obiettivo e scegli con quale frequenza verificare i progressi."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -22009,6 +22033,9 @@ msgstr "L'host resta irraggiungibile."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Nuovo tentativo in corso. Se il problema persiste, archivialo e creane uno nuovo."
+
+msgid "Still waiting"
+msgstr "Ancora in attesa"
 
 msgid "Still waking up…"
 msgstr "Riattivazione ancora in corso…"
@@ -24608,6 +24635,9 @@ msgstr "Non classificato"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "Non classificato finché {0} giorni non registrano attività."
+
+msgid "Unread"
+msgstr "Non letti"
 
 msgid "Unresolve"
 msgstr "Riapri"

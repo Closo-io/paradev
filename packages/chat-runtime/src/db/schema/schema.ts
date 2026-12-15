@@ -175,6 +175,84 @@ export const sessionChangeItems = sqliteTable(
 	],
 );
 
+// Host-local, scoped to the company. Replacing the chat or its provider must
+// never discard goals, review dates or observations.
+export const companyGoals = sqliteTable(
+	"company_goals",
+	{
+		id: text("id").primaryKey(),
+		organizationId: text("organization_id").notNull(),
+		title: text("title").notNull(),
+		projectId: text("project_id"),
+		cadence: text("cadence", {
+			enum: ["daily", "weekly", "monthly"],
+		}).notNull(),
+		status: text("status", { enum: ["active", "paused", "done"] }).notNull(),
+		dueAt: integer("due_at"),
+		nextCheckAt: integer("next_check_at"),
+		history: text("history", { mode: "json" })
+			.$type<
+				Array<{
+					at: number;
+					reason:
+						| "created"
+						| "scheduled"
+						| "review"
+						| "pause"
+						| "resume"
+						| "complete"
+						| "edit";
+					running: number;
+					waiting: number;
+					unread: number;
+					missing: boolean;
+					waitingIds?: string[];
+					quietIds?: string[];
+					repeatedIds?: string[];
+					note?: string;
+				}>
+			>()
+			.notNull(),
+		createdAt: integer("created_at").notNull(),
+		updatedAt: integer("updated_at").notNull(),
+	},
+	(table) => [
+		index("company_goals_due_idx").on(
+			table.organizationId,
+			table.status,
+			table.nextCheckAt,
+		),
+	],
+);
+export type CompanyGoalRow = typeof companyGoals.$inferSelect;
+
+export const coordinatorRequests = sqliteTable(
+	"coordinator_requests",
+	{
+		id: text("id").primaryKey(),
+		organizationId: text("organization_id").notNull(),
+		sourceSessionId: text("source_session_id").notNull(),
+		title: text("title").notNull(),
+		outcome: text("outcome").notNull(),
+		status: text("status", {
+			enum: ["pending", "accepted", "returned", "completed"],
+		}).notNull(),
+		goalId: text("goal_id"),
+		reply: text("reply"),
+		createdAt: integer("created_at").notNull(),
+		updatedAt: integer("updated_at").notNull(),
+	},
+	(table) => [
+		index("coordinator_requests_source_idx").on(
+			table.organizationId,
+			table.sourceSessionId,
+		),
+		index("coordinator_requests_status_idx").on(
+			table.organizationId,
+			table.status,
+		),
+	],
+);
 export const companyDirectorPlans = sqliteTable(
 	"company_director_plans",
 	{

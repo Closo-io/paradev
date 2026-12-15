@@ -38,10 +38,8 @@ import {
 import { useWorkspaceEvent } from "renderer/hooks/host-service/useWorkspaceEvent";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { AgentRunsSheet } from "renderer/routes/_authenticated/_dashboard/components/AgentRunsSheet";
-import {
-	getCompanyDirectorClient,
-	useCompanyDirectorOverview,
-} from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/hooks/useCompanyDirector";
+import { CoordinatorRequestDialog } from "renderer/routes/_authenticated/_dashboard/components/CoordinatorBoard";
+import { useCompanyDirectorOverview } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/hooks/useCompanyDirector";
 import {
 	matchesActiveChat,
 	useActiveWorkspaceChatSessionId,
@@ -143,7 +141,10 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 	);
 	const [renamingId, setRenamingId] = useState<string | null>(null);
 	const [renameValue, setRenameValue] = useState("");
-	const pendingDestination = useRef<Destination | null>(null);
+	const pendingDestination = useRef<
+		Destination | { node: ProjectSession; mode: "delegate" } | null
+	>(null);
+	const [delegate, setDelegate] = useState<ProjectSession | null>(null);
 	const [destination, setDestination] = useState<Destination | null>(null);
 	const [runsFor, setRunsFor] = useState<ProjectSession | null>(null);
 
@@ -451,38 +452,6 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 		}
 	};
 
-	const handleDelegateToDirector = async (session: ProjectSession) => {
-		if (!activeHostUrl) return;
-		const client = getHostServiceClientByUrl(activeHostUrl);
-		try {
-			const director = await getCompanyDirectorClient(
-				client,
-			).getOrCreate.mutate({ title: t({ message: "Coordinator" }) });
-			const prompt = t({
-				message: `Please review and coordinate this session: ${session.title ?? session.sessionId} (sessionId: ${session.sessionId}, workspaceId: ${session.scopeId})`,
-			});
-			await client.sessions.send.mutate({
-				workspaceId: director.workspaceId,
-				sessionId: director.sessionId,
-				prompt,
-			});
-			void queryClient.invalidateQueries({
-				queryKey: ["company-director-overview", activeHostUrl],
-			});
-			void openChatSession({
-				scopeId: director.workspaceId,
-				sessionId: director.sessionId,
-			});
-			toast.success(t({ message: "Sent to coordinator" }));
-		} catch (error) {
-			toast.error(
-				t({
-					message: `Failed to delegate to coordinator: ${errorMessage(error)}`,
-				}),
-			);
-		}
-	};
-
 	const handleOpenAside = async (session: ProjectSession) => {
 		if (!activeHostUrl) return;
 		try {
@@ -705,7 +674,8 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 							if (!next || next.node.sessionId !== node.sessionId) return;
 							event.preventDefault();
 							pendingDestination.current = null;
-							setDestination(next);
+							if (next.mode === "delegate") setDelegate(next.node);
+							else setDestination(next);
 						}}
 					>
 						{node.relationType !== "archive" && (
@@ -715,7 +685,9 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 								</ContextMenuItem>
 								{isSupported && (
 									<ContextMenuItem
-										onSelect={() => void handleDelegateToDirector(node)}
+										onSelect={() => {
+											pendingDestination.current = { node, mode: "delegate" };
+										}}
 									>
 										<Trans>Delegate to coordinator</Trans>
 									</ContextMenuItem>
@@ -837,6 +809,13 @@ export function SessionProjectTree({ projectId }: { projectId: string }) {
 	};
 	return (
 		<div className="relative mb-1" ref={treeRef}>
+			{delegate && activeHostUrl && (
+				<CoordinatorRequestDialog
+					source={delegate}
+					hostUrl={activeHostUrl}
+					onClose={() => setDelegate(null)}
+				/>
+			)}
 			{destination && (
 				<SessionDestinationDialog
 					destination={destination}

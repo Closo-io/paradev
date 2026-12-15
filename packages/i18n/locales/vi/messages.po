@@ -9293,6 +9293,9 @@ msgstr "Mở rộng giọng nói"
 msgid "Expand workspace"
 msgstr "Mở rộng workspace"
 
+msgid "Expected outcome"
+msgstr "Kết quả mong đợi"
+
 msgid "Experimental"
 msgstr "Thử nghiệm"
 
@@ -9535,7 +9538,7 @@ msgstr "Không thể tạo luồng"
 msgid "Failed to create workspace"
 msgstr "Không thể tạo workspace"
 
-#. placeholder {0}: errorMessage(error)
+#. placeholder {0}: errorMessage(send.error)
 msgid "Failed to delegate to coordinator: {0}"
 msgstr "Không thể giao cho điều phối viên: {0}"
 
@@ -10834,6 +10837,9 @@ msgstr "Tới cài đặt tích hợp Slack"
 
 msgid "Go to workspace"
 msgstr "Đi tới workspace"
+
+msgid "Goals"
+msgstr "Mục tiêu"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google không cấp quyền truy cập lâu dài. Hãy gỡ Paradev khỏi phần truy cập của bên thứ ba trong tài khoản Google của bạn rồi thử lại."
@@ -12321,6 +12327,9 @@ msgstr "Agent hoạt động gần nhất {0}"
 
 msgid "Last agent message"
 msgstr "Tin nhắn agent gần nhất"
+
+msgid "Last check"
+msgstr "Lần kiểm tra cuối"
 
 msgid "Last day of each month"
 msgstr "Ngày cuối mỗi tháng"
@@ -14090,6 +14099,9 @@ msgstr "Thư mục mới"
 msgid "New Folder..."
 msgstr "Thư mục mới..."
 
+msgid "New goal"
+msgstr "Mục tiêu mới"
+
 msgid "New group"
 msgstr "Nhóm mới"
 
@@ -14203,6 +14215,9 @@ msgstr "Nhánh kế tiếp"
 
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Lần thu tiếp theo: {nextTotal} vào {nextDate}, cộng phần sử dụng vượt quỹ."
+
+msgid "Next check"
+msgstr "Lần kiểm tra tiếp theo"
 
 msgid "Next comment"
 msgstr "Bình luận tiếp theo"
@@ -14980,6 +14995,9 @@ msgstr "Không tìm thấy token. Hãy thử lại."
 
 msgid "No triggers"
 msgstr "Không có trigger"
+
+msgid "No update for an hour"
+msgstr "Không có cập nhật trong một giờ"
 
 msgid "No Updates"
 msgstr "Không có cập nhật"
@@ -16422,6 +16440,9 @@ msgstr "Kết quả đã bị cắt bớt"
 msgid "Overage"
 msgstr "Dùng thêm"
 
+msgid "Overdue"
+msgstr "Quá hạn"
+
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
 
@@ -17169,12 +17190,6 @@ msgstr "Vui lòng nhập tên dự án"
 
 msgid "Please enter a repository URL"
 msgstr "Vui lòng nhập URL repository"
-
-#. placeholder {0}: session.title ?? session.sessionId
-#. placeholder {1}: session.sessionId
-#. placeholder {2}: session.scopeId
-msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
-msgstr "Hãy xem xét và điều phối phiên này: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "Vui lòng chọn vị trí dự án"
@@ -18905,6 +18920,9 @@ msgstr "đã yêu cầu thay đổi"
 msgid "Requested Changes"
 msgstr "Đã yêu cầu thay đổi"
 
+msgid "Requests"
+msgstr "Yêu cầu"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "Yêu cầu bình luận OpenProject khi tạo pull request"
 
@@ -19310,6 +19328,9 @@ msgstr "Thử lại lúc {until}"
 
 msgid "Retrying…"
 msgstr "Đang thử lại…"
+
+msgid "Return for clarification"
+msgstr "Yêu cầu làm rõ"
 
 msgid "Return to dashboard"
 msgstr "Quay về dashboard"
@@ -20652,6 +20673,9 @@ msgstr "Phiên đang chờ phản hồi"
 
 msgid "Sessions without a project"
 msgstr "Phiên không có dự án"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "Đặt mục tiêu và chọn tần suất kiểm tra tiến độ."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -22009,6 +22033,9 @@ msgstr "Vẫn không thể kết nối tới host."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Vẫn đang thử. Nếu tiếp tục lỗi, hãy lưu trữ nó và tạo cái mới."
+
+msgid "Still waiting"
+msgstr "Vẫn đang chờ"
 
 msgid "Still waking up…"
 msgstr "Vẫn đang đánh thức…"
@@ -24608,6 +24635,9 @@ msgstr "Chưa xếp hạng"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "Chưa xếp hạng cho đến khi có {0} ngày hoạt động."
+
+msgid "Unread"
+msgstr "Chưa đọc"
 
 msgid "Unresolve"
 msgstr "Bỏ giải quyết"

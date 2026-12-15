@@ -127,6 +127,13 @@
       "when": 1797282521645,
       "tag": "0017_company_director_plans",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1797306162846,
+      "tag": "0018_coordinator_goals",
+      "breakpoints": true
     }
   ]
 }

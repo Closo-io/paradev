@@ -133,10 +133,16 @@ export class ChatJournal {
 			for (const envelope of replay.envelopes) {
 				seq += 1;
 				const event =
-					envelope.event.type === "session" && row.title
+					envelope.event.type === "session"
 						? {
 								...envelope.event,
-								session: { ...envelope.event.session, title: row.title },
+								// Keep the transcript, never project a previous provider's native
+								// id back onto the new epoch while rebuilding the cache.
+								session: {
+									...envelope.event.session,
+									harnessSessionId: undefined,
+									...(row.title ? { title: row.title } : {}),
+								},
 							}
 						: envelope.event;
 				this.db

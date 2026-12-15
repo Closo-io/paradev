@@ -9293,6 +9293,9 @@ msgstr "Expand voice"
 msgid "Expand workspace"
 msgstr "Expand workspace"
 
+msgid "Expected outcome"
+msgstr "Expected outcome"
+
 msgid "Experimental"
 msgstr "Experimental"
 
@@ -9535,7 +9538,7 @@ msgstr "Failed to create thread"
 msgid "Failed to create workspace"
 msgstr "Failed to create workspace"
 
-#. placeholder {0}: errorMessage(error)
+#. placeholder {0}: errorMessage(send.error)
 msgid "Failed to delegate to coordinator: {0}"
 msgstr "Failed to delegate to coordinator: {0}"
 
@@ -10834,6 +10837,9 @@ msgstr "Go to Slack integration settings"
 
 msgid "Go to workspace"
 msgstr "Go to workspace"
+
+msgid "Goals"
+msgstr "Goals"
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
@@ -12321,6 +12327,9 @@ msgstr "Last agent activity {0}"
 
 msgid "Last agent message"
 msgstr "Last agent message"
+
+msgid "Last check"
+msgstr "Last check"
 
 msgid "Last day of each month"
 msgstr "Last day of each month"
@@ -14090,6 +14099,9 @@ msgstr "New Folder"
 msgid "New Folder..."
 msgstr "New Folder..."
 
+msgid "New goal"
+msgstr "New goal"
+
 msgid "New group"
 msgstr "New group"
 
@@ -14203,6 +14215,9 @@ msgstr "Next branch"
 
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
+
+msgid "Next check"
+msgstr "Next check"
 
 msgid "Next comment"
 msgstr "Next comment"
@@ -14980,6 +14995,9 @@ msgstr "No token found. Try again."
 
 msgid "No triggers"
 msgstr "No triggers"
+
+msgid "No update for an hour"
+msgstr "No update for an hour"
 
 msgid "No Updates"
 msgstr "No Updates"
@@ -16422,6 +16440,9 @@ msgstr "Output truncated"
 msgid "Overage"
 msgstr "Overage"
 
+msgid "Overdue"
+msgstr "Overdue"
+
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
 
@@ -17169,12 +17190,6 @@ msgstr "Please enter a project name"
 
 msgid "Please enter a repository URL"
 msgstr "Please enter a repository URL"
-
-#. placeholder {0}: session.title ?? session.sessionId
-#. placeholder {1}: session.sessionId
-#. placeholder {2}: session.scopeId
-msgid "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
-msgstr "Please review and coordinate this session: {0} (sessionId: {1}, workspaceId: {2})"
 
 msgid "Please select a project location"
 msgstr "Please select a project location"
@@ -18905,6 +18920,9 @@ msgstr "requested changes"
 msgid "Requested Changes"
 msgstr "Requested Changes"
 
+msgid "Requests"
+msgstr "Requests"
+
 msgid "Require an OpenProject comment when creating a pull request"
 msgstr "Require an OpenProject comment when creating a pull request"
 
@@ -19310,6 +19328,9 @@ msgstr "Retrying at {until}"
 
 msgid "Retrying…"
 msgstr "Retrying…"
+
+msgid "Return for clarification"
+msgstr "Return for clarification"
 
 msgid "Return to dashboard"
 msgstr "Return to dashboard"
@@ -20652,6 +20673,9 @@ msgstr "Sessions waiting for input"
 
 msgid "Sessions without a project"
 msgstr "Sessions without a project"
+
+msgid "Set a goal and choose how often to check progress."
+msgstr "Set a goal and choose how often to check progress."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -22009,6 +22033,9 @@ msgstr "Still can't reach the host."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Still trying. If it keeps failing, archive it and create a new one."
+
+msgid "Still waiting"
+msgstr "Still waiting"
 
 msgid "Still waking up…"
 msgstr "Still waking up…"
@@ -24608,6 +24635,9 @@ msgstr "Unranked"
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Unranked until {0} days carry usage."
 msgstr "Unranked until {0} days carry usage."
+
+msgid "Unread"
+msgstr "Unread"
 
 msgid "Unresolve"
 msgstr "Unresolve"
