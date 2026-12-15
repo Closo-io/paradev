@@ -1,12 +1,29 @@
-import { afterEach, describe, expect, test } from "bun:test";
+import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { writeTelemetrySetting } from "@superset/agent-setup/telemetry";
 import {
 	telemetryGatedOfflineTransport,
 	telemetryGatedTransport,
 } from "./sentry-transport";
 
-const original = process.env.DO_NOT_TRACK;
+let original: string | undefined;
+let previousHome: string | undefined;
+let testHome: string;
+
+beforeEach(() => {
+	original = process.env.DO_NOT_TRACK;
+	previousHome = process.env.SUPERSET_HOME_DIR;
+	testHome = mkdtempSync(join(tmpdir(), "transport-"));
+	process.env.SUPERSET_HOME_DIR = testHome;
+	writeTelemetrySetting(true, join(testHome, "telemetry.json"));
+});
 
 afterEach(() => {
+	if (previousHome === undefined) delete process.env.SUPERSET_HOME_DIR;
+	else process.env.SUPERSET_HOME_DIR = previousHome;
+	rmSync(testHome, { recursive: true, force: true });
 	if (original === undefined) delete process.env.DO_NOT_TRACK;
 	else process.env.DO_NOT_TRACK = original;
 });
@@ -66,6 +83,7 @@ describe("telemetryGatedOfflineTransport", () => {
 
 		delete process.env.DO_NOT_TRACK;
 		await transport.send("crash");
+		expect(queue).toEqual(["crash"]);
 		process.env.DO_NOT_TRACK = "1";
 		online = true;
 		await transport.retry();

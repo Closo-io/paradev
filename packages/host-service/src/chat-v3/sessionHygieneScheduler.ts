@@ -2,6 +2,7 @@ import { sessionProjectRules, sessionProjects } from "@superset/chat-runtime";
 import {
 	applySessionFixes,
 	runSessionAudit,
+	SESSION_FIX_LIMIT,
 } from "../trpc/router/session-hygiene/hygiene-service";
 import { getSessionRules } from "../trpc/router/session-hygiene/rules-service";
 import type { HostServiceContext } from "../types";
@@ -40,7 +41,7 @@ export class SessionHygieneScheduler {
 		if (existing) clearTimeout(existing);
 		const timer = setTimeout(() => {
 			this.timers.delete(projectId);
-			void this.auditProject(projectId, "debounce");
+			this.scheduleAudit(projectId, "debounce");
 		}, this.options.debounceMs ?? DEFAULT_DEBOUNCE_MS);
 		timer.unref?.();
 		this.timers.set(projectId, timer);
@@ -69,8 +70,21 @@ export class SessionHygieneScheduler {
 			if (minutes <= 0) continue;
 			const last = this.lastAuditAt.get(project.id) ?? 0;
 			if (now - last >= minutes * 60_000)
-				void this.auditProject(project.id, "sweep");
+				this.scheduleAudit(project.id, "sweep");
 		}
+	}
+
+	private scheduleAudit(
+		projectId: string,
+		trigger: "debounce" | "sweep",
+	): void {
+		void this.auditProject(projectId, trigger).catch((error: unknown) => {
+			console.warn(
+				"[session-hygiene] Background audit failed",
+				projectId,
+				error,
+			);
+		});
 	}
 
 	async auditProject(
@@ -90,6 +104,16 @@ export class SessionHygieneScheduler {
 		const proposals = runSessionAudit(this.options.ctx, projectId);
 		const safe = proposals.filter((proposal) => proposal.risk === "safe");
 		if (rules.autoFixMode === "auto_safe" && safe.length > 0) {
+			// A proposal can move or archive a session. Do not silently split
+			// one oversized automatic change into many independent undo sets.
+			if (safe.length > SESSION_FIX_LIMIT) {
+				console.warn(
+					"[session-hygiene] Large audit left for review",
+					projectId,
+					safe.length,
+				);
+				return;
+			}
 			this.cooldownUntil.set(projectId, now + AUTO_APPLY_COOLDOWN_MS);
 			await applySessionFixes(this.options.ctx, {
 				projectId,

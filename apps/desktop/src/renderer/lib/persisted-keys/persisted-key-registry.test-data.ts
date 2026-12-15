@@ -223,6 +223,12 @@ export const PERSISTED_KEY_REGISTRY: ReadonlyArray<
 			"agentAutoRun",
 		],
 	],
+	// The artifact picker reuses the workspace picker preference. One agent ID
+	// per profile, replaced on selection and removed when the profile is cleared.
+	[
+		"src/renderer/routes/_authenticated/_dashboard/pages/components/PagesView/hooks/useCreatePageWithAgent/useCreatePageWithAgent.ts",
+		["lastSelectedV2WorkspaceCreateAgent"],
+	],
 	["src/renderer/routes/_authenticated/layout.tsx", ["lastViewedWorkspaceId"]],
 	[
 		"src/renderer/routes/_authenticated/_dashboard/automations/$automationId/components/PreviousRunsList/PreviousRunsList.tsx",

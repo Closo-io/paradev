@@ -17,6 +17,7 @@ import { migrate } from "drizzle-orm/bun-sqlite/migrator";
 import type { HostDb } from "../db";
 import * as schema from "../db/schema";
 import { TerminalAgentStore } from "../terminal-agents";
+import { runSessionAudit } from "../trpc/router/session-hygiene/hygiene-service";
 import { sessionProjectsRouter } from "../trpc/router/session-projects/session-projects";
 import type { HostServiceContext } from "../types";
 import { SessionHygieneScheduler } from "./sessionHygieneScheduler";
@@ -99,6 +100,41 @@ afterEach(async () => {
 });
 
 describe("SessionHygieneScheduler", () => {
+	test("an oversized audit stays available for review without a partial automatic change", async () => {
+		runtime.db
+			.insert(chatSessionsLocal)
+			.values(
+				Array.from({ length: 51 }, (_, i) => ({
+					sessionId: `stub-${i}`,
+					scopeId: WORKSPACE,
+					harness: "kimi-acp",
+					projectId,
+					epoch: "e1",
+					status: "idle" as const,
+					title: "Continue the work from a previous chat…",
+					updatedAt: 1,
+				})),
+			)
+			.run();
+		const scheduler = new SessionHygieneScheduler({ ctx, sweepIntervalMs: 0 });
+		try {
+			const safe = runSessionAudit(ctx, projectId).filter(
+				(p) => p.risk === "safe",
+			);
+			expect(safe.length).toBeGreaterThan(50);
+			await scheduler.auditProject(projectId, "sweep");
+			expect(
+				runtime.db
+					.select()
+					.from(sessionChangeSets)
+					.all()
+					.filter((change) => change.actor === "automation"),
+			).toHaveLength(0);
+		} finally {
+			scheduler.dispose();
+		}
+	});
+
 	test("debounced auto_safe audit fixes safe titles and records an automation change set", async () => {
 		runtime.db
 			.insert(chatSessionsLocal)

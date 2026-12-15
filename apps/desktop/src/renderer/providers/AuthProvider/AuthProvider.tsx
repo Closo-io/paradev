@@ -1,7 +1,9 @@
+import { Trans } from "@lingui/react/macro";
 import { type ReactNode, useEffect, useState } from "react";
-import { SupersetLogo } from "renderer/components/SupersetLogo";
+import { useDelayElapsed } from "renderer/hooks/useDelayElapsed";
 import {
 	authClient,
+	ensureFreshJwt,
 	getAuthToken,
 	setAuthToken,
 	setJwt,
@@ -14,18 +16,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 	const [isHydrated, setIsHydrated] = useState(false);
 	const { refetch: refetchSession } = authClient.useSession();
 
-	const { data: storedToken, isSuccess } =
-		electronTrpc.auth.getStoredToken.useQuery(undefined, {
-			refetchOnWindowFocus: false,
-			refetchOnReconnect: false,
-		});
+	const showRecovery = useDelayElapsed(!isHydrated, HYDRATION_TIMEOUT_MS);
+	const {
+		data: storedToken,
+		isSuccess,
+		isError,
+	} = electronTrpc.auth.getStoredToken.useQuery(undefined, {
+		refetchOnWindowFocus: false,
+		refetchOnReconnect: false,
+	});
 
 	useEffect(() => {
 		if (!isSuccess || isHydrated) return;
 
 		let cancelled = false;
 
-		async function fetchSessionAndJwt(tokenAtStart: string) {
+		async function restoreSession() {
 			try {
 				await refetchSession();
 			} catch (err) {
@@ -33,16 +39,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 					"[AuthProvider] session refetch failed during hydration",
 					err,
 				);
-			}
-			try {
-				const res = await authClient.token();
-				// A response outliving the hydration timeout must not resurrect a
-				// JWT after sign-out or a token change.
-				if (res.data?.token && getAuthToken() === tokenAtStart) {
-					setJwt(res.data.token);
-				}
-			} catch (err) {
-				console.warn("[AuthProvider] JWT fetch failed during hydration", err);
 			}
 		}
 
@@ -54,7 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 					// A hung session fetch must not hold boot on the splash forever —
 					// proceed after a bound; the routes show session-pending UI (#5729).
 					await Promise.race([
-						fetchSessionAndJwt(storedToken.token),
+						restoreSession(),
 						new Promise((resolve) =>
 							window.setTimeout(resolve, HYDRATION_TIMEOUT_MS),
 						),
@@ -119,16 +115,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 					console.warn("[AuthProvider] JWT refresh failed", err);
 				});
 
-		refreshJwt();
+		// Reuse the session response JWT, or mint it once in the background.
+		if (getAuthToken()) void ensureFreshJwt();
 		const interval = setInterval(refreshJwt, 50 * 60 * 1000);
 		return () => clearInterval(interval);
 	}, [isHydrated]);
 
 	if (!isHydrated) {
 		return (
-			<div className="relative flex h-screen w-screen items-center justify-center bg-background">
-				<div className="drag absolute inset-x-0 top-0 h-12" />
-				<SupersetLogo className="h-8 w-auto" gradient />
+			<div className="paradev-start">
+				<output>
+					Paradev · <Trans>Loading…</Trans>
+				</output>
+				{(isError || showRecovery) && (
+					<button type="button" onClick={() => window.location.reload()}>
+						<Trans>Reload</Trans>
+					</button>
+				)}
 			</div>
 		);
 	}
