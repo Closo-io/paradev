@@ -14996,6 +14996,9 @@ msgstr "找不到權杖。請再試一次。"
 msgid "No triggers"
 msgstr "沒有觸發器"
 
+msgid "No update for an hour"
+msgstr "一小時未更新"
+
 msgid "No Updates"
 msgstr "無可用更新"
 
@@ -22030,6 +22033,9 @@ msgstr "仍然無法連線到主機。"
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "仍在重試。如果一直失敗，封存它，再建一個。"
+
+msgid "Still waiting"
+msgstr "仍在等待"
 
 msgid "Still waking up…"
 msgstr "仍在喚醒…"

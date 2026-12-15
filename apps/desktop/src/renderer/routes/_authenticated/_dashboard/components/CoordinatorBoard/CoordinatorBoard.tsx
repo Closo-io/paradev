@@ -255,7 +255,10 @@ export function BoardView({
 							const warn =
 								(key === "requests" && !!counts.requests) ||
 								(key === "waiting" && !!counts.waiting) ||
-								(key === "goals" && active.some(overdue));
+								(key === "goals" &&
+									active.some(
+										(g) => overdue(g) || g.latest?.reason === "scheduled",
+									));
 							return (
 								<button
 									type="button"
@@ -308,42 +311,44 @@ export function BoardView({
 				</div>
 				{section && (
 					<div className="watch-body" key={section}>
-						<div className="mb-1 flex items-center gap-2">
-							<input
-								type="search"
-								aria-label={t({ message: "Search" })}
-								placeholder={t({ message: "Search" })}
-								value={filter}
-								onChange={(e) => setFilter(e.target.value)}
-								className="min-w-0 flex-1"
-							/>
-							{section === "goals" && !form && (
-								<>
-									<button
-										type="button"
-										onClick={() => showCompleted(!completed)}
-										aria-pressed={completed}
-									>
-										<CircleCheck size={14} />
-										{t({ message: "Completed" })}
-									</button>
-									<button
-										type="button"
-										className="watch-action"
-										onClick={() => setForm("new")}
-									>
-										{plus}
-									</button>
-								</>
-							)}
-							<button
-								type="button"
-								aria-label={t({ message: "Refresh" })}
-								onClick={refresh}
-							>
-								<RefreshCw size={13} />
-							</button>
-						</div>
+						{!form && (
+							<div className="mb-1 flex items-center gap-2">
+								<input
+									type="search"
+									aria-label={t({ message: "Search" })}
+									placeholder={t({ message: "Search" })}
+									value={filter}
+									onChange={(e) => setFilter(e.target.value)}
+									className="min-w-0 flex-1"
+								/>
+								{section === "goals" && (
+									<>
+										<button
+											type="button"
+											onClick={() => showCompleted(!completed)}
+											aria-pressed={completed}
+										>
+											<CircleCheck size={14} />
+											{t({ message: "Completed" })}
+										</button>
+										<button
+											type="button"
+											className="watch-action"
+											onClick={() => setForm("new")}
+										>
+											{plus}
+										</button>
+									</>
+								)}
+								<button
+									type="button"
+									aria-label={t({ message: "Refresh" })}
+									onClick={refresh}
+								>
+									<RefreshCw size={13} />
+								</button>
+							</div>
+						)}
 						{error != null && (
 							<div role="alert" className="break-words text-destructive">
 								{errorMessage(error)}{" "}
@@ -466,6 +471,11 @@ export function BoardView({
 											<ChevronRight size={14} />
 										)}
 										<span className="flex-1 font-medium">{g.title}</span>
+										{g.latest?.reason === "scheduled" && (
+											<span className="text-xs text-amber-700 dark:text-amber-300">
+												{t({ message: "Ready for review" })}
+											</span>
+										)}
 										{g.status !== "active" && (
 											<span>
 												{g.status === "done"
@@ -523,6 +533,14 @@ export function BoardView({
 												</button>
 											)}
 											{g.source && <p>{g.source.outcome}</p>}
+											{g.source?.reply && (
+												<p>
+													{t({ message: "Reply" })} · {g.source.reply}
+												</p>
+											)}
+											{g.latest && (
+												<Findings sample={g.latest} rows={rows} open={open} />
+											)}
 											{g.note && g.note !== g.source?.outcome && (
 												<p>{g.note}</p>
 											)}
@@ -632,6 +650,7 @@ export function BoardView({
 															{formatDateTime(h.at)} · {labels.running}{" "}
 															{h.running} · {labels.waiting} {h.waiting} ·{" "}
 															{labels.unread} {h.unread}
+															<Findings sample={h} rows={rows} open={open} />
 															{h.note && (
 																<p className="text-foreground">{h.note}</p>
 															)}
@@ -665,6 +684,50 @@ export function BoardView({
 				)}
 			</div>
 		</section>
+	);
+}
+
+function Findings({
+	sample,
+	rows,
+	open,
+}: {
+	sample: NonNullable<Goal["latest"]>;
+	rows: { scopeId: string; sessionId: string; title: string }[];
+	open: Open;
+}) {
+	const { t } = useLingui();
+	const groups = [
+		{ label: t({ message: "Still waiting" }), ids: sample.repeatedIds },
+		{ label: t({ message: "No update for an hour" }), ids: sample.quietIds },
+	];
+	return (
+		<>
+			{groups.map(({ label, ids }) =>
+				ids?.length ? (
+					<div
+						key={label}
+						className="text-xs text-amber-700 dark:text-amber-300"
+					>
+						{label} · {ids.length}{" "}
+						{ids.map((id) => {
+							const row = rows.find((r) => r.sessionId === id);
+							return row ? (
+								<button
+									type="button"
+									key={id}
+									className="text-foreground"
+									onClick={() => void open(row)}
+								>
+									<ArrowUpRight size={12} />
+									{row.title}
+								</button>
+							) : null;
+						})}
+					</div>
+				) : null,
+			)}
+		</>
 	);
 }
 

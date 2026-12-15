@@ -14996,6 +14996,9 @@ msgstr "未找到令牌。请重试。"
 msgid "No triggers"
 msgstr "没有触发器"
 
+msgid "No update for an hour"
+msgstr "一小时未更新"
+
 msgid "No Updates"
 msgstr "无可用更新"
 
@@ -22030,6 +22033,9 @@ msgstr "仍然无法连接到主机。"
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "仍在重试。如果一直失败，归档它，再建一个。"
+
+msgid "Still waiting"
+msgstr "仍在等待"
 
 msgid "Still waking up…"
 msgstr "仍在唤醒…"

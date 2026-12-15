@@ -23,7 +23,13 @@ import { sessionsRouter } from "../sessions/sessions";
 import { companyDirectorRouter } from "./company-director";
 import { proposeDirectorPlan } from "./company-director-service";
 
-import { checkDueGoals, myRequests, nextReview, submitRequest } from "./watch";
+import {
+	checkDueGoals,
+	inspectWorkflow,
+	myRequests,
+	nextReview,
+	submitRequest,
+} from "./watch";
 
 const WORKSPACE = "11111111-1111-4111-8111-111111111111";
 
@@ -192,6 +198,56 @@ describe("companyDirector", () => {
 		await caller.changeGoal({ id, action: "resume" });
 		expect((await caller.board()).goals[0]?.status).toBe("active");
 		expect(runtime.commands.listSessions({})).toHaveLength(0);
+	});
+	test("quiet work is flagged from real activity and a scheduled check enters the review queue", async () => {
+		const sessionId = await newDialog("Infrastructure review");
+		latestHarness.begin(Date.now() - 2000);
+		await waitFor(
+			() => runtime.live.get(sessionId)?.turn?.status === "running",
+		);
+		runtime.db
+			.update(chatSessionsLocal)
+			.set({ updatedAt: Date.now() - 7200000 })
+			.where(eq(chatSessionsLocal.sessionId, sessionId))
+			.run();
+		const audit = inspectWorkflow(ctx, {
+			state: "quiet",
+			query: "Infrastructure",
+		});
+		expect(audit.sessions.map((s) => s.sessionId)).toEqual([sessionId]);
+		expect(
+			inspectWorkflow(ctx, { state: "quiet", offset: 1 }).sessions,
+		).toHaveLength(0);
+		const { id } = await caller.changeGoal({
+			action: "create",
+			title: "Reliability",
+			projectId: null,
+			dueAt: null,
+			cadence: "weekly",
+		});
+		expect((await caller.overview()).director.goalsForReview).toBe(0);
+		expect(checkDueGoals(ctx, Date.now() + 8 * 86400000)).toBe(1);
+		expect((await caller.overview()).director.goalsForReview).toBe(1);
+		expect((await caller.goalHistory({ id })).history[0]?.quietIds).toEqual([
+			sessionId,
+		]);
+	});
+	test("returned work keeps the explicit clarification without committing an objective", async () => {
+		const sid = await newDialog("Portfolio");
+		const request = submitRequest(ctx, sid, {
+			title: "Plan",
+			outcome: "Align the teams",
+		});
+		await caller.changeGoal({
+			action: "return",
+			id: request.id,
+			reply: "Which projects?",
+		});
+		expect(myRequests(ctx, sid, { id: request.id }).requests[0]).toMatchObject({
+			status: "returned",
+			reply: "Which projects?",
+		});
+		expect((await caller.board()).goals).toHaveLength(0);
 	});
 	test("calendar months clamp on leap day and recover the anchor", () => {
 		const jan = Date.UTC(2028, 0, 31);

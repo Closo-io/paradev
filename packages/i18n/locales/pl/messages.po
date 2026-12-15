@@ -14996,6 +14996,9 @@ msgstr "Nie znaleziono tokenu. Spróbuj ponownie."
 msgid "No triggers"
 msgstr "Brak wyzwalaczy"
 
+msgid "No update for an hour"
+msgstr "Brak aktualizacji od godziny"
+
 msgid "No Updates"
 msgstr "Brak aktualizacji"
 
@@ -22030,6 +22033,9 @@ msgstr "Host nadal jest nieosiągalny."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Wciąż próbujemy. Jeśli nadal się nie uda, zarchiwizuj go i utwórz nowy."
+
+msgid "Still waiting"
+msgstr "Nadal czekają"
 
 msgid "Still waking up…"
 msgstr "Nadal trwa wybudzanie…"

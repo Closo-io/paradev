@@ -14996,6 +14996,9 @@ msgstr "Belirteç bulunamadı. Tekrar deneyin."
 msgid "No triggers"
 msgstr "Tetikleyici yok"
 
+msgid "No update for an hour"
+msgstr "Bir saattir güncelleme yok"
+
 msgid "No Updates"
 msgstr "Güncelleme yok"
 
@@ -22030,6 +22033,9 @@ msgstr "Host'a hâlâ ulaşılamıyor."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Hâlâ deneniyor. Başarısız olmaya devam ederse bunu arşivleyip yeni bir tane oluşturun."
+
+msgid "Still waiting"
+msgstr "Hâlâ bekliyor"
 
 msgid "Still waking up…"
 msgstr "Hâlâ uyandırılıyor…"

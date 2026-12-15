@@ -14996,6 +14996,9 @@ msgstr "Nessun token trovato. Riprova."
 msgid "No triggers"
 msgstr "Nessun trigger"
 
+msgid "No update for an hour"
+msgstr "Nessun aggiornamento da un’ora"
+
 msgid "No Updates"
 msgstr "Nessun aggiornamento"
 
@@ -22030,6 +22033,9 @@ msgstr "L'host resta irraggiungibile."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Nuovo tentativo in corso. Se il problema persiste, archivialo e creane uno nuovo."
+
+msgid "Still waiting"
+msgstr "Ancora in attesa"
 
 msgid "Still waking up…"
 msgstr "Riattivazione ancora in corso…"

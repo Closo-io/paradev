@@ -14996,6 +14996,9 @@ msgstr "No se encontró ningún token. Inténtalo de nuevo."
 msgid "No triggers"
 msgstr "Sin disparadores"
 
+msgid "No update for an hour"
+msgstr "Sin cambios en una hora"
+
 msgid "No Updates"
 msgstr "Sin actualizaciones"
 
@@ -22030,6 +22033,9 @@ msgstr "El host sigue sin responder."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Seguimos intentándolo. Si sigue fallando, archívalo y crea uno nuevo."
+
+msgid "Still waiting"
+msgstr "Siguen esperando"
 
 msgid "Still waking up…"
 msgstr "Aún activando…"

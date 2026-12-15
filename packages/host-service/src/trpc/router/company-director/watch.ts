@@ -53,6 +53,112 @@ export const goalInput = z.discriminatedUnion("action", [
 type Goal = CompanyGoalRow;
 type Check = Goal["history"][number];
 
+// Use the same canonical families as the sidebar. No transcript is exported
+// until the Coordinator explicitly asks to read a selected chat.
+export function inspectWorkflow(ctx: HostServiceContext, raw: unknown) {
+	const input = z
+		.object({
+			projectId: z.string().min(1).optional(),
+			query: z.string().trim().max(200).optional(),
+			state: z
+				.enum([
+					"all",
+					"waiting",
+					"running",
+					"unread",
+					"idle",
+					"failed",
+					"quiet",
+				])
+				.default("all"),
+			quietMinutes: z.number().int().min(1).max(43200).default(60),
+			offset: z.number().int().min(0).default(0),
+			limit: z.number().int().min(1).max(50).default(20),
+		})
+		.strict()
+		.parse(raw ?? {});
+	const now = Date.now();
+	const sessions: Array<{
+		sessionId: string;
+		projectId: string | null;
+		parentSessionId: string | null;
+		title: string | null;
+		role: string;
+		status: string;
+		updatedAt: number;
+		runningSince: number | null;
+		quiet: boolean;
+		unread: boolean;
+	}> = [];
+	const overview = getCompanyOverview(ctx, {
+		visit(row, activity, unread) {
+			if (input.projectId && row.projectId !== input.projectId) return;
+			if (
+				input.query &&
+				![row.customTitle ?? row.title ?? "", row.sessionId]
+					.join(" ")
+					.toLowerCase()
+					.includes(input.query.toLowerCase())
+			)
+				return;
+			const waiting = [
+				"waiting",
+				"needs_input",
+				"awaiting_input",
+				"permission",
+				"paused",
+			].includes(activity.status);
+			const running = ["running", "starting", "in_progress"].includes(
+				activity.status,
+			);
+			const quiet =
+				running && now - row.updatedAt >= input.quietMinutes * 60000;
+			const status = waiting
+				? "waiting"
+				: running
+					? "running"
+					: activity.status === "dead"
+						? "failed"
+						: unread
+							? "unread"
+							: activity.status;
+			if (
+				input.state !== "all" &&
+				!(input.state === "quiet" ? quiet : input.state === status)
+			)
+				return;
+			sessions.push({
+				sessionId: row.sessionId,
+				projectId: row.projectId,
+				parentSessionId: row.parentSessionId,
+				title: row.customTitle ?? row.title,
+				role: row.sessionKind,
+				status,
+				updatedAt: row.updatedAt,
+				runningSince: activity.runningSince,
+				quiet,
+				unread,
+			});
+		},
+	});
+	sessions.sort(
+		(a, b) =>
+			a.updatedAt - b.updatedAt || a.sessionId.localeCompare(b.sessionId),
+	);
+	return {
+		asOf: now,
+		total: sessions.length,
+		offset: input.offset,
+		unassignedLeads: overview.projects
+			.filter(
+				(p) =>
+					!p.leadSessionId && (!input.projectId || p.id === input.projectId),
+			)
+			.map((p) => ({ id: p.id, name: p.name })),
+		sessions: sessions.slice(input.offset, input.offset + input.limit),
+	};
+}
+
 export function nextReview(
 	now: number,
 	frequency: Goal["cadence"],
@@ -78,10 +184,29 @@ function observation(
 		? overview.projects.find((p) => p.id === projectId)
 		: null;
 	const { running, waiting, unread } = overview.stats;
+	const focused = overview.attention.filter(
+		(s) => !projectId || s.projectId === projectId,
+	);
+	const waitingIds = focused
+		.filter((s) => s.status === "waiting")
+		.map((s) => s.sessionId);
+	const quietIds = focused
+		.filter((s) => s.status === "running" && at - s.updatedAt >= 3600000)
+		.map((s) => s.sessionId);
+	for (const p of overview.projects) {
+		if (
+			p.leadSessionId &&
+			p.leadStatus === "waiting" &&
+			(!projectId || p.id === projectId)
+		)
+			waitingIds.push(p.leadSessionId);
+	}
 	return {
 		at,
 		reason,
 		missing: !!projectId && !project,
+		waitingIds: waitingIds.slice(0, 20),
+		quietIds: quietIds.slice(0, 20),
 		running: projectId ? (project?.runningCount ?? 0) : running,
 		waiting: projectId ? (project?.waitingCount ?? 0) : waiting,
 		unread: projectId ? (project?.unreadCount ?? 0) : unread,
@@ -99,9 +224,22 @@ function saveCheck(
 ) {
 	const chat = requireChatRuntime(ctx);
 	const sample = observation(overview, goal.projectId, at, reason, note);
+	const previous = goal.history
+		.slice()
+		.reverse()
+		.find(
+			(x) =>
+				x.reason === "scheduled" ||
+				x.reason === "review" ||
+				x.reason === "created",
+		);
+	sample.repeatedIds =
+		sample.waitingIds?.filter((id) => previous?.waitingIds?.includes(id)) ?? [];
 	const nextCheckAt =
 		goal.status === "active"
-			? nextReview(at, goal.cadence, goal.dueAt, goal.createdAt)
+			? reason === "review" && goal.nextCheckAt && goal.nextCheckAt > at
+				? goal.nextCheckAt
+				: nextReview(at, goal.cadence, goal.dueAt, goal.createdAt)
 			: null;
 	// Keep a year of daily samples and a separate budget for explicit decisions.
 	const all = [...goal.history, sample];
@@ -137,7 +275,7 @@ export function checkDueGoals(ctx: HostServiceContext, now = Date.now()) {
 		)
 		.all();
 	if (!due.length) return 0;
-	const overview = getCompanyOverview(ctx);
+	const overview = getCompanyOverview(ctx, { allAttention: true });
 	// One observation on wake. Never fabricate snapshots of missed days.
 	chat.db.transaction(() => {
 		for (const goal of due) saveCheck(ctx, goal, overview, now, "scheduled");
@@ -258,7 +396,7 @@ export function changeGoal(
 	const db = requireChatRuntime(ctx).db;
 	const now = Date.now();
 	const organizationId = ctx.organizationId;
-	const overview = getCompanyOverview(ctx);
+	const overview = getCompanyOverview(ctx, { allAttention: true });
 	const r = coordinatorRequests;
 	return db.transaction(() => {
 		if (input.action === "accept" || input.action === "return") {

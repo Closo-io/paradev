@@ -187,6 +187,7 @@ describe("CompanyDirectorMcpService", () => {
 			result: { tools: Array<{ name: string }> };
 		};
 		expect(body.result.tools.map((tool) => tool.name)).toEqual([
+			"inspect_workflow",
 			"coordinator_board",
 			"manage_goal",
 			"list_company_overview",
@@ -212,6 +213,8 @@ describe("CompanyDirectorMcpService", () => {
 			dueAt: null,
 		});
 		expect(created.result.isError).toBeUndefined();
+		const audit = await callTool(token, "inspect_workflow", { limit: 1 });
+		expect(audit.result.structuredContent?.sessions).toHaveLength(0);
 		const board = await callTool(token, "coordinator_board");
 		expect(board.result.structuredContent?.goals).toMatchObject([
 			{ title: "Audit", cadence: "monthly" },

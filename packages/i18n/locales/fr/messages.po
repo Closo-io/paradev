@@ -14996,6 +14996,9 @@ msgstr "Aucun jeton trouvé. Réessayez."
 msgid "No triggers"
 msgstr "Aucun déclencheur"
 
+msgid "No update for an hour"
+msgstr "Sans mise à jour depuis une heure"
+
 msgid "No Updates"
 msgstr "Aucune mise à jour"
 
@@ -22030,6 +22033,9 @@ msgstr "L'hôte reste injoignable."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Nouvelle tentative en cours. Si l'échec persiste, archivez-le et créez-en un nouveau."
+
+msgid "Still waiting"
+msgstr "Toujours en attente"
 
 msgid "Still waking up…"
 msgstr "Réveil toujours en cours…"

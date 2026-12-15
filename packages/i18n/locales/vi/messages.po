@@ -14996,6 +14996,9 @@ msgstr "Không tìm thấy token. Hãy thử lại."
 msgid "No triggers"
 msgstr "Không có trigger"
 
+msgid "No update for an hour"
+msgstr "Không có cập nhật trong một giờ"
+
 msgid "No Updates"
 msgstr "Không có cập nhật"
 
@@ -22030,6 +22033,9 @@ msgstr "Vẫn không thể kết nối tới host."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Vẫn đang thử. Nếu tiếp tục lỗi, hãy lưu trữ nó và tạo cái mới."
+
+msgid "Still waiting"
+msgstr "Vẫn đang chờ"
 
 msgid "Still waking up…"
 msgstr "Vẫn đang đánh thức…"

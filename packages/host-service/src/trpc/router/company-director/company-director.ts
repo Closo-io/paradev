@@ -34,7 +34,9 @@ export const companyDirectorRouter = router({
 				.optional(),
 		)
 		.mutation(({ ctx, input }) => getOrCreateCompanyDirector(ctx, input ?? {})),
-	overview: queryProcedure.query(({ ctx }) => getCompanyOverview(ctx)),
+	overview: queryProcedure.query(({ ctx }) =>
+		getCompanyOverview(ctx, { allAttention: true }),
+	),
 	request: protectedProcedure
 		.input(requestInput.extend({ sessionId: z.string().min(1) }))
 		.mutation(({ ctx, input: { sessionId, ...request } }) =>

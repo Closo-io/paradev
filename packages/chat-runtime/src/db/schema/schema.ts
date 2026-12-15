@@ -206,6 +206,9 @@ export const companyGoals = sqliteTable(
 					waiting: number;
 					unread: number;
 					missing: boolean;
+					waitingIds?: string[];
+					quietIds?: string[];
+					repeatedIds?: string[];
 					note?: string;
 				}>
 			>()

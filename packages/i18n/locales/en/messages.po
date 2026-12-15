@@ -14996,6 +14996,9 @@ msgstr "No token found. Try again."
 msgid "No triggers"
 msgstr "No triggers"
 
+msgid "No update for an hour"
+msgstr "No update for an hour"
+
 msgid "No Updates"
 msgstr "No Updates"
 
@@ -22030,6 +22033,9 @@ msgstr "Still can't reach the host."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Still trying. If it keeps failing, archive it and create a new one."
+
+msgid "Still waiting"
+msgstr "Still waiting"
 
 msgid "Still waking up…"
 msgstr "Still waking up…"

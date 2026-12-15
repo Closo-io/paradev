@@ -21,7 +21,7 @@ export function DirectorNavRow({
 
 	const director = overview?.director ?? null;
 	const alerts =
-		(director?.pendingRequests ?? 0) + (director?.overdueGoals ?? 0);
+		(director?.pendingRequests ?? 0) + (director?.goalsForReview ?? 0);
 	const active = useActiveWorkspaceChatSessionId();
 	const current =
 		!!director?.sessionId && active.sessionId === director.sessionId;

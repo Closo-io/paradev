@@ -14996,6 +14996,9 @@ msgstr "トークンが見つかりません。もう一度お試しください
 msgid "No triggers"
 msgstr "トリガーなし"
 
+msgid "No update for an hour"
+msgstr "1時間更新なし"
+
 msgid "No Updates"
 msgstr "アップデートはありません"
 
@@ -22030,6 +22033,9 @@ msgstr "ホストにまだ接続できません。"
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "再試行しています。失敗が続く場合は、アーカイブして新しく作成してください。"
+
+msgid "Still waiting"
+msgstr "引き続き待機中"
 
 msgid "Still waking up…"
 msgstr "まだ起動中…"

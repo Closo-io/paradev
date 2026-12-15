@@ -14996,6 +14996,9 @@ msgstr "Token tidak ditemukan. Coba lagi."
 msgid "No triggers"
 msgstr "Tanpa pemicu"
 
+msgid "No update for an hour"
+msgstr "Tanpa pembaruan selama satu jam"
+
 msgid "No Updates"
 msgstr "Tidak Ada Pembaruan"
 
@@ -22030,6 +22033,9 @@ msgstr "Host masih tidak dapat dijangkau."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Masih mencoba. Jika terus gagal, arsipkan dan buat yang baru."
+
+msgid "Still waiting"
+msgstr "Masih menunggu"
 
 msgid "Still waking up…"
 msgstr "Masih membangunkan…"

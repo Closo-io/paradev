@@ -14996,6 +14996,9 @@ msgstr "Токен не найден. Попробуйте ещё раз."
 msgid "No triggers"
 msgstr "Нет триггеров"
 
+msgid "No update for an hour"
+msgstr "Без обновлений больше часа"
+
 msgid "No Updates"
 msgstr "Обновлений нет"
 
@@ -22030,6 +22033,9 @@ msgstr "Хост по-прежнему недоступен."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "Продолжаем попытки. Если не получится, архивируйте её и создайте новую."
+
+msgid "Still waiting"
+msgstr "Снова ждут решения"
 
 msgid "Still waking up…"
 msgstr "Всё ещё пробуждается…"

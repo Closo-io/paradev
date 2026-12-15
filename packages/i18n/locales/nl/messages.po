@@ -14996,6 +14996,9 @@ msgstr "Geen token gevonden. Probeer het opnieuw."
 msgid "No triggers"
 msgstr "Geen triggers"
 
+msgid "No update for an hour"
+msgstr "Al een uur geen update"
+
 msgid "No Updates"
 msgstr "Geen updates"
 
@@ -22030,6 +22033,9 @@ msgstr "De host is nog steeds onbereikbaar."
 
 msgid "Still trying. If it keeps failing, archive it and create a new one."
 msgstr "We blijven het proberen. Als het blijft mislukken, archiveer deze en maak een nieuwe aan."
+
+msgid "Still waiting"
+msgstr "Wachten nog"
 
 msgid "Still waking up…"
 msgstr "Wordt nog gewekt…"
