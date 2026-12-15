@@ -158,3 +158,33 @@ describe("evictInactiveOrgs", () => {
 		expect(orgB.tasks.cleanupCalls).toBe(1);
 	});
 });
+
+it("detaches a company immediately but waits for the last live query to release its source", async () => {
+	const listeners = new Set<(e: { subscriberCount: number }) => void>();
+	const old = Object.assign(fakeCollection(), {
+		subscriberCount: 2,
+		on: (
+			_event: string,
+			listener: (e: { subscriberCount: number }) => void,
+		) => {
+			listeners.add(listener);
+			return () => listeners.delete(listener);
+		},
+	});
+	const cache = new Map<string, Record<string, EvictableCollection>>([
+		["A", { old }],
+		["B", fakeOrg()],
+	]);
+	expect(evictInactiveOrgs(cache, "B")).toEqual(["A"]);
+	expect(cache.has("A")).toBe(false);
+	const current = fakeOrg();
+	cache.set("A", current);
+	for (const listener of listeners) listener({ subscriberCount: 1 });
+	await flushMicrotasks();
+	expect(old.cleanupCalls).toBe(0);
+	for (const listener of listeners) listener({ subscriberCount: 0 });
+	await flushMicrotasks();
+	expect(listeners.size).toBe(0);
+	expect(old.cleanupCalls).toBe(1);
+	expect(current.tasks.cleanupCalls).toBe(0);
+});

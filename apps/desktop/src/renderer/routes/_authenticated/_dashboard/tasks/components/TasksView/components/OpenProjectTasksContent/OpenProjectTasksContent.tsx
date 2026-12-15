@@ -247,6 +247,22 @@ export function OpenProjectTasksContent({
 		[addComment, selectedTasks, t],
 	);
 
+	// A page spans every status. Fill small boards even if no individual
+	// column can scroll yet. Larger backlogs keep an explicit paging action.
+	const pageCount = tasksQuery.data?.pages.length ?? 0;
+	useEffect(() => {
+		if (
+			viewMode !== "board" ||
+			!hasNextPage ||
+			!pageCount ||
+			pageCount >= 4 ||
+			isFetching ||
+			error
+		)
+			return;
+		void fetchNextPage({ cancelRefetch: false });
+	}, [viewMode, hasNextPage, pageCount, isFetching, error, fetchNextPage]);
+
 	useEffect(() => {
 		const sentinel = sentinelRef.current;
 		if (!sentinel || !hasNextPage || error || viewMode === "board") return;
@@ -322,6 +338,22 @@ export function OpenProjectTasksContent({
 						</>
 					)}
 				</span>
+				{viewMode === "board" && hasNextPage && (
+					<Button
+						size="sm"
+						variant="ghost"
+						disabled={isFetching}
+						onClick={() => void fetchNextPage({ cancelRefetch: false })}
+					>
+						{isFetchingNextPage && (
+							<SpinningIcon
+								icon={LuRefreshCw}
+								className="size-3 motion-safe:animate-spin"
+							/>
+						)}
+						<Trans>Load more</Trans>
+					</Button>
+				)}
 				<Select
 					value={projectId ? String(projectId) : "all"}
 					onValueChange={(value) =>
@@ -515,8 +547,8 @@ export function OpenProjectTasksContent({
 					onOpen={handleOpen}
 					onMoveTask={(task, statusId) => void handleMoveTask(task, statusId)}
 					hasNextPage={Boolean(hasNextPage)}
-					isFetchingNextPage={isFetchingNextPage}
-					onLoadMore={() => void fetchNextPage()}
+					isFetchingNextPage={isFetching}
+					onLoadMore={() => void fetchNextPage({ cancelRefetch: false })}
 				/>
 			) : (
 				<div className="min-h-0 flex-1 overflow-y-auto">

@@ -8721,6 +8721,9 @@ msgstr "Seite wird dupliziert"
 msgid "Duration"
 msgstr "Dauer"
 
+msgid "e.g. artifacts.example.com"
+msgstr "z. B. artifacts.example.com"
+
 msgid "e.g. bun run dev"
 msgstr "z. B. bun run dev"
 

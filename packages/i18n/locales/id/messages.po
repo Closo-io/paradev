@@ -8721,6 +8721,9 @@ msgstr "Sedang menduplikasi halaman"
 msgid "Duration"
 msgstr "Durasi"
 
+msgid "e.g. artifacts.example.com"
+msgstr "mis. artifacts.example.com"
+
 msgid "e.g. bun run dev"
 msgstr "mis. bun run dev"
 

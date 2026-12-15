@@ -8721,6 +8721,9 @@ msgstr "페이지 복제 중"
 msgid "Duration"
 msgstr "소요 시간"
 
+msgid "e.g. artifacts.example.com"
+msgstr "예: artifacts.example.com"
+
 msgid "e.g. bun run dev"
 msgstr "예: bun run dev"
 

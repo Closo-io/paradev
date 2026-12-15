@@ -8721,6 +8721,9 @@ msgstr "Дублирование страницы"
 msgid "Duration"
 msgstr "Длительность"
 
+msgid "e.g. artifacts.example.com"
+msgstr "например, artifacts.example.com"
+
 msgid "e.g. bun run dev"
 msgstr "например: bun run dev"
 
